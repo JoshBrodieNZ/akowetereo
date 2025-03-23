@@ -25,7 +25,47 @@ export default {
         title: 'Greetings - Kia Ora!',
         
         // Main text content - can include glossary terms that will be linked automatically
-        text: `We'll start with a phrase commonly heard in Aotearoa, probably one of the best known Māori phrases. [Kia ora](https://maoridictionary.co.nz/word/2608) can be used to say "hello". `,
+        text: `We'll start one of the best known Māori greetings, commonly heard in Aotearoa. Don't worry too much at this stage about what each individual word means, just take the opportunity to get familiar with reading te reo Māori and saying it aloud to yourself.
+
+For the final example, we've enabled the Sentence Analyser to introduce this feature to you. This feature lets you analyse the sentence at different levels of detail. To start with, we'll just look at the difference between the whole sentence and the two sub-parts (called [[phrases|kianga]]) that make it up.`,
+        examples: [
+            {
+              sentence: 'Kia ora!',
+              translation: 'Hello! Cheers!',
+            },
+            {
+                sentence: 'Kia ora e hoa mā.',
+                translation: 'Hello, friends.',
+            },
+            {
+                sentence: 'Kia ora koutou.',
+                translation: 'Hello to you all.',
+                breakdown: {                
+                    // Phrase level breakdown
+                    phrase: [
+                      {
+                        text: 'Kia ora',
+                        explanation: 'An informal greeting',
+                        translation: 'Hello'
+                      },
+                      {
+                        text: 'koutou',
+                        explanation: 'the [[tūkapi|tukapi]] takitini (second person plural pronoun) used when there are 3 or more people being referred to',
+                        translation: 'you (3 or more)'
+                      },
+                      // Add more phrases as needed
+                    ]
+                  }
+            }
+        ],
+        note: `While 'kia ora' is used to say hello, its literal translation is closer to "be well".`
+      },
+      {
+        // Title shown at the top of each slide
+        title: 'Greetings',
+        
+        // Main text content - can include glossary terms that will be linked automatically
+        text: `We'll start with a phrase commonly heard in Aotearoa, probably one of the best known Māori phrases.`,
         examples: [
             {
               // The te reo Māori sentence

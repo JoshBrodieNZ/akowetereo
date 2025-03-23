@@ -128,16 +128,38 @@ const LessonDetail = () => {
           </div>
         )}
         
-        {currentContent.examples && currentContent.examples.map((example, index) => (
-          <div key={index} className="example-box">
-            <h4>Example {index + 1}</h4>
-            <SentenceHighlighter 
-              sentence={example.sentence}
-              translation={example.translation}
-              breakdown={example.breakdown}
-            />
-          </div>
-        ))}
+        {currentContent.examples && currentContent.examples.map((example, index) => {
+          const hasBreakdown = example.breakdown && 
+            Object.values(example.breakdown).some(level => level && level.length > 0);
+          
+          return (
+            <div key={index} className="example-box">
+              <h4>{example.sentence}</h4>
+              
+              {/* Translation is always displayed the same way */}
+              <div className="simple-example">
+                <p className="sentence-translation">
+                  <strong>Translation:</strong> {example.translation}
+                </p>
+              </div>
+              
+              {/* Display the sentence analyzer only if breakdown exists */}
+              {hasBreakdown && (
+                <SentenceHighlighter 
+                  sentence={example.sentence}
+                  translation={example.translation}
+                  breakdown={example.breakdown}
+                />
+              )}
+              
+              {example.note && (
+                <div className="example-note">
+                  <MarkdownWithGlossary text={example.note} />
+                </div>
+              )}
+            </div>
+          );
+        })}
         
         {currentContent.note && (
           <div className="note-box">

@@ -26,7 +26,7 @@ The basic word order is:
 3. Comments - additional information
 
 These form the building blocks of every sentence you'll create.`,
-      explanation: `These components form a complete thought and can be analyzed at different levels:
+      explanation: `These components form a complete thought and can be analysed at different levels:
 
 | Level | Description | Te Reo Term |
 |-------|-------------|-------------|

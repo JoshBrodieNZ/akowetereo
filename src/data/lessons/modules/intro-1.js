@@ -101,7 +101,7 @@ Hold a hand in front of your mouth and compare the p in "pit" and the p in "spit
       },
       {
       title: 'Whakahuatanga - Pronunciation',
-        text: `We'll come back to pronunciation later in the lessons. There are some more complicated aspects of pronunciation to focus on (in particular which parts of a word or phrases should be emphasised, part of the rere or flow of a reo Māori sentence) but they're better addressed once we've learned a little bit more about how words and phrases are structured in te reo Māori.
+        text: `We'll come back to pronunciation later in the lessons. There are some more complicated aspects of pronunciation to focus on (in particular which parts of a word or phrases should be emphasised to improve the rere or flow of Māori speech) but they're better addressed once we've learned a little bit more about how words and phrases are structured in te reo Māori.
 `
       }
     ]

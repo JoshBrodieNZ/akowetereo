@@ -22,7 +22,7 @@ This document provides a rapid orientation for AI agents to start working with t
    - Glossary: Reference for grammar terms
    - Progress: User completion tracking
 
-3. **Key components to analyze**:
+3. **Key components to analyse**:
    - `LessonDetail.js` - Displays individual lesson content
    - `SentenceHighlighter.js` - Core interactive feature
    - `ExerciseView.js` - Manages practice activities

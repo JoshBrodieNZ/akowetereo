@@ -150,9 +150,42 @@
   font-style: italic;
 }
 
-.explanation-box h4, .example-box h4 {
+.explanation-box h4 {
   margin-bottom: 10px;
   color: var(--text-color);
+}
+
+.example-box h4 {
+  margin-bottom: 15px;
+  color: var(--text-color);
+  font-style: italic;
+  font-size: 1.1em;
+  font-weight: 500;
+  border-bottom: 1px solid var(--light-gray);
+  padding-bottom: 8px;
+}
+
+.simple-example {
+  margin-top: 10px;
+}
+
+.simple-example .sentence-translation {
+  margin-bottom: 0;
+  line-height: 1.5;
+  color: var(--text-color);
+}
+
+.example-note {
+  margin-top: 15px;
+  font-style: italic;
+  color: var(--dark-gray);
+  padding-top: 8px;
+  border-top: 1px dashed var(--light-gray);
+  font-size: 0.95em;
+}
+
+.example-note .markdown-content p:last-child {
+  margin-bottom: 0;
 }
 
 .note-text {

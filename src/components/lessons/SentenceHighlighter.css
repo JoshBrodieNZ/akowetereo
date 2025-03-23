@@ -2,6 +2,63 @@
   margin: 15px 0;
 }
 
+.sentence-highlighter.collapsed {
+  margin: 10px 0 0 0;
+}
+
+.sentence-highlighter.expanded {
+  margin-top: 15px;
+  animation: slideDown 0.3s ease-out;
+}
+
+.expand-btn {
+  display: block;
+  margin-top: 5px;
+  padding: 8px 16px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.expand-btn:hover {
+  background-color: var(--primary-dark);
+}
+
+.analyser-container {
+  animation: slideDown 0.3s ease-out;
+  border: 1px solid var(--medium-gray);
+  border-radius: var(--border-radius);
+  padding: 15px;
+  background-color: var(--light-gray);
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.collapse-btn {
+  display: block;
+  margin: 15px auto 0;
+  padding: 6px 12px;
+  background-color: var(--medium-gray);
+  color: var(--text-color);
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+}
+
+.collapse-btn:hover {
+  background-color: var(--dark-gray);
+  color: white;
+}
+
 .level-selector {
   margin-bottom: 15px;
 }
@@ -73,8 +130,16 @@
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
-  margin-bottom: 15px;
+  margin-bottom: 10px;
   line-height: 1.8;
+}
+
+.selected-translation {
+  color: var(--text-color);
+  font-style: italic;
+  margin-top: 5px;
+  margin-bottom: 0;
+  font-size: 0.95rem;
 }
 
 .element {
@@ -99,15 +164,46 @@
 
 .breakdown-explanation {
   background-color: var(--light-gray);
-  padding: 15px;
+  padding: 10px 12px;
   border-radius: var(--border-radius);
   border-left: 4px solid var(--info-color);
-  margin-bottom: 15px;
+  margin-top: 10px;
+  margin-bottom: 0;
 }
 
-.breakdown-explanation h4 {
-  margin-bottom: 10px;
-  color: var(--secondary-color);
+.breakdown-explanation .markdown-content p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.breakdown-explanation .markdown-content p:last-child {
+  margin-bottom: 0;
+}
+
+.breakdown-explanation .glossary-term-button {
+  display: inline-flex;
+  align-items: center;
+  color: var(--primary-color);
+  cursor: pointer;
+  background: none;
+  border: none;
+  border-bottom: 1px dashed var(--primary-color);
+  padding: 0;
+  margin: 0;
+  font-size: inherit;
+  font-family: inherit;
+  line-height: inherit;
+}
+
+.breakdown-explanation .glossary-term-button:hover {
+  color: var(--primary-dark);
+  border-bottom-style: solid;
+}
+
+.breakdown-explanation .glossary-link-icon {
+  font-size: 0.8em;
+  margin-left: 0.2em;
+  opacity: 0.8;
 }
 
 .breakdown-translation {
