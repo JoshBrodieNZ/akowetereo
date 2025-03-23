@@ -21,7 +21,10 @@ import LessonList from './components/lessons/LessonList';
 import LessonDetail from './components/lessons/LessonDetail';
 import ExerciseView from './components/exercises/ExerciseView';
 import Settings from './components/common/Settings';
-import Vocabulary from './components/common/Vocabulary';
+import VocabularyDashboard from './components/vocabulary/VocabularyDashboard';
+import GrammarReference from './components/common/GrammarReference';
+import VocabListDetail from './components/vocabulary/VocabListDetail';
+import FlashcardSession from './components/vocabulary/FlashcardSession';
 
 // Main app content with access to Glossary context
 const AppContent = () => {
@@ -38,7 +41,10 @@ const AppContent = () => {
             <Route path="/lessons" element={<LessonList />} />
             <Route path="/lessons/:lessonId" element={<LessonDetail />} />
             <Route path="/exercises/:exerciseId" element={<ExerciseView />} />
-            <Route path="/vocabulary" element={<Vocabulary />} />
+            <Route path="/vocabulary" element={<VocabularyDashboard />} />
+            <Route path="/vocabulary/:listId" element={<VocabListDetail />} />
+            <Route path="/vocabulary/:listId/practice" element={<FlashcardSession />} />
+            <Route path="/grammar" element={<GrammarReference />} />
             <Route path="/settings" element={<Settings />} />
           </Routes>
         </main>

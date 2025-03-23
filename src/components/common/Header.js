@@ -32,7 +32,15 @@ const Header = () => {
             <li className="nav-item">
               <Link 
                 to="/vocabulary" 
-                className={`nav-link ${location.pathname === '/vocabulary' ? 'active' : ''}`}
+                className={`nav-link ${location.pathname.includes('/vocabulary') ? 'active' : ''}`}
+              >
+                Vocabulary
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link 
+                to="/grammar" 
+                className={`nav-link ${location.pathname === '/grammar' ? 'active' : ''}`}
               >
                 Grammar Reference
               </Link>

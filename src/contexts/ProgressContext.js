@@ -13,6 +13,12 @@ export const ProgressProvider = ({ children }) => {
     score: 0,
     lastAccessed: Date.now(),
     unlockAllLessons: false, // Add default value for unlockAllLessons
+    vocabularyProgress: {
+      knownWords: [], // Array of word IDs that are "known"
+      learningWords: [], // Array of word IDs currently being learned
+      wordHistory: {}, // Object mapping wordId to {lastSeen, correctCount, incorrectCount}
+      lastWordList: null // Last vocabulary list the user was working on
+    }
   };
 
   // State to hold the user's progress
@@ -115,6 +121,125 @@ export const ProgressProvider = ({ children }) => {
     }
   };
 
+  // Mark a word as known
+  const markWordAsKnown = (wordId) => {
+    setProgress(prev => {
+      // Ensure vocabularyProgress exists
+      const vocabularyProgress = prev.vocabularyProgress || {
+        knownWords: [],
+        learningWords: [],
+        wordHistory: {},
+        lastWordList: null
+      };
+      
+      // Get the existing word history or create a new one
+      const wordHistory = vocabularyProgress.wordHistory?.[wordId] || {
+        lastSeen: 0,
+        correctCount: 0,
+        incorrectCount: 0
+      };
+      
+      // Update the word history
+      const updatedWordHistory = {
+        ...wordHistory,
+        lastSeen: Date.now(),
+        correctCount: wordHistory.correctCount + 1
+      };
+      
+      // Add to known words if not already included
+      let knownWords = [...(vocabularyProgress.knownWords || [])];
+      if (!knownWords.includes(wordId)) {
+        knownWords.push(wordId);
+      }
+      
+      // Remove from learning words if present
+      const learningWords = (vocabularyProgress.learningWords || []).filter(id => id !== wordId);
+      
+      return {
+        ...prev,
+        vocabularyProgress: {
+          ...vocabularyProgress,
+          knownWords,
+          learningWords,
+          wordHistory: {
+            ...(vocabularyProgress.wordHistory || {}),
+            [wordId]: updatedWordHistory
+          }
+        }
+      };
+    });
+  };
+  
+  // Mark a word as still learning
+  const markWordAsLearning = (wordId) => {
+    setProgress(prev => {
+      // Ensure vocabularyProgress exists
+      const vocabularyProgress = prev.vocabularyProgress || {
+        knownWords: [],
+        learningWords: [],
+        wordHistory: {},
+        lastWordList: null
+      };
+      
+      // Get the existing word history or create a new one
+      const wordHistory = vocabularyProgress.wordHistory?.[wordId] || {
+        lastSeen: 0,
+        correctCount: 0,
+        incorrectCount: 0
+      };
+      
+      // Update the word history
+      const updatedWordHistory = {
+        ...wordHistory,
+        lastSeen: Date.now(),
+        incorrectCount: wordHistory.incorrectCount + 1
+      };
+      
+      // Remove from known words if present
+      const knownWords = (vocabularyProgress.knownWords || []).filter(id => id !== wordId);
+      
+      // Add to learning words if not already included
+      let learningWords = [...(vocabularyProgress.learningWords || [])];
+      if (!learningWords.includes(wordId)) {
+        learningWords.push(wordId);
+      }
+      
+      return {
+        ...prev,
+        vocabularyProgress: {
+          ...vocabularyProgress,
+          knownWords,
+          learningWords,
+          wordHistory: {
+            ...(vocabularyProgress.wordHistory || {}),
+            [wordId]: updatedWordHistory
+          }
+        }
+      };
+    });
+  };
+  
+  // Set the last vocabulary list the user was working on
+  const setLastWordList = (listId) => {
+    setProgress(prev => {
+      // Ensure vocabularyProgress exists
+      const vocabularyProgress = prev.vocabularyProgress || {
+        knownWords: [],
+        learningWords: [],
+        wordHistory: {},
+        lastWordList: null
+      };
+      
+      return {
+        ...prev,
+        vocabularyProgress: {
+          ...vocabularyProgress,
+          lastWordList: listId
+        }
+      };
+    });
+  };
+
   return (
     <ProgressContext.Provider value={{
       progress,
@@ -124,7 +249,10 @@ export const ProgressProvider = ({ children }) => {
       toggleUnlockAllLessons,
       resetProgress,
       exportProgress,
-      importProgress
+      importProgress,
+      markWordAsKnown,
+      markWordAsLearning,
+      setLastWordList
     }}>
       {children}
     </ProgressContext.Provider>

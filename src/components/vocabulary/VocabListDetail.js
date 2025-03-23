@@ -1,0 +1,184 @@
+import React, { useState, useContext } from 'react';
+import { useParams, useNavigate, Link } from 'react-router-dom';
+import { findVocabListById, getVocabListStats } from '../../data/vocabulary';
+import { ProgressContext } from '../../contexts/ProgressContext';
+import './VocabListDetail.css';
+
+const VocabListDetail = () => {
+  const { listId } = useParams();
+  const navigate = useNavigate();
+  const { progress, setLastWordList } = useContext(ProgressContext);
+  // Safely handle potential missing vocabularyProgress for existing users
+  const vocabularyProgress = progress?.vocabularyProgress || {};
+  const knownWords = vocabularyProgress?.knownWords || [];
+  const learningWords = vocabularyProgress?.learningWords || [];
+  
+  const [wordCount, setWordCount] = useState(10);
+  const [includeKnown, setIncludeKnown] = useState(false);
+  const [viewMode, setViewMode] = useState('grid'); // 'grid' or 'list'
+  
+  const vocabList = findVocabListById(listId);
+  const stats = vocabList ? getVocabListStats(vocabList.id, vocabularyProgress) : null;
+  
+  if (!vocabList) {
+    return (
+      <div className="vocab-list-not-found">
+        <h2>Vocabulary List Not Found</h2>
+        <p>The vocabulary list you're looking for doesn't exist.</p>
+        <Link to="/vocabulary" className="primary-btn">
+          Back to Vocabulary
+        </Link>
+      </div>
+    );
+  }
+  
+  // Get filtered words based on known status
+  const filteredWords = includeKnown 
+    ? vocabList.words 
+    : vocabList.words.filter(word => !knownWords.includes(word.id));
+  
+  // Start practice session with selected settings
+  const startPractice = () => {
+    // Set this as the last practiced list
+    setLastWordList(vocabList.id);
+    
+    // Navigate to the practice session with query parameters
+    navigate(`/vocabulary/${vocabList.id}/practice?count=${wordCount}&includeKnown=${includeKnown}`);
+  };
+  
+  // Check if practice is possible
+  const canPractice = filteredWords.length > 0;
+  
+  return (
+    <div className="vocab-list-detail">
+      <div className="list-header">
+        <Link to="/vocabulary" className="back-link">
+          ← Back to Vocabulary
+        </Link>
+        <h2 className="list-title">{vocabList.title}</h2>
+        <p className="list-description">{vocabList.description}</p>
+      </div>
+      
+      {stats && (
+        <div className="stats-container">
+          <div className="stat-item">
+            <span className="stat-label">Total Words</span>
+            <span className="stat-value">{stats.totalWords}</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-label">Known</span>
+            <span className="stat-value">{stats.knownCount}</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-label">Learning</span>
+            <span className="stat-value">{stats.learningCount}</span>
+          </div>
+          <div className="stat-item wide">
+            <span className="stat-label">Mastery</span>
+            <div className="mastery-indicator">
+              <div className="mastery-bar">
+                <div 
+                  className="mastery-fill" 
+                  style={{ width: `${stats.masteryPercentage}%` }}
+                ></div>
+              </div>
+              <span className="mastery-percent">{stats.masteryPercentage}%</span>
+            </div>
+          </div>
+        </div>
+      )}
+      
+      <div className="practice-controls">
+        <h3>Practice Settings</h3>
+        <div className="control-group">
+          <label htmlFor="wordCount">Words per session:</label>
+          <select 
+            id="wordCount" 
+            value={wordCount} 
+            onChange={(e) => setWordCount(Number(e.target.value))}
+          >
+            <option value="5">5 words</option>
+            <option value="10">10 words</option>
+            <option value="20">20 words</option>
+            <option value="50">50 words</option>
+          </select>
+        </div>
+        
+        <div className="control-group checkbox">
+          <input 
+            type="checkbox" 
+            id="includeKnown" 
+            checked={includeKnown}
+            onChange={(e) => setIncludeKnown(e.target.checked)}
+          />
+          <label htmlFor="includeKnown">Include words you already know</label>
+        </div>
+        
+        <button 
+          className="start-btn" 
+          onClick={startPractice}
+          disabled={!canPractice}
+        >
+          Start Practice
+        </button>
+        
+        {!canPractice && (
+          <p className="no-words-message">
+            No words available to practice. Try including known words.
+          </p>
+        )}
+      </div>
+      
+      <div className="words-browser">
+        <div className="browser-header">
+          <h3>Browse Words</h3>
+          <div className="view-toggle">
+            <button 
+              className={`toggle-btn ${viewMode === 'grid' ? 'active' : ''}`}
+              onClick={() => setViewMode('grid')}
+            >
+              Grid
+            </button>
+            <button 
+              className={`toggle-btn ${viewMode === 'list' ? 'active' : ''}`}
+              onClick={() => setViewMode('list')}
+            >
+              List
+            </button>
+          </div>
+        </div>
+        
+        <div className={`words-container ${viewMode}`}>
+          {vocabList.words.map(word => {
+            const isKnown = knownWords.includes(word.id);
+            const isLearning = learningWords.includes(word.id);
+            
+            return (
+              <div 
+                key={word.id} 
+                className={`word-card ${isKnown ? 'known' : ''} ${isLearning ? 'learning' : ''}`}
+              >
+                <div className="word-content">
+                  <h4 className="word-maori">{word.maori}</h4>
+                  <p className="word-english">{word.english}</p>
+                  
+                  {viewMode === 'list' && word.example && (
+                    <div className="word-example">
+                      <p className="example-text">"{word.example}"</p>
+                      <p className="example-translation">"{word.exampleTranslation}"</p>
+                    </div>
+                  )}
+                  
+                  {isKnown && <span className="status-badge known">Known</span>}
+                  {isLearning && <span className="status-badge learning">Learning</span>}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default VocabListDetail;

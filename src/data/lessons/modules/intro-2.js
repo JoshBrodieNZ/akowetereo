@@ -22,16 +22,20 @@ export default {
       // First slide
       {
         // Title shown at the top of each slide
-        title: 'First Slide Title',
+        title: 'Greetings - Kia Ora!',
         
         // Main text content - can include glossary terms that will be linked automatically
-        text: 'Main text content for this slide. Terms like verb marker or sentence structure will be automatically linked to the glossary.',
-        
-        // Optional additional explanatory text
-        explanation: 'Additional detailed explanation if needed',
-        
-        // Optional note to highlight important information
-        note: 'Optional note or important information'
+        text: `We'll start with a phrase commonly heard in Aotearoa, probably one of the best known Māori phrases. [Kia ora](https://maoridictionary.co.nz/word/2608) can be used to say "hello". `,
+        examples: [
+            {
+              // The te reo Māori sentence
+              sentence: 'Kia ora',
+              
+              // The English translation
+              translation: 'Hello! Cheers!',
+            }
+        ],
+        note: `While 'kia ora' is used to say hello, its literal translation is closer to "be well"`
       },
       
       // Slide with examples

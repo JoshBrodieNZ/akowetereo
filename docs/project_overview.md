@@ -12,6 +12,9 @@ This is a client-side application for learning te reo Māori grammar. The applic
 - Export/import functionality for user progress (base64 encoding)
 - Interactive exercises for grammar practice
 - Sentence highlighting and breakdown at different levels (sentence/phrase/clause/word)
+- Vocabulary flashcards with spaced repetition learning
+- Modular vocabulary lists by category (verbs, common words, etc.)
+- Progress tracking for vocabulary mastery
 
 ## Technical Stack
 
@@ -32,11 +35,15 @@ te-reo-grammar/
 │   ├── components/
 │   │   ├── common/
 │   │   ├── lessons/
-│   │   └── exercises/
+│   │   ├── exercises/
+│   │   ├── glossary/
+│   │   └── vocabulary/
 │   ├── contexts/
 │   ├── data/
 │   │   ├── lessons/
-│   │   └── exercises/
+│   │   ├── exercises/
+│   │   ├── glossary/
+│   │   └── vocabulary/
 │   ├── hooks/
 │   ├── utils/
 │   ├── App.js

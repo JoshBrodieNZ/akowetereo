@@ -1,4 +1,4 @@
-.vocabulary-page {
+.grammar-reference-page {
   max-width: 1000px;
   margin: 0 auto;
   padding: 20px 0;
@@ -6,48 +6,48 @@
 }
 
 /* Reflow when sidebar is expanded */
-.vocabulary-page.with-expanded-sidebar {
+.grammar-reference-page.with-expanded-sidebar {
   width: 100%; /* Use full width of the container */
   max-width: none;
   margin-right: 0;
   margin-left: 0;
 }
 
-.vocabulary-page h2 {
+.grammar-reference-page h2 {
   color: var(--primary-color);
   margin-bottom: 15px;
   text-align: center;
 }
 
 /* Adjust title when sidebar is expanded */
-.with-expanded-sidebar .vocabulary-page h2 {
+.with-expanded-sidebar .grammar-reference-page h2 {
   font-size: 1.5rem;
   margin-bottom: 10px;
 }
 
-.vocabulary-intro {
+.grammar-reference-intro {
   text-align: center;
   color: var(--dark-gray);
   margin-bottom: 25px;
 }
 
 /* Hide intro text when sidebar is expanded */
-.with-expanded-sidebar .vocabulary-intro {
+.with-expanded-sidebar .grammar-reference-intro {
   display: none;
 }
 
-.vocabulary-search {
+.grammar-reference-search {
   margin-bottom: 30px;
   display: flex;
   justify-content: center;
 }
 
 /* Hide search when sidebar is expanded */
-.with-expanded-sidebar .vocabulary-search {
+.with-expanded-sidebar .grammar-reference-search {
   display: none;
 }
 
-.vocabulary-search input {
+.grammar-reference-search input {
   width: 100%;
   max-width: 500px;
   padding: 12px 20px;
@@ -57,7 +57,7 @@
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.vocabulary-search input:focus {
+.grammar-reference-search input:focus {
   outline: none;
   border-color: var(--primary-color);
   box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
@@ -70,33 +70,33 @@
   font-style: italic;
 }
 
-.vocabulary-grid {
+.grammar-reference-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 20px;
 }
 
 /* When sidebar is expanded, switch to flexbox layout instead */
-.with-expanded-sidebar .vocabulary-grid {
+.with-expanded-sidebar .grammar-reference-grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
 }
 
 /* Force 2 columns when sidebar is expanded */
-.with-expanded-sidebar .vocabulary-grid {
+.with-expanded-sidebar .grammar-reference-grid {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
 
-.with-expanded-sidebar .vocabulary-card {
+.with-expanded-sidebar .grammar-reference-card {
   width: calc(50% - 5px); /* 2 columns with gap considered */
   box-sizing: border-box;
   margin: 0;
 }
 
-.vocabulary-card {
+.grammar-reference-card {
   padding: 20px;
   border-radius: var(--border-radius);
   background-color: white;
@@ -108,31 +108,31 @@
 }
 
 /* Make cards more compact when sidebar is expanded */
-.with-expanded-sidebar .vocabulary-card {
+.with-expanded-sidebar .grammar-reference-card {
   padding: 8px 10px;
   height: 100%; /* Fill the grid cell for consistent heights */
   display: flex;
   flex-direction: column;
 }
 
-.vocabulary-card:hover {
+.grammar-reference-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
 }
 
 /* Different hover effect when sidebar is expanded */
-.with-expanded-sidebar .vocabulary-card:hover {
+.with-expanded-sidebar .grammar-reference-card:hover {
   transform: translateX(-5px);
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
-.vocabulary-card h3 {
+.grammar-reference-card h3 {
   color: var(--secondary-color);
   margin-bottom: 5px;
 }
 
 /* Smaller headings when sidebar is expanded */
-.with-expanded-sidebar .vocabulary-card h3 {
+.with-expanded-sidebar .grammar-reference-card h3 {
   font-size: 1rem;
   margin-bottom: 3px;
 }
@@ -184,7 +184,7 @@
   margin-top: auto; /* Push to bottom of flex container */
 }
 
-.vocabulary-card:hover .read-more-btn {
+.grammar-reference-card:hover .read-more-btn {
   background-color: var(--primary-color);
   color: white;
 }
@@ -192,29 +192,29 @@
 /* Responsive adjustments */
 @media (min-width: 1500px) {
   /* On larger screens, allow 3 columns */
-  .with-expanded-sidebar .vocabulary-card {
+  .with-expanded-sidebar .grammar-reference-card {
     width: calc(33.33% - 7px);
   }
 }
 
 @media (max-width: 1200px) {
-  .vocabulary-page.with-expanded-sidebar {
+  .grammar-reference-page.with-expanded-sidebar {
     max-width: 23%; /* Adjust for larger sidebar (75% width) */
   }
 }
 
 @media (max-width: 992px) {
-  .vocabulary-page.with-expanded-sidebar {
+  .grammar-reference-page.with-expanded-sidebar {
     max-width: 18%; /* Adjust for even larger sidebar (80% width) */
   }
 }
 
 @media (max-width: 768px) {
-  .vocabulary-grid {
+  .grammar-reference-grid {
     grid-template-columns: 1fr;
   }
   
-  .vocabulary-page.with-expanded-sidebar {
+  .grammar-reference-page.with-expanded-sidebar {
     max-width: 100%;
     padding-right: 20px;
     padding-left: 20px;
@@ -224,7 +224,7 @@
   }
   
   /* Force single column on mobile */
-  .with-expanded-sidebar .vocabulary-card {
+  .with-expanded-sidebar .grammar-reference-card {
     width: 100%;
   }
 }
