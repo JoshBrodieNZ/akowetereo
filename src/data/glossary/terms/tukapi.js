@@ -1,0 +1,67 @@
+// Tūkapi (Pronouns) glossary term
+export default {
+  id: 'tukapi',
+  term: 'Pronouns',
+  maoriTerm: 'Tūkapi',
+  shortDefinition: 'Words that substitute for nouns or noun phrases, conveying person, number, and inclusivity/exclusivity.',
+  longDefinition: `
+    Tūkapi (pronouns) in te reo Māori are words that take the place of nouns or noun phrases. 
+    They are an important class of tumu (base words) that communicate a significant amount of 
+    contextual information within a compact form.
+    
+    Te reo Māori pronouns are more complex and informative than English pronouns. They distinguish:
+    
+    1. **Person**: Whether you're talking about:
+       - First person (the speaker - "I/we")
+       - Second person (the listener - "you")
+       - Third person (someone else - "he/she/they")
+    
+    2. **Number**: Whether you're referring to:
+       - Takitahi (singular) - one person
+       - Takirua (dual) - two people
+       - Takitini (plural) - three or more people
+    
+    3. **Inclusivity/Exclusivity**: For first person dual and plural, whether:
+       - Kauawhi (inclusive) - including the listener ("you and I"/"you and us")
+       - Kaupare (exclusive) - excluding the listener ("someone else and I"/"others and I")
+    
+    This creates a more detailed pronoun system than in English. The full set of personal pronouns is:
+    
+    | | Takitahi (singular) | Takirua (dual) | Takitini (plural) |
+    |---|---|---|---|
+    | **First person inclusive** | - | tāua | tātou |
+    | **First person exclusive** | au, ahau | māua | mātou |
+    | **Second person** | koe | kōrua | koutou |
+    | **Third person** | ia | rāua | rātou |
+    
+    Pronouns can also function as possessives when combined with possessive particles, 
+    forming tūkapi riro (possessive pronouns) like "tāku" (my), "tōna" (his/her/its), 
+    "ā mātou" (our), etc.
+    
+    Understanding the nuances of te reo Māori pronouns is essential for precise and 
+    culturally appropriate communication.
+  `,
+  examples: [
+    {
+      maori: 'Kei te haere au ki te kura.',
+      english: 'I am going to school.',
+      explanation: 'The pronoun "au" is first person singular (I).'
+    },
+    {
+      maori: 'Kei hea kōrua?',
+      english: 'Where are you two?',
+      explanation: 'The pronoun "kōrua" is second person dual (you two).'
+    },
+    {
+      maori: 'Ka haere tātou ki te hui.',
+      english: 'We (including you) will go to the meeting.',
+      explanation: 'The pronoun "tātou" is first person plural inclusive, meaning "we" including the person being spoken to.'
+    },
+    {
+      maori: 'Ka haere mātou ki te hui.',
+      english: 'We (not including you) will go to the meeting.',
+      explanation: 'The pronoun "mātou" is first person plural exclusive, meaning "we" excluding the person being spoken to.'
+    }
+  ],
+  relatedTerms: ['tumu', 'tukapi-riro', 'tuingoa']
+};

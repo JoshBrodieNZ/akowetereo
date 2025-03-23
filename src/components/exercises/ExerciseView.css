@@ -1,0 +1,158 @@
+.exercise-view {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.exercise-header {
+  margin-bottom: 20px;
+}
+
+.exercise-header h2 {
+  margin-bottom: 15px;
+  color: var(--primary-color);
+}
+
+.exercise-progress {
+  margin-bottom: 20px;
+}
+
+.progress-text {
+  text-align: right;
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+  color: var(--dark-gray);
+}
+
+.progress-bar {
+  height: 10px;
+  background-color: var(--light-gray);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--accent-color);
+  border-radius: 5px;
+  transition: width 0.3s ease;
+}
+
+.exercise-content {
+  padding: 30px;
+  margin-bottom: 20px;
+}
+
+.feedback {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: var(--border-radius);
+  text-align: center;
+}
+
+.feedback.correct {
+  background-color: rgba(76, 175, 80, 0.1);
+  border: 1px solid var(--success-color);
+}
+
+.feedback.incorrect {
+  background-color: rgba(244, 67, 54, 0.1);
+  border: 1px solid var(--error-color);
+}
+
+.feedback p {
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.feedback.correct p {
+  color: var(--success-color);
+}
+
+.feedback.incorrect p {
+  color: var(--error-color);
+}
+
+.feedback-explanation {
+  color: var(--text-color) !important;
+  font-weight: normal !important;
+  font-style: italic;
+}
+
+.feedback-btn {
+  display: inline-block;
+}
+
+.exercise-completed {
+  text-align: center;
+  padding: 40px;
+}
+
+.exercise-completed h2 {
+  margin-bottom: 30px;
+  color: var(--primary-color);
+}
+
+.score-display {
+  margin-bottom: 25px;
+}
+
+.score-circle {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  position: relative;
+}
+
+.score-number {
+  font-size: 3rem;
+  font-weight: bold;
+  color: white;
+}
+
+.score-total {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.8);
+  position: absolute;
+  right: 45px;
+  top: 55px;
+}
+
+.completion-message {
+  margin-bottom: 30px;
+  font-size: 1.2rem;
+  color: var(--text-color);
+}
+
+.finish-btn {
+  padding: 12px 30px;
+  font-size: 1.1rem;
+}
+
+.exercise-not-found {
+  text-align: center;
+  margin: 50px 0;
+}
+
+.exercise-not-found h2 {
+  margin-bottom: 15px;
+  color: var(--error-color);
+}
+
+.exercise-not-found p {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .exercise-content {
+    padding: 20px;
+  }
+  
+  .exercise-completed {
+    padding: 20px;
+  }
+}

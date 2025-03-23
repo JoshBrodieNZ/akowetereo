@@ -1,0 +1,209 @@
+.glossary-term-detail {
+  padding: 0 10px;
+}
+
+/* Enhanced layout for expanded view */
+.expanded .glossary-term-detail {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.term-header {
+  color: var(--primary-color);
+  margin-top: 0;
+  margin-bottom: 5px;
+  font-size: 1.5rem;
+}
+
+/* Larger heading in expanded view */
+.expanded .term-header {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.term-maori-name {
+  color: var(--dark-gray);
+  font-style: italic;
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+}
+
+.term-short-definition {
+  background-color: var(--light-gray);
+  padding: 15px;
+  border-radius: var(--border-radius);
+  margin-bottom: 20px;
+  border-left: 4px solid var(--secondary-color);
+}
+
+/* Improved short definition in expanded view */
+.expanded .term-short-definition {
+  padding: 20px;
+  font-size: 1.1rem;
+  background-color: rgba(76, 175, 80, 0.1);
+}
+
+.term-short-definition p {
+  margin: 0;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.term-full-definition h4 {
+  color: var(--secondary-color);
+  margin-bottom: 10px;
+}
+
+/* Better section headings in expanded view */
+.expanded .term-full-definition h4,
+.expanded .term-examples h4,
+.expanded .related-terms h4 {
+  font-size: 1.3rem;
+  border-bottom: 1px solid var(--light-gray);
+  padding-bottom: 8px;
+  margin-top: 25px;
+}
+
+.term-full-definition p {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* Improved readability in expanded view */
+.expanded .term-full-definition p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.term-examples h4 {
+  color: var(--secondary-color);
+  margin-bottom: 15px;
+}
+
+.example-item {
+  background-color: #f9f9f9;
+  padding: 15px;
+  border-radius: var(--border-radius);
+  margin-bottom: 15px;
+  border-left: 3px solid var(--accent-color);
+}
+
+/* Enhanced examples in expanded view */
+.expanded .example-item {
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.maori-text {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.english-text {
+  color: var(--dark-gray);
+  font-style: italic;
+  margin-bottom: 10px;
+}
+
+.explanation-text {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Improved explanation text in expanded view */
+.expanded .explanation-text {
+  font-size: 1rem;
+}
+
+.related-terms h4 {
+  color: var(--secondary-color);
+  margin-bottom: 10px;
+}
+
+.related-terms-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.related-term-btn {
+  background-color: var(--light-gray);
+  border: 1px solid var(--medium-gray);
+  border-radius: 15px;
+  padding: 5px 12px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.related-term-btn:hover {
+  background-color: var(--medium-gray);
+  transform: translateY(-2px);
+}
+
+/* Enhanced related terms buttons in expanded view */
+.expanded .related-term-btn {
+  padding: 7px 15px;
+  font-size: 1rem;
+}
+
+/* Markdown styling within glossary sidebar */
+.glossary-term-detail .markdown-content {
+  /* More compact styling for sidebar context */
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+
+.glossary-term-detail .markdown-content h1,
+.glossary-term-detail .markdown-content h2 {
+  font-size: 1.2em;
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+}
+
+.glossary-term-detail .markdown-content h3,
+.glossary-term-detail .markdown-content h4 {
+  font-size: 1.1em;
+  margin-top: 0.8em;
+  margin-bottom: 0.4em;
+}
+
+.glossary-term-detail .markdown-content p {
+  margin-bottom: 0.75em;
+  white-space: normal;
+}
+
+.glossary-term-detail .markdown-content ul,
+.glossary-term-detail .markdown-content ol {
+  padding-left: 1.5em;
+  margin-bottom: 0.75em;
+}
+
+.glossary-term-detail .markdown-content li {
+  margin-bottom: 0.25em;
+}
+
+.glossary-term-detail .markdown-content blockquote {
+  font-size: 0.9em;
+  padding: 0.5em 0.75em;
+  margin: 0.75em 0;
+}
+
+.glossary-term-detail .markdown-content table {
+  font-size: 0.85em;
+  margin: 0.75em 0;
+}
+
+.glossary-term-detail .term-examples .markdown-content {
+  margin: 0.25em 0;
+}
+
+.glossary-term-detail .markdown-glossary-wrapper {
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}

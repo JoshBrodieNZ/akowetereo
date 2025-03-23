@@ -1,0 +1,94 @@
+.multiple-choice {
+  display: flex;
+  flex-direction: column;
+}
+
+.question-text {
+  margin-bottom: 20px;
+  color: var(--text-color);
+  font-size: 1.2rem;
+}
+
+.question-image-container {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.question-image {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: var(--border-radius);
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.option {
+  display: flex;
+  border: 1px solid var(--medium-gray);
+  border-radius: var(--border-radius);
+  padding: 15px;
+  cursor: pointer;
+  transition: all var(--transition-speed) ease;
+}
+
+.option:hover {
+  background-color: var(--light-gray);
+  transform: translateX(5px);
+}
+
+.option.selected {
+  background-color: rgba(33, 150, 243, 0.1);
+  border-color: var(--secondary-color);
+}
+
+.option-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background-color: var(--light-gray);
+  border-radius: 50%;
+  margin-right: 15px;
+  font-weight: bold;
+  color: var(--dark-gray);
+}
+
+.option.selected .option-marker {
+  background-color: var(--secondary-color);
+  color: white;
+}
+
+.option-text {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.submit-btn {
+  align-self: center;
+  padding: 12px 30px;
+}
+
+.submit-btn:disabled {
+  background-color: var(--medium-gray);
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .option {
+    padding: 12px;
+  }
+  
+  .option-marker {
+    width: 25px;
+    height: 25px;
+    margin-right: 10px;
+    font-size: 0.8rem;
+  }
+}

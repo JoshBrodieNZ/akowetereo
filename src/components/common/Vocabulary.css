@@ -1,0 +1,230 @@
+.vocabulary-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 0;
+  transition: max-width 0.3s ease, margin-right 0.3s ease;
+}
+
+/* Reflow when sidebar is expanded */
+.vocabulary-page.with-expanded-sidebar {
+  width: 100%; /* Use full width of the container */
+  max-width: none;
+  margin-right: 0;
+  margin-left: 0;
+}
+
+.vocabulary-page h2 {
+  color: var(--primary-color);
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* Adjust title when sidebar is expanded */
+.with-expanded-sidebar .vocabulary-page h2 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.vocabulary-intro {
+  text-align: center;
+  color: var(--dark-gray);
+  margin-bottom: 25px;
+}
+
+/* Hide intro text when sidebar is expanded */
+.with-expanded-sidebar .vocabulary-intro {
+  display: none;
+}
+
+.vocabulary-search {
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Hide search when sidebar is expanded */
+.with-expanded-sidebar .vocabulary-search {
+  display: none;
+}
+
+.vocabulary-search input {
+  width: 100%;
+  max-width: 500px;
+  padding: 12px 20px;
+  border: 1px solid var(--medium-gray);
+  border-radius: 25px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vocabulary-search input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+
+.no-results {
+  text-align: center;
+  color: var(--dark-gray);
+  margin: 40px 0;
+  font-style: italic;
+}
+
+.vocabulary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* When sidebar is expanded, switch to flexbox layout instead */
+.with-expanded-sidebar .vocabulary-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+/* Force 2 columns when sidebar is expanded */
+.with-expanded-sidebar .vocabulary-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.with-expanded-sidebar .vocabulary-card {
+  width: calc(50% - 5px); /* 2 columns with gap considered */
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.vocabulary-card {
+  padding: 20px;
+  border-radius: var(--border-radius);
+  background-color: white;
+  box-shadow: var(--box-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+/* Make cards more compact when sidebar is expanded */
+.with-expanded-sidebar .vocabulary-card {
+  padding: 8px 10px;
+  height: 100%; /* Fill the grid cell for consistent heights */
+  display: flex;
+  flex-direction: column;
+}
+
+.vocabulary-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Different hover effect when sidebar is expanded */
+.with-expanded-sidebar .vocabulary-card:hover {
+  transform: translateX(-5px);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.vocabulary-card h3 {
+  color: var(--secondary-color);
+  margin-bottom: 5px;
+}
+
+/* Smaller headings when sidebar is expanded */
+.with-expanded-sidebar .vocabulary-card h3 {
+  font-size: 1rem;
+  margin-bottom: 3px;
+}
+
+.maori-term {
+  color: var(--dark-gray);
+  font-style: italic;
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+}
+
+/* More compact Māori term when sidebar is expanded */
+.with-expanded-sidebar .maori-term {
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+}
+
+.term-definition {
+  flex-grow: 1;
+  margin-bottom: 15px;
+  color: var(--text-color);
+  line-height: 1.5;
+}
+
+/* Make definition more compact in expanded sidebar mode */
+.with-expanded-sidebar .term-definition {
+  margin-bottom: 10px;
+  line-height: 1.3;
+  font-size: 0.9rem;
+}
+
+.read-more-btn {
+  align-self: flex-end;
+  background-color: var(--light-gray);
+  color: var(--dark-gray);
+  border: none;
+  padding: 8px 15px;
+  border-radius: var(--border-radius);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Smaller button when sidebar is expanded */
+.with-expanded-sidebar .read-more-btn {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  margin-top: auto; /* Push to bottom of flex container */
+}
+
+.vocabulary-card:hover .read-more-btn {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+/* Responsive adjustments */
+@media (min-width: 1500px) {
+  /* On larger screens, allow 3 columns */
+  .with-expanded-sidebar .vocabulary-card {
+    width: calc(33.33% - 7px);
+  }
+}
+
+@media (max-width: 1200px) {
+  .vocabulary-page.with-expanded-sidebar {
+    max-width: 23%; /* Adjust for larger sidebar (75% width) */
+  }
+}
+
+@media (max-width: 992px) {
+  .vocabulary-page.with-expanded-sidebar {
+    max-width: 18%; /* Adjust for even larger sidebar (80% width) */
+  }
+}
+
+@media (max-width: 768px) {
+  .vocabulary-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .vocabulary-page.with-expanded-sidebar {
+    max-width: 100%;
+    padding-right: 20px;
+    padding-left: 20px;
+    /* Don't hide content when sidebar is open on mobile */
+    opacity: 0.3; /* Dim the background but still show it */
+    pointer-events: none; /* Prevent interaction with the main content when sidebar is open */
+  }
+  
+  /* Force single column on mobile */
+  .with-expanded-sidebar .vocabulary-card {
+    width: 100%;
+  }
+}
