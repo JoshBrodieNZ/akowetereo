@@ -267,6 +267,20 @@ To add new features:
 2. Import and add it to the `glossaryData` array in `src/data/glossary/index.js`
 3. Reference the term in lesson content using the `[[ref|display text|term-id]]` syntax
 
+## Repository Information
+
+This is a fully local Git repository without an upstream remote configured. Key points to know:
+
+- All development happens on the local machine
+- There is no remote repository to push changes to
+- Branches are used for local development only
+- For version control, branches should be merged locally
+
+When making changes, follow these steps:
+1. Create a branch for your work: `git checkout -b branch-name`
+2. Make and commit your changes
+3. When complete, merge back to main: `git checkout main && git merge branch-name`
+
 ## Conclusion
 
 This application provides an interactive platform for learning te reo Māori grammar with features designed for effective language acquisition. When contributing to this project, focus on maintaining the educational integrity and user experience while adding valuable content or features.

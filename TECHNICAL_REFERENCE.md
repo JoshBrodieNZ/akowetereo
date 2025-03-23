@@ -530,6 +530,27 @@ The application is designed to be extended in these ways:
 4. Add any new state management
 5. Test on different screen sizes
 
+## Repository Information
+
+### Local-only Repository
+
+This is a fully local repository without an upstream remote configured. When working with this repository:
+
+- All development happens locally
+- There is no remote repository to push changes to
+- Branches should be merged locally using `git merge`
+- Version control is maintained for local development history only
+- To share code, consider setting up a remote repository or using file transfer methods
+
+### Branching Strategy
+
+Even though this is a local repository, it's still good practice to use branches for feature development:
+
+1. Create a branch for new feature work: `git checkout -b feature-name`
+2. Make and commit changes to the branch
+3. Switch back to main branch: `git checkout main`
+4. Merge changes locally: `git merge feature-name`
+
 ## Troubleshooting Common Issues
 
 1. **Component Not Rendering**:
