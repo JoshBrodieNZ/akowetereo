@@ -264,6 +264,11 @@
   margin: 0;
 }
 
+.word-english .markdown-content p {
+  margin: 0;
+  padding: 0;
+}
+
 .word-example {
   margin-top: 10px;
   padding-top: 10px;
@@ -274,6 +279,39 @@
 .example-text, .example-translation {
   margin: 5px 0;
   line-height: 1.5;
+}
+
+.example-text .markdown-content p,
+.example-translation .markdown-content p {
+  margin: 0;
+  padding: 0;
+}
+
+/* Glossary link styling */
+.words-container .glossary-term-button {
+  display: inline-flex;
+  align-items: center;
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  cursor: pointer;
+  font-weight: 500;
+  padding: 0 2px;
+  margin: 0;
+  border-bottom: 1px dotted var(--primary-color);
+  position: relative;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.words-container .glossary-term-button:hover {
+  color: var(--primary-dark);
+}
+
+.words-container .glossary-link-icon {
+  font-size: 0.8em;
+  margin-left: 2px;
+  opacity: 0.7;
 }
 
 .example-text {

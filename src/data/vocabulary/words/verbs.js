@@ -23,7 +23,7 @@ export default {
     english: 'to go, travel',
     example: 'Ka haere au ki te kura.',
     exampleTranslation: 'I will go to school.',
-    note: 'One of the most common movement verbs'
+    note: 'One of the most common movement verbs. Often used with [[directional particles|verb-marker]] like "ki"'
   },
   
   // Kai - to eat, consume
@@ -92,7 +92,7 @@ export default {
     english: 'to learn, teach',
     example: 'Kei te ako au i te reo Māori.',
     exampleTranslation: 'I am learning te reo Māori.',
-    note: 'Can mean both "to learn" and "to teach" depending on context'
+    note: 'Can mean both "to learn" and "to teach" depending on context. Often used with the [[object marker|verb-marker]] "i"'
   },
   
   // Hoki - to return, go back

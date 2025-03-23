@@ -12,7 +12,7 @@ export default {
     english: 'red',
     example: 'He whero te āporo.',
     exampleTranslation: 'The apple is red.',
-    note: 'Used in the New Zealand flag'
+    note: 'Used in the New Zealand flag. In sentences, colors are used with [[verbal particles|verb-marker]] like "He whero te āporo".'
   },
   
   // Kākāriki - green

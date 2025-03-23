@@ -32,6 +32,16 @@
   background-color: rgba(76, 175, 80, 0.05);
 }
 
+.glossary-term-button.disabled {
+  color: var(--text-secondary, #666);
+  border-bottom: 1px dotted var(--text-secondary, #666);
+  cursor: default;
+}
+
+.glossary-term-button.disabled:hover {
+  background-color: transparent;
+}
+
 /* Styles for the span-based glossary terms */
 .glossary-term {
   color: var(--primary-color, #4CAF50);

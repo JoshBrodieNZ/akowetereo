@@ -28,7 +28,7 @@ const VocabularyDashboard = () => {
           return (
             <Link 
               to={`/vocabulary/${list.id}`} 
-              className="vocab-list-card" 
+              className={`vocab-list-card ${lastWordList === list.id ? 'last-practiced' : ''}`} 
               key={list.id}
             >
               <div className="vocab-list-header">
@@ -57,7 +57,7 @@ const VocabularyDashboard = () => {
               
               {lastWordList === list.id && (
                 <div className="last-practiced-badge">
-                  Last practiced
+                  Last Practiced
                 </div>
               )}
             </Link>

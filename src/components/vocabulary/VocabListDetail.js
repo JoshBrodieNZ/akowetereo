@@ -1,5 +1,6 @@
 import React, { useState, useContext } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
+import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
 import { findVocabListById, getVocabListStats, getWordsForList } from '../../data/vocabulary';
 import { ProgressContext } from '../../contexts/ProgressContext';
 import './VocabListDetail.css';
@@ -163,12 +164,12 @@ const VocabListDetail = () => {
               >
                 <div className="word-content">
                   <h4 className="word-maori">{word.maori}</h4>
-                  <p className="word-english">{word.english}</p>
+                  <div className="word-english"><MarkdownWithGlossary text={word.english} /></div>
                   
                   {viewMode === 'list' && word.example && (
                     <div className="word-example">
-                      <p className="example-text">"{word.example}"</p>
-                      <p className="example-translation">"{word.exampleTranslation}"</p>
+                      <div className="example-text"><MarkdownWithGlossary text={`"${word.example}"`} /></div>
+                      <div className="example-translation"><MarkdownWithGlossary text={`"${word.exampleTranslation}"`} /></div>
                     </div>
                   )}
                   

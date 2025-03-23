@@ -46,6 +46,10 @@
   height: 100%;
 }
 
+.vocab-list-card.last-practiced {
+  padding-top: 35px; /* Extra padding at the top to make room for the badge */
+}
+
 .vocab-list-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
@@ -128,15 +132,16 @@
 
 .last-practiced-badge {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 0;
+  left: 0;
+  right: 0;
   background-color: var(--primary-color);
   color: white;
   padding: 4px 8px;
-  border-radius: 12px;
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  text-align: center;
 }
 
 .vocabulary-tips {

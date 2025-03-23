@@ -1,5 +1,7 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import useGlossary from '../../hooks/useGlossary';
+import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
+import { validateGlossaryLinks } from '../../utils/glossaryUtils';
 import './Flashcard.css';
 
 const Flashcard = ({ word, isRevealed, onReveal }) => {
@@ -27,18 +29,18 @@ const Flashcard = ({ word, isRevealed, onReveal }) => {
           </div>
           
           <div className={`word-content ${isRevealed ? 'visible' : 'hidden'}`}>
-            <p className="word-english">{word.english}</p>
+            <div className="word-english"><MarkdownWithGlossary text={word.english} /></div>
             
             {word.example && (
               <div className="word-example">
-                <p className="example-text">{word.example}</p>
-                <p className="example-translation">{word.exampleTranslation}</p>
+                <div className="example-text"><MarkdownWithGlossary text={word.example} /></div>
+                <div className="example-translation"><MarkdownWithGlossary text={word.exampleTranslation} /></div>
               </div>
             )}
             
             {/* Support for both notes (old) and note (new) fields */}
             {(word.notes || word.note) && (
-              <p className="word-notes">{word.notes || word.note}</p>
+              <div className="word-notes"><MarkdownWithGlossary text={word.notes || word.note} /></div>
             )}
             
             

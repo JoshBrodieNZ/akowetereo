@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import useGlossary from '../../hooks/useGlossary';
+import { findTermById } from '../../data/glossary';
 import './MarkdownWithGlossary.css';
 
 /**
@@ -44,8 +45,11 @@ const MarkdownWithGlossary = ({ text }) => {
         }
         
         // Create a button element for the glossary term
+        // Check if the term ID exists in the glossary
+        const glossaryTerm = findTermById(termId);
+        
         const button = document.createElement('button');
-        button.className = 'glossary-term-button';
+        button.className = glossaryTerm ? 'glossary-term-button' : 'glossary-term-button disabled';
         button.textContent = term;
         button.setAttribute('type', 'button');
         button.setAttribute('data-term-id', termId);
@@ -57,9 +61,18 @@ const MarkdownWithGlossary = ({ text }) => {
         icon.textContent = 'ⓘ';
         button.appendChild(icon);
         
-        // Add click handler
-        button.addEventListener('click', () => {
-          openGlossary(termId);
+        // Add click handler with console logging for debugging
+        button.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          console.log('Glossary term clicked:', termId);
+          
+          // Only open the glossary if the term exists
+          if (findTermById(termId)) {
+            openGlossary(termId);
+          } else {
+            console.warn(`Glossary term '${termId}' not found`);
+          }
         });
         
         fragments.push(button);

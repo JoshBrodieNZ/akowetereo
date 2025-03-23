@@ -113,6 +113,11 @@
   font-weight: 500;
 }
 
+.word-english .markdown-content p {
+  margin: 0;
+  padding: 0;
+}
+
 .word-notes {
   background-color: rgba(255, 255, 255, 0.6);
   padding: 12px;
@@ -122,6 +127,38 @@
   font-size: 0.95rem;
   color: var(--text-secondary);
   line-height: 1.5;
+}
+
+.word-notes .markdown-content p {
+  margin: 0;
+  padding: 0;
+}
+
+/* Style for glossary term buttons in the flashcard */
+.flashcard .glossary-term-button {
+  display: inline-flex;
+  align-items: center;
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  cursor: pointer;
+  font-weight: 500;
+  padding: 0 2px;
+  margin: 0;
+  border-bottom: 1px dotted var(--primary-color);
+  position: relative;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.flashcard .glossary-term-button:hover {
+  color: var(--primary-dark);
+}
+
+.flashcard .glossary-link-icon {
+  font-size: 0.8em;
+  margin-left: 2px;
+  opacity: 0.7;
 }
 
 .word-example {
@@ -137,11 +174,21 @@
   color: var(--primary-dark);
 }
 
+.example-text .markdown-content p {
+  margin: 0;
+  padding: 0;
+}
+
 .example-translation {
   font-size: 0.95rem;
   margin: 0;
   color: var(--text-secondary);
   font-style: italic;
+}
+
+.example-translation .markdown-content p {
+  margin: 0;
+  padding: 0;
 }
 
 .related-terms {

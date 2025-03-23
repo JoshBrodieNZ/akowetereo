@@ -12,7 +12,7 @@ export default {
     english: 'the, singular definite article',
     example: 'Kei hea te pukapuka?',
     exampleTranslation: 'Where is the book?',
-    note: 'The most common word in te reo Māori'
+    note: 'The most common word in te reo Māori. [[Te|punga]] is a [[particle|punga]] that marks definite singular nouns.'
   },
   
   // I - at, past tense marker, object marker
@@ -22,7 +22,7 @@ export default {
     english: 'at, past tense marker, object marker',
     example: 'I haere au ki te kura i nanahi.',
     exampleTranslation: 'I went to school yesterday.',
-    note: 'Has multiple grammatical functions depending on context'
+    note: 'Has multiple grammatical functions depending on context. Can be a [[past tense marker|verb-marker]] or an [[object marker|verb-marker]].'
   },
   
   // He - a, an, some
@@ -32,7 +32,7 @@ export default {
     english: 'a, an, some, singular indefinite article',
     example: 'He āporo tēnā.',
     exampleTranslation: 'That is an apple.',
-    note: 'Used to introduce something new into the discussion'
+    note: 'Used to introduce something new into the discussion. Works like "a/an" in English. A [[particle|punga]] that marks indefinite nouns.'
   },
   
   // Ki - to, towards
@@ -145,6 +145,6 @@ export default {
     english: 'this',
     example: 'He aha tēnei?',
     exampleTranslation: 'What is this?',
-    note: 'Demonstrative [[pronoun|pronouns]] for something close to the speaker'
+    note: 'Demonstrative [[pronoun|tukapi]] for something close to the speaker'
   }
 };
