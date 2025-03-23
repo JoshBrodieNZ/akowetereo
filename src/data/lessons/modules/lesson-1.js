@@ -9,20 +9,20 @@ export default {
       title: 'Word Order in Te Reo Māori',
       text: `## Word Order Differences
 
-In te reo Māori, [[sentences|rerenga]] typically follow a different pattern than English. 
+In te reo Māori, [[ref|sentences|rerenga]] typically follow a different pattern than English. 
 
 The basic word order is:
-* **[[Verb-Subject-Object|sentence-structure]]** (VSO) in te reo Māori
+* **[[ref|Verb-Subject-Object|sentence-structure]]** (VSO) in te reo Māori
 * Compared to English which uses Subject-Verb-Object (SVO)
 
 > Understanding this fundamental difference is key to forming correct sentences.`
     },
     {
       title: 'Sentence Components',
-      text: `A te reo Māori [[sentence|rerenga]] has three main components:
+      text: `A te reo Māori [[ref|sentence|rerenga]] has three main components:
 
-1. The [[predicate|kianga]] - what is being said
-2. The [[subject|tuingoa]] - who or what we're talking about
+1. The [[ref|predicate|kianga]] - what is being said
+2. The [[ref|subject|tuingoa]] - who or what we're talking about
 3. Comments - additional information
 
 These form the building blocks of every sentence you'll create.`,
@@ -30,10 +30,10 @@ These form the building blocks of every sentence you'll create.`,
 
 | Level | Description | Te Reo Term |
 |-------|-------------|-------------|
-| [[Sentence&#124;rerenga]] | Complete thought | Rerenga |
-| [[Clause&#124;kianga]] | Contains a subject and predicate | Kianga |
-| [[Phrase&#124;kianga]] | Group of related words | Kianga |
-| [[Word&#124;tumu]] | Single unit of language | Tumu |
+| [[ref&#124;Sentence&#124;rerenga]] | Complete thought | Rerenga |
+| [[ref&#124;Clause&#124;kianga]] | Contains a subject and predicate | Kianga |
+| [[ref&#124;Phrase&#124;kianga]] | Group of related words | Kianga |
+| [[ref&#124;Word&#124;tumu]] | Single unit of language | Tumu |
 
 Understanding these levels helps break down complex sentences.`
     },

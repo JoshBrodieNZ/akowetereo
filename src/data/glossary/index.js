@@ -14,6 +14,7 @@ import tuingoa from './terms/tuingoa';
 import tuwahi from './terms/tuwahi';
 import tukapi from './terms/tukapi';
 import tumahi from './terms/tumahi';
+import tumahiAhua from './terms/tumahi-ahua'
 import pumahi from './terms/pumahi';
 import tumahiWhiti from './terms/tumahi-whiti';
 import aOCategories from './terms/a-o-categories';
@@ -42,6 +43,7 @@ export const glossaryData = [
   tuwahi,
   tukapi,
   tumahi,
+  tumahiAhua,
   pumahi,
   tumahiWhiti,
   aOCategories,

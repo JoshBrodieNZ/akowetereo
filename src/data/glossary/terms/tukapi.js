@@ -6,7 +6,7 @@ export default {
   shortDefinition: 'Words that substitute for nouns or noun phrases, conveying person, number, and inclusivity/exclusivity.',
   longDefinition: `
     Tūkapi (pronouns) in te reo Māori are words that take the place of nouns or noun phrases. 
-    They are an important class of tumu (base words) that communicate a significant amount of 
+    They are an important class of [[ref|tumu|tumu]] (base words) that communicate a significant amount of 
     contextual information within a compact form.
     
     Te reo Māori pronouns are more complex and informative than English pronouns. They distinguish:

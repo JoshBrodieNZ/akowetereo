@@ -12,6 +12,7 @@ import verbWords from './verbs';
 import commonWords from './common';
 import colorWords from './colors';
 import familyWords from './family';
+import feelingWords from './feelings';
 
 // Combine all words into a single map with word IDs as keys
 const allWords = {
@@ -19,22 +20,26 @@ const allWords = {
   ...commonWords,
   ...colorWords,
   ...familyWords,
+  ...feelingWords
   // Add more word categories as they are created
 };
 
 /**
  * Get a word by its ID
  * @param {string} id - The word ID
- * @returns {Object|undefined} The word object or undefined if not found
+ * @returns {Object|undefined} The word object with id property added, or undefined if not found
  */
 export const getWordById = (id) => {
-  return allWords[id];
+  const word = allWords[id];
+  if (!word) return undefined;
+  // Return the word with ID added for consistency with existing code
+  return { id, ...word };
 };
 
 /**
  * Get multiple words by their IDs
  * @param {string[]} ids - Array of word IDs
- * @returns {Object[]} Array of word objects (only those that exist)
+ * @returns {Object[]} Array of word objects (only those that exist) with id property added
  */
 export const getWordsByIds = (ids) => {
   // Handle case where ids might be undefined or not an array
@@ -43,7 +48,11 @@ export const getWordsByIds = (ids) => {
   }
   
   return ids
-    .map(id => allWords[id])
+    .map(id => {
+      if (!allWords[id]) return undefined;
+      // Return the word with ID added for consistency with existing code
+      return { id, ...allWords[id] };
+    })
     .filter(word => word !== undefined);
 };
 

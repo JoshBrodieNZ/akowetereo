@@ -6,7 +6,7 @@ const Footer = () => {
     <footer className="footer">
       <div className="container footer-container">
         <p className="copyright">
-          © {new Date().getFullYear()} Te Reo Grammar Learning Application
+          © {new Date().getFullYear()} Ako Wetereo
         </p>
         <div className="footer-links">
           <a href="#" className="footer-link">Terms</a>

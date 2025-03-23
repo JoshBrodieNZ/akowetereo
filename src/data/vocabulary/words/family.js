@@ -7,7 +7,6 @@
 export default {
   // Whānau - family
   'w-whanau': {
-    id: 'w-whanau',
     maori: 'whānau',
     english: 'family, extended family',
     example: 'He nui tōku whānau.',
@@ -17,7 +16,6 @@ export default {
   
   // Matua - father, parent
   'w-matua': {
-    id: 'w-matua',
     maori: 'matua',
     english: 'father, parent',
     example: 'Kei te mahi tōku matua.',
@@ -27,7 +25,6 @@ export default {
   
   // Māmā - mother
   'w-mama': {
-    id: 'w-mama',
     maori: 'māmā',
     english: 'mother, mum',
     example: 'Kei te kōrero au ki tōku māmā.',
@@ -37,7 +34,6 @@ export default {
   
   // Pāpā - father
   'w-papa': {
-    id: 'w-papa',
     maori: 'pāpā',
     english: 'father, dad',
     example: 'He tangata humārie tōku pāpā.',
@@ -47,7 +43,6 @@ export default {
   
   // Tamaiti - child
   'w-tamaiti': {
-    id: 'w-tamaiti',
     maori: 'tamaiti',
     english: 'child',
     example: 'He tamaiti pai ia.',
@@ -57,7 +52,6 @@ export default {
   
   // Tamariki - children
   'w-tamariki': {
-    id: 'w-tamariki',
     maori: 'tamariki',
     english: 'children',
     example: 'Kei te tākaro ngā tamariki.',
@@ -67,7 +61,6 @@ export default {
   
   // Tungāne - brother (of a female)
   'w-tungane': {
-    id: 'w-tungane',
     maori: 'tungāne',
     english: 'brother (of a female)',
     example: 'Kei hea tō tungāne?',
@@ -77,7 +70,6 @@ export default {
   
   // Tuahine - sister (of a male)
   'w-tuahine': {
-    id: 'w-tuahine',
     maori: 'tuahine',
     english: 'sister (of a male)',
     example: 'Kei te kura taku tuahine.',
@@ -87,7 +79,6 @@ export default {
   
   // Kōkā - mother (formal)
   'w-koka': {
-    id: 'w-koka',
     maori: 'kōkā',
     english: 'mother (formal)',
     example: 'Kei te marae taku kōkā.',
@@ -97,7 +88,6 @@ export default {
   
   // Kuia - grandmother
   'w-kuia': {
-    id: 'w-kuia',
     maori: 'kuia',
     english: 'elderly woman, grandmother',
     example: 'He mātau taku kuia ki te raranga.',
@@ -107,7 +97,6 @@ export default {
   
   // Koroua - grandfather
   'w-koroua': {
-    id: 'w-koroua',
     maori: 'koroua',
     english: 'elderly man, grandfather',
     example: 'He korero pūrākau taku koroua.',
@@ -117,7 +106,6 @@ export default {
   
   // Mokopuna - grandchild
   'w-mokopuna': {
-    id: 'w-mokopuna',
     maori: 'mokopuna',
     english: 'grandchild',
     example: 'Ko ia te mokopuna tuatahi.',

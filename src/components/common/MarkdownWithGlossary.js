@@ -2,15 +2,20 @@ import React, { useEffect, useRef } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import useGlossary from '../../hooks/useGlossary';
+import useVocabulary from '../../hooks/useVocabulary';
 import { findTermById } from '../../data/glossary';
+import { findVocabListById } from '../../data/vocabulary';
 import './MarkdownWithGlossary.css';
 
 /**
- * The simplest working version with ReactMarkdown and glossary links
+ * Enhanced Markdown component with support for both glossary and vocabulary links
  */
 const MarkdownWithGlossary = ({ text }) => {
   // Get the glossary context
   const { openGlossary } = useGlossary();
+  
+  // Get the vocabulary navigation hook
+  const { navigateToVocabList } = useVocabulary();
   
   // Reference to the content container
   const contentRef = useRef(null);
@@ -26,8 +31,8 @@ const MarkdownWithGlossary = ({ text }) => {
       const text = node.nodeValue;
       if (!text || !text.includes('[[')) return false;
       
-      // Find glossary syntax in this text node
-      const regex = /\[\[(.*?)\|(.*?)\]\]/g;
+      // Updated regex to handle the new format: [[type|display|id]]
+      const regex = /\[\[(ref|vocab)\|(.*?)\|(.*?)\]\]/g;
       let match;
       let lastIndex = 0;
       let fragments = [];
@@ -35,7 +40,7 @@ const MarkdownWithGlossary = ({ text }) => {
       
       // Process all matches
       while ((match = regex.exec(text)) !== null) {
-        const [fullMatch, term, termId] = match;
+        const [fullMatch, linkType, displayText, itemId] = match;
         
         // Add text before the match
         if (match.index > lastIndex) {
@@ -44,34 +49,51 @@ const MarkdownWithGlossary = ({ text }) => {
           ));
         }
         
-        // Create a button element for the glossary term
-        // Check if the term ID exists in the glossary
-        const glossaryTerm = findTermById(termId);
-        
+        // Create a button element for the term/vocab
         const button = document.createElement('button');
-        button.className = glossaryTerm ? 'glossary-term-button' : 'glossary-term-button disabled';
-        button.textContent = term;
+        button.textContent = displayText;
         button.setAttribute('type', 'button');
-        button.setAttribute('data-term-id', termId);
+        button.setAttribute('data-item-id', itemId);
+        button.setAttribute('data-link-type', linkType);
         
-        // Add info icon
-        const icon = document.createElement('span');
-        icon.className = 'glossary-link-icon';
-        icon.setAttribute('aria-hidden', 'true');
-        icon.textContent = 'ⓘ';
-        button.appendChild(icon);
+        // Check if the item exists and set appropriate styling
+        let itemExists = false;
         
-        // Add click handler with console logging for debugging
+        if (linkType === 'ref') {
+          // Glossary term reference
+          itemExists = findTermById(itemId) !== undefined;
+          button.className = itemExists ? 'glossary-term-button' : 'glossary-term-button disabled';
+          
+          // Add info icon for glossary terms
+          const icon = document.createElement('span');
+          icon.className = 'glossary-link-icon';
+          icon.setAttribute('aria-hidden', 'true');
+          icon.textContent = 'ⓘ';
+          button.appendChild(icon);
+        } else if (linkType === 'vocab') {
+          // Vocabulary list reference
+          itemExists = findVocabListById(itemId) !== undefined;
+          button.className = itemExists ? 'vocab-list-button' : 'vocab-list-button disabled';
+          
+          // Add vocab icon
+          const icon = document.createElement('span');
+          icon.className = 'vocab-link-icon';
+          icon.setAttribute('aria-hidden', 'true');
+          icon.textContent = '📚';
+          button.appendChild(icon);
+        }
+        
+        // Add click handler
         button.addEventListener('click', (e) => {
           e.preventDefault();
           e.stopPropagation();
-          console.log('Glossary term clicked:', termId);
           
-          // Only open the glossary if the term exists
-          if (findTermById(termId)) {
-            openGlossary(termId);
+          if (linkType === 'ref' && itemExists) {
+            openGlossary(itemId);
+          } else if (linkType === 'vocab' && itemExists) {
+            navigateToVocabList(itemId);
           } else {
-            console.warn(`Glossary term '${termId}' not found`);
+            console.warn(`Item '${itemId}' of type '${linkType}' not found`);
           }
         });
         
@@ -119,7 +141,7 @@ const MarkdownWithGlossary = ({ text }) => {
     // Start processing from the container
     processNode(contentRef.current);
     
-  }, [text, openGlossary]);
+  }, [text, openGlossary, navigateToVocabList]);
   
   // Add table styles and improve table parsing
   useEffect(() => {
@@ -190,7 +212,16 @@ const MarkdownWithGlossary = ({ text }) => {
             // Add custom handling for pre (code blocks)
             pre: ({node, ...props}) => <pre className="markdown-code-block" {...props} />,
             // Add custom handling for blockquote
-            blockquote: ({node, ...props}) => <blockquote className="markdown-blockquote" {...props} />
+            blockquote: ({node, ...props}) => <blockquote className="markdown-blockquote" {...props} />,
+            // Make external links open in a new tab
+            a: ({node, href, ...props}) => {
+              // Check if the link is external (starts with http, https, or //)
+              const isExternal = href && (href.startsWith('http') || href.startsWith('//'))
+              
+              return isExternal ? 
+                <a href={href} target="_blank" rel="noopener noreferrer" {...props} /> : 
+                <a href={href} {...props} />;
+            }
           }}
         >
           {text}

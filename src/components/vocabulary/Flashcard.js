@@ -28,8 +28,8 @@ const Flashcard = ({ word, isRevealed, onReveal }) => {
             <h3 className="word-maori">{word.maori}</h3>
           </div>
           
-          <div className={`word-content ${isRevealed ? 'visible' : 'hidden'}`}>
-            <div className="word-english"><MarkdownWithGlossary text={word.english} /></div>
+          <div className={`word-content ${isRevealed ? 'visible' : 'hidden'} ${!word.example ? 'no-example' : ''}`}>
+            <div className={`word-english ${!word.example ? 'emphasized' : ''}`}><MarkdownWithGlossary text={word.english} /></div>
             
             {word.example && (
               <div className="word-example">

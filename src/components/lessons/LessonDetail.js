@@ -32,6 +32,9 @@ const LessonDetail = () => {
     if (lessonId && lessonId !== previousLessonIdRef.current) {
       setCurrentLesson(lessonId);
       previousLessonIdRef.current = lessonId;
+      
+      // Reset the current slide to 0 when changing lessons
+      setCurrentSlide(0);
     }
   }, [lessonId, setCurrentLesson]);
   
@@ -64,14 +67,18 @@ const LessonDetail = () => {
       // Last slide, mark lesson as complete
       completeLesson(lessonId);
       
+      // NAVIGATION LOGIC: This section determines where to go after completing a lesson
       // If there's an exercise for this lesson, go to it
       if (lesson.exercise) {
+        console.log(`Navigating to exercise: ${lesson.exercise}`);
         navigate(`/exercises/${lesson.exercise}`);
       } else if (nextLesson && nextLesson.id) {
-        // Go to next lesson if available and valid
+        // Go to next lesson if available and valid (ONLY IF NO EXERCISE EXISTS)
+        console.log(`No exercise found, navigating to next lesson: ${nextLesson.id}`);
         navigate(`/lessons/${nextLesson.id}`);
       } else {
         // Go back to lessons list if no next lesson
+        console.log('No next lesson found, returning to lessons list');
         navigate('/lessons');
       }
     }
@@ -154,8 +161,8 @@ const LessonDetail = () => {
               
               {example.note && (
                 <div className="example-note">
-                  <MarkdownWithGlossary text={example.note} />
-                </div>
+                <MarkdownWithGlossary text={example.note} />
+              </div>
               )}
             </div>
           );
@@ -164,6 +171,7 @@ const LessonDetail = () => {
         {currentContent.note && (
           <div className="note-box">
             <div className="note-text">
+              <span className="note-label">Note:</span>
               <MarkdownWithGlossary text={currentContent.note} />
             </div>
           </div>

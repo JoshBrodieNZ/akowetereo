@@ -113,6 +113,26 @@
   font-weight: 500;
 }
 
+.word-english.emphasized {
+  font-size: 1.8rem;
+  margin: 15px 0 25px 0;
+  text-align: center;
+  color: var(--primary-dark);
+  font-weight: 600;
+  padding: 15px 10px;
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.word-content.no-example {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
 .word-english .markdown-content p {
   margin: 0;
   padding: 0;
@@ -254,5 +274,11 @@
   
   .word-english {
     font-size: 1.2rem;
+  }
+  
+  .word-english.emphasized {
+    font-size: 1.5rem;
+    margin: 10px 0 20px 0;
+    padding: 10px 5px;
   }
 }

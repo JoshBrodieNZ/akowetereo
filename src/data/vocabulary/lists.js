@@ -8,26 +8,6 @@
 
 export const vocabularyLists = [
   {
-    id: 'vocab-verbs',
-    title: 'Common Verbs',
-    description: 'Essential verbs for everyday conversation in te reo Māori',
-    category: 'core',
-    wordIds: [
-      'w-korero',
-      'w-haere',
-      'w-kai',
-      'w-mahi',
-      'w-timata',
-      'w-mutu',
-      'w-titiro',
-      'w-whakarongo',
-      'w-ako',
-      'w-hoki',
-      'w-noho',
-      'w-tu'
-    ]
-  },
-  {
     id: 'vocab-top1000',
     title: 'Top 1000 Māori Words',
     description: 'The most frequently used words in te reo Māori',
@@ -48,6 +28,26 @@ export const vocabularyLists = [
       'w-hoki', // Note this is also in the verbs list
       'w-to',
       'w-tenei'
+    ]
+  },
+  {
+    id: 'vocab-verbs',
+    title: 'Common Verbs',
+    description: 'Essential verbs for everyday conversation in te reo Māori',
+    category: 'core',
+    wordIds: [
+      'w-korero',
+      'w-haere',
+      'w-kai',
+      'w-mahi',
+      'w-timata',
+      'w-mutu',
+      'w-titiro',
+      'w-whakarongo',
+      'w-ako',
+      'w-hoki',
+      'w-noho',
+      'w-tu'
     ]
   },
   {
@@ -86,6 +86,27 @@ export const vocabularyLists = [
       'w-kuia',
       'w-koroua',
       'w-mokopuna'
+    ]
+  },
+  {
+    id: 'feelings',
+    title: 'Feelings',
+    description: 'Words to describe feelings and emotions',
+    category: 'thematic',
+    wordIds: [
+      'w-pai',
+      'w-ora',
+      'w-mauiui',
+      'w-hiakai',
+      'w-hiainu',
+      'w-hiamoe',
+      'w-ngenge',
+      'w-pukuriri',
+      'w-hoha',
+      'w-wera',
+      'w-makariri',
+      'w-harikoa',
+      'w-pouri'
     ]
   }
 ];

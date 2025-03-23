@@ -7,7 +7,6 @@
 export default {
   // Whero - red
   'w-whero': {
-    id: 'w-whero',
     maori: 'whero',
     english: 'red',
     example: 'He whero te āporo.',
@@ -17,7 +16,6 @@ export default {
   
   // Kākāriki - green
   'w-kakariki': {
-    id: 'w-kakariki',
     maori: 'kākāriki',
     english: 'green',
     example: 'He kākāriki ngā rau o te rākau.',
@@ -27,7 +25,6 @@ export default {
   
   // Kahurangi - blue
   'w-kahurangi': {
-    id: 'w-kahurangi',
     maori: 'kahurangi',
     english: 'blue',
     example: 'He kahurangi te rangi.',
@@ -37,7 +34,6 @@ export default {
   
   // Kōwhai - yellow
   'w-kowhai': {
-    id: 'w-kowhai',
     maori: 'kōwhai',
     english: 'yellow',
     example: 'He kōwhai ngā puāwai o te rākau kōwhai.',
@@ -47,7 +43,6 @@ export default {
   
   // Pango - black
   'w-pango': {
-    id: 'w-pango',
     maori: 'pango',
     english: 'black',
     example: 'He pango te uwha.',
@@ -57,7 +52,6 @@ export default {
   
   // Mā - white
   'w-ma': {
-    id: 'w-ma',
     maori: 'mā',
     english: 'white',
     example: 'He mā te kapua.',
@@ -67,7 +61,6 @@ export default {
   
   // Parauri - brown
   'w-parauri': {
-    id: 'w-parauri',
     maori: 'parauri',
     english: 'brown',
     example: 'He parauri tōna makawe.',
@@ -76,7 +69,6 @@ export default {
   
   // Karaka - orange
   'w-karaka': {
-    id: 'w-karaka',
     maori: 'karaka',
     english: 'orange',
     example: 'He karaka te ārani.',
@@ -86,7 +78,6 @@ export default {
   
   // Waiporoporo - purple
   'w-waiporoporo': {
-    id: 'w-waiporoporo',
     maori: 'waiporoporo',
     english: 'purple',
     example: 'He waiporoporo te puāwai.',
@@ -95,7 +86,6 @@ export default {
   
   // Kikorangi - light blue
   'w-kikorangi': {
-    id: 'w-kikorangi',
     maori: 'kikorangi',
     english: 'light blue, sky blue',
     example: 'He kikorangi te moana i tēnei rā.',

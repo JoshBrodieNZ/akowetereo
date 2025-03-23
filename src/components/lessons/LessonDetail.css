@@ -177,11 +177,22 @@
 
 .example-note {
   margin-top: 15px;
-  font-style: italic;
   color: var(--dark-gray);
   padding-top: 8px;
   border-top: 1px dashed var(--light-gray);
   font-size: 0.95em;
+}
+
+.note-label {
+  font-weight: 600;
+  color: var(--text-color);
+  margin-right: 5px;
+  font-size: 0.9em;
+}
+
+.example-note .markdown-content {
+  display: inline;
+  font-style: italic;
 }
 
 .example-note .markdown-content p:last-child {
@@ -190,6 +201,19 @@
 
 .note-text {
   color: var(--dark-gray);
+  font-style: italic;
+}
+
+.note-label {
+  font-weight: 600;
+  color: var(--text-color);
+  margin-right: 5px;
+  font-size: 0.9em;
+  font-style: normal;
+}
+
+.note-text .markdown-content {
+  display: inline;
 }
 
 .lesson-navigation {
