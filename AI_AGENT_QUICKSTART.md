@@ -13,7 +13,7 @@ This document provides a rapid orientation for AI agents to start working with t
 
 1. **Orient yourself** by examining these key files:
    - `/src/App.js` - Application structure and routing
-   - `/src/data/lessons/lessonsData.js` - Sample lesson content
+   - `/src/data/lessons/modules/` - Individual lesson files
    - `/src/components/lessons/SentenceHighlighter.js` - Core interactive feature
 
 2. **Understand the data models**:
@@ -35,36 +35,43 @@ This document provides a rapid orientation for AI agents to start working with t
 Example of adding a new lesson:
 
 ```javascript
-// In lessonsData.js
+// Create a new file in src/data/lessons/modules/lesson-13.js
+export default {
+  id: 'lesson-13',
+  title: 'New Lesson Title',
+  description: 'Brief description of what this lesson covers',
+  exercise: 'exercise-13', // Associated exercise ID
+  content: [
+    {
+      title: 'First Slide Title',
+      text: `## Markdown Supported Heading
+
+Explanation text with grammar concepts and [[ref|glossary links|term-id]]...`,
+      examples: [
+        {
+          sentence: 'Te reo Māori example sentence',
+          translation: 'English translation',
+          breakdown: {
+            // Breakdown at different levels
+            sentence: [{ text: 'Full sentence', explanation: '...', translation: '...' }],
+            clause: [/* clause breakdowns */],
+            phrase: [/* phrase breakdowns */],
+            word: [/* word-by-word breakdown */]
+          }
+        }
+      ]
+    }
+    // More slides...
+  ]
+}
+
+// Then import and add it in src/data/lessons/index.js
+import lesson13 from './modules/lesson-13';
+
 export const lessonsData = [
   // Existing lessons...
-  {
-    id: 'lesson-3',
-    title: 'New Lesson Title',
-    description: 'Brief description of what this lesson covers',
-    exercise: 'exercise-3', // Associated exercise ID
-    content: [
-      {
-        title: 'First Slide Title',
-        text: 'Explanation text with grammar concepts...',
-        examples: [
-          {
-            sentence: 'Te reo Māori example sentence',
-            translation: 'English translation',
-            breakdown: {
-              // Breakdown at different levels
-              sentence: [{ text: 'Full sentence', explanation: '...', translation: '...' }],
-              clause: [/* clause breakdowns */],
-              phrase: [/* phrase breakdowns */],
-              word: [/* word-by-word breakdown */]
-            }
-          }
-        ]
-      }
-      // More slides...
-    ]
-  }
-]
+  lesson13
+];
 ```
 
 ### 2. Creating Exercises
@@ -72,9 +79,9 @@ export const lessonsData = [
 Example of adding a new exercise:
 
 ```javascript
-// In exercisesData.js
-{
-  id: 'exercise-3',
+// Create a new file in src/data/exercises/modules/exercise-13.js
+export default {
+  id: 'exercise-13',
   title: 'New Exercise Title',
   questions: [
     {
@@ -93,6 +100,14 @@ Example of adding a new exercise:
     // More questions...
   ]
 }
+
+// Then import and add it in src/data/exercises/index.js
+import exercise13 from './modules/exercise-13';
+
+export const exercisesData = [
+  // Existing exercises...
+  exercise13
+];
 ```
 
 ### 3. Adding Glossary Terms
@@ -100,16 +115,20 @@ Example of adding a new exercise:
 Example of adding a new grammar term:
 
 ```javascript
-// In glossaryData.js
-{
-  id: 'term-id',
+// Create a new file in src/data/glossary/terms/new-term.js
+export default {
+  id: 'new-term',
   term: 'Grammar Term',
   maoriTerm: 'Te Reo Māori equivalent',
   shortDefinition: 'Brief definition for quick reference',
   longDefinition: `
-    Detailed explanation of the grammar concept.
+    Detailed explanation of the grammar concept with **Markdown** support.
     
     Can include multiple paragraphs and formatting.
+    
+    | Term | Meaning |
+    |------|--------|
+    | Example | Table support |
   `,
   examples: [
     {
@@ -120,23 +139,36 @@ Example of adding a new grammar term:
   ],
   relatedTerms: ['related-term-id1', 'related-term-id2']
 }
+
+// Then import and add it in src/data/glossary/index.js
+import newTerm from './terms/new-term';
+
+export const glossaryData = [
+  // Existing terms...
+  newTerm
+];
 ```
 
 ### 4. Linking Terms in Lessons
 
-To link grammar terms in lesson text, use the explicit syntax:
+To link grammar terms or vocabulary lists in lesson text, use the explicit reference syntax:
 
 ```javascript
-// In lesson content
-text: 'Use the [[term name|term-id]] syntax to link to glossary terms.'
+// In lesson content - for glossary terms
+text: `Use the [[ref|term name|term-id]] syntax to link to glossary terms.`
+
+// For vocabulary lists
+text: `Use the [[vocab|list name|list-id]] syntax to link to vocabulary lists.`
 ```
 
 Example:
 ```javascript
-text: 'In [[te reo Māori|rerenga]], [[verbal sentences|verbal-sentence]] typically follow a different pattern than English.'
+text: `In [[ref|te reo Māori|rerenga]], [[ref|verbal sentences|verbal-sentence]] typically follow a different pattern than English. 
+
+Check out the [[vocab|Common Verbs|common-verbs]] vocabulary list to learn more.`
 ```
 
-This will display "te reo Māori" and "verbal sentences" as clickable terms that open the glossary to the corresponding entries.
+This will display "te reo Māori" and "verbal sentences" as clickable terms that open the glossary to the corresponding entries, and "Common Verbs" as a link to that vocabulary list.
 
 ### 5. Adding New Components
 
@@ -167,6 +199,7 @@ export default NewComponent;
 1. **Component Organization**:
    - Component-specific CSS files
    - Logical grouping in directories
+   - Modular data structure with separate files for lessons, exercises, and glossary terms
 
 2. **State Management**:
    - Local state with useState for component-specific state
@@ -184,9 +217,10 @@ export default NewComponent;
 ## Content Guidelines
 
 1. **Educational Focus**:
-   - Clear, concise explanations
+   - Clear, concise explanations with proper Markdown formatting
    - Relevant, practical examples
    - Progressive difficulty
+   - Use reference links to connect related concepts
 
 2. **Cultural Respect**:
    - Accurate representation of te reo Māori

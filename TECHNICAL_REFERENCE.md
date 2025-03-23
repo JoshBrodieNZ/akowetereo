@@ -18,32 +18,43 @@ This document provides detailed technical information about the application's im
 The main application component that:
 - Sets up routing with React Router
 - Provides context providers
-- Renders the base layout (Header, content area, Footer)
+- Renders the base layout (Header, content area, Footer, GlossarySidebar)
 
 ```jsx
-// Basic structure
+// Basic structure - AppContent component with access to context hooks
+const AppContent = () => {
+  const { isOpen, isExpanded } = useGlossary();
+  
+  return (
+    <Router>
+      <ScrollToTop />
+      <div className="app">
+        <Header />
+        <main className={`main-content ${isOpen && isExpanded ? 'with-expanded-sidebar' : ''}`}>
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/lessons" element={<LessonList />} />
+            <Route path="/lessons/:lessonId" element={<LessonDetail />} />
+            <Route path="/exercises/:exerciseId" element={<ExerciseView />} />
+            <Route path="/vocabulary" element={<VocabularyDashboard />} />
+            <Route path="/vocabulary/:listId" element={<VocabListDetail />} />
+            <Route path="/vocabulary/:listId/practice" element={<FlashcardSession />} />
+            <Route path="/grammar" element={<GrammarReference />} />
+            <Route path="/settings" element={<Settings />} />
+          </Routes>
+        </main>
+        <Footer />
+        <GlossarySidebar />
+      </div>
+    </Router>
+  );
+};
+
 function App() {
   return (
     <ProgressProvider>
       <GlossaryProvider>
-        <Router>
-          <ScrollToTop />
-          <div className="app">
-            <Header />
-            <main className="main-content">
-              <Routes>
-                <Route path="/" element={<Dashboard />} />
-                <Route path="/lessons" element={<LessonList />} />
-                <Route path="/lessons/:lessonId" element={<LessonDetail />} />
-                <Route path="/exercises/:exerciseId" element={<ExerciseView />} />
-                <Route path="/vocabulary" element={<Vocabulary />} />
-                <Route path="/settings" element={<Settings />} />
-              </Routes>
-            </main>
-            <Footer />
-            <GlossarySidebar />
-          </div>
-        </Router>
+        <AppContent />
       </GlossaryProvider>
     </ProgressProvider>
   );
@@ -75,49 +86,73 @@ Manages the grammar reference functionality:
 const openGlossary = (termId) => { /* ... */ };
 const closeGlossary = () => { /* ... */ };
 const searchTerms = (query) => { /* ... */ };
+const expandSidebar = () => { /* ... */ }; // Toggle between narrow and expanded view
 ```
 
 ### Lesson Components
 
 #### LessonList.js
 
-Displays all available lessons with their completion status.
+Displays all available lessons with their completion status and description.
+
+### Vocabulary Components
+
+#### VocabularyDashboard.js
+Displays available vocabulary lists and learning progress.
+
+#### VocabListDetail.js
+Shows details of a specific vocabulary list with word counts and practice options.
+
+#### FlashcardSession.js
+Provides an interactive flashcard practice session for vocabulary learning.
+
+#### Flashcard.js
+Individual flashcard component with flip animation to show word translations.
 
 #### LessonDetail.js
 
 Renders individual lesson content with:
 - Slide navigation
-- Glossary term processing
+- Markdown rendering with glossary term and vocabulary list processing
 - Example rendering
 - Progress tracking
 
 Key functionality:
 ```jsx
-// Process text to add glossary links using explicit syntax: [[term|termId]]
-const processTextWithGlossaryTerms = (text) => {
-  // Use regex to find all instances of the [[term|termId]] pattern
-  // Replace each match with a GlossaryLink component
-  // ...
-};
+// The component now uses MarkdownWithGlossary for rendering text content
+// This handles the [[ref|term|termId]] and [[vocab|name|listId]] syntax
+<MarkdownWithGlossary text={currentSlide.text} />
 ```
 
 #### SentenceHighlighter.js
 
-Enables interactive breakdown of example sentences:
+Enables interactive breakdown of example sentences with a collapsible interface:
 
 ```jsx
 // Key state
 const [selectedLevel, setSelectedLevel] = useState(null);
 const [selectedElement, setSelectedElement] = useState(null);
 const [showBreakdown, setShowBreakdown] = useState(false);
+const [isExpanded, setIsExpanded] = useState(false); // Controls collapsed/expanded state
 
-// Levels available for highlighting
-const levels = [
-  { id: 'sentence', label: 'Sentence' },
-  { id: 'clause', label: 'Clause' },
-  { id: 'phrase', label: 'Phrase' },
-  { id: 'word', label: 'Word' }
-];
+// Only show levels that have data in the breakdown
+const availableLevels = allLevels.filter(level => 
+  breakdown && breakdown[level.id] && breakdown[level.id].length > 0
+);
+
+// In collapsed state, just render the analyze button
+if (!isExpanded) {
+  return (
+    <div className="sentence-highlighter collapsed">
+      <button 
+        className="expand-btn" 
+        onClick={() => setIsExpanded(true)}
+      >
+        Analyse this sentence
+      </button>
+    </div>
+  );
+}
 ```
 
 ### Exercise Components
@@ -149,9 +184,10 @@ Implements matching exercises with:
 #### GlossarySidebar.js
 
 Slide-in panel for displaying grammar references:
-- Term details view
+- Term details view with Markdown support
 - Search functionality
 - Browse all terms view
+- Collapsible/expandable interface
 
 #### GlossaryTermDetail.js
 
@@ -160,35 +196,90 @@ Displays detailed information about a grammar term with:
 - Examples
 - Related terms
 
-#### GlossaryLink.js
+#### MarkdownWithGlossary.js
 
-Special component that wraps text and opens the glossary sidebar when clicked:
+New component that renders Markdown content and processes special link syntax:
 
 ```jsx
-const GlossaryLink = ({ termId, children }) => {
-  const { openGlossary, findTermById } = useGlossary();
+const MarkdownWithGlossary = ({ text }) => {
+  // Get hooks for glossary and vocabulary
+  const { openGlossary } = useGlossary();
+  const { navigateToVocabList } = useVocabulary();
   
-  // Check if term exists
-  const term = findTermById(termId);
+  // Reference to the content container
+  const contentRef = useRef(null);
   
-  if (!term) {
-    return <>{children}</>;
-  }
+  // After rendering, process text nodes to find and convert reference links
+  useEffect(() => {
+    if (!contentRef.current) return;
+    
+    // Process text nodes to find [[ref|text|id]] or [[vocab|text|id]] patterns
+    // Convert these to interactive buttons that open glossary terms or vocab lists
+    // ...
+  }, [text, openGlossary, navigateToVocabList]);
   
+  // Render markdown with remark-gfm for tables and other GitHub-flavored markdown
   return (
-    <span 
-      className="glossary-link" 
-      onClick={() => openGlossary(termId)} 
-      title={`Click to learn more about ${term.term}`}
-    >
-      <span className="glossary-term-text">{children}</span>
-      <span className="glossary-link-icon" aria-hidden="true">ⓘ</span>
-    </span>
+    <div className="markdown-content">
+      <div ref={contentRef}>
+        <ReactMarkdown 
+          remarkPlugins={[remarkGfm]}
+          components={{
+            // Custom rendering for tables, links, etc.
+            // ...
+          }}
+        >
+          {text}
+        </ReactMarkdown>
+      </div>
+    </div>
   );
 };
 ```
 
 ## Data Structures
+
+### Lesson Data
+
+Lessons are now modular with each lesson in its own file:
+
+```javascript
+// src/data/lessons/modules/lesson-1.js
+export default {
+  id: 'lesson-1',
+  title: 'Basic Sentence Structure',
+  description: 'Learn about basic sentence structures in te reo Māori.',
+  exercise: 'exercise-1',
+  content: [
+    {
+      title: 'Introduction to Te Reo Māori Sentences',
+      text: `## Word Order Differences
+
+In te reo Māori, [[ref|sentences|rerenga]] typically follow a different pattern than English.`,
+      examples: [
+        {
+          sentence: 'Kei te ako au i te reo Māori.',
+          translation: 'I am learning te reo Māori.',
+          breakdown: {
+            sentence: [ /* ... */ ],
+            clause: [ /* ... */ ],
+            phrase: [ /* ... */ ],
+            word: [ /* ... */ ]
+          }
+        }
+      ]
+    }
+  ]
+};
+
+// The lessons are imported and combined in src/data/lessons/index.js
+import lesson1 from './modules/lesson-1';
+// ... other imports
+
+export const lessonsData = [
+  lesson1,
+  // ... other lessons
+];
 
 ### Lesson Data
 
@@ -224,52 +315,100 @@ export const lessonsData = [
 
 ### Exercise Data
 
+Exercises are also modular with each exercise in its own file:
+
 ```javascript
-// exercisesData.js - Basic structure
-export const exercisesData = [
+// src/data/exercises/modules/exercise-1.js
+export default {
+  id: 'exercise-1',
+  title: 'Basic Sentence Structure Practice',
+  questions: [
+    {
+      type: 'multiple-choice',
+      questionText: 'Which of the following is a correct verbal sentence?',
+      options: [ /* ... */ ],
+      correctAnswer: 'Kei te haere au ki te kura.',
+    },
+    {
+      type: 'matching',
+      questionText: 'Match each term with its function:',
+      pairs: [
+        { left: 'Kei te', right: 'Present continuous marker' },
+        /* ... */
+      ]
+    }
+  ]
+};
+
+// The exercises are imported and combined in src/data/exercises/index.js
+import exercise1 from './modules/exercise-1';
+// ... other imports
+
+
+
+### Vocabulary Data
+
+Vocabulary is organized into lists and individual words:
+
+```javascript
+// src/data/vocabulary/lists.js - Vocabulary lists
+export const vocabularyLists = [
   {
-    id: 'exercise-1',
-    title: 'Basic Sentence Structure Practice',
-    questions: [
-      {
-        type: 'multiple-choice',
-        questionText: 'Which of the following is a correct verbal sentence?',
-        options: [ /* ... */ ],
-        correctAnswer: 'Kei te haere au ki te kura.',
-      },
-      {
-        type: 'matching',
-        questionText: 'Match each term with its function:',
-        pairs: [
-          { left: 'Kei te', right: 'Present continuous marker' },
-          /* ... */
-        ]
-      }
-    ]
+    id: 'common-nouns',
+    title: 'Common Nouns',
+    description: 'Everyday nouns in te reo Māori',
+    wordIds: ['word-1', 'word-2', 'word-3'] // References to words in the word database
   }
+];
+
+// src/data/vocabulary/words.js - Word database
+const wordDatabase = {
+  'word-1': {
+    id: 'word-1',
+    maori: 'whare',
+    english: 'house',
+    example: 'He whare nui tēnā.',
+    exampleTranslation: 'That is a big house.'
+  },
+  // ... more words
+};
+```
+
+export const exercisesData = [
+  exercise1,
+  // ... other exercises
 ];
 ```
 
 ### Glossary Data
 
+Glossary terms are modular with each term in its own file:
+
 ```javascript
-// glossaryData.js - Basic structure
+// src/data/glossary/terms/verb-marker.js
+export default {
+  id: 'verb-marker',
+  term: 'Verb Marker',
+  maoriTerm: 'Tohu Mahi',
+  shortDefinition: 'Words that indicate tense, aspect, and mood.',
+  longDefinition: `Detailed explanation with **Markdown** support...`,
+  examples: [
+    {
+      maori: 'Kei te mahi a Tama.',
+      english: 'Tama is working.',
+      explanation: 'Uses "Kei te" for present continuous.'
+    }
+  ],
+  relatedTerms: ['tense', 'verb', 'aspect']
+};
+
+// The terms are imported and combined in src/data/glossary/index.js
+import verbMarker from './terms/verb-marker';
+// ... other imports
+
 export const glossaryData = [
-  {
-    id: 'verb-marker',
-    term: 'Verb Marker',
-    maoriTerm: 'Tohu Mahi',
-    shortDefinition: 'Words that indicate tense, aspect, and mood.',
-    longDefinition: 'Detailed explanation...',
-    examples: [
-      {
-        maori: 'Kei te mahi a Tama.',
-        english: 'Tama is working.',
-        explanation: 'Uses "Kei te" for present continuous.'
-      }
-    ],
-    relatedTerms: ['tense', 'verb', 'aspect']
-  }
+  verbMarker,
+  // ... other terms
 ];
 ```
 
@@ -286,6 +425,8 @@ The application uses a combination of:
      /* ... */
    }
    ```
+   
+   Additional styles are added for Markdown content rendering, including tables, blockquotes, and code blocks.
 
 2. **Component-specific CSS files** that import and use these variables
 
@@ -352,7 +493,7 @@ The application is designed to be extended in these ways:
 1. **New Exercise Types**:
    - Create a new exercise component
    - Add handling in ExerciseView.js
-   - Update the exercisesData.js schema
+   - Create new exercise modules in the data structure
 
 2. **Enhanced Sentence Highlighting**:
    - Extend SentenceHighlighter.js with new visualization modes

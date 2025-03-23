@@ -23,12 +23,23 @@ This is a client-side application designed for teaching te reo Māori grammar. T
 │   │   ├── common/            # Shared components (Header, Footer, etc.)
 │   │   ├── exercises/         # Exercise components
 │   │   ├── glossary/          # Grammar reference components
-│   │   └── lessons/           # Lesson components
+│   │   ├── lessons/           # Lesson components
+│   │   └── vocabulary/        # Vocabulary and flashcard components
 │   ├── contexts/              # React Context API providers
 │   ├── data/
 │   │   ├── exercises/         # Exercise content data
+│   │   │   ├── modules/       # Individual exercise files
+│   │   │   └── index.js       # Exports combined exercises
 │   │   ├── glossary/          # Grammar reference data
-│   │   └── lessons/           # Lesson content data
+│   │   │   ├── terms/         # Individual glossary term files
+│   │   │   └── index.js       # Exports combined terms
+│   │   ├── lessons/           # Lesson content data
+│   │   │   ├── modules/       # Individual lesson files
+│   │   │   └── index.js       # Exports combined lessons
+│   │   └── vocabulary/        # Vocabulary data
+│   │       ├── lists.js       # Vocabulary list definitions
+│   │       ├── words.js       # Word database
+│   │       └── index.js       # Exports vocabulary functionality
 │   ├── hooks/                 # Custom React hooks
 │   ├── styles/                # Global CSS
 │   ├── utils/                 # Utility functions
@@ -43,15 +54,16 @@ This is a client-side application designed for teaching te reo Māori grammar. T
 ### 1. Lesson System
 
 Lessons are structured content that teach grammar concepts. Each lesson consists of multiple slides with:
-- Explanatory text
+- Explanatory text with Markdown support
 - Examples
 - Interactive sentence highlighting
-- Special grammar term links that connect to the glossary
+- Special reference links that connect to glossary terms or vocabulary lists
 
-The lesson data structure (found in `src/data/lessons/lessonsData.js`) follows this pattern:
+Lesson data is now modular, with each lesson in its own file in `src/data/lessons/modules/`. The lessons are imported and combined in `src/data/lessons/index.js`. Each lesson follows this pattern:
 
 ```javascript
-{
+// In src/data/lessons/modules/lesson-id.js
+export default {
   id: 'lesson-id',
   title: 'Lesson Title',
   description: 'Brief description',
@@ -59,8 +71,10 @@ The lesson data structure (found in `src/data/lessons/lessonsData.js`) follows t
   content: [
     {
       title: 'Slide Title',
-      text: 'Explanatory text',
-      explanation: 'Additional details',
+      text: `## Markdown support
+
+Explanatory text with **formatting** and [[ref|glossary links|term-id]] or [[vocab|vocabulary links|vocab-list-id]].`,
+      explanation: 'Additional details with Markdown support',
       examples: [
         {
           sentence: 'Te reo Māori example sentence',
@@ -87,7 +101,7 @@ A core feature that allows users to break down example sentences at different gr
 - Phrase level
 - Word level
 
-The component (`SentenceHighlighter.js`) displays different parts of the sentence and their explanations based on the selected level.
+These levels are now made optional - if a level doesn't have breakdown data, it won't be shown in the UI. The component (`SentenceHighlighter.js`) starts collapsed with an "Analyse this sentence" button and expands when clicked to show the interactive analysis tool. The explanations also support Markdown content with glossary term references.
 
 ### 3. Interactive Exercises
 
@@ -97,10 +111,11 @@ Exercises reinforce learning with:
 - Immediate feedback
 - Score tracking
 
-Exercise data (in `src/data/exercises/exercisesData.js`) follows this structure:
+Exercise data is now modular, with exercises defined in separate files in `src/data/exercises/modules/` and combined in `index.js`. Each exercise follows this structure:
 
 ```javascript
-{
+// In src/data/exercises/modules/exercise-id.js
+export default {
   id: 'exercise-id',
   title: 'Exercise Title',
   questions: [
@@ -126,19 +141,22 @@ Exercise data (in `src/data/exercises/exercisesData.js`) follows this structure:
 ### 4. Grammar Reference (Glossary)
 
 A comprehensive reference of grammar terms that:
-- Can be accessed directly from lesson content via highlighted terms
+- Can be accessed directly from lesson content via highlighted reference links using the `[[ref|display text|term-id]]` syntax
 - Opens as a sidebar without disrupting the lesson flow
-- Includes detailed explanations, examples, and related terms
+- Includes detailed explanations with Markdown support, examples, and related terms
 
-Glossary data (in `src/data/glossary/glossaryData.js`) follows this structure:
+Glossary data is now modular, with each term in its own file in `src/data/glossary/terms/`. The terms are imported and combined in `src/data/glossary/index.js`. Each term follows this structure:
 
 ```javascript
-{
+// In src/data/glossary/terms/term-id.js
+export default {
   id: 'term-id',
   term: 'Grammar Term',
   maoriTerm: 'Te Reo Māori equivalent',
   shortDefinition: 'Brief definition',
-  longDefinition: 'Detailed explanation',
+  longDefinition: `Detailed explanation with **Markdown** support.
+  
+  Multiple paragraphs and formatting are supported.`,
   examples: [
     {
       maori: 'Example in te reo Māori',
@@ -156,6 +174,7 @@ User progress is tracked with:
 - Completed lessons and exercises
 - Scores on exercises
 - Current position in lessons
+- Vocabulary learning progress (known words)
 - Local storage persistence
 - Import/export via base64 encoding
 
@@ -165,13 +184,16 @@ The application uses React Context API for state management:
 
 1. `ProgressContext` - Manages user progress
    - Tracks completed lessons and exercises
+   - Tracks vocabulary learning progress
    - Handles import/export functionality
    - Persists data to localStorage
 
 2. `GlossaryContext` - Manages the grammar reference
-   - Controls the sidebar visibility
+   - Controls the sidebar visibility and expanded state
    - Manages the currently active term
    - Provides search functionality
+   
+3. Custom hooks like `useVocabulary` to provide vocabulary-specific functionality
 
 ## UI/UX Design
 
@@ -187,19 +209,22 @@ The application follows a clean, intuitive design:
 ### Key Components to Understand
 
 1. `App.js` - Main application component and routing
-2. `LessonDetail.js` - Displays individual lessons
+2. `LessonDetail.js` - Displays individual lessons with Markdown support
 3. `SentenceHighlighter.js` - Core feature for grammar breakdown
 4. `ExerciseView.js` - Manages exercise interactions
 5. `GlossarySidebar.js` - Grammar reference sidebar
 6. `ProgressContext.js` - User progress tracking
+7. `MarkdownWithGlossary.js` - Renders Markdown content with special link handling for glossary and vocabulary references
+8. Components in the `vocabulary` directory for flashcard functionality
 
 ### Adding Content
 
 To add new educational content:
 
-1. **New Lessons**: Add entries to `lessonsData.js`
-2. **New Exercises**: Add entries to `exercisesData.js`
-3. **New Grammar Terms**: Add entries to `glossaryData.js`
+1. **New Lessons**: Add new files to `src/data/lessons/modules/` and import them in `index.js`
+2. **New Exercises**: Add new files to `src/data/exercises/modules/` and import them in `index.js`
+3. **New Grammar Terms**: Add new files to `src/data/glossary/terms/` and import them in `index.js`
+4. **New Vocabulary Lists**: Add new lists to `src/data/vocabulary/lists.js` and words to `src/data/vocabulary/words.js`
 
 ### Extending Functionality
 
@@ -215,15 +240,20 @@ To add new features:
 2. Content should be culturally respectful and linguistically accurate
 3. The project aims to provide a scaffold for content to be added by language experts
 4. Testing on multiple browsers and devices is important for responsive design
+5. The application now uses React Markdown with remark-gfm for rendering Markdown content
+6. The special syntax `[[ref|display text|term-id]]` and `[[vocab|display text|list-id]]` is used for creating interactive links
 
 ## Common Tasks
 
 ### Adding a New Lesson
 
-1. Add a new lesson object to `lessonsData.js`
-2. Create corresponding exercise in `exercisesData.js` if needed
-3. Add any new grammar terms to `glossaryData.js`
-4. Update term references in `LessonDetail.js` if needed
+1. Create a new file in `src/data/lessons/modules/` (e.g., `lesson-13.js`)
+2. Export a lesson object with the required structure
+3. Import and add it to the `lessonsData` array in `src/data/lessons/index.js`
+4. Create corresponding exercise if needed
+5. Add any new grammar terms as needed
+6. Use the `[[ref|display text|term-id]]` syntax in lesson content to link to glossary terms
+7. Use the `[[vocab|display text|list-id]]` syntax to link to vocabulary lists
 
 ### Modifying the UI
 
@@ -233,8 +263,9 @@ To add new features:
 
 ### Adding New Grammar References
 
-1. Add the term to `glossaryData.js`
-2. Add the term mapping in `LessonDetail.js` for automatic linking
+1. Add a new term file to `src/data/glossary/terms/`
+2. Import and add it to the `glossaryData` array in `src/data/glossary/index.js`
+3. Reference the term in lesson content using the `[[ref|display text|term-id]]` syntax
 
 ## Conclusion
 
