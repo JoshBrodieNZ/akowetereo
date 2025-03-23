@@ -274,12 +274,17 @@ This is a fully local Git repository without an upstream remote configured. Key 
 - All development happens on the local machine
 - There is no remote repository to push changes to
 - Branches are used for local development only
-- For version control, branches should be merged locally
+- For version control, branches should be managed locally
+
+### Tool Limitations
+
+- **No Git Merge Tool**: The AI agent environment does not have access to a `git merge` tool, so branches cannot be automatically merged. Merge operations would need to be performed manually by the user.
+- **Remote Code Execution**: The `execute_code_via_gemini` function runs code in a remote execution environment, not locally. This means it cannot access or modify local files directly.
 
 When making changes, follow these steps:
 1. Create a branch for your work: `git checkout -b branch-name`
 2. Make and commit your changes
-3. When complete, merge back to main: `git checkout main && git merge branch-name`
+3. When complete, the user will need to merge branches manually in their local environment
 
 ## Conclusion
 

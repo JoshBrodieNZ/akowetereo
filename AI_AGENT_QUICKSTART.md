@@ -1,6 +1,6 @@
 # Te Reo Māori Grammar Learning App - AI Agent Quick Start Guide
 
-> **Note**: This is a fully local Git repository without an upstream remote. All development happens locally, and there is no remote repository to push changes to. Use branches for feature development and merge them locally when complete.
+> **Note**: This is a fully local Git repository without an upstream remote. All development happens locally, and there is no remote repository to push changes to. The AI agent environment has no git merge capability, and the `execute_code_via_gemini` function runs code in a remote environment, not locally.
 
 This document provides a rapid orientation for AI agents to start working with this application.
 
@@ -246,9 +246,10 @@ Now you're ready to start enhancing this application! Remember that this is a cl
 
 ## Local Repository Workflow
 
-Since this is a local-only repository (no remote upstream):
+Since this is a local-only repository (no remote upstream) with AI agent limitations:
 
 1. Create branches for new work: `git checkout -b feature-name`
-2. Make and commit your changes
-3. When ready, merge locally: `git checkout main && git merge feature-name`
+2. Make and commit your changes to the branch
+3. **Important**: The AI agent cannot merge branches (no `git merge` tool available)
 4. Keep documentation updated as the application evolves
+5. Users will need to manually merge branches in their local environment

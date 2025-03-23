@@ -538,9 +538,17 @@ This is a fully local repository without an upstream remote configured. When wor
 
 - All development happens locally
 - There is no remote repository to push changes to
-- Branches should be merged locally using `git merge`
 - Version control is maintained for local development history only
 - To share code, consider setting up a remote repository or using file transfer methods
+
+### AI Agent Tool Limitations
+
+- **No Git Merge Tool**: The AI agent environment does not have access to a `git merge` tool. While branches can be created, checked out, and committed to, they cannot be merged via AI agent tools. Branch merging must be done by the user outside the AI agent environment.
+
+- **Remote Code Execution**: The `execute_code_via_gemini` function executes code in a remote sandbox environment, not on the local machine. This means:
+  - It cannot directly interact with local files or directories
+  - It cannot perform local git operations
+  - Output from this function does not affect the local repository
 
 ### Branching Strategy
 
@@ -548,8 +556,7 @@ Even though this is a local repository, it's still good practice to use branches
 
 1. Create a branch for new feature work: `git checkout -b feature-name`
 2. Make and commit changes to the branch
-3. Switch back to main branch: `git checkout main`
-4. Merge changes locally: `git merge feature-name`
+3. The user will need to manually merge branches in their local environment
 
 ## Troubleshooting Common Issues
 
