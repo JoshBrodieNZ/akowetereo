@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { ProgressContext } from '../../contexts/ProgressContext';
-import { findVocabListById } from '../../data/vocabulary';
+import { findVocabListById, getWordsForPractice } from '../../data/vocabulary';
 import Flashcard from './Flashcard';
 import SessionCompleteSummary from './SessionCompleteSummary';
 import './FlashcardSession.css';
@@ -29,7 +29,6 @@ const FlashcardSession = () => {
   
   const vocabList = findVocabListById(listId);
   
-  // Set up the session on component mount
   // Track whether this is the first render
   const firstRenderRef = React.useRef(true);
   
@@ -44,27 +43,18 @@ const FlashcardSession = () => {
     // Mark this list as the last one practiced
     setLastWordList(vocabList.id);
     
-    // Filter available words based on settings
-    // Safely handle potential missing vocabularyProgress for existing users
-    const knownWords = progress.vocabularyProgress?.knownWords || [];
-    let availableWords = [...vocabList.words];
+    // Get practice words using the new centralized function
+    const vocabularyProgress = progress.vocabularyProgress || {};
+    const practiceWords = getWordsForPractice(
+      listId,
+      includeKnown,
+      requestedCount,
+      vocabularyProgress
+    );
     
-    if (!includeKnown) {
-      availableWords = availableWords.filter(word => !knownWords.includes(word.id));
-    }
-    
-    // If no words available, use all words
-    if (availableWords.length === 0) {
-      availableWords = [...vocabList.words];
-    }
-    
-    // Shuffle and limit to requested count
-    const shuffled = [...availableWords].sort(() => 0.5 - Math.random());
-    const selectedWords = shuffled.slice(0, Math.min(requestedCount, shuffled.length));
-    
-    setSessionWords(selectedWords);
-    setSessionStats(prev => ({ ...prev, totalWords: selectedWords.length }));
-  }, [vocabList, includeKnown, requestedCount, listId]); // Removed progress.vocabularyProgress as it causes a re-render loop
+    setSessionWords(practiceWords);
+    setSessionStats(prev => ({ ...prev, totalWords: practiceWords.length }));
+  }, [vocabList, includeKnown, requestedCount, listId, progress, setLastWordList]);
   
   // Handle showing the translation
   const handleReveal = () => {

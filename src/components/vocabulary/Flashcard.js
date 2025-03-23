@@ -29,17 +29,18 @@ const Flashcard = ({ word, isRevealed, onReveal }) => {
           <div className={`word-content ${isRevealed ? 'visible' : 'hidden'}`}>
             <p className="word-english">{word.english}</p>
             
-            {/* Support for both notes (old) and note (new) fields */}
-            {(word.notes || word.note) && (
-              <p className="word-notes">{word.notes || word.note}</p>
-            )}
-            
             {word.example && (
               <div className="word-example">
                 <p className="example-text">{word.example}</p>
                 <p className="example-translation">{word.exampleTranslation}</p>
               </div>
             )}
+            
+            {/* Support for both notes (old) and note (new) fields */}
+            {(word.notes || word.note) && (
+              <p className="word-notes">{word.notes || word.note}</p>
+            )}
+            
             
             {word.relatedGlossaryTerms && word.relatedGlossaryTerms.length > 0 && (
               <div className="related-terms">

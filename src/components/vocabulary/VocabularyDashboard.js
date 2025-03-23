@@ -39,7 +39,7 @@ const VocabularyDashboard = () => {
               <p className="vocab-list-description">{list.description}</p>
               
               <div className="vocab-list-stats">
-                <span className="word-count">{list.words.length} words</span>
+                <span className="word-count">{list.wordIds?.length || 0} words</span>
                 
                 {stats && stats.knownCount > 0 && (
                   <div className="mastery-badge">

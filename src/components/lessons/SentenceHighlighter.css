@@ -50,6 +50,18 @@
   margin-bottom: 15px;
 }
 
+.simple-sentence {
+  background-color: white;
+  padding: 15px;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--medium-gray);
+  margin-bottom: 15px;
+}
+
+.simple-sentence .sentence-text {
+  margin-bottom: 10px;
+}
+
 .sentence-translation {
   color: var(--dark-gray);
   font-style: italic;

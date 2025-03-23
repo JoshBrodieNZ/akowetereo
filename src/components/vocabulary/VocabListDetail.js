@@ -1,6 +1,6 @@
 import React, { useState, useContext } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { findVocabListById, getVocabListStats } from '../../data/vocabulary';
+import { findVocabListById, getVocabListStats, getWordsForList } from '../../data/vocabulary';
 import { ProgressContext } from '../../contexts/ProgressContext';
 import './VocabListDetail.css';
 
@@ -32,10 +32,13 @@ const VocabListDetail = () => {
     );
   }
   
+  // Get all words for this list
+  const words = getWordsForList(listId) || [];
+  
   // Get filtered words based on known status
   const filteredWords = includeKnown 
-    ? vocabList.words 
-    : vocabList.words.filter(word => !knownWords.includes(word.id));
+    ? words 
+    : words.filter(word => !knownWords.includes(word.id));
   
   // Start practice session with selected settings
   const startPractice = () => {
@@ -149,7 +152,7 @@ const VocabListDetail = () => {
         </div>
         
         <div className={`words-container ${viewMode}`}>
-          {vocabList.words.map(word => {
+          {words.map(word => {
             const isKnown = knownWords.includes(word.id);
             const isLearning = learningWords.includes(word.id);
             

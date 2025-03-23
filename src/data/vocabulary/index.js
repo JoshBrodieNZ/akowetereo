@@ -1,55 +1,67 @@
-// This file dynamically imports all vocabulary lists and exports them as an array
-import verbs from './lists/verbs';
-import top1000 from './lists/top1000';
-import colors from './lists/colors';
-import family from './lists/family';
-
 /**
- * All vocabulary lists array
- * To add a new vocabulary list:
- * 1. Create a new file in the lists directory (e.g., animals.js)
- * 2. Export the vocabulary list object as default
- * 3. Import it here and add it to the vocabularyLists array
+ * Main vocabulary module
+ * 
+ * This file exports the vocabulary lists and utility functions for working with vocabulary.
+ * The new architecture separates word data from word lists to prevent duplication.
  */
 
-export const vocabularyLists = [
-  verbs,
-  top1000,
-  colors,
-  family
-];
+// Import the vocabulary lists
+import { vocabularyLists, findVocabListById, getVocabListStats } from './lists';
+
+// Import the word database functions
+import { getWordById, getWordsByIds, getAllWords } from './words';
 
 /**
- * Find a vocabulary list by ID
- * @param {string} id - The vocabulary list ID to find
- * @returns {Object|undefined} - The vocabulary list object if found, undefined otherwise
- */
-export const findVocabListById = (id) => {
-  return vocabularyLists.find(list => list.id === id);
-};
-
-/**
- * Get statistics for a vocabulary list based on user progress
+ * Get all words for a specific vocabulary list
  * @param {string} listId - The vocabulary list ID
- * @param {Object} vocabularyProgress - The user's vocabulary progress from ProgressContext
- * @returns {Object} - Statistics about the vocabulary list
+ * @returns {Array|null} Array of word objects or null if list not found
  */
-export const getVocabListStats = (listId, vocabularyProgress = {}) => {
+export const getWordsForList = (listId) => {
   const list = findVocabListById(listId);
   if (!list) return null;
   
-  // Handle case where vocabularyProgress might be undefined or missing properties
-  const knownWords = Array.isArray(vocabularyProgress?.knownWords) ? vocabularyProgress.knownWords : [];
-  const learningWords = Array.isArray(vocabularyProgress?.learningWords) ? vocabularyProgress.learningWords : [];
+  return getWordsByIds(list.wordIds);
+};
+
+/**
+ * Get a filtered set of words for practice
+ * @param {string} listId - The vocabulary list ID
+ * @param {boolean} includeKnown - Whether to include words marked as known
+ * @param {number} count - Maximum number of words to return
+ * @param {Object} vocabularyProgress - User's vocabulary progress
+ * @returns {Array} Array of word objects for practice
+ */
+export const getWordsForPractice = (listId, includeKnown, count, vocabularyProgress) => {
+  const list = findVocabListById(listId);
+  if (!list) return [];
   
-  const totalWords = list.words.length;
-  const knownCount = list.words.filter(word => knownWords.includes(word.id)).length;
-  const learningCount = list.words.filter(word => learningWords.includes(word.id)).length;
+  // Get known words array or empty array if not defined
+  const knownWords = vocabularyProgress?.knownWords || [];
   
-  return {
-    totalWords,
-    knownCount,
-    learningCount,
-    masteryPercentage: totalWords > 0 ? Math.round((knownCount / totalWords) * 100) : 0
-  };
+  // Filter words based on settings
+  let wordIds = [...list.wordIds];
+  if (!includeKnown) {
+    wordIds = wordIds.filter(id => !knownWords.includes(id));
+  }
+  
+  // If no words available, use all words
+  if (wordIds.length === 0) {
+    wordIds = [...list.wordIds];
+  }
+  
+  // Shuffle and limit to requested count
+  const shuffled = [...wordIds].sort(() => 0.5 - Math.random());
+  const selectedIds = shuffled.slice(0, Math.min(count, shuffled.length));
+  
+  // Get the full word objects
+  return getWordsByIds(selectedIds);
+};
+
+// Export all the vocabulary functionality
+export {
+  vocabularyLists,
+  findVocabListById,
+  getVocabListStats,
+  getWordById,
+  getAllWords
 };

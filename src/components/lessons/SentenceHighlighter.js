@@ -79,50 +79,47 @@ const SentenceHighlighter = ({ sentence, translation, breakdown }) => {
   return (
     <div className="sentence-highlighter">
       {availableLevels.length > 0 ? (
-        <div className="level-selector">
-          <p>Select a level to analyze:</p>
-          <div className="level-buttons">
-            {availableLevels.map(level => (
-              <button
-                key={level.id}
-                className={`level-btn ${selectedLevel === level.id ? 'active' : ''}`}
-                onClick={() => handleLevelChange(level.id)}
-              >
-                {level.label}
-              </button>
-            ))}
+        <>
+          <div className="level-selector">
+            <p>Select a level to analyze:</p>
+            <div className="level-buttons">
+              {availableLevels.map(level => (
+                <button
+                  key={level.id}
+                  className={`level-btn ${selectedLevel === level.id ? 'active' : ''}`}
+                  onClick={() => handleLevelChange(level.id)}
+                >
+                  {level.label}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+          
+          <div className="sentence-container">
+            {renderElements()}
+            <p className="sentence-translation">
+              <strong>Translation:</strong> {translation}
+            </p>
+          </div>
+          
+          {renderBreakdown()}
+          
+          {!selectedLevel && (
+            <p className="instruction">Select a level to break down the sentence.</p>
+          )}
+          
+          {selectedLevel && !selectedElement && (
+            <p className="instruction">Click on a highlighted element to see its explanation.</p>
+          )}
+        </>
       ) : (
-        <div className="sentence-text">
-          <p>{sentence}</p>
-        </div>
-      )}
-      
-      <div className="sentence-container">
-        {renderElements()}
-        
-        {availableLevels.length > 0 && (
+        // Simple display when no breakdown is available
+        <div className="simple-sentence">
+          <p className="sentence-text">{sentence}</p>
           <p className="sentence-translation">
             <strong>Translation:</strong> {translation}
           </p>
-        )}
-      </div>
-      
-      {renderBreakdown()}
-      
-      {availableLevels.length > 0 && !selectedLevel && (
-        <p className="instruction">Select a level to break down the sentence.</p>
-      )}
-      
-      {selectedLevel && !selectedElement && (
-        <p className="instruction">Click on a highlighted element to see its explanation.</p>
-      )}
-      
-      {availableLevels.length === 0 && (
-        <p className="sentence-translation">
-          <strong>Translation:</strong> {translation}
-        </p>
+        </div>
       )}
     </div>
   );
