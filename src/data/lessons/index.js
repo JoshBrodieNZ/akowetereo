@@ -55,14 +55,29 @@ export const findLessonById = (id) => {
  */
 export const findNextLesson = (currentId) => {
   // Handle null or undefined input
-  if (!currentId) return null;
+  if (!currentId) {
+    console.log('findNextLesson called with null/undefined ID');
+    return null;
+  }
+  
+  console.log(`Finding next lesson after: ${currentId}`);
+  console.log('Available lessons:', lessonsData.map(l => l.id));
   
   const currentIndex = lessonsData.findIndex(lesson => lesson.id === currentId);
-  if (currentIndex === -1 || currentIndex === lessonsData.length - 1) {
+  console.log(`Current lesson index: ${currentIndex}`);
+  
+  if (currentIndex === -1) {
+    console.log(`Lesson with ID ${currentId} not found in lessonsData`); 
+    return null;
+  }
+  
+  if (currentIndex === lessonsData.length - 1) {
+    console.log('Current lesson is the last one in the sequence');
     return null;
   }
   
   const nextLesson = lessonsData[currentIndex + 1];
+  console.log(`Next lesson found: ${nextLesson?.id || 'null'}`);
   
   // Verify the next lesson has the required properties
   if (!nextLesson || !nextLesson.id || !nextLesson.title) {
@@ -71,4 +86,17 @@ export const findNextLesson = (currentId) => {
   }
   
   return nextLesson;
+};
+
+/**
+ * Find a lesson by its associated exercise ID
+ * @param {string} exerciseId - The exercise ID to look for
+ * @returns {Object|null} - The lesson object if found, null otherwise
+ */
+export const findLessonByExercise = (exerciseId) => {
+  // Handle null or undefined input
+  if (!exerciseId) return null;
+  
+  const lesson = lessonsData.find(lesson => lesson.exercise === exerciseId);
+  return lesson || null;
 };

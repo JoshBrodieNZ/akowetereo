@@ -1,7 +1,7 @@
 import React, { useState, useContext, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { ProgressContext } from '../../contexts/ProgressContext';
-import { lessonsData, findLessonById, findNextLesson } from '../../data/lessons'; // Updated import
+import { lessonsData, findLessonById } from '../../data/lessons'; // Updated import
 import SentenceHighlighter from './SentenceHighlighter';
 import GlossaryLink from '../glossary/GlossaryLink';
 import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
@@ -20,8 +20,14 @@ const LessonDetail = () => {
   // Find the current lesson
   const lesson = findLessonById(lessonId);
   
-  // Find the next lesson (if any)
-  const nextLesson = findNextLesson(lessonId) || null; // Ensure it's null if not found
+  // Find the next lesson directly from the lessons array
+  const getNextLesson = (currentId) => {
+    const currentIndex = lessonsData.findIndex(lesson => lesson.id === currentId);
+    return (currentIndex >= 0 && currentIndex < lessonsData.length - 1) ? lessonsData[currentIndex + 1] : null;
+  };
+  
+  // Get the next lesson
+  const nextLesson = getNextLesson(lessonId);
   
   // Set current lesson in progress when lesson ID changes
   // Using a ref to track if we've already set this lesson id to avoid multiple calls
@@ -32,11 +38,17 @@ const LessonDetail = () => {
     if (lessonId && lessonId !== previousLessonIdRef.current) {
       setCurrentLesson(lessonId);
       previousLessonIdRef.current = lessonId;
-      
-      // Reset the current slide to 0 when changing lessons
-      setCurrentSlide(0);
     }
   }, [lessonId, setCurrentLesson]);
+  
+  // When navigating to a new lesson, always start at the first slide
+  // This only happens on initial render or when lesson changes
+  useEffect(() => {
+    if (lesson) {
+      setCurrentSlide(0);
+      console.log('Resetting to first slide on lesson change or initial load');
+    }
+  }, [lesson?.id]);
   
   // Scroll to top when changing lessons or slides
   useEffect(() => {
@@ -67,6 +79,10 @@ const LessonDetail = () => {
       // Last slide, mark lesson as complete
       completeLesson(lessonId);
       
+      // Log current lesson and next lesson for debugging
+      console.log('Current lesson:', lessonId);
+      console.log('Next lesson available:', nextLesson ? nextLesson.id : 'none');
+      
       // NAVIGATION LOGIC: This section determines where to go after completing a lesson
       // If there's an exercise for this lesson, go to it
       if (lesson.exercise) {
@@ -91,12 +107,16 @@ const LessonDetail = () => {
     }
   };
   
-  const currentContent = lesson.content[currentSlide];
+  // Validate currentSlide before accessing content to prevent errors
+  const validSlideIndex = lesson && lesson.content ? 
+    Math.min(currentSlide, lesson.content.length - 1) : 0;
+  
+  const currentContent = lesson?.content?.[validSlideIndex];
   
   // Ensure we have a valid lesson and content
-  if (!lesson || !lesson.content || !lesson.content[currentSlide]) {
+  if (!lesson || !lesson.content || !currentContent) {
     // If lesson has valid ID but invalid content, navigate back to lessons list
-    console.error('Invalid lesson data:', { lesson, currentSlide });
+    console.error('Invalid lesson data:', { lesson, currentSlide, validSlideIndex });
     navigate('/lessons');
     return null;
   }

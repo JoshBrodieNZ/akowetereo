@@ -2,6 +2,7 @@ import React, { useState, useContext, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ProgressContext } from '../../contexts/ProgressContext';
 import { exercisesData } from '../../data/exercises/exercisesData';
+import { findLessonByExercise, findNextLesson } from '../../data/lessons';
 import MultipleChoiceExercise from './MultipleChoiceExercise';
 import MatchingExercise from './MatchingExercise';
 import './ExerciseView.css';
@@ -73,7 +74,29 @@ const ExerciseView = () => {
   };
   
   const handleFinish = () => {
-    // Navigate back to lessons
+    // Find the current lesson that this exercise belongs to
+    const currentLesson = findLessonByExercise(exerciseId);
+    console.log('Current lesson associated with exercise:', currentLesson);
+    
+    if (currentLesson) {
+      // Find the next lesson in sequence
+      const nextLesson = findNextLesson(currentLesson.id);
+      console.log('Next lesson in sequence:', nextLesson);
+      
+      if (nextLesson) {
+        // If there is a next lesson, navigate to it
+        console.log('Navigating to next lesson after exercise:', nextLesson.id);
+        navigate(`/lessons/${nextLesson.id}`);
+        return;
+      } else {
+        console.log('No next lesson found for', currentLesson.id);
+      }
+    } else {
+      console.log('Could not find lesson associated with exercise:', exerciseId);
+    }
+    
+    // If no next lesson or can't determine the lesson path, go back to lessons list
+    console.log('Falling back to lessons list');
     navigate('/lessons');
   };
   
