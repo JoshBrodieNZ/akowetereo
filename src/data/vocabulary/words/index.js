@@ -13,6 +13,7 @@ import commonWords from './common';
 import colorWords from './colors';
 import familyWords from './family';
 import feelingWords from './feelings';
+import top1000Words from './top1000';
 
 // Combine all words into a single map with word IDs as keys
 const allWords = {
@@ -20,7 +21,8 @@ const allWords = {
   ...commonWords,
   ...colorWords,
   ...familyWords,
-  ...feelingWords
+  ...feelingWords,
+  ...top1000Words
   // Add more word categories as they are created
 };
 

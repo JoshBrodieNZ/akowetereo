@@ -1,0 +1,280 @@
+.vocab-list-editor {
+  margin-bottom: 2rem;
+}
+
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.search-container {
+  flex: 1;
+  max-width: 400px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+}
+
+.add-word-btn {
+  background-color: var(--accent-color);
+  color: #212529;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.add-word-btn:hover {
+  background-color: #e0a800;
+}
+
+.add-word-form {
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.add-word-form h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: var(--primary-color);
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+}
+
+.form-group textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.save-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.save-btn:hover {
+  background-color: #3d8b40;
+}
+
+.cancel-btn {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.cancel-btn:hover {
+  background-color: #5a6268;
+}
+
+.words-table-container {
+  overflow-x: auto;
+  max-width: 100%;
+  margin-bottom: 1rem;
+  /* Add smooth scrolling for better UX */
+  scroll-behavior: smooth;
+}
+
+.table-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+
+.id-info {
+  font-style: italic;
+}
+
+.id-cell {
+  font-family: monospace;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.duplicate-word {
+  background-color: #fff3cd;
+}
+
+.duplicate-warning {
+  color: #856404;
+  font-size: 0.75rem;
+  margin-top: 0.2rem;
+  cursor: help;
+}
+
+.words-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  min-width: 900px; /* Ensures horizontal scrolling on very small screens */
+}
+
+.words-table th,
+.words-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #dee2e6;
+  vertical-align: top;
+}
+
+.words-table th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.words-table tr:hover {
+  background-color: #f8f9fa;
+}
+
+.example-cell {
+  max-width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.note-cell {
+  max-width: 180px;
+  white-space: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.note-textarea {
+  width: 100%;
+  min-height: 60px;
+  resize: vertical;
+  font-size: 0.9rem;
+}
+
+.editing-row {
+  background-color: #f0f8ff;
+}
+
+.editing-row input {
+  width: 100%;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+}
+
+.no-words-message {
+  text-align: center;
+  padding: 2rem;
+  color: #6c757d;
+}
+
+.edit-btn {
+  background-color: #17a2b8;
+  color: white;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  margin-right: 0.5rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.edit-btn:hover {
+  background-color: #138496;
+}
+
+.delete-btn {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.delete-btn:hover {
+  background-color: #c82333;
+}
+
+.actions-cell {
+  white-space: nowrap;
+}
+
+/* Adjust column widths */
+.words-table th:nth-child(1) { /* ID column */
+  width: 11%;
+  min-width: 120px;
+}
+
+.words-table th:nth-child(2) { /* Māori column */
+  width: 10%;
+  min-width: 80px;
+}
+
+.words-table th:nth-child(3) { /* English column */
+  width: 12%;
+  min-width: 120px;
+}
+
+.words-table th:nth-child(4), /* Example column */
+.words-table th:nth-child(5) { /* Translation column */
+  width: 16%;
+  min-width: 140px;
+}
+
+.words-table th:nth-child(6) { /* Notes column */
+  width: 15%;
+  min-width: 120px;
+}
+
+.words-table th:nth-child(7), /* Actions column */
+.actions-cell {
+  width: 10%;
+  min-width: 120px;
+  white-space: nowrap;
+}

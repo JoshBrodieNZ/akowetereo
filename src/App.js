@@ -25,6 +25,7 @@ import VocabularyDashboard from './components/vocabulary/VocabularyDashboard';
 import GrammarReference from './components/common/GrammarReference';
 import VocabListDetail from './components/vocabulary/VocabListDetail';
 import FlashcardSession from './components/vocabulary/FlashcardSession';
+import VocabDebugPage from './components/debug/VocabDebugPage';
 
 // Main app content with access to Glossary context
 const AppContent = () => {
@@ -46,6 +47,7 @@ const AppContent = () => {
             <Route path="/vocabulary/:listId/practice" element={<FlashcardSession />} />
             <Route path="/grammar" element={<GrammarReference />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/debug/vocabulary" element={<VocabDebugPage />} />
           </Routes>
         </main>
         <Footer />

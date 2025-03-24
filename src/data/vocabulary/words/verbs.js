@@ -104,17 +104,7 @@ export default {
     exampleTranslation: 'I will return home.',
     note: 'Also used as "also" or "too" in different contexts'
   },
-  
-  // Noho - to sit, stay, dwell
-  'w-noho': {
-    id: 'w-noho',
-    maori: 'noho',
-    english: 'to sit, stay, dwell',
-    example: 'E noho ana ia ki Tāmaki Makaurau.',
-    exampleTranslation: 'He/she lives in Auckland.',
-    note: 'Versatile verb for sitting, living, or staying somewhere'
-  },
-  
+    
   // Tū - to stand, be upright
   'w-tu': {
     id: 'w-tu',
