@@ -4,6 +4,11 @@ export default {
   term: 'Particles',
   maoriTerm: 'Punga',
   shortDefinition: 'Small words that provide grammatical information and context in te reo Māori sentences.',
+  // This is a top-level parent term
+  isParent: true,
+  childTerms: ['pumahi', 'puwahi', 'puanga', 'puhea', 'puingoa', 'puriro'],
+  hierarchyLevel: 1,
+  categoryTitle: 'Types of Particles',
   longDefinition: `
     Punga (particles) are small but crucial elements in te reo Māori grammar. Unlike tumu (base words) 
     which carry the core meaning, particles provide grammatical structure, context, and additional 
@@ -46,5 +51,5 @@ export default {
       explanation: 'Particles include: "i" (past tense marker), "atu" (directional particle meaning "away"), "ki" (directional particle), and "te" (definite article).'
     }
   ],
-  relatedTerms: ['tumu', 'pumahi', 'puwahi', 'puanga', 'puhea', 'puingoa', 'puriro']
+  relatedTerms: ['tumu']
 };

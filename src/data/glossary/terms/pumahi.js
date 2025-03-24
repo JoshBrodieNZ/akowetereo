@@ -4,6 +4,15 @@ export default {
   term: 'Verbal Particles',
   maoriTerm: 'Pūmahi',
   shortDefinition: 'Particles that precede verbs to indicate tense, aspect, and mood in te reo Māori.',
+  // This is a child term of punga
+  parentTerm: 'punga',
+  hierarchyLevel: 2,
+  breadcrumbPath: ['punga'],
+  categoryInfo: 'Part of the Particles (Punga) series',
+  // This term can also be a parent with further subtypes
+  isParent: true,
+  childTerms: ['pumahi-tamAi'],
+  categoryTitle: 'Types of Verbal Particles',
   longDefinition: `
     Pūmahi (verbal particles) are a crucial type of punga (particle) in te reo Māori that provide 
     information about when and how an action takes place. They appear before verbs and indicate 
@@ -77,5 +86,5 @@ export default {
       explanation: 'The negative form "kāore ... i te" negates the present continuous "kei te".'
     }
   ],
-  relatedTerms: ['punga', 'tumahi', 'kianga-tumahi', 'whakakahore']
+  relatedTerms: ['tumahi', 'kianga-tumahi', 'whakakahore']
 };

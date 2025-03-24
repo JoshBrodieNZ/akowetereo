@@ -18,9 +18,17 @@ import tumahiAhua from './terms/tumahi-ahua';
 import tumahiPoro from './terms/tumahi-poro';
 import tumahiOti from './terms/tumahi-oti';
 import pumahi from './terms/pumahi';
+import pumahiTamAi from './terms/pumahi-tamAi';
 import tumahiWhiti from './terms/tumahi-whiti';
 import tuahua from './terms/tuahua';
 import tupatai from './terms/tupatai';
+import puwahi from './terms/puwahi';
+import puanga from './terms/puanga';
+import puhea from './terms/puhea';
+import puingoa from './terms/puingoa';
+import pumau from './terms/pumau';
+import puhono from './terms/puhono';
+import puriro from './terms/puriro';
 import aOCategories from './terms/a-o-categories';
 import kianga from './terms/kianga';
 import rerenga from './terms/rerenga';
@@ -54,6 +62,14 @@ export const glossaryData = [
   tumahiWhiti,
   tuahua,
   tupatai,
+  puwahi,
+  puanga,
+  puhea,
+  puingoa,
+  pumau,
+  puhono,
+  puriro,
+  pumahiTamAi,
   aOCategories,
   kianga,
   rerenga
