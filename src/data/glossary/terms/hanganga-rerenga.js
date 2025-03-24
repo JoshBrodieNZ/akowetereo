@@ -6,7 +6,7 @@ export default {
   shortDefinition: 'The arrangement of words and phrases to create meaningful sentences in te reo Māori.',
   // This is a parent term
   isParent: true,
-  childTerms: ['sentence-components', 'clause-types', 'phrase-types', 'sentence-types'],
+  childTerms: ['sentence-components', 'aho', 'kianga', 'rerenga'],
   hierarchyLevel: 1,
   categoryTitle: 'Sentence Structure Components',
   longDefinition: `

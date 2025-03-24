@@ -4,11 +4,15 @@ export default {
   term: 'Phrases',
   maoriTerm: 'Kīanga',
   shortDefinition: 'A group of related words that function as a unit within a sentence in te reo Māori.',
-  // This is a child term of phrase-types
-  parentTerm: 'phrase-types',
-  hierarchyLevel: 3,
-  breadcrumbPath: ['sentence-structure', 'phrase-types'],
-  categoryInfo: 'Part of the Phrase Types (Momo Kīanga) series',
+  // This is a child term of sentence-structure and parent to phrase types
+  parentTerm: 'sentence-structure',
+  hierarchyLevel: 2,
+  breadcrumbPath: ['sentence-structure'],
+  categoryInfo: 'Part of the Sentence Structure (Hanganga Rerenga) series',
+  // This term is also a parent
+  isParent: true,
+  childTerms: ['kianga-tumahi', 'kianga-tuingoa', 'kianga-puhono', 'kianga-tuke', 'kianga-tuahua'],
+  categoryTitle: 'Types of Phrases',
   longDefinition: `
     Kīanga (phrases) are groups of related words that function together as a unit within a sentence 
     in te reo Māori. They are a level of language structure between individual words and clauses.

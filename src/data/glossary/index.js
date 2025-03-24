@@ -35,10 +35,19 @@ import rerenga from './terms/rerenga';
 
 // Import sentence structure hierarchy terms
 import sentenceComponents from './terms/sentence-components';
-import clauseTypes from './terms/clause-types';
-import phraseTypes from './terms/phrase-types';
-import sentenceTypes from './terms/sentence-types';
+import aho from './terms/aho';
+import ahoMotuhake from './terms/aho-motuhake';
+import ahoWhakawhirinaki from './terms/aho-whakawhirinaki';
+import ahoTuingoa from './terms/aho-tuingoa';
+import ahoTuke from './terms/aho-tuke';
+import ahoWhakamahuki from './terms/aho-whakamahuki';
 import predicateSubjectComment from './terms/predicate-subject-comment';
+import reremama from './terms/reremama';
+import rerepuhui from './terms/rerepuhui';
+import rerehaoho from './terms/rerehaoho';
+import rerehanga from './terms/rerehanga';
+import rerepātai from './terms/rerepātai';
+import rerewhakahau from './terms/rerewhakahau';
 
 /**
  * All glossary terms array
@@ -83,10 +92,19 @@ export const glossaryData = [
   
   // Sentence structure hierarchy terms
   sentenceComponents,
-  clauseTypes,
-  phraseTypes,
-  sentenceTypes,
-  predicateSubjectComment
+  aho,
+  ahoMotuhake,
+  ahoWhakawhirinaki,
+  ahoTuingoa,
+  ahoTuke,
+  ahoWhakamahuki,
+  predicateSubjectComment,
+  reremama,
+  rerepuhui,
+  rerehaoho,
+  rerehanga,
+  rerepātai,
+  rerewhakahau
 ];
 
 /**

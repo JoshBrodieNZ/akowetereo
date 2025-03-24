@@ -4,11 +4,11 @@ export default {
   term: 'Predicates, Subjects, and Comments',
   maoriTerm: 'Kīwaha, Kaiwhakamahi, Kōrero Tāpiri',
   shortDefinition: 'The three core functional components of clauses in te reo Māori sentences.',
-  // This is a child term of clause-types
-  parentTerm: 'clause-types',
+  // This is a child term of aho
+  parentTerm: 'aho',
   hierarchyLevel: 3,
-  breadcrumbPath: ['sentence-structure', 'clause-types'],
-  categoryInfo: 'Part of the Clause Types (Momo Aho) series',
+  breadcrumbPath: ['sentence-structure', 'aho'],
+  categoryInfo: 'Part of the Clauses (Aho) series',
   longDefinition: `
     In te reo Māori, clauses are typically built from three functional components: the predicate, 
     the subject, and optional comments. Understanding these components is essential for analyzing 

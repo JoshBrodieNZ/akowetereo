@@ -4,11 +4,11 @@ export default {
   term: 'Verbal Sentence',
   maoriTerm: 'Rerenga Mahi',
   shortDefinition: 'A sentence that includes an action verb, describing what someone or something is doing.',
-  // This is a child term of sentence-types
-  parentTerm: 'sentence-types',
+  // This is a child term of rerenga
+  parentTerm: 'rerenga',
   hierarchyLevel: 3,
-  breadcrumbPath: ['sentence-structure', 'sentence-types'],
-  categoryInfo: 'Part of the Sentence Types (Momo Rerenga) series',
+  breadcrumbPath: ['sentence-structure', 'rerenga'],
+  categoryInfo: 'Part of the Sentences (Rerenga) series',
   longDefinition: `
     Verbal sentences in te reo Māori are sentences that contain action verbs - they tell us what 
     someone or something is doing, did, or will do. These sentences typically follow a 
