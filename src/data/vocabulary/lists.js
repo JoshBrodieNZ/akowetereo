@@ -14,7 +14,7 @@ export const vocabularyLists = [
     category: 'comprehensive',
     wordIds: [
       'w-a',
-      'w-a-macron',
+      'w-a2',
       'w-ae',
       'w-aha',
       'w-ahakoa',

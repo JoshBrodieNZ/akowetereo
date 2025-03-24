@@ -13,7 +13,7 @@ export default {
     note: "Not directly translatable into English.",
     validated: true
   },
-  'w-a-macron': {
+  'w-a2': {
     maori: "ā",
     english: "and, and then, plural of tā, future time marker",
     example: "Ā te pō nei ka hui mātou.",
@@ -25,22 +25,25 @@ export default {
     maori: "āe",
     english: "yes",
     example: "Āe, kei te pai.",
-    exampleTranslation: "Yes, that's good.",
-    note: "The standard affirmative response."
+    exampleTranslation: "Yes, it's good.",
+    note: "The standard affirmative response.",
+    validated: true
   },
   'w-aha': {
     maori: "aha",
     english: "what?",
     example: "He aha tēnā?",
     exampleTranslation: "What is that?",
-    note: "Used to ask questions about things."
+    note: "An [[ref|interrogative word|tupatai]], used to ask questions about things.",
+    validated: true
   },
   'w-ahakoa': {
     maori: "ahakoa",
     english: "although, despite, even though",
     example: "Ahakoa te ua, i haere tonu mātou.",
     exampleTranslation: "Despite the rain, we still went.",
-    note: "Used to express contrast or concession."
+    note: "Used to express contrast or concession.",
+    validated: false
   },
   'w-ahatia': {
     maori: "ahatia",

@@ -170,6 +170,7 @@ const VocabListDetail = () => {
                     <div className="word-example">
                       <div className="example-text"><MarkdownWithGlossary text={`"${word.example}"`} /></div>
                       <div className="example-translation"><MarkdownWithGlossary text={`"${word.exampleTranslation}"`} /></div>
+                      <div className="word-notes"><MarkdownWithGlossary text={word.note} /></div>
                     </div>
                   )}
                   
