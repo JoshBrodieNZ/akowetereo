@@ -33,6 +33,13 @@ import aOCategories from './terms/a-o-categories';
 import kianga from './terms/kianga';
 import rerenga from './terms/rerenga';
 
+// Import sentence structure hierarchy terms
+import sentenceComponents from './terms/sentence-components';
+import clauseTypes from './terms/clause-types';
+import phraseTypes from './terms/phrase-types';
+import sentenceTypes from './terms/sentence-types';
+import predicateSubjectComment from './terms/predicate-subject-comment';
+
 /**
  * All glossary terms array
  * To add a new term:
@@ -72,7 +79,14 @@ export const glossaryData = [
   pumahiTamAi,
   aOCategories,
   kianga,
-  rerenga
+  rerenga,
+  
+  // Sentence structure hierarchy terms
+  sentenceComponents,
+  clauseTypes,
+  phraseTypes,
+  sentenceTypes,
+  predicateSubjectComment
 ];
 
 /**

@@ -4,6 +4,11 @@ export default {
   term: 'Nominal Sentence',
   maoriTerm: 'Rerenga Ingoa',
   shortDefinition: 'A sentence without an action verb, describing states of being, identity, or relationships.',
+  // This is a child term of sentence-types
+  parentTerm: 'sentence-types',
+  hierarchyLevel: 3,
+  breadcrumbPath: ['sentence-structure', 'sentence-types'],
+  categoryInfo: 'Part of the Sentence Types (Momo Rerenga) series',
   longDefinition: `
     Nominal sentences in te reo Māori do not contain action verbs. Instead, they describe states 
     of being, relationships, or identity. These sentences operate quite differently from their 

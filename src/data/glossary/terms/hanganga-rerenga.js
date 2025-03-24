@@ -4,6 +4,11 @@ export default {
   term: 'Sentence Structure',
   maoriTerm: 'Hanganga Rerenga',
   shortDefinition: 'The arrangement of words and phrases to create meaningful sentences in te reo Māori.',
+  // This is a parent term
+  isParent: true,
+  childTerms: ['sentence-components', 'clause-types', 'phrase-types', 'sentence-types'],
+  hierarchyLevel: 1,
+  categoryTitle: 'Sentence Structure Components',
   longDefinition: `
     Te reo Māori uses several distinct sentence patterns that differ from English. The two major 
     sentence types are verbal sentences (containing action verbs) and nominal sentences (describing 
