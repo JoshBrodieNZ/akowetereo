@@ -318,10 +318,15 @@
   }
   
   .glossary-sidebar.expanded {
-    width: 100%;
+    width: 100%; /* Full width on mobile regardless of expanded state */
   }
   
   .expanded .glossary-terms-list ul {
     grid-template-columns: 1fr;
+  }
+  
+  /* Hide expand/collapse button on mobile as it's not useful */
+  .expand-collapse-btn {
+    display: none;
   }
 }

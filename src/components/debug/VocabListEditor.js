@@ -1,10 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './VocabListEditor.css';
+import './ValidationModal.css';
 
 const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplicateWordIds = [], wordSources = {} }) => {
   const [editingWordId, setEditingWordId] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [showAddForm, setShowAddForm] = useState(false);
+  const [reviewMode, setReviewMode] = useState(false);
+  const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
   const [newWord, setNewWord] = useState({
     maori: '',
     english: '',
@@ -27,6 +30,18 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
     setEditingWordId(word.id);
     setEditingWord({ ...word });
     setShowAddForm(false);
+    
+    // Allow DOM to update before adjusting text areas
+    setTimeout(() => {
+      // Get all textareas for this row and adjust their heights
+      const textareas = document.querySelectorAll(`tr[data-word-id="${word.id}"] textarea`);
+      textareas.forEach(textarea => {
+        // Reset height first to get accurate scrollHeight
+        textarea.style.height = 'auto';
+        // Set height based on content (+2px to prevent scrollbar)
+        textarea.style.height = (textarea.scrollHeight + 2) + 'px';
+      });
+    }, 0);
   };
 
   // Cancel editing
@@ -36,20 +51,40 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
   };
 
   // Save edited word
-  const saveWord = () => {
+  const saveWord = (markValidated = true) => {
     if (editingWord) {
-      onUpdateWord(editingWord);
+      // Add/update the validated property
+      const updatedWord = {
+        ...editingWord,
+        validated: markValidated ? true : editingWord.validated
+      };
+      onUpdateWord(updatedWord);
       setEditingWordId(null);
       setEditingWord(null);
     }
   };
 
+  // Auto-resize textarea based on content
+  const autoResizeTextarea = (textarea) => {
+    if (!textarea) return;
+    
+    // Reset height first to get accurate scrollHeight
+    textarea.style.height = 'auto';
+    // Set height based on content
+    textarea.style.height = (textarea.scrollHeight + 2) + 'px';
+  };
+  
   // Handle changes to the edited word
-  const handleEditChange = (field, value) => {
+  const handleEditChange = (field, value, event) => {
     setEditingWord(prev => ({
       ...prev,
       [field]: value
     }));
+    
+    // Auto-resize the textarea when content changes
+    if (event && event.target) {
+      autoResizeTextarea(event.target);
+    }
   };
 
   // Handle changes to the new word form
@@ -87,6 +122,142 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
     setShowAddForm(!showAddForm);
     setEditingWordId(null);
     setEditingWord(null);
+    setReviewMode(false);
+  };
+  
+  // Textareas refs for the modal
+  const modalTextareasRef = useRef([]);
+  
+  // Function to adjust textarea heights in the modal
+  const adjustModalTextareas = () => {
+    if (modalTextareasRef.current) {
+      setTimeout(() => {
+        const textareas = document.querySelectorAll('.validation-modal textarea');
+        textareas.forEach(textarea => {
+          // Reset height first
+          textarea.style.height = 'auto';
+          // Set height based on content
+          textarea.style.height = (textarea.scrollHeight + 2) + 'px';
+        });
+      }, 0);
+    }
+  };
+  
+  // Start the review mode
+  const startReviewMode = () => {
+    if (words.length === 0) {
+      alert('No words to review');
+      return;
+    }
+    
+    setReviewMode(true);
+    setShowAddForm(false);
+    setCurrentReviewIndex(0);
+    
+    // Start with the first unvalidated word if possible
+    const firstUnvalidatedIndex = words.findIndex(word => !word.validated);
+    if (firstUnvalidatedIndex !== -1) {
+      setCurrentReviewIndex(firstUnvalidatedIndex);
+    }
+    
+    // Set the current word to edit
+    const indexToUse = firstUnvalidatedIndex !== -1 ? firstUnvalidatedIndex : 0;
+    setEditingWord({ ...words[indexToUse] });
+    setEditingWordId(words[indexToUse].id);
+    
+    // Adjust modal textarea heights after rendering
+    adjustModalTextareas();
+  };
+  
+  // Move to next word in review mode
+  const reviewNextWord = () => {
+    // Save current word with validation
+    if (editingWord) {
+      // Add the validated property
+      const updatedWord = {
+        ...editingWord,
+        validated: true
+      };
+      onUpdateWord(updatedWord);
+      
+      // Update the words array in state to reflect changes
+      const updatedWords = words.map(word => 
+        word.id === updatedWord.id ? updatedWord : word
+      );
+      
+      // Find the next unvalidated word
+      let nextIndex = (currentReviewIndex + 1) % updatedWords.length;
+      const startIndex = nextIndex;
+      
+      // Try to find an unvalidated word, but don't get stuck in an infinite loop
+      while (updatedWords[nextIndex]?.validated && nextIndex !== startIndex) {
+        nextIndex = (nextIndex + 1) % updatedWords.length;
+      }
+      
+      // If we went through all words and they're all validated
+      if (updatedWords[nextIndex]?.validated && nextIndex === startIndex) {
+        // Check if we made a full circle and all words are validated
+        const allValidated = updatedWords.every(word => word.validated);
+        if (allValidated) {
+          alert('All words have been validated! Review completed.');
+          setReviewMode(false);
+          setEditingWordId(null);
+          setEditingWord(null);
+          return;
+        }
+      }
+      
+      setCurrentReviewIndex(nextIndex);
+      setEditingWord({ ...updatedWords[nextIndex] });
+      setEditingWordId(updatedWords[nextIndex].id);
+      
+      // Adjust modal textarea heights after rendering
+      adjustModalTextareas();
+    }
+  };
+  
+  // Skip current word without validation
+  const skipWord = () => {
+    // Save current word without validation
+    if (editingWord) {
+      // Keep the existing validation status
+      const updatedWord = {
+        ...editingWord,
+        validated: editingWord.validated || false // Maintain existing status
+      };
+      onUpdateWord(updatedWord);
+      
+      // Update the words array in state to reflect changes
+      const updatedWords = words.map(word => 
+        word.id === updatedWord.id ? updatedWord : word
+      );
+      
+      // Move to next word
+      const nextIndex = (currentReviewIndex + 1) % updatedWords.length;
+      setCurrentReviewIndex(nextIndex);
+      setEditingWord({ ...updatedWords[nextIndex] });
+      setEditingWordId(updatedWords[nextIndex].id);
+      
+      // Adjust modal textarea heights after rendering
+      adjustModalTextareas();
+    }
+  };
+  
+  // Exit review mode
+  const exitReviewMode = () => {
+    // Save current word if needed
+    if (editingWord) {
+      // Keep the existing validation status
+      const updatedWord = {
+        ...editingWord,
+        validated: editingWord.validated || false // Maintain existing status
+      };
+      onUpdateWord(updatedWord);
+    }
+    
+    setReviewMode(false);
+    setEditingWordId(null);
+    setEditingWord(null);
   };
 
   // Handle delete with confirmation
@@ -111,12 +282,20 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
             className="search-input"
           />
         </div>
-        <button 
-          className="add-word-btn"
-          onClick={toggleAddForm}
-        >
-          {showAddForm ? 'Cancel' : 'Add New Word'}
-        </button>
+        <div className="editor-actions">
+          <button 
+            className="review-words-btn"
+            onClick={startReviewMode}
+          >
+            Review & Validate Words
+          </button>
+          <button 
+            className="add-word-btn"
+            onClick={toggleAddForm}
+          >
+            {showAddForm ? 'Cancel' : 'Add New Word'}
+          </button>
+        </div>
       </div>
 
       {/* Add New Word Form */}
@@ -174,6 +353,108 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
         </div>
       )}
 
+      {/* Validation Modal */}
+      {reviewMode && editingWord && (
+        <div className="validation-modal-overlay">
+          <div className="validation-modal">
+            <div className="validation-modal-header">
+              <h3>Validate Vocabulary Entry</h3>
+              <div className="validation-progress">
+                Word {currentReviewIndex + 1} of {words.length}
+              </div>
+            </div>
+            
+            <div className="validation-modal-body">
+              <div className="validation-form">
+                <div className="form-group">
+                  <label>Māori Term</label>
+                  <textarea
+                    value={editingWord.maori}
+                    onChange={(e) => handleEditChange('maori', e.target.value, e)}
+                    className="edit-textarea maori-textarea"
+                    rows="1"
+                  />
+                </div>
+                
+                <div className="form-group">
+                  <label>English Translation</label>
+                  <textarea
+                    value={editingWord.english}
+                    onChange={(e) => handleEditChange('english', e.target.value, e)}
+                    className="edit-textarea english-textarea"
+                    rows="1"
+                  />
+                </div>
+                
+                <div className="form-group">
+                  <label>Example Sentence</label>
+                  <textarea
+                    value={editingWord.example || ''}
+                    onChange={(e) => handleEditChange('example', e.target.value, e)}
+                    className="edit-textarea example-textarea"
+                    rows="2"
+                  />
+                </div>
+                
+                <div className="form-group">
+                  <label>Example Translation</label>
+                  <textarea
+                    value={editingWord.exampleTranslation || ''}
+                    onChange={(e) => handleEditChange('exampleTranslation', e.target.value, e)}
+                    className="edit-textarea translation-textarea"
+                    rows="2"
+                  />
+                </div>
+                
+                <div className="form-group">
+                  <label>Note (optional)</label>
+                  <textarea
+                    value={editingWord.note || ''}
+                    onChange={(e) => handleEditChange('note', e.target.value, e)}
+                    placeholder="Optional notes"
+                    className="edit-textarea note-textarea"
+                    rows="3"
+                  />
+                </div>
+                
+                {duplicateWordIds.includes(editingWord.id) && (
+                  <div className="validation-warning">
+                    <strong>Warning:</strong> This word ID is defined in multiple vocabulary files.
+                    <div className="duplicate-lists">
+                      {wordSources[editingWord.id]?.join(', ')}
+                    </div>
+                    <div className="warning-note">
+                      This is an issue that should be fixed. Each word ID should only be defined in one file.
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+            
+            <div className="validation-modal-footer">
+              <button 
+                className="validate-btn"
+                onClick={reviewNextWord}
+              >
+                Validate & Next
+              </button>
+              <button 
+                className="skip-btn"
+                onClick={skipWord}
+              >
+                Save & Skip
+              </button>
+              <button 
+                className="exit-review-btn"
+                onClick={exitReviewMode}
+              >
+                Exit Review
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      
       {/* Words Table */}
       <div className="words-table-container">
         <div className="table-info">
@@ -197,7 +478,12 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
             {filteredWords.map((word, index) => (
               <tr 
                 key={`${word.id}-${index}`}
-                className={duplicateWordIds.includes(word.id) ? 'duplicate-word' : ''}
+                className={`
+                  ${duplicateWordIds.includes(word.id) ? 'duplicate-word' : ''}
+                  ${editingWordId === word.id ? 'editing-row' : ''}
+                  ${word.validated ? 'validated-word' : 'unvalidated-word'}
+                `}
+                data-word-id={word.id}
               >
                 {/* Regular view mode */}
                 {editingWordId !== word.id ? (
@@ -205,8 +491,8 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
                     <td className="id-cell">
                       {word.id}
                       {duplicateWordIds.includes(word.id) && (
-                        <div className="duplicate-warning" title={`Used in: ${wordSources[word.id]?.join(', ')}`}>
-                          ⚠️ Duplicate
+                        <div className="duplicate-warning" title={`${wordSources[word.id]?.join(', ')}`}>
+                          ⚠️ Word ID defined in multiple files
                         </div>
                       )}
                     </td>
@@ -233,39 +519,44 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
                         )}
                       </td>
                       <td>
-                        <input
-                          type="text"
+                        <textarea
                           value={editingWord.maori}
-                          onChange={(e) => handleEditChange('maori', e.target.value)}
+                          onChange={(e) => handleEditChange('maori', e.target.value, e)}
+                          className="edit-textarea maori-textarea"
+                          rows="1"
                         />
                       </td>
                       <td>
-                        <input
-                          type="text"
+                        <textarea
                           value={editingWord.english}
-                          onChange={(e) => handleEditChange('english', e.target.value)}
+                          onChange={(e) => handleEditChange('english', e.target.value, e)}
+                          className="edit-textarea english-textarea"
+                          rows="1"
                         />
                       </td>
                       <td>
-                        <input
-                          type="text"
+                        <textarea
                           value={editingWord.example || ''}
-                          onChange={(e) => handleEditChange('example', e.target.value)}
+                          onChange={(e) => handleEditChange('example', e.target.value, e)}
+                          className="edit-textarea example-textarea"
+                          rows="2"
                         />
                       </td>
                       <td>
-                        <input
-                          type="text"
+                        <textarea
                           value={editingWord.exampleTranslation || ''}
-                          onChange={(e) => handleEditChange('exampleTranslation', e.target.value)}
+                          onChange={(e) => handleEditChange('exampleTranslation', e.target.value, e)}
+                          className="edit-textarea translation-textarea"
+                          rows="2"
                         />
                       </td>
                       <td>
                         <textarea
                           value={editingWord.note || ''}
-                          onChange={(e) => handleEditChange('note', e.target.value)}
+                          onChange={(e) => handleEditChange('note', e.target.value, e)}
                           placeholder="Optional notes"
-                          className="note-textarea"
+                          className="edit-textarea note-textarea"
+                          rows="3"
                         />
                       </td>
                       <td className="actions-cell">

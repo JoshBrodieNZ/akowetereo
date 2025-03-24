@@ -8,7 +8,6 @@
  */
 
 // Import all word modules
-import verbWords from './verbs';
 import commonWords from './common';
 import colorWords from './colors';
 import familyWords from './family';
@@ -17,7 +16,6 @@ import top1000Words from './top1000';
 
 // Combine all words into a single map with word IDs as keys
 const allWords = {
-  ...verbWords,
   ...commonWords,
   ...colorWords,
   ...familyWords,

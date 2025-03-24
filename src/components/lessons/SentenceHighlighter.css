@@ -34,6 +34,7 @@
   border-radius: var(--border-radius);
   padding: 15px;
   background-color: var(--light-gray);
+  overflow-x: hidden; /* Prevent horizontal overflow */
 }
 
 @keyframes slideDown {
@@ -227,6 +228,7 @@
   padding: 12px;
   border-radius: var(--border-radius);
   border: 1px solid var(--medium-gray);
+  overflow-x: auto; /* Add horizontal scrolling if needed */
 }
 
 .phrase-structure h4 {
@@ -294,5 +296,71 @@
 @media (max-width: 768px) {
   .level-buttons {
     justify-content: center;
+  }
+  
+  /* Reduce padding for mobile */
+  .analyser-container {
+    padding: 10px;
+  }
+  
+  /* Make level buttons more compact */
+  .level-btn {
+    padding: 4px 10px;
+    font-size: 0.85rem;
+  }
+  
+  /* More compact sentence container */
+  .sentence-container {
+    padding: 10px;
+  }
+  
+  /* Improved breakdown presentation */
+  .breakdown-explanation {
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+  
+  /* Make phrase structure more compact */
+  .phrase-structure {
+    padding: 8px;
+    margin: 10px 0;
+  }
+  
+  .phrase-structure h4 {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+  }
+  
+  .phrase-parts {
+    gap: 6px;
+  }
+  
+  .phrase-part {
+    padding: 6px 8px;
+  }
+  
+  .part-label {
+    font-size: 0.75rem;
+  }
+  
+  .part-text {
+    font-size: 0.9rem;
+  }
+  
+  /* Ensure elements container wraps properly */
+  .elements-container {
+    gap: 3px;
+    line-height: 1.6;
+  }
+  
+  .element {
+    padding: 1px 3px;
+    font-size: 0.95rem;
+  }
+  
+  /* More compact selected translation */
+  .selected-translation {
+    font-size: 0.9rem;
+    margin-top: 3px;
   }
 }

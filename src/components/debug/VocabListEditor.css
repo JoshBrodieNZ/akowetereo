@@ -7,6 +7,32 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.review-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background-color: #f8f9fa;
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: 1px solid #dee2e6;
+}
+
+.review-counter {
+  font-size: 0.9rem;
+  color: #495057;
+  margin-right: 10px;
+  white-space: nowrap;
 }
 
 .search-container {
@@ -33,6 +59,62 @@
 
 .add-word-btn:hover {
   background-color: #e0a800;
+}
+
+.review-words-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.review-words-btn:hover {
+  background-color: #3d8b40;
+}
+
+.next-word-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.next-word-btn:hover {
+  background-color: #3d8b40;
+}
+
+.skip-word-btn {
+  background-color: var(--secondary-color);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.skip-word-btn:hover {
+  background-color: #0069d9;
+}
+
+.exit-review-btn {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.exit-review-btn:hover {
+  background-color: #5a6268;
 }
 
 .add-word-form {
@@ -142,9 +224,32 @@
   cursor: help;
 }
 
+/* Validation row styling */
+.validated-word {
+  background-color: rgba(40, 167, 69, 0.05);
+}
+
+.validated-word:hover {
+  background-color: rgba(40, 167, 69, 0.1) !important;
+}
+
+.unvalidated-word {
+  /* No special background, just the default */
+}
+
+/* Make sure duplicate warning takes precedence for background */
+.duplicate-word.validated-word {
+  background-color: #fff9e6; /* Lighter version of the duplicate warning */
+}
+
+.duplicate-word.validated-word:hover {
+  background-color: #fff3cd !important;
+}
+
 .words-table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate; /* Changed from collapse for better spacing */
+  border-spacing: 0;
   table-layout: fixed;
   min-width: 900px; /* Ensures horizontal scrolling on very small screens */
 }
@@ -155,6 +260,13 @@
   text-align: left;
   border-bottom: 1px solid #dee2e6;
   vertical-align: top;
+}
+
+/* Ensure cell height adjusts to content when editing */
+.words-table tr:has(.edit-textarea) td {
+  height: auto;
+  min-height: 80px;
+  padding: 0.5rem;
 }
 
 .words-table th {
@@ -188,10 +300,40 @@
   -webkit-box-orient: vertical;
 }
 
-.note-textarea {
+/* Textareas for editing in the table */
+.edit-textarea {
   width: 100%;
-  min-height: 60px;
+  box-sizing: border-box;
+  padding: 6px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.95rem;
   resize: vertical;
+  overflow-y: auto;
+  line-height: 1.4;
+  transition: height 0.2s ease;
+}
+
+.edit-textarea:focus {
+  border-color: #80bdff;
+  outline: 0;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Specific textarea styles */
+.maori-textarea,
+.english-textarea {
+  min-height: 38px;
+}
+
+.example-textarea,
+.translation-textarea {
+  min-height: 60px;
+}
+
+.note-textarea {
+  min-height: 80px;
   font-size: 0.9rem;
 }
 
@@ -199,11 +341,14 @@
   background-color: #f0f8ff;
 }
 
-.editing-row input {
-  width: 100%;
-  padding: 0.25rem 0.5rem;
-  border: 1px solid #ced4da;
-  border-radius: 4px;
+.editing-row td {
+  padding: 8px;
+  vertical-align: top;
+  height: auto;
+}
+
+.editing-row:hover {
+  background-color: #e6f3ff; /* Slightly darker than the normal editing background */
 }
 
 .no-words-message {

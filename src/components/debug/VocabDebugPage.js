@@ -13,31 +13,42 @@ const VocabDebugPage = () => {
   const [duplicateWordIds, setDuplicateWordIds] = useState([]);
   const [wordSources, setWordSources] = useState({});
 
-  // Function to detect duplicate words - simplified approach that doesn't rely on dynamic imports
+  // Function to detect words defined in multiple word files (actual duplicates)
   const findDuplicateWords = () => {
-    // Get all words from the database
-    const allWords = getAllWords();
+    // Import all the word definition files separately to check for duplicates in source files
+    const commonWords = require('../../data/vocabulary/words/common').default;
+    const colorWords = require('../../data/vocabulary/words/colors').default;
+    const familyWords = require('../../data/vocabulary/words/family').default;
+    const feelingWords = require('../../data/vocabulary/words/feelings').default;
+    const top1000Words = require('../../data/vocabulary/words/top1000').default;
+
+    // Create a map to track which word IDs appear in which files
+    const wordFileMap = {};
     
-    // Create a map to track which words appear in which lists
-    const wordListMap = {};
-    
-    // Process each vocabulary list to see which words are used
-    vocabularyLists.forEach(list => {
-      list.wordIds.forEach(wordId => {
-        if (!wordListMap[wordId]) {
-          wordListMap[wordId] = [];
+    // Helper function to record word source
+    const recordWordSource = (wordCollection, sourceName) => {
+      Object.keys(wordCollection).forEach(wordId => {
+        if (!wordFileMap[wordId]) {
+          wordFileMap[wordId] = [];
         }
-        wordListMap[wordId].push(`Used in list: ${list.title}`);
+        wordFileMap[wordId].push(`Defined in: ${sourceName}`);
       });
-    });
+    };
     
-    // Find words that are used in more than one list
-    const duplicates = Object.keys(wordListMap).filter(id => 
-      wordListMap[id].length > 1
+    // Check each word file
+    recordWordSource(commonWords, 'common.js');
+    recordWordSource(colorWords, 'colors.js');
+    recordWordSource(familyWords, 'family.js');
+    recordWordSource(feelingWords, 'feelings.js');
+    recordWordSource(top1000Words, 'top1000.js');
+    
+    // Find words that are defined in more than one file (actual duplicates)
+    const duplicates = Object.keys(wordFileMap).filter(id => 
+      wordFileMap[id].length > 1
     );
     
     setDuplicateWordIds(duplicates);
-    setWordSources(wordListMap);
+    setWordSources(wordFileMap);
   };
   
   // Run the duplicate check when component mounts
@@ -96,6 +107,7 @@ const VocabDebugPage = () => {
 
     // Format words data (excluding the id from the nested structure as it's handled separately)
     const wordsDataForExport = sortedWords.reduce((acc, word) => {
+      // Preserve the validated property in the export
       const { id, ...wordWithoutId } = word;
       acc[id] = wordWithoutId;
       return acc;
