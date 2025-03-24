@@ -112,8 +112,10 @@
 
 .glossary-content {
   flex: 1;
-  overflow-y: auto;
+  overflow-y: auto; /* This ensures the entire content area is scrollable */
   padding: 20px;
+  /* Ensure smooth scrolling for better user experience */
+  scroll-behavior: smooth;
 }
 
 .glossary-terms-list h3,

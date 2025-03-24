@@ -88,10 +88,8 @@ const GlossaryTermDetail = ({ term }) => {
       
       <div className="term-full-definition">
         <h4>Detailed Explanation</h4>
-        <div className="markdown-glossary-wrapper">
-          {/* Normalize the text from template literals before passing to Markdown */}
-          <MarkdownWithGlossary text={normalizeMarkdownText(term.longDefinition)} />
-        </div>
+        {/* Normalize the text from template literals before passing to Markdown */}
+        <MarkdownWithGlossary text={normalizeMarkdownText(term.longDefinition)} />
       </div>
       
       {term.examples && term.examples.length > 0 && (

@@ -53,7 +53,11 @@
 
 .term-full-definition h4 {
   color: var(--secondary-color);
-  margin-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.term-full-definition {
+  margin-bottom: 30px;
 }
 
 /* Better section headings in expanded view */
@@ -309,7 +313,6 @@
 }
 
 .glossary-term-detail .markdown-glossary-wrapper {
-  max-height: 60vh;
-  overflow-y: auto;
+  /* Remove height restriction and scrollbar */
   padding-right: 0.5rem;
 }
