@@ -118,6 +118,73 @@
   font-size: 1rem;
 }
 
+/* Parent Term Information Section */
+.parent-term-info {
+  background-color: rgba(33, 150, 243, 0.1);
+  border-left: 4px solid var(--secondary-color);
+  padding: 10px 15px;
+  margin: 10px 0 20px 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.parent-term-info p {
+  margin: 0 0 10px 0;
+  font-style: italic;
+  color: var(--dark-gray);
+}
+
+.parent-term-link {
+  background-color: var(--secondary-color);
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.parent-term-link:hover {
+  background-color: var(--secondary-color-dark);
+  color: white;
+}
+
+/* Child Terms Section */
+.child-terms {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--light-gray);
+}
+
+.child-terms h4 {
+  color: var(--secondary-color);
+  margin-bottom: 10px;
+}
+
+.child-terms-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.child-term-btn {
+  background-color: rgba(76, 175, 80, 0.1);
+  color: var(--primary-color-dark);
+  border: 1px solid var(--primary-color-light);
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 0.9em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.child-term-btn:hover {
+  background-color: var(--primary-color);
+  color: white;
+  transform: translateY(-2px);
+}
+
 .related-terms h4 {
   color: var(--secondary-color);
   margin-bottom: 10px;

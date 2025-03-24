@@ -1,63 +1,73 @@
-// Template for a new glossary term
-// To use:
-// 1. Copy this file with a new name (e.g., new-term.js)
-// 2. Fill in the content
-// 3. Import and add to glossaryData array in src/data/glossary/index.js
-// 4. Add to glossaryTermsMap in LessonDetail.js to enable automatic linking
-
+// Tūmahi Āhua (Stative Verbs) glossary term
 export default {
-    // Unique identifier for this term - should match filename for consistency
-    id: 'tumahi-ahua',
+  id: 'tumahi-ahua',
+  term: 'Stative Verbs',
+  maoriTerm: 'Tūmahi Āhua',
+  shortDefinition: 'Verbs that describe states, conditions, emotions, or qualities rather than actions.',
+  // This is a child term
+  parentTerm: 'tumahi',
+  categoryInfo: 'Part of the series on Verbs (Tūmahi)',
+  longDefinition: `
+    Tūmahi āhua (stative verbs) are a distinct class of verbs in te reo Māori that describe 
+    states, conditions, emotions, or qualities rather than actions. These verbs are sometimes 
+    called "state intransitives" or "neuter verbs" in some grammars.
     
-    // The English name for this grammar term
-    term: 'Stative Verbs',
+    Key characteristics of stative verbs include:
     
-    // The te reo Māori equivalent of this term
-    maoriTerm: 'Tūmahi Āhua',
+    1. **They describe qualities or states rather than actions**
+       - Examples include emotions, colors, sizes, and conditions
+       - They answer the question "what is something like?" rather than "what is something doing?"
     
-    // Brief definition displayed on cards and in quick references
-    shortDefinition: 'Brief one-line definition for quick reference',
+    2. **They typically function as predicates in sentences**
+       - Often used with tense/aspect markers like "kua" (completed state) or "e...ana" (continuing state)
+       - Example: "Kua riri ia" - "He is angry"
     
-    // Detailed explanation of the grammar concept
-    longDefinition: `
-      Full explanation of the grammar concept. This can be a multi-paragraph 
-      detailed explanation with examples and clarifications.
-      
-      You can include multiple paragraphs by leaving a blank line between them.
-      
-      Format important points with formatting:
-      
-      - Point 1: Explanation
-      - Point 2: Explanation
-      
-      Common usage patterns include:
-      1. First pattern
-      2. Second pattern
-      
-      The longDefinition supports Markdown-style formatting that will be rendered
-      appropriately in the glossary sidebar.
-    `,
+    3. **They do not usually take direct objects**
+       - Unlike transitive verbs, stative verbs don't typically require direct objects
+       - They may take subjects (what the state applies to) and causes (marked with "i")
     
-    // Examples showing this grammar concept in use
-    examples: [
-      {
-        // Example sentence in te reo Māori
-        maori: 'Te reo Māori example sentence',
-        
-        // English translation
-        english: 'English translation of the example',
-        
-        // Explanation of how this example demonstrates the grammar concept
-        explanation: 'Explanation of how this example demonstrates the term'
-      },
-      {
-        maori: 'Another te reo Māori example',
-        english: 'Translation of the second example',
-        explanation: 'How this second example shows a different aspect of the concept'
-      }
-      // Add more examples as needed
-    ],
+    4. **They can describe physical and emotional states**
+       - Physical states: māhana (warm), mākū (wet), maroke (dry), etc.
+       - Emotional states: pōuri (sad), harikoa (happy), riri (angry), etc.
     
-    // Related terms - use term IDs that match the ids of other glossary terms
-    relatedTerms: ['related-term-1', 'related-term-2']
-  };
+    5. **They often appear in equational sentences**
+       - Can be used with "he" to express qualities: "He pai tēnā" - "That is good"
+    
+    Common examples of stative verbs include:
+    - pai (good)
+    - kino (bad)
+    - iti (small)
+    - nui (big)
+    - riri (angry)
+    - pōuri (sad)
+    - hiakai (hungry)
+    - mārama (clear, understood)
+    - rite (ready, prepared)
+    
+    Understanding stative verbs is important for describing qualities and states in te reo Māori, 
+    which often relies on these verb forms where English might use adjectives.
+  `,
+  examples: [
+    {
+      maori: 'Kua pōuri a Hemi.',
+      english: 'James is sad.',
+      explanation: 'The stative verb "pōuri" (sad) describes an emotional state that James is experiencing.'
+    },
+    {
+      maori: 'He māmā te kete.',
+      english: 'The basket is light.',
+      explanation: 'The stative verb "māmā" (light in weight) describes a physical quality of the basket.'
+    },
+    {
+      maori: 'E hiakai ana au.',
+      english: 'I am hungry.',
+      explanation: 'The stative verb "hiakai" (hungry) describes a physical state with the continuous marker "e...ana".'
+    },
+    {
+      maori: 'I pōuri ia i te kōrero.',
+      english: 'She was sad because of the news.',
+      explanation: 'The stative verb "pōuri" (sad) with the cause marked by "i te kōrero" (because of the news).'
+    }
+  ],
+  relatedTerms: ['tumahi', 'tumahi-whiti', 'tumahi-poro', 'tumahi-oti']
+};

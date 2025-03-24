@@ -4,6 +4,9 @@ export default {
   term: 'Transitive Verbs',
   maoriTerm: 'Tūmahi Whiti',
   shortDefinition: 'Verbs that describe an action affecting someone or something else, requiring a direct object.',
+  // This is a child term
+  parentTerm: 'tumahi',
+  categoryInfo: 'Part of the series on Verbs (Tūmahi)',
   longDefinition: `
     Tūmahi whiti (transitive verbs) are a major class of verbs in te reo Māori that describe 
     actions which affect or are directed toward another person or thing. These verbs require 

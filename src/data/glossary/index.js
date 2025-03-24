@@ -14,7 +14,9 @@ import tuingoa from './terms/tuingoa';
 import tuwahi from './terms/tuwahi';
 import tukapi from './terms/tukapi';
 import tumahi from './terms/tumahi';
-import tumahiAhua from './terms/tumahi-ahua'
+import tumahiAhua from './terms/tumahi-ahua';
+import tumahiPoro from './terms/tumahi-poro';
+import tumahiOti from './terms/tumahi-oti';
 import pumahi from './terms/pumahi';
 import tumahiWhiti from './terms/tumahi-whiti';
 import aOCategories from './terms/a-o-categories';
@@ -44,6 +46,8 @@ export const glossaryData = [
   tukapi,
   tumahi,
   tumahiAhua,
+  tumahiPoro,
+  tumahiOti,
   pumahi,
   tumahiWhiti,
   aOCategories,
@@ -58,6 +62,32 @@ export const glossaryData = [
  */
 export const findTermById = (id) => {
   return glossaryData.find(term => term.id === id);
+};
+
+/**
+ * Get all child terms for a parent term
+ * @param {string} parentId - The parent term ID
+ * @returns {Array} - Array of child term objects
+ */
+export const getChildTerms = (parentId) => {
+  // First check if the parent term exists and has childTerms property
+  const parentTerm = findTermById(parentId);
+  if (!parentTerm || !parentTerm.childTerms) return [];
+  
+  // Return all terms whose IDs are in the parent's childTerms array
+  return glossaryData.filter(term => parentTerm.childTerms.includes(term.id));
+};
+
+/**
+ * Get the parent term for a child term
+ * @param {string} childId - The child term ID
+ * @returns {Object|null} - The parent term object if found, null otherwise
+ */
+export const getParentTerm = (childId) => {
+  const childTerm = findTermById(childId);
+  if (!childTerm || !childTerm.parentTerm) return null;
+  
+  return findTermById(childTerm.parentTerm);
 };
 
 /**

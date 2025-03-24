@@ -1,6 +1,7 @@
 import React from 'react';
 import useGlossary from '../../hooks/useGlossary';
 import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
+import { getParentTerm, getChildTerms } from '../../data/glossary';
 import './GlossaryTermDetail.css';
 
 // Utility function to normalize text from template literals
@@ -32,7 +33,13 @@ const GlossaryTermDetail = ({ term }) => {
   
   if (!term) return null;
   
-  const handleRelatedTermClick = (termId) => {
+  // Get parent term if this is a child term
+  const parentTerm = term.parentTerm ? getParentTerm(term.id) : null;
+  
+  // Get child terms if this is a parent term
+  const childTerms = term.isParent ? getChildTerms(term.id) : [];
+  
+  const handleTermClick = (termId) => {
     openGlossary(termId);
   };
   
@@ -40,6 +47,19 @@ const GlossaryTermDetail = ({ term }) => {
     <div className="glossary-term-detail">
       <h3 className="term-header">{term.term}</h3>
       <p className="term-maori-name">{term.maoriTerm}</p>
+      
+      {/* Show parent term info if this is a child term */}
+      {parentTerm && (
+        <div className="parent-term-info">
+          <p>{term.categoryInfo || `Part of ${parentTerm.term} (${parentTerm.maoriTerm})`}</p>
+          <button 
+            className="parent-term-link"
+            onClick={() => handleTermClick(parentTerm.id)}
+          >
+            View {parentTerm.term} ({parentTerm.maoriTerm})
+          </button>
+        </div>
+      )}
       
       <div className="term-short-definition">
         <MarkdownWithGlossary text={normalizeMarkdownText(term.shortDefinition)} />
@@ -68,6 +88,24 @@ const GlossaryTermDetail = ({ term }) => {
         </div>
       )}
       
+      {/* Show child terms if this is a parent term */}
+      {term.isParent && childTerms.length > 0 && (
+        <div className="child-terms">
+          <h4>{term.categoryTitle || 'Subtypes'}</h4>
+          <div className="child-terms-list">
+            {childTerms.map((childTerm) => (
+              <button 
+                key={childTerm.id}
+                className="child-term-btn"
+                onClick={() => handleTermClick(childTerm.id)}
+              >
+                {childTerm.term} ({childTerm.maoriTerm})
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      
       {term.relatedTerms && term.relatedTerms.length > 0 && (
         <div className="related-terms">
           <h4>Related Terms</h4>
@@ -76,7 +114,7 @@ const GlossaryTermDetail = ({ term }) => {
               <button 
                 key={index}
                 className="related-term-btn"
-                onClick={() => handleRelatedTermClick(relatedTermId)}
+                onClick={() => handleTermClick(relatedTermId)}
               >
                 {relatedTermId.split('-').map(word => 
                   word.charAt(0).toUpperCase() + word.slice(1)

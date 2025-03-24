@@ -70,6 +70,91 @@
   font-style: italic;
 }
 
+/* Term category section styles */
+.term-category-section {
+  margin-bottom: 40px;
+}
+
+.parent-term-header {
+  background-color: rgba(76, 175, 80, 0.1);
+  border-left: 5px solid var(--primary-color);
+  padding: 15px 20px;
+  border-radius: 0 var(--border-radius) var(--border-radius) 0;
+  margin-bottom: 20px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  position: relative;
+}
+
+.parent-term-header:hover {
+  background-color: rgba(76, 175, 80, 0.2);
+}
+
+.parent-term-header h3 {
+  color: var(--primary-color-dark);
+  margin-top: 0;
+  margin-bottom: 5px;
+}
+
+.parent-term-header p {
+  margin-bottom: 10px;
+  max-width: 80%;
+}
+
+.view-term-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: var(--border-radius);
+  font-size: 0.9rem;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.view-term-btn:hover {
+  background-color: var(--primary-color-dark);
+}
+
+.standalone-terms-header {
+  color: var(--secondary-color);
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--light-gray);
+}
+
+/* Apply smaller font in expanded sidebar mode */
+.with-expanded-sidebar .parent-term-header h3 {
+  font-size: 1.1rem;
+}
+
+.with-expanded-sidebar .parent-term-header p {
+  font-size: 0.9rem;
+}
+
+.with-expanded-sidebar .view-term-btn {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  top: 15px;
+  right: 15px;
+}
+
+.with-expanded-sidebar .standalone-terms-header {
+  font-size: 1rem;
+}
+
+/* Child term styles */
+.child-term-card {
+  border-left: 3px solid var(--secondary-color);
+}
+
+.child-terms-grid {
+  padding-left: 15px;
+}
+
 .grammar-reference-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -187,6 +272,13 @@
 .grammar-reference-card:hover .read-more-btn {
   background-color: var(--primary-color);
   color: white;
+}
+
+/* Grammar reference container */
+.grammar-reference-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
 }
 
 /* Responsive adjustments */
