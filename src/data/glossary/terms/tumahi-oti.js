@@ -4,8 +4,10 @@ export default {
   term: 'Neuter Verbs',
   maoriTerm: 'Tūmahi Oti',
   shortDefinition: 'Verbs that describe a completed action, state, or condition often with permanent or semi-permanent results.',
-  // This is a child term
+  // This is a child term with full hierarchy path
   parentTerm: 'tumahi',
+  hierarchyLevel: 3,
+  breadcrumbPath: ['tumu', 'tumahi'],
   categoryInfo: 'Part of the series on Verbs (Tūmahi)',
   longDefinition: `
     Tūmahi oti (neuter verbs) are a special class of verbs in te reo Māori that describe 

@@ -4,8 +4,10 @@ export default {
   term: 'Intransitive Verbs',
   maoriTerm: 'Tūmahi Poro',
   shortDefinition: 'Verbs that describe actions that do not affect another person or thing and do not require a direct object.',
-  // This is a child term
+  // This is a child term with full hierarchy path
   parentTerm: 'tumahi',
+  hierarchyLevel: 3,
+  breadcrumbPath: ['tumu', 'tumahi'],
   categoryInfo: 'Part of the series on Verbs (Tūmahi)',
   longDefinition: `
     Tūmahi poro (intransitive verbs) form a major category of verbs in te reo Māori. 

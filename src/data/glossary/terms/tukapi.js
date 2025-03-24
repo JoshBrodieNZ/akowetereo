@@ -4,6 +4,11 @@ export default {
   term: 'Pronouns',
   maoriTerm: 'Tūkapi',
   shortDefinition: 'Words that substitute for nouns or noun phrases, conveying person, number, and inclusivity/exclusivity.',
+  // Child of tumu
+  parentTerm: 'tumu',
+  hierarchyLevel: 2,
+  breadcrumbPath: ['tumu'],
+  categoryInfo: 'Part of the Base Words (Tumu) series',
   longDefinition: `
     Tūkapi (pronouns) in te reo Māori are words that take the place of nouns or noun phrases. 
     They are an important class of [[ref|tumu|tumu]] (base words) that communicate a significant amount of 
@@ -63,5 +68,5 @@ export default {
       explanation: 'The pronoun "mātou" is first person plural exclusive, meaning "we" excluding the person being spoken to.'
     }
   ],
-  relatedTerms: ['tumu', 'tukapi-riro', 'tuingoa']
+  relatedTerms: ['tukapi-riro', 'tuingoa']
 };

@@ -4,9 +4,13 @@ export default {
   term: 'Verbs',
   maoriTerm: 'Tūmahi',
   shortDefinition: 'Words that describe actions, occurrences, or states of being.',
-  // This is a parent term with child terms
+  // This is both a child term and a parent term
+  parentTerm: 'tumu',
   isParent: true,
   childTerms: ['tumahi-whiti', 'tumahi-poro', 'tumahi-ahua', 'tumahi-oti'],
+  hierarchyLevel: 2,
+  breadcrumbPath: ['tumu'],
+  categoryInfo: 'Part of the Base Words (Tumu) series',
   categoryTitle: 'Types of Verbs',
   longDefinition: `
 Tūmahi (verbs) are a fundamental type of tumu (base word) in te reo Māori that express 

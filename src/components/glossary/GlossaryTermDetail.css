@@ -119,11 +119,50 @@
 }
 
 /* Parent Term Information Section */
+.ancestor-path {
+  margin: 10px 0 20px 0;
+}
+
+.breadcrumb-trail {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  background-color: var(--light-gray);
+  border-radius: 4px;
+}
+
+.ancestor-link {
+  background: none;
+  border: none;
+  color: var(--secondary-color);
+  padding: 0;
+  cursor: pointer;
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+.ancestor-link:hover {
+  color: var(--secondary-color-dark);
+}
+
+.breadcrumb-separator {
+  margin: 0 8px;
+  color: var(--dark-gray);
+}
+
+.current-term {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
 .parent-term-info {
   background-color: rgba(33, 150, 243, 0.1);
   border-left: 4px solid var(--secondary-color);
   padding: 10px 15px;
-  margin: 10px 0 20px 0;
+  margin: 10px 0 15px 0;
   border-radius: 0 4px 4px 0;
 }
 

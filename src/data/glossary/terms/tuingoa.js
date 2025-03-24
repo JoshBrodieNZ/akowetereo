@@ -4,6 +4,11 @@ export default {
   term: 'Nouns',
   maoriTerm: 'Tūingoa',
   shortDefinition: 'Words that name people, places, things, animals, or abstract concepts in te reo Māori.',
+  // Child of tumu
+  parentTerm: 'tumu',
+  hierarchyLevel: 2,
+  breadcrumbPath: ['tumu'],
+  categoryInfo: 'Part of the Base Words (Tumu) series',
   longDefinition: `
     Tūingoa (nouns) are a fundamental type of tumu (base word) in te reo Māori that name people, 
     places, things, animals, ideas, or concepts. They form the core of noun phrases and can function 
@@ -54,5 +59,5 @@ export default {
       explanation: 'The words "Mere" (Mary) and "Tāmaki Makaurau" (Auckland) are tūmoko (proper nouns) for a person and a place.'
     }
   ],
-  relatedTerms: ['tumu', 'tumoko', 'kianga-tuingoa']
+  relatedTerms: ['tumoko', 'kianga-tuingoa']
 };

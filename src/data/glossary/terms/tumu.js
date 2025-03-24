@@ -4,6 +4,11 @@ export default {
   term: 'Base Words',
   maoriTerm: 'Tumu',
   shortDefinition: 'Words that convey the core meaning of a sentence in te reo Māori.',
+  // This is a top-level parent term
+  isParent: true,
+  childTerms: ['tuingoa', 'tumahi', 'tuahua', 'tukapi', 'tupatai'],
+  hierarchyLevel: 1,
+  categoryTitle: 'Types of Base Words',
   longDefinition: `
     In te reo Māori, words are typically classified as either tumu (bases) or punga (particles). 
     
@@ -39,5 +44,5 @@ export default {
       explanation: 'The base words are "haere" (go), "tātou" (we), "moana" (beach/sea), and "āpōpō" (tomorrow).'
     }
   ],
-  relatedTerms: ['punga', 'tuingoa', 'tumahi', 'tuahua', 'tukapi']
+  relatedTerms: ['punga']
 };

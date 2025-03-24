@@ -4,8 +4,10 @@ export default {
   term: 'Stative Verbs',
   maoriTerm: 'Tūmahi Āhua',
   shortDefinition: 'Verbs that describe states, conditions, emotions, or qualities rather than actions.',
-  // This is a child term
+  // This is a child term with full hierarchy path
   parentTerm: 'tumahi',
+  hierarchyLevel: 3,
+  breadcrumbPath: ['tumu', 'tumahi'],
   categoryInfo: 'Part of the series on Verbs (Tūmahi)',
   longDefinition: `
     Tūmahi āhua (stative verbs) are a distinct class of verbs in te reo Māori that describe 

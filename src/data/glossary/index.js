@@ -19,6 +19,8 @@ import tumahiPoro from './terms/tumahi-poro';
 import tumahiOti from './terms/tumahi-oti';
 import pumahi from './terms/pumahi';
 import tumahiWhiti from './terms/tumahi-whiti';
+import tuahua from './terms/tuahua';
+import tupatai from './terms/tupatai';
 import aOCategories from './terms/a-o-categories';
 import kianga from './terms/kianga';
 import rerenga from './terms/rerenga';
@@ -50,6 +52,8 @@ export const glossaryData = [
   tumahiOti,
   pumahi,
   tumahiWhiti,
+  tuahua,
+  tupatai,
   aOCategories,
   kianga,
   rerenga
@@ -79,6 +83,33 @@ export const getChildTerms = (parentId) => {
 };
 
 /**
+ * Get all descendant terms for a parent term at any level
+ * @param {string} parentId - The parent term ID
+ * @returns {Array} - Array of all descendant term objects
+ */
+export const getAllDescendants = (parentId) => {
+  const parentTerm = findTermById(parentId);
+  if (!parentTerm || !parentTerm.childTerms) return [];
+  
+  // Get immediate children
+  const children = getChildTerms(parentId);
+  
+  // Get descendants of each child
+  const descendants = [];
+  children.forEach(child => {
+    descendants.push(child);
+    
+    // If this child is also a parent, get its descendants
+    if (child.isParent) {
+      const childDescendants = getAllDescendants(child.id);
+      descendants.push(...childDescendants);
+    }
+  });
+  
+  return descendants;
+};
+
+/**
  * Get the parent term for a child term
  * @param {string} childId - The child term ID
  * @returns {Object|null} - The parent term object if found, null otherwise
@@ -88,6 +119,37 @@ export const getParentTerm = (childId) => {
   if (!childTerm || !childTerm.parentTerm) return null;
   
   return findTermById(childTerm.parentTerm);
+};
+
+/**
+ * Get the full ancestor path for a term
+ * @param {string} termId - The term ID to find ancestors for
+ * @returns {Array} - Array of ancestor term objects in order from top to bottom
+ */
+export const getAncestorPath = (termId) => {
+  const term = findTermById(termId);
+  if (!term || !term.breadcrumbPath) return [];
+  
+  // Return the ancestors in order
+  return term.breadcrumbPath.map(ancestorId => findTermById(ancestorId));
+};
+
+/**
+ * Group terms by hierarchy level
+ * @returns {Object} - Object with keys for each level containing arrays of terms
+ */
+export const getTermsByHierarchyLevel = () => {
+  const result = {};
+  
+  glossaryData.forEach(term => {
+    const level = term.hierarchyLevel || 0;
+    if (!result[level]) {
+      result[level] = [];
+    }
+    result[level].push(term);
+  });
+  
+  return result;
 };
 
 /**

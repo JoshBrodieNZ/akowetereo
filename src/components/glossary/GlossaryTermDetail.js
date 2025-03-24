@@ -1,7 +1,7 @@
 import React from 'react';
 import useGlossary from '../../hooks/useGlossary';
 import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
-import { getParentTerm, getChildTerms } from '../../data/glossary';
+import { getParentTerm, getChildTerms, getAncestorPath } from '../../data/glossary';
 import './GlossaryTermDetail.css';
 
 // Utility function to normalize text from template literals
@@ -39,6 +39,9 @@ const GlossaryTermDetail = ({ term }) => {
   // Get child terms if this is a parent term
   const childTerms = term.isParent ? getChildTerms(term.id) : [];
   
+  // Get the full ancestor path if this term has one
+  const ancestorPath = term.breadcrumbPath ? getAncestorPath(term.id) : [];
+  
   const handleTermClick = (termId) => {
     openGlossary(termId);
   };
@@ -48,16 +51,34 @@ const GlossaryTermDetail = ({ term }) => {
       <h3 className="term-header">{term.term}</h3>
       <p className="term-maori-name">{term.maoriTerm}</p>
       
-      {/* Show parent term info if this is a child term */}
-      {parentTerm && (
-        <div className="parent-term-info">
-          <p>{term.categoryInfo || `Part of ${parentTerm.term} (${parentTerm.maoriTerm})`}</p>
-          <button 
-            className="parent-term-link"
-            onClick={() => handleTermClick(parentTerm.id)}
-          >
-            View {parentTerm.term} ({parentTerm.maoriTerm})
-          </button>
+      {/* Show ancestor path if this term has one */}
+      {ancestorPath.length > 0 && (
+        <div className="ancestor-path">
+          <div className="breadcrumb-trail">
+            {ancestorPath.map((ancestor, index) => (
+              <React.Fragment key={ancestor.id}>
+                <button 
+                  className="ancestor-link"
+                  onClick={() => handleTermClick(ancestor.id)}
+                >
+                  {ancestor.term}
+                </button>
+                <span className="breadcrumb-separator">›</span>
+              </React.Fragment>
+            ))}
+            <span className="current-term">{term.term}</span>
+          </div>
+          {parentTerm && (
+            <div className="parent-term-info">
+              <p>{term.categoryInfo || `Part of ${parentTerm.term} (${parentTerm.maoriTerm})`}</p>
+              <button 
+                className="parent-term-link"
+                onClick={() => handleTermClick(parentTerm.id)}
+              >
+                View {parentTerm.term} ({parentTerm.maoriTerm})
+              </button>
+            </div>
+          )}
         </div>
       )}
       
