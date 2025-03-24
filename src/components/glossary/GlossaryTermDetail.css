@@ -122,9 +122,105 @@
   font-size: 1rem;
 }
 
+/* Analyze button styling */
+.analyze-btn {
+  background-color: #f0f0f0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  margin-top: 0.75rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 500;
+  color: #333;
+  transition: all 0.2s ease;
+}
+
+.analyze-btn:hover {
+  background-color: #e0e0e0;
+}
+
+.analyze-btn:focus {
+  outline: 2px solid #0077ff;
+  outline-offset: 2px;
+}
+
+/* Modal overlay styling */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+/* Enhance SentenceHighlighter within modals */
+#sentence-analyzer-modal .sentence-highlighter {
+  margin-top: 1.5rem;
+  width: 100%;
+}
+
+#sentence-analyzer-modal .expand-btn {
+  display: none; /* Hide the expand button since it's already in a modal */
+}
+
+#sentence-analyzer-modal .sentence-highlighter.collapsed {
+  display: none;
+}
+
+#sentence-analyzer-modal .sentence-highlighter.expanded {
+  display: block;
+}
+
+#sentence-analyzer-modal .analyser-container {
+  display: block !important;
+}
+
+/* Styles for the custom analyzer in the modal */
+.analyzer-custom-container .level-btn {
+  padding: 6px 12px;
+  border-radius: 15px;
+  background-color: #f5f5f5;
+  color: #333;
+  border: 2px solid transparent;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.analyzer-custom-container .level-btn:hover {
+  background-color: #e0e0e0;
+}
+
+.analyzer-custom-container .level-btn.active {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.analyzer-custom-container .element:hover {
+  background-color: rgba(76, 175, 80, 0.2);
+  border-color: rgba(76, 175, 80, 0.5);
+}
+
+.analyzer-custom-container .element.selected {
+  background-color: rgba(76, 175, 80, 0.3);
+  border-color: rgba(76, 175, 80, 0.7);
+  font-weight: 600;
+}
+
 /* Parent Term Information Section */
 .ancestor-path {
   margin: 10px 0 20px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--light-gray);
 }
 
 .breadcrumb-trail {
@@ -162,35 +258,7 @@
   color: var(--primary-color);
 }
 
-.parent-term-info {
-  background-color: rgba(33, 150, 243, 0.1);
-  border-left: 4px solid var(--secondary-color);
-  padding: 10px 15px;
-  margin: 10px 0 15px 0;
-  border-radius: 0 4px 4px 0;
-}
-
-.parent-term-info p {
-  margin: 0 0 10px 0;
-  font-style: italic;
-  color: var(--dark-gray);
-}
-
-.parent-term-link {
-  background-color: var(--secondary-color);
-  color: white;
-  border: none;
-  padding: 5px 10px;
-  border-radius: 4px;
-  font-size: 0.9em;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.parent-term-link:hover {
-  background-color: var(--secondary-color-dark);
-  color: white;
-}
+/* Parent term info section removed as it was redundant with breadcrumb */
 
 /* Child Terms Section */
 .child-terms {

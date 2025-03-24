@@ -31,14 +31,20 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 20px;
+  /* Exactly matching the main header styling */
   background-color: var(--primary-color);
   color: white;
+  padding: 15px 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  /* Match height exactly - no need for fixed height since padding does the job */
+  box-sizing: border-box;
+  line-height: 1.6;
 }
 
 .glossary-header h2 {
   margin: 0;
-  font-size: 1.3rem;
+  font-size: 1.5rem;
+  font-weight: bold;
 }
 
 .title-with-expand {
@@ -58,8 +64,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 30px;
+  height: 30px;
   transition: transform 0.2s ease;
 }
 
@@ -214,6 +220,78 @@
   border-radius: var(--border-radius);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   cursor: pointer;
+}
+
+/* Enhanced search results styling */
+.search-results-list {
+  margin-top: 10px;
+}
+
+.search-result-item {
+  background-color: #f8f8f8;
+  transition: all 0.2s ease;
+  padding: 12px 15px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  border-left: 2px solid var(--primary-color);
+}
+
+.result-header {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 4px;
+}
+
+.result-simple-path {
+  font-size: 0.8rem;
+  color: var(--secondary-color);
+  margin: 2px 0 6px;
+  font-style: italic;
+}
+
+/* Context terms section */
+.context-terms-section {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid var(--light-gray);
+}
+
+.context-heading {
+  font-size: 0.9rem;
+  color: var(--dark-gray);
+  margin-bottom: 10px;
+  font-weight: normal;
+}
+
+.context-terms-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.context-term-item {
+  background-color: #f0f0f0;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  margin: 0;
+}
+
+.context-term-item:hover {
+  background-color: var(--light-gray);
+  transform: translateY(-2px);
+}
+
+/* Highlight search terms in results */
+.highlighted-term {
+  background-color: rgba(255, 220, 40, 0.3);
+  padding: 0 2px;
+  border-radius: 2px;
+  font-weight: 500;
 }
 
 /* Responsive adjustments */

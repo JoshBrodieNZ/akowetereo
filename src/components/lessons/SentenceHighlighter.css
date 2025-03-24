@@ -220,6 +220,77 @@
   margin: 15px 0;
 }
 
+/* Phrase structure styling */
+.phrase-structure {
+  margin: 15px 0;
+  background-color: #f9f9f9;
+  padding: 12px;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--medium-gray);
+}
+
+.phrase-structure h4 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 1rem;
+  color: var(--text-color);
+}
+
+.phrase-parts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.phrase-part {
+  padding: 8px 12px;
+  border-radius: var(--border-radius);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid transparent;
+}
+
+.part-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 3px;
+  font-weight: 600;
+}
+
+.part-text {
+  font-size: 1rem;
+  padding: 3px 0;
+}
+
+/* Color coding for phrase parts */
+.preposed-periphery {
+  background-color: rgba(33, 150, 243, 0.1);
+  border-color: rgba(33, 150, 243, 0.3);
+}
+
+.preposed-periphery .part-label {
+  color: var(--secondary-color-dark);
+}
+
+.nucleus {
+  background-color: rgba(76, 175, 80, 0.1);
+  border-color: rgba(76, 175, 80, 0.3);
+}
+
+.nucleus .part-label {
+  color: var(--primary-color-dark);
+}
+
+.postposed-periphery {
+  background-color: rgba(255, 193, 7, 0.1);
+  border-color: rgba(255, 193, 7, 0.3);
+}
+
+.postposed-periphery .part-label {
+  color: #e6a700; /* Darker shade of accent color */
+}
+
 @media (max-width: 768px) {
   .level-buttons {
     justify-content: center;

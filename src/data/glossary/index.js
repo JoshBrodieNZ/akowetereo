@@ -3,6 +3,8 @@
 // Import existing glossary terms with Māori filenames
 import verbMarker from './terms/tohu-mahi';
 import nounPhrase from './terms/kianga-tuingoa';
+import verbPhrase from './terms/kianga-tumahi';
+import prepositionalPhrase from './terms/kianga-puhono';
 import sentenceStructure from './terms/hanganga-rerenga';
 import verbalSentence from './terms/rerenga-mahi';
 import nominalSentence from './terms/rerenga-ingoa';
@@ -60,6 +62,8 @@ export const glossaryData = [
   // Existing terms with Māori filenames
   verbMarker,
   nounPhrase,
+  verbPhrase,
+  prepositionalPhrase,
   sentenceStructure,
   verbalSentence,
   nominalSentence,
@@ -201,17 +205,103 @@ export const getTermsByHierarchyLevel = () => {
 };
 
 /**
- * Search for terms based on query string
+ * Search for terms based on query string, including all nested terms
+ * This approach ignores the hierarchy for matching but preserves it for display
  * @param {string} query - The search query
- * @returns {Array} - Array of matching term objects
+ * @returns {Array} - Array of matching term objects, including relevant context terms
  */
 export const searchTerms = (query) => {
   if (!query) return [];
   
-  const lowerQuery = query.toLowerCase();
-  return glossaryData.filter(term => 
-    term.term.toLowerCase().includes(lowerQuery) || 
-    term.maoriTerm.toLowerCase().includes(lowerQuery) ||
-    term.shortDefinition.toLowerCase().includes(lowerQuery)
-  );
+  // Convert to lowercase for case-insensitive matching
+  const lowerQuery = query.toLowerCase().trim();
+  
+  // Lists to track terms by match type
+  const nameMatches = []; // Terms with matching names (highest priority)
+  const contentMatches = []; // Terms with matching content (lower priority)
+  const ancestorTerms = new Set(); // Parent/ancestor terms for context (lowest priority)
+  
+  // Step 1: Find all direct matches, separating by priority
+  glossaryData.forEach(term => {
+    // Check for name match (highest priority)
+    if (term.term && term.term.toLowerCase().includes(lowerQuery)) {
+      nameMatches.push(term);
+    }
+    // Check for content match if not already added as a name match
+    else if (isContentMatch(term, lowerQuery)) {
+      contentMatches.push(term);
+    }
+  });
+  
+  // Step 2: Add ancestors (parent terms and their parents) for context
+  [...nameMatches, ...contentMatches].forEach(term => {
+    if (term.breadcrumbPath && term.breadcrumbPath.length > 0) {
+      // Add all ancestors in the breadcrumb path
+      term.breadcrumbPath.forEach(ancestorId => {
+        const ancestor = findTermById(ancestorId);
+        if (ancestor) {
+          ancestorTerms.add(ancestor);
+        }
+      });
+    }
+    
+    // Also add direct parent
+    if (term.parentTerm) {
+      const parent = findTermById(term.parentTerm);
+      if (parent) {
+        ancestorTerms.add(parent);
+      }
+    }
+  });
+  
+  // Combine matches with ancestors in priority order
+  // 1. Name matches first
+  // 2. Content matches next
+  // 3. Context/ancestor terms last
+  const results = [
+    ...nameMatches,
+    ...contentMatches,
+    ...Array.from(ancestorTerms).filter(term => 
+      !nameMatches.includes(term) && !contentMatches.includes(term)
+    )
+  ];
+  
+  return results;
 };
+
+/**
+ * Helper function to check if a term has content that matches the search query
+ * (excluding the term name which is checked separately for priority ordering)
+ */
+function isContentMatch(term, query) {
+  if (!term) return false;
+  
+  // Check Māori term
+  if (term.maoriTerm && term.maoriTerm.toLowerCase().includes(query)) return true;
+  
+  // Check short definition
+  if (term.shortDefinition && term.shortDefinition.toLowerCase().includes(query)) return true;
+  
+  // Check long definition
+  if (term.longDefinition && term.longDefinition.toLowerCase().includes(query)) return true;
+  
+  // Check examples
+  if (term.examples && term.examples.length > 0) {
+    for (const example of term.examples) {
+      if ((example.maori && example.maori.toLowerCase().includes(query)) ||
+          (example.english && example.english.toLowerCase().includes(query)) ||
+          (example.explanation && example.explanation.toLowerCase().includes(query))) {
+        return true;
+      }
+    }
+  }
+  
+  // Check related terms (ids)
+  if (term.relatedTerms && term.relatedTerms.length > 0) {
+    if (term.relatedTerms.some(id => id.toLowerCase().includes(query))) {
+      return true;
+    }
+  }
+  
+  return false;
+}

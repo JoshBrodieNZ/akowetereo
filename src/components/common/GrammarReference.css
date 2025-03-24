@@ -19,6 +19,27 @@
   text-align: center;
 }
 
+/* Controls for expand/collapse all */
+.grammar-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.toggle-all-btn {
+  background-color: var(--light-gray);
+  border: 1px solid var(--medium-gray);
+  border-radius: var(--border-radius);
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.toggle-all-btn:hover {
+  background-color: var(--medium-gray);
+}
+
 /* Adjust title when sidebar is expanded */
 .with-expanded-sidebar .grammar-reference-page h2 {
   font-size: 1.5rem;
@@ -94,6 +115,57 @@
   cursor: pointer;
   transition: background-color 0.2s;
   position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.header-content {
+  flex: 1;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Collapse toggle button */
+.collapse-toggle-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--medium-gray);
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.mid-level-toggle {
+  width: 24px;
+  height: 24px;
+  font-size: 1rem;
+}
+
+/* Category content - collapsible */
+.category-content {
+  transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out, margin 0.3s ease-in-out;
+  max-height: 2000px; /* A large value to accommodate content */
+  overflow: hidden;
+  opacity: 1;
+}
+
+.category-content.collapsed {
+  max-height: 0;
+  opacity: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  pointer-events: none;
 }
 
 .top-level-header {
@@ -356,6 +428,30 @@
   display: flex;
   flex-direction: column;
   gap: 30px;
+}
+
+/* Search results styles */
+.search-results-heading {
+  text-align: center;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--light-gray);
+}
+
+.search-results-grid {
+  margin-top: 15px;
+}
+
+.search-result-card {
+  border-left: 3px solid var(--primary-color);
+}
+
+.parent-term-info {
+  font-size: 0.8rem;
+  color: var(--secondary-color);
+  margin: 0 0 8px 0;
+  font-style: italic;
 }
 
 /* Responsive adjustments */

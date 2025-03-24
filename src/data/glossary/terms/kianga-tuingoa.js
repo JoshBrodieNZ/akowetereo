@@ -1,49 +1,74 @@
-// Noun Phrase glossary term
+// Kīanga Tūingoa (Noun Phrases) glossary term
 export default {
-  id: 'noun-phrase',
-  term: 'Noun Phrase',
+  id: 'kianga-tuingoa',
+  term: 'Noun Phrases',
   maoriTerm: 'Kīanga Tūingoa',
-  shortDefinition: 'A group of words centered around a noun, often including articles, adjectives, and modifiers.',
+  shortDefinition: 'A phrase with a noun as its nucleus, typically functioning as the subject or object in a sentence.',
+  // This is a child term of kianga
+  parentTerm: 'kianga',
+  hierarchyLevel: 3,
+  breadcrumbPath: ['sentence-structure', 'kianga'],
   longDefinition: `
-    A noun phrase in te reo Māori typically consists of a central noun along with various modifiers 
-    that provide more information about that noun. The structure of noun phrases in te reo Māori 
-    differs from English in several important ways.
+    Kīanga Tūingoa (noun phrases) in te reo Māori are phrases that have a noun as their nucleus.
+    They typically function as the subject or object in a sentence, referring to people, places, things, or concepts.
     
-    In te reo Māori, noun phrases generally follow this pattern:
+    ## Structure of a Noun Phrase
     
-    [Determiner/Article] + [Noun] + [Modifier(s)]
+    Noun phrases in te reo Māori generally follow this pattern:
     
-    For example:
-    - "te whare" (the house)
-    - "te whare nui" (the big house)
+    1. **Preposed periphery**: Determiners or articles (pūmau)
+       - Examples: te, ngā, he, tētahi, ētahi
+       - May also include possessive markers: taku, ōku, etc.
     
-    Articles in te reo Māori include:
-    - "te" (the, singular)
-    - "ngā" (the, plural)
-    - "he" (a/an/some, indefinite)
+    2. **Nucleus**: The main noun (tūingoa)
+       - This is the core of the phrase
+       - May be a common noun, proper noun, or pronoun
     
-    Unlike English, adjectives follow the noun they modify. For example, "whare nui" 
-    (literally "house big") rather than "big house" as in English.
+    3. **Postposed periphery**: Modifiers that follow the noun
+       - Adjectives, quantifiers, possessives
+       - Examples: nui, pai, katoa, maha
     
-    Possession is also handled differently, using particles like "o" and "a" to indicate 
-    relationships between the possessor and possessed item.
+    ## Types of Noun Phrases
+    
+    There are several types of noun phrases in te reo Māori:
+    
+    1. **Simple noun phrases**
+       - A single noun with determiners/modifiers
+       - Example: [Insert example]
+    
+    2. **Complex noun phrases**
+       - Multiple nouns or embedded phrases
+       - Example: [Insert example]
+    
+    3. **Possessive noun phrases**
+       - Expressing ownership or relationship
+       - Example: [Insert example]
+    
+    ## Special Features
+    
+    Noun phrases in te reo Māori have several special characteristics:
+    
+    1. **Personal articles**
+       - 'a' used before proper names
+       - Example: a Mere (Mary)
+    
+    2. **Plural marking**
+       - Using 'ngā' instead of 'te'
+       - Example: [Insert example]
+    
+    Understanding noun phrases is essential for expressing subjects and objects clearly in te reo Māori.
   `,
   examples: [
     {
-      maori: 'te pukapuka',
-      english: 'the book',
-      explanation: 'Simple noun phrase with article (te) and noun (pukapuka).'
+      maori: '[Insert te reo Māori example 1]',
+      english: '[Insert English translation 1]',
+      explanation: '[Insert explanation of how this demonstrates a noun phrase]'
     },
     {
-      maori: 'ngā pukapuka maha',
-      english: 'the many books',
-      explanation: 'Noun phrase with plural article (ngā), noun (pukapuka), and modifier (maha).'
-    },
-    {
-      maori: 'te pukapuka a te kaiako',
-      english: 'the teacher\'s book',
-      explanation: 'Noun phrase showing possession using "a" (alienable possession).'
+      maori: '[Insert te reo Māori example 2]',
+      english: '[Insert English translation 2]',
+      explanation: '[Insert explanation showing different aspects of noun phrases]'
     }
   ],
-  relatedTerms: ['tuingoa', 'kianga', 'pumau', 'puingoa', 'a-o-categories']
+  relatedTerms: ['kianga', 'kianga-tumahi', 'kianga-puhono', 'tuingoa', 'pumau']
 };

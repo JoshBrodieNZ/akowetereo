@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import useGlossary from '../../hooks/useGlossary';
 import GlossaryTermDetail from './GlossaryTermDetail';
 import './GlossarySidebar.css';
@@ -14,10 +14,52 @@ const GlossarySidebar = () => {
     glossaryData, 
     searchTerms,
     sidebarView,
-    setSidebarView
+    setSidebarView,
+    findTermById // Add this to get the function from the context
   } = useGlossary();
   
   const [searchQuery, setSearchQuery] = useState('');
+  
+  // Helper function to highlight search matches in text
+  const highlightMatch = useCallback((text, query) => {
+    if (!text || !query) return text;
+    
+    const lowerText = text.toLowerCase();
+    const lowerQuery = query.toLowerCase();
+    
+    if (!lowerText.includes(lowerQuery)) return text;
+    
+    const parts = lowerText.split(lowerQuery);
+    let result = [];
+    let lastIndex = 0;
+    
+    // Build array of parts and highlighted matches
+    for (let i = 0; i < parts.length; i++) {
+      const part = parts[i];
+      const startIndex = lastIndex;
+      const endIndex = startIndex + part.length;
+      
+      // Add the regular part
+      result.push(text.substring(startIndex, endIndex));
+      lastIndex = endIndex;
+      
+      // Add the highlighted match if not the last part
+      if (i < parts.length - 1) {
+        const matchText = text.substring(lastIndex, lastIndex + lowerQuery.length);
+        result.push(<span className="highlighted-term" key={i}>{matchText}</span>);
+        lastIndex += lowerQuery.length;
+      }
+    }
+    
+    return result;
+  }, []);
+  
+  // Clear search when reopening the glossary
+  useEffect(() => {
+    if (isOpen) {
+      setSearchQuery('');
+    }
+  }, [isOpen]);
   
   // If glossary is not open, don't render anything
   if (!isOpen) return null;
@@ -66,6 +108,8 @@ const GlossarySidebar = () => {
   };
   
   const renderSearchResults = () => {
+    // Normal execution without debug logs
+    
     if (filteredTerms.length === 0) {
       return (
         <div className="glossary-search-results">
@@ -77,18 +121,70 @@ const GlossarySidebar = () => {
       );
     }
     
+    // Group results into two categories: direct matches and context/ancestor terms
+    const nameMatches = [];
+    const otherMatches = [];
+    
+    // First 40 terms are likely the most relevant matches (name matches or content matches)
+    // Remaining terms are likely context/ancestors
+    const matchCutoff = Math.min(40, filteredTerms.length);
+    const highPriorityTerms = filteredTerms.slice(0, matchCutoff);
+    const lowPriorityTerms = filteredTerms.slice(matchCutoff);
+    
     return (
       <div className="glossary-search-results">
-        <h3>Search Results</h3>
-        <ul>
-          {filteredTerms.map(term => (
-            <li key={term.id} onClick={() => handleTermClick(term)}>
-              <div className="term-title">{term.term}</div>
-              <div className="term-maori">{term.maoriTerm}</div>
-              <div className="term-short-def">{term.shortDefinition}</div>
+        <h3>Search Results for "{searchQuery}"</h3>
+        
+        {/* Main results section */}
+        <ul className="search-results-list">
+          {highPriorityTerms.map(term => (
+            <li 
+              key={term.id} 
+              onClick={() => handleTermClick(term)}
+              className="search-result-item"
+            >
+              <div className="result-header">
+                <div className="term-title">
+                  {highlightMatch(term.term, searchQuery)}
+                </div>
+                {term.maoriTerm && (
+                  <div className="term-maori">
+                    {highlightMatch(term.maoriTerm, searchQuery)}
+                  </div>
+                )}
+              </div>
+              
+              {/* Simplified breadcrumb - only show if needed */}
+              {term.parentTerm && (
+                <div className="result-simple-path">
+                  {findTermById(term.parentTerm)?.term || ''}
+                </div>
+              )}
+              
+              <div className="term-short-def">
+                {term.shortDefinition ? highlightMatch(term.shortDefinition, searchQuery) : ''}
+              </div>
             </li>
           ))}
         </ul>
+        
+        {/* Show any remaining terms (likely context terms) in a simplified format */}
+        {lowPriorityTerms.length > 0 && (
+          <div className="context-terms-section">
+            <h4 className="context-heading">Related Context</h4>
+            <ul className="context-terms-list">
+              {lowPriorityTerms.map(term => (
+                <li 
+                  key={term.id}
+                  onClick={() => handleTermClick(term)}
+                  className="context-term-item"
+                >
+                  {term.term}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     );
   };
@@ -98,22 +194,24 @@ const GlossarySidebar = () => {
       {/* Removed the expand toggle button from here */}
       
       <div className="glossary-header">
-        <div className="title-with-expand">
+        <div className="container header-container">
+          <div className="title-with-expand">
+            <button 
+              className="expand-collapse-btn" 
+              onClick={toggleExpanded}
+              title={isExpanded ? "Collapse sidebar" : "Expand sidebar"}
+              aria-label={isExpanded ? "Collapse sidebar" : "Expand sidebar"}
+            >
+              {isExpanded ? "►" : "◄"}
+            </button>
+            <h2>Grammar Reference</h2>
+          </div>
           <button 
-            className="expand-collapse-btn" 
-            onClick={toggleExpanded}
-            title={isExpanded ? "Collapse sidebar" : "Expand sidebar"}
-            aria-label={isExpanded ? "Collapse sidebar" : "Expand sidebar"}
-          >
-            {isExpanded ? "►" : "◄"}
-          </button>
-          <h2>Grammar Reference</h2>
+            className="close-btn" 
+            onClick={closeGlossary}
+            aria-label="Close grammar reference"
+          >×</button>
         </div>
-        <button 
-          className="close-btn" 
-          onClick={closeGlossary}
-          aria-label="Close grammar reference"
-        >×</button>
       </div>
       
       <div className="glossary-search">

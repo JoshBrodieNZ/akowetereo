@@ -2,6 +2,8 @@
 
 > **Note**: This is a fully local Git repository without an upstream remote. All development happens locally, and there is no remote repository to push changes to. The AI agent environment has no git merge capability, and the `execute_code_via_gemini` function runs code in a remote environment, not locally.
 
+> **IMPORTANT**: When creating lesson or grammar content, do NOT invent or generate actual te reo Māori educational material. Only create boilerplate code with basic fields filled out as placeholders. Actual educational content should be provided by human language experts.
+
 This document provides a rapid orientation for AI agents to start working with this application.
 
 ## Project in a Nutshell

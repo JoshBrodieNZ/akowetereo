@@ -1,5 +1,7 @@
 # Te Reo Māori Grammar Learning Application - AI Agent Documentation
 
+> **IMPORTANT CULTURAL GUIDELINE**: When creating lesson or grammar content templates, do NOT invent or generate actual te reo Māori educational material. Only create boilerplate code with basic fields filled out as placeholders. Actual educational content should be provided by human language experts. AI should not be used to create authentic language learning materials.
+
 ## Project Overview
 
 This is a client-side application designed for teaching te reo Māori grammar. The application provides interactive lessons on different grammar topics with examples, sentence highlighting capabilities, and exercises for practice.
@@ -239,9 +241,10 @@ To add new features:
 1. This is a **client-side only** application - all data is stored in the browser
 2. Content should be culturally respectful and linguistically accurate
 3. The project aims to provide a scaffold for content to be added by language experts
-4. Testing on multiple browsers and devices is important for responsive design
-5. The application now uses React Markdown with remark-gfm for rendering Markdown content
-6. The special syntax `[[ref|display text|term-id]]` and `[[vocab|display text|list-id]]` is used for creating interactive links
+4. When creating code templates for lessons or glossary terms, only provide structure with placeholder text (e.g., "[Insert te reo Māori sentence here]") - never generate actual language content
+5. Testing on multiple browsers and devices is important for responsive design
+6. The application now uses React Markdown with remark-gfm for rendering Markdown content
+7. The special syntax `[[ref|display text|term-id]]` and `[[vocab|display text|list-id]]` is used for creating interactive links
 
 ## Common Tasks
 

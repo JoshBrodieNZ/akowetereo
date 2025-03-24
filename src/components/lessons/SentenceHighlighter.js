@@ -136,6 +136,33 @@ const SentenceHighlighter = ({ sentence, translation, breakdown }) => {
                     <strong>{selectedElement.text}<br/></strong> {selectedElement.translation}
                   </p>
                   
+                  {/* Show phrase structure if this is a phrase level and it has structure data */}
+                  {selectedLevel === 'phrase' && selectedElement.structure && (
+                    <div className="phrase-structure">
+                      <h4>Phrase Structure:</h4>
+                      <div className="phrase-parts">
+                        {selectedElement.structure.preposed && (
+                          <div className="phrase-part preposed-periphery">
+                            <span className="part-label">Preposed periphery</span>
+                            <span className="part-text">{selectedElement.structure.preposed}</span>
+                          </div>
+                        )}
+                        {selectedElement.structure.nucleus && (
+                          <div className="phrase-part nucleus">
+                            <span className="part-label">Nucleus</span>
+                            <span className="part-text">{selectedElement.structure.nucleus}</span>
+                          </div>
+                        )}
+                        {selectedElement.structure.postposed && (
+                          <div className="phrase-part postposed-periphery">
+                            <span className="part-label">Postposed periphery</span>
+                            <span className="part-text">{selectedElement.structure.postposed}</span>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                  
                   <div className="breakdown-explanation">
                     <MarkdownWithGlossary text={selectedElement.explanation} />
                   </div>

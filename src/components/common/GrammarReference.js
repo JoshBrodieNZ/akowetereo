@@ -1,24 +1,34 @@
 import React, { useState, useEffect } from 'react';
-import { glossaryData, getChildTerms, getTermsByHierarchyLevel, getAllDescendants } from '../../data/glossary'; // Updated import
+import { glossaryData, getChildTerms, getTermsByHierarchyLevel, getAllDescendants, findTermById } from '../../data/glossary'; // Updated import
 import useGlossary from '../../hooks/useGlossary';
 import './GrammarReference.css';
 
 const GrammarReference = () => {
   const { openGlossary, isOpen, isExpanded } = useGlossary();
   const [searchQuery, setSearchQuery] = useState('');
+  const [collapsedSections, setCollapsedSections] = useState({});
+  const [allExpanded, setAllExpanded] = useState(true);
   
-  // Filter terms based on search query
+  // Import the searchTerms function from glossary context
+  const { searchTerms } = useGlossary();
+  
+  // Use the improved search function that handles nested terms properly
   const filteredTerms = searchQuery
-    ? glossaryData.filter(
-        term =>
-          term.term.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          term.maoriTerm.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          term.shortDefinition.toLowerCase().includes(searchQuery.toLowerCase())
-      )
+    ? searchTerms(searchQuery)
     : glossaryData;
   
-  // Organize terms by hierarchy levels
-  const organizeTermsByHierarchy = (terms) => {
+  // Organize terms by hierarchy levels OR flat list when searching
+  const organizeTerms = (terms, isSearching) => {
+    // If we're searching, return a flat list that preserves the priority order from the search function
+    // (The search function already prioritizes name matches over content matches)
+    if (isSearching) {
+      return {
+        flatResults: terms, // Keep original order from searchTerms() which prioritizes name matches
+        isFlat: true
+      };
+    }
+    
+    // Otherwise, use hierarchy organization for normal browsing
     // Group terms by their hierarchy level
     const termsByLevel = {};
     terms.forEach(term => {
@@ -60,18 +70,62 @@ const GrammarReference = () => {
       midLevelTerms,
       leafTerms,
       childTermsByParent,
-      standaloneTerms
+      standaloneTerms,
+      isFlat: false
     };
   };
   
-  // Organize the filtered terms
-  const { topLevelTerms, midLevelTerms, childTermsByParent, standaloneTerms } = organizeTermsByHierarchy(filteredTerms);
+  // Organize the filtered terms - use flat list when searching
+  const isSearching = searchQuery.trim() !== '';
+  const organizedTerms = organizeTerms(filteredTerms, isSearching);
   
-  // Alphabetically sort the standalone terms
-  const sortedStandaloneTerms = [...standaloneTerms].sort((a, b) => a.term.localeCompare(b.term));
+  // For normal browsing, extract hierarchy components
+  const { topLevelTerms, midLevelTerms, childTermsByParent, standaloneTerms, flatResults, isFlat } = organizedTerms;
   
-  const handleOpenGlossary = (termId) => {
+  // Alphabetically sort the standalone terms for normal browsing
+  const sortedStandaloneTerms = !isFlat && standaloneTerms ? 
+    [...standaloneTerms].sort((a, b) => a.term.localeCompare(b.term)) : [];
+  
+  const handleOpenGlossary = (termId, event) => {
+    // If event exists, prevent propagation to avoid toggling collapse state
+    if (event) {
+      event.stopPropagation();
+    }
     openGlossary(termId);
+  };
+
+  const toggleSection = (sectionId, event) => {
+    if (event) {
+      event.stopPropagation();
+    }
+    setCollapsedSections(prev => ({
+      ...prev,
+      [sectionId]: !prev[sectionId]
+    }));
+  };
+
+  const toggleAllSections = () => {
+    // Don't do anything if we're in search mode with flat results
+    if (isFlat) {
+      return;
+    }
+    
+    const newExpandedState = !allExpanded;
+    setAllExpanded(newExpandedState);
+    
+    // Get all top-level section IDs
+    const topLevelIds = topLevelTerms ? topLevelTerms.map(term => term.id) : [];
+    const midLevelIds = midLevelTerms ? midLevelTerms.map(term => term.id) : [];
+    
+    // Create a new collapsed sections object
+    const newCollapsedSections = {};
+    
+    // Set all sections to collapsed (!newExpandedState)
+    [...topLevelIds, ...midLevelIds].forEach(id => {
+      newCollapsedSections[id] = !newExpandedState;
+    });
+    
+    setCollapsedSections(newCollapsedSections);
   };
   
   return (
@@ -81,6 +135,18 @@ const GrammarReference = () => {
         Browse the grammar reference to learn more about te reo Māori grammar concepts. 
         Click on any term to open a detailed explanation.
       </p>
+      
+      {/* Only show toggle button when not in search mode */}
+      {!isSearching && (
+        <div className="grammar-controls">
+          <button 
+            className="toggle-all-btn"
+            onClick={toggleAllSections}
+          >
+            {allExpanded ? 'Collapse All' : 'Expand All'}
+          </button>
+        </div>
+      )}
       
       <div className="grammar-reference-search">
         <input
@@ -93,35 +159,96 @@ const GrammarReference = () => {
       
       {filteredTerms.length === 0 ? (
         <p className="no-results">No terms found matching "{searchQuery}"</p>
+      ) : isFlat ? (
+        /* Flat grid for search results */
+        <div className="grammar-reference-container">
+          <h3 className="search-results-heading">Search Results for "{searchQuery}"</h3>
+          <div className="grammar-reference-grid search-results-grid">
+            {flatResults.map((term) => (
+              <div 
+                key={term.id} 
+                className="grammar-reference-card card search-result-card" 
+                onClick={() => handleOpenGlossary(term.id)}
+              >
+                <h4>{term.term}</h4>
+                <p className="maori-term">{term.maoriTerm}</p>
+                {term.parentTerm && (
+                  <div className="parent-term-info">
+                    <span>{findTermById(term.parentTerm)?.term || ''}</span>
+                  </div>
+                )}
+                <p className="term-definition">{term.shortDefinition}</p>
+                <button className="read-more-btn">Read More</button>
+              </div>
+            ))}
+          </div>
+        </div>
       ) : (
+        /* Hierarchical structure for normal browsing */
         <div className="grammar-reference-container">
           {/* Top-level hierarchy terms */}
           {topLevelTerms.map((topLevelTerm) => (
             <div key={topLevelTerm.id} className="term-category-section top-level-category">
               <div 
                 className="parent-term-header top-level-header"
-                onClick={() => handleOpenGlossary(topLevelTerm.id)}
+                onClick={() => toggleSection(topLevelTerm.id)}
               >
-                <h3>{topLevelTerm.term} ({topLevelTerm.maoriTerm})</h3>
-                <p>{topLevelTerm.shortDefinition}</p>
-                <button className="view-term-btn">View Term</button>
+                <div className="header-content">
+                  <h3>{topLevelTerm.term} ({topLevelTerm.maoriTerm})</h3>
+                  <p>{topLevelTerm.shortDefinition}</p>
+                </div>
+                <div className="header-controls">
+                  <button 
+                    className="collapse-toggle-btn"
+                    onClick={(e) => toggleSection(topLevelTerm.id, e)}
+                    aria-label={collapsedSections[topLevelTerm.id] ? 'Expand section' : 'Collapse section'}
+                  >
+                    {collapsedSections[topLevelTerm.id] ? '+' : '-'}
+                  </button>
+                  <button 
+                    className="view-term-btn"
+                    onClick={(e) => handleOpenGlossary(topLevelTerm.id, e)}
+                  >
+                    View Term
+                  </button>
+                </div>
               </div>
+              
+              <div className={`category-content ${collapsedSections[topLevelTerm.id] ? 'collapsed' : ''}` }>
               
               {/* Mid-level (Level 2) children */}
               {(childTermsByParent[topLevelTerm.id] || []).map((midLevelTerm) => (
                 <div key={midLevelTerm.id} className="term-category-section mid-level-category">
                   <div 
                     className="parent-term-header mid-level-header"
-                    onClick={() => handleOpenGlossary(midLevelTerm.id)}
+                    onClick={() => toggleSection(midLevelTerm.id)}
                   >
-                    <div className="mid-level-breadcrumb">
-                      <span className="breadcrumb-parent">{topLevelTerm.term}</span>
-                      <span className="breadcrumb-separator">›</span>
+                    <div className="header-content">
+                      <div className="mid-level-breadcrumb">
+                        <span className="breadcrumb-parent">{topLevelTerm.term}</span>
+                        <span className="breadcrumb-separator">›</span>
+                      </div>
+                      <h4>{midLevelTerm.term} ({midLevelTerm.maoriTerm})</h4>
+                      <p>{midLevelTerm.shortDefinition}</p>
                     </div>
-                    <h4>{midLevelTerm.term} ({midLevelTerm.maoriTerm})</h4>
-                    <p>{midLevelTerm.shortDefinition}</p>
-                    <button className="view-term-btn mid-level-btn">View Term</button>
+                    <div className="header-controls">
+                      <button 
+                        className="collapse-toggle-btn mid-level-toggle"
+                        onClick={(e) => toggleSection(midLevelTerm.id, e)}
+                        aria-label={collapsedSections[midLevelTerm.id] ? 'Expand section' : 'Collapse section'}
+                      >
+                        {collapsedSections[midLevelTerm.id] ? '+' : '-'}
+                      </button>
+                      <button 
+                        className="view-term-btn mid-level-btn"
+                        onClick={(e) => handleOpenGlossary(midLevelTerm.id, e)}
+                      >
+                        View Term
+                      </button>
+                    </div>
                   </div>
+                  
+                  <div className={`category-content ${collapsedSections[midLevelTerm.id] ? 'collapsed' : ''}` }>
                   
                   {/* Leaf-level (Level 3) children */}
                   <div className="grammar-reference-grid child-terms-grid">
@@ -138,8 +265,10 @@ const GrammarReference = () => {
                       </div>
                     ))}
                   </div>
+                  </div> {/* Close mid-level category-content */}
                 </div>
               ))}
+              </div> {/* Close top-level category-content */}
             </div>
           ))}
           

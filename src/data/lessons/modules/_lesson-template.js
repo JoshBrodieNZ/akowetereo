@@ -76,12 +76,22 @@ export default {
               {
                 text: 'First phrase',
                 explanation: 'Explanation of the first phrase',
-                translation: 'Translation of the first phrase'
+                translation: 'Translation of the first phrase',
+                // Optional phrase structure components
+                structure: {
+                  preposed: 'Preposed periphery text (optional)',
+                  nucleus: 'Nucleus text (required)',
+                  postposed: 'Postposed periphery text (optional)'
+                }
               },
               {
                 text: 'Second phrase',
                 explanation: 'Explanation of the second phrase',
-                translation: 'Translation of the second phrase'
+                translation: 'Translation of the second phrase',
+                // Example without preposed or postposed periphery
+                structure: {
+                  nucleus: 'Nucleus text only'
+                }
               },
               // Add more phrases as needed
             ],
