@@ -4,6 +4,27 @@
   margin: 0 auto;
 }
 
+.vocab-debug-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.back-to-dashboard {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.back-to-dashboard:hover {
+  background-color: #5a6268;
+}
+
 .page-title {
   color: var(--primary-color);
   margin-bottom: 1rem;

@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { vocabularyLists, getWordsForList, getWordById, getAllWords } from '../../data/vocabulary';
 import VocabListEditor from './VocabListEditor';
 import Toast from '../ui/Toast';
 import './VocabDebugPage.css';
 
 const VocabDebugPage = () => {
+  const navigate = useNavigate();
   const [selectedListId, setSelectedListId] = useState(null);
   const [selectedList, setSelectedList] = useState(null);
   const [wordsData, setWordsData] = useState([]);
@@ -145,11 +147,49 @@ const VocabDebugPage = () => {
     
     // Add each word entry with proper formatting, keeping quotes around keys
     Object.entries(wordsDataForExport).sort().forEach(([wordId, wordData], index, array) => {
+      // Process fields that might need backticks
+      const processedWordData = { ...wordData };
+      
+      // Convert fields with apostrophes or newlines to use backtick strings
+      if (processedWordData.example && (processedWordData.example.includes("'") || processedWordData.example.includes('\n'))) {
+        processedWordData._exampleUseBackticks = true;
+      }
+      
+      if (processedWordData.exampleTranslation && (processedWordData.exampleTranslation.includes("'") || processedWordData.exampleTranslation.includes('\n'))) {
+        processedWordData._translationUseBackticks = true;
+      }
+      
+      if (processedWordData.note && (processedWordData.note.includes("'") || processedWordData.note.includes('\n'))) {
+        processedWordData._noteUseBackticks = true;
+      }
+      
       // Format the word data with quotes removed from keys but preserved in values
-      const formattedWordData = jsObjectConvert(JSON.stringify(wordData, null, 2))
+      let formattedWordData = jsObjectConvert(JSON.stringify(processedWordData, null, 2))
         .split('\n')
         .map((line, i) => i === 0 ? line : '  ' + line)
         .join('\n');
+      
+      // Convert double quotes to single quotes for regular strings
+      formattedWordData = formattedWordData.replace(/"([^"]+)"/g, "'$1'");
+      
+      // Apply backticks for fields that need them
+      if (processedWordData._exampleUseBackticks) {
+        formattedWordData = formattedWordData.replace(/example: '(.+?)'/gs, "example: `$1`");
+      }
+      
+      if (processedWordData._translationUseBackticks) {
+        formattedWordData = formattedWordData.replace(/exampleTranslation: '(.+?)'/gs, "exampleTranslation: `$1`");
+      }
+      
+      if (processedWordData._noteUseBackticks) {
+        formattedWordData = formattedWordData.replace(/note: '(.+?)'/gs, "note: `$1`");
+      }
+      
+      // Remove the helper properties
+      formattedWordData = formattedWordData
+        .replace(/,\s*_exampleUseBackticks: true/g, '')
+        .replace(/,\s*_translationUseBackticks: true/g, '')
+        .replace(/,\s*_noteUseBackticks: true/g, '');
       
       // Add the entry with quoted ID
       wordsFileContent += `  '${wordId}': ${formattedWordData}`;
@@ -163,6 +203,8 @@ const VocabDebugPage = () => {
     });
     
     wordsFileContent += '}';
+    
+    // We'll handle special characters in the regex replacements below
     
     // Words file export with proper header comments
     const wordsOutput = `/**
@@ -290,7 +332,15 @@ export default ${wordsFileContent};`;
           onClose={() => setToast({ ...toast, show: false })}
         />
       )}
-      <h2 className="page-title">Vocabulary Debug Tool</h2>
+      <div className="vocab-debug-header">
+        <h2 className="page-title">Vocabulary Debug Tool</h2>
+        <button 
+          className="back-to-dashboard"
+          onClick={() => navigate('/debug')}
+        >
+          Back to Debug Dashboard
+        </button>
+      </div>
       
       <div className="debug-warning">
         <p><strong>Note:</strong> This tool is for development purposes only. Changes made here 

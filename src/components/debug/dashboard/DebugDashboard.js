@@ -1,0 +1,65 @@
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import './DebugDashboard.css';
+
+const DebugDashboard = () => {
+  const navigate = useNavigate();
+
+  return (
+    <div className="debug-dashboard">
+      <h2 className="page-title">Debug Tools</h2>
+      
+      <div className="debug-warning">
+        <p><strong>Note:</strong> These tools are for development purposes only. Changes made here 
+        will not be saved to the application. You must copy the exported code and manually update 
+        the appropriate files in the codebase.</p>
+      </div>
+      
+      <div className="debug-tools-grid">
+        <div 
+          className="debug-tool-card" 
+          onClick={() => navigate('/debug/vocabulary')}
+        >
+          <h3>Vocabulary Editor</h3>
+          <p>Edit vocabulary lists and words</p>
+          <ul>
+            <li>Manage vocabulary lists</li>
+            <li>Add, edit, or remove words</li>
+            <li>Validate vocabulary entries</li>
+            <li>Generate exportable code</li>
+          </ul>
+        </div>
+        
+        <div 
+          className="debug-tool-card" 
+          onClick={() => navigate('/debug/lessons')}
+        >
+          <h3>Lesson Editor</h3>
+          <p>Edit lessons, slides, and sentence breakdowns</p>
+          <ul>
+            <li>Manage lesson content and slides</li>
+            <li>Edit example sentences</li>
+            <li>Create sentence breakdowns</li>
+            <li>Generate exportable code</li>
+          </ul>
+        </div>
+        
+        <div 
+          className="debug-tool-card" 
+          onClick={() => navigate('/debug/grammar')}
+        >
+          <h3>Grammar Editor</h3>
+          <p>Edit grammar terms and hierarchies</p>
+          <ul>
+            <li>Manage grammar term definitions</li>
+            <li>Edit parent/child relationships</li>
+            <li>Manage related terms</li>
+            <li>Generate exportable code</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default DebugDashboard;

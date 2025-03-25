@@ -1,0 +1,29 @@
+.slide-edit-form {
+  padding: 1rem;
+  background-color: white;
+  border-top: 1px solid #dee2e6;
+}
+
+.slide-edit-form .form-group {
+  margin-bottom: 1.5rem;
+}
+
+.slide-edit-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.slide-edit-form input,
+.slide-edit-form textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.slide-edit-form textarea {
+  font-family: monospace;
+  resize: vertical;
+}
