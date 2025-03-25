@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import GrammarExampleBreakdownEditor from './GrammarExampleBreakdownEditor';
 import './GrammarTermEditor.css';
 
 const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
@@ -23,6 +24,48 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
     onTermChange({
       ...term,
       examples: [...(term.examples || []), newExample]
+    });
+  };
+  
+  // Toggle breakdown for an example
+  const handleToggleBreakdown = (index) => {
+    const updatedExamples = [...(term.examples || [])];
+    const example = updatedExamples[index];
+    
+    if (example.breakdown) {
+      // If breakdown exists, remove it
+      const { breakdown, ...exampleWithoutBreakdown } = example;
+      updatedExamples[index] = exampleWithoutBreakdown;
+    } else {
+      // If breakdown doesn't exist, add an empty one
+      updatedExamples[index] = {
+        ...example,
+        breakdown: {
+          sentence: [],
+          clause: [],
+          phrase: [],
+          word: []
+        }
+      };
+    }
+    
+    onTermChange({
+      ...term,
+      examples: updatedExamples
+    });
+  };
+  
+  // Update an example's breakdown
+  const handleUpdateBreakdown = (index, breakdownData) => {
+    const updatedExamples = [...(term.examples || [])];
+    updatedExamples[index] = {
+      ...updatedExamples[index],
+      breakdown: breakdownData
+    };
+    
+    onTermChange({
+      ...term,
+      examples: updatedExamples
     });
   };
   
@@ -407,6 +450,24 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
                       rows={3}
                     />
                   </div>
+                  
+                  <div className="breakdown-toggle">
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={!!example.breakdown}
+                        onChange={() => handleToggleBreakdown(index)}
+                      />
+                      Enable sentence analyzer for this example
+                    </label>
+                  </div>
+                  
+                  {example.breakdown && (
+                    <GrammarExampleBreakdownEditor
+                      breakdown={example.breakdown}
+                      onBreakdownChange={(breakdownData) => handleUpdateBreakdown(index, breakdownData)}
+                    />
+                  )}
                 </div>
               ))}
             </div>

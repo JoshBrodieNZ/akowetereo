@@ -5,6 +5,26 @@
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
+/* Special styling for debug mode */
+.header.debug-mode {
+  position: relative;
+  border-bottom: 3px solid #ff9800; /* Orange border to indicate debug mode */
+}
+
+.header.debug-mode::after {
+  content: 'DEBUG MODE';
+  position: absolute;
+  top: 2px;
+  right: 10px;
+  font-size: 10px;
+  background-color: #ff9800;
+  color: black;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-weight: bold;
+  opacity: 0.8;
+}
+
 .header-container {
   display: flex;
   justify-content: space-between;

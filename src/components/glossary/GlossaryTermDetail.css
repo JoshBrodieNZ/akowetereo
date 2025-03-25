@@ -162,58 +162,33 @@
 }
 
 /* Enhance SentenceHighlighter within modals */
-#sentence-analyzer-modal .sentence-highlighter {
+.glossary-term-detail .sentence-highlighter {
   margin-top: 1.5rem;
   width: 100%;
 }
 
-#sentence-analyzer-modal .expand-btn {
-  display: none; /* Hide the expand button since it's already in a modal */
-}
-
-#sentence-analyzer-modal .sentence-highlighter.collapsed {
+/* Hide the Analyze button initially in modals since they auto-expand */
+.force-expanded-highlighter .expand-btn {
   display: none;
 }
 
-#sentence-analyzer-modal .sentence-highlighter.expanded {
+/* Hide the collapse button in modals since we always want to show the analysis */
+.force-expanded-highlighter .collapse-btn {
+  display: none;
+}
+
+/* Make sure the analyzer is always shown in modals */
+.force-expanded-highlighter .sentence-highlighter.collapsed {
+  display: none;
+}
+
+.force-expanded-highlighter .sentence-highlighter.expanded {
   display: block;
 }
 
-#sentence-analyzer-modal .analyser-container {
-  display: block !important;
-}
-
-/* Styles for the custom analyzer in the modal */
-.analyzer-custom-container .level-btn {
-  padding: 6px 12px;
-  border-radius: 15px;
-  background-color: #f5f5f5;
-  color: #333;
-  border: 2px solid transparent;
-  font-size: 0.9rem;
-  transition: all 0.2s ease;
-  margin-right: 10px;
-  cursor: pointer;
-}
-
-.analyzer-custom-container .level-btn:hover {
-  background-color: #e0e0e0;
-}
-
-.analyzer-custom-container .level-btn.active {
-  background-color: #4CAF50;
-  color: white;
-}
-
-.analyzer-custom-container .element:hover {
-  background-color: rgba(76, 175, 80, 0.2);
-  border-color: rgba(76, 175, 80, 0.5);
-}
-
-.analyzer-custom-container .element.selected {
-  background-color: rgba(76, 175, 80, 0.3);
-  border-color: rgba(76, 175, 80, 0.7);
-  font-weight: 600;
+/* Make sure the modal stays on top */
+.modal-overlay {
+  z-index: 1100;
 }
 
 /* Parent Term Information Section */

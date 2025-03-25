@@ -5,8 +5,20 @@ import './Header.css';
 const Header = () => {
   const location = useLocation();
   
+  // Check if we're in debug mode - used to prevent highlighting nav items in debug mode
+  const isDebugMode = location.pathname.includes('/debug');
+  
+  // Helper function to determine if a nav link should be active
+  const isNavActive = (path) => {
+    if (isDebugMode) return false; // Never highlight nav items in debug mode
+    
+    // Standard path checking logic
+    if (path === '/') return location.pathname === '/';
+    return location.pathname.includes(path);
+  };
+  
   return (
-    <header className="header">
+    <header className={`header ${isDebugMode ? 'debug-mode' : ''}`}>
       <div className="container header-container">
         <Link to="/" className="logo">
           <h1>Ako Wetereo</h1>
@@ -16,7 +28,7 @@ const Header = () => {
             <li className="nav-item">
               <Link 
                 to="/" 
-                className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}
+                className={`nav-link ${isNavActive('/') ? 'active' : ''}`}
               >
                 Home
               </Link>
@@ -24,7 +36,7 @@ const Header = () => {
             <li className="nav-item">
               <Link 
                 to="/lessons" 
-                className={`nav-link ${location.pathname.includes('/lessons') ? 'active' : ''}`}
+                className={`nav-link ${isNavActive('/lessons') ? 'active' : ''}`}
               >
                 Lessons
               </Link>
@@ -32,7 +44,7 @@ const Header = () => {
             <li className="nav-item">
               <Link 
                 to="/vocabulary" 
-                className={`nav-link ${location.pathname.includes('/vocabulary') ? 'active' : ''}`}
+                className={`nav-link ${isNavActive('/vocabulary') ? 'active' : ''}`}
               >
                 Vocabulary
               </Link>
@@ -40,7 +52,7 @@ const Header = () => {
             <li className="nav-item">
               <Link 
                 to="/grammar" 
-                className={`nav-link ${location.pathname === '/grammar' ? 'active' : ''}`}
+                className={`nav-link ${isNavActive('/grammar') ? 'active' : ''}`}
               >
                 Grammar Reference
               </Link>
@@ -48,7 +60,7 @@ const Header = () => {
             <li className="nav-item">
               <Link 
                 to="/settings" 
-                className={`nav-link ${location.pathname === '/settings' ? 'active' : ''}`}
+                className={`nav-link ${isNavActive('/settings') ? 'active' : ''}`}
               >
                 Settings
               </Link>

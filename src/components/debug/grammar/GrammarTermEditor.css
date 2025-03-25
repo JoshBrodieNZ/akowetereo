@@ -202,3 +202,24 @@
   padding-top: 1rem;
   border-top: 1px solid #dee2e6;
 }
+
+/* Breakdown toggle styling */
+.breakdown-toggle {
+  margin: 1rem 0;
+  padding: 0.75rem;
+  background-color: #f0f8ff;
+  border-radius: 4px;
+  border: 1px solid #cce5ff;
+}
+
+.breakdown-toggle label {
+  display: flex;
+  align-items: center;
+  font-weight: normal;
+  color: #0056b3;
+  cursor: pointer;
+}
+
+.breakdown-toggle input[type="checkbox"] {
+  margin-right: 0.5rem;
+}

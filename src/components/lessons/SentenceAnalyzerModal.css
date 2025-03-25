@@ -102,3 +102,8 @@
 .analyzer-modal-content .expand-btn {
   display: none;
 }
+
+/* Hide the collapse button in the modal since we always want to show the analysis */
+.analyzer-modal-content .collapse-btn {
+  display: none;
+}
