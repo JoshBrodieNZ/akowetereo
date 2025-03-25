@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { vocabularyLists, getWordsForList, getWordById, getAllWords } from '../../data/vocabulary';
 import VocabListEditor from './VocabListEditor';
+import Toast from '../ui/Toast';
 import './VocabDebugPage.css';
 
 const VocabDebugPage = () => {
@@ -12,6 +13,7 @@ const VocabDebugPage = () => {
   const [listEntryExport, setListEntryExport] = useState('');
   const [duplicateWordIds, setDuplicateWordIds] = useState([]);
   const [wordSources, setWordSources] = useState({});
+  const [toast, setToast] = useState({ show: false, message: '', type: 'info' });
 
   // Function to detect words defined in multiple word files (actual duplicates)
   const findDuplicateWords = () => {
@@ -71,12 +73,30 @@ const VocabDebugPage = () => {
       });
       setWordsData(sortedWords);
       setShowJsonExport(false);
+      
+      // Auto-generate export data if there are words in the list
+      if (sortedWords && sortedWords.length > 0) {
+        // Use a timeout to ensure state is updated before generating export
+        setTimeout(() => {
+          // Generate the export without showing warnings for empty lists
+          generateJsonExport(false);
+        }, 100);
+      }
     }
   };
 
   // Generate code export for the current list and words
-  const generateJsonExport = () => {
-    if (!selectedList || !wordsData.length) return;
+  const generateJsonExport = (showWarnings = true) => {
+    if (!selectedList || !wordsData.length) {
+      if (showWarnings) {
+        setToast({
+          show: true,
+          message: 'No words to export. Please add words to the list first.',
+          type: 'warning'
+        });
+      }
+      return;
+    }
 
     // We'll preserve duplicates in the display but deduplicate for export
     // Create a map where we keep only the most recent definition of each ID
@@ -180,8 +200,21 @@ export default ${wordsFileContent};`;
 
   // Copy text to clipboard with feedback
   const copyToClipboard = (text, successMessage) => {
-    navigator.clipboard.writeText(text);
-    alert(successMessage);
+    navigator.clipboard.writeText(text)
+      .then(() => {
+        setToast({
+          show: true,
+          message: successMessage,
+          type: 'success'
+        });
+      })
+      .catch(err => {
+        setToast({
+          show: true,
+          message: 'Failed to copy to clipboard: ' + err.message,
+          type: 'error'
+        });
+      });
   };
 
   // Add a new word to the current list
@@ -209,6 +242,11 @@ export default ${wordsFileContent};`;
     );
     
     setWordsData(updatedWords);
+    
+    // Auto-generate export after adding a new word (without showing warnings)
+    setTimeout(() => {
+      generateJsonExport(false);
+    }, 100);
   };
 
   // Update an existing word
@@ -221,6 +259,11 @@ export default ${wordsFileContent};`;
       a.maori.localeCompare(b.maori)
     );
     setWordsData(sortedWords);
+    
+    // Auto-generate export after updating a word (without showing warnings)
+    setTimeout(() => {
+      generateJsonExport(false);
+    }, 100);
   };
 
   // Delete a word
@@ -231,10 +274,22 @@ export default ${wordsFileContent};`;
       a.maori.localeCompare(b.maori)
     );
     setWordsData(sortedWords);
+    
+    // Auto-generate export after deleting a word (without showing warnings)
+    setTimeout(() => {
+      generateJsonExport(false);
+    }, 100);
   };
 
   return (
     <div className="vocab-debug-page">
+      {toast.show && (
+        <Toast 
+          message={toast.message} 
+          type={toast.type} 
+          onClose={() => setToast({ ...toast, show: false })}
+        />
+      )}
       <h2 className="page-title">Vocabulary Debug Tool</h2>
       
       <div className="debug-warning">
@@ -264,12 +319,38 @@ export default ${wordsFileContent};`;
         <>
           <div className="selected-list-actions">
             <h3>Editing: {selectedList.title}</h3>
-            <button 
-              onClick={generateJsonExport}
-              className="export-btn"
-            >
-              Generate Code Export
-            </button>
+            <div className="export-buttons-container">
+              <button 
+                onClick={() => {
+                  // Always regenerate exports before copying to ensure freshness
+                  generateJsonExport(true);
+                  setTimeout(() => {
+                    // Only copy if we have export data
+                    if (wordsFileExport) {
+                      copyToClipboard(wordsFileExport, 'Words file code copied to clipboard!');
+                    }
+                  }, 100);
+                }}
+                className="export-btn"
+              >
+                Copy Words File
+              </button>
+              <button 
+                onClick={() => {
+                  // Always regenerate exports before copying to ensure freshness
+                  generateJsonExport(true);
+                  setTimeout(() => {
+                    // Only copy if we have export data
+                    if (listEntryExport) {
+                      copyToClipboard(listEntryExport, 'List entry code copied to clipboard!');
+                    }
+                  }, 100);
+                }}
+                className="export-btn"
+              >
+                Copy List Entry
+              </button>
+            </div>
           </div>
           
           <VocabListEditor 
@@ -281,57 +362,19 @@ export default ${wordsFileContent};`;
             wordSources={wordSources}
           />
           
+          {/* Hidden export content for clipboard operations - not visible to users */}
           {showJsonExport && (
-            <div className="json-export-container">
-              <h3>Code Export</h3>
-              <p className="export-instructions">
-                Below you'll find formatted code ready to update your files. Each section can be copied separately:
-              </p>
-              
-              <div className="export-section">
-                <h4>1. Words File (e.g., words/{selectedList.category || 'custom'}.js):</h4>
-                <div className="copy-container">
-                  <button 
-                    onClick={() => copyToClipboard(wordsFileExport, 'Words file code copied to clipboard!')}
-                    className="copy-btn"
-                  >
-                    Copy Words File
-                  </button>
-                </div>
-                <textarea 
-                  className="export-textarea"
-                  value={wordsFileExport}
-                  readOnly
-                />
-              </div>
-              
-              <div className="export-section">
-                <h4>2. List Entry (for lists.js):</h4>
-                <div className="copy-container">
-                  <button 
-                    onClick={() => copyToClipboard(listEntryExport, 'List entry code copied to clipboard!')}
-                    className="copy-btn"
-                  >
-                    Copy List Entry
-                  </button>
-                </div>
-                <textarea 
-                  className="export-textarea"
-                  value={listEntryExport}
-                  readOnly
-                />
-              </div>
-              
-              <div className="export-notes">
-                <p>
-                  <strong>Notes:</strong>
-                  <ul>
-                    <li>Make sure to import any new word files in <code>words/index.js</code> if you've created a new file</li>
-                    <li>Words are sorted alphabetically by Māori term for easy maintenance</li>
-                    <li>Duplicate word IDs have been automatically resolved in the export</li>
-                  </ul>
-                </p>
-              </div>
+            <div className="hidden-export-content" style={{ display: 'none' }}>
+              <textarea 
+                id="wordsFileExportArea"
+                value={wordsFileExport}
+                readOnly
+              />
+              <textarea 
+                id="listEntryExportArea"
+                value={listEntryExport}
+                readOnly
+              />
             </div>
           )}
         </>

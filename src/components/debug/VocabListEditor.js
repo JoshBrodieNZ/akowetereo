@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
+import Toast from '../ui/Toast';
 import './VocabListEditor.css';
 import './ValidationModal.css';
 
 const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplicateWordIds = [], wordSources = {} }) => {
+  const [toast, setToast] = useState({ show: false, message: '', type: 'info' });
   const [editingWordId, setEditingWordId] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [showAddForm, setShowAddForm] = useState(false);
@@ -99,7 +101,11 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
   const handleAddNewWord = () => {
     // Basic validation
     if (!newWord.maori || !newWord.english) {
-      alert('Māori and English fields are required');
+      setToast({
+        show: true,
+        message: 'Māori and English fields are required',
+        type: 'warning'
+      });
       return;
     }
 
@@ -146,7 +152,11 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
   // Start the review mode
   const startReviewMode = () => {
     if (words.length === 0) {
-      alert('No words to review');
+      setToast({
+        show: true,
+        message: 'No words to review',
+        type: 'warning'
+      });
       return;
     }
     
@@ -199,7 +209,11 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
         // Check if we made a full circle and all words are validated
         const allValidated = updatedWords.every(word => word.validated);
         if (allValidated) {
-          alert('All words have been validated! Review completed.');
+          setToast({
+            show: true,
+            message: 'All words have been validated! Review completed.',
+            type: 'success'
+          });
           setReviewMode(false);
           setEditingWordId(null);
           setEditingWord(null);
@@ -262,16 +276,29 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
 
   // Handle delete with confirmation
   const handleDelete = (wordId) => {
+    // For delete confirmation, we'll still use confirm since it requires immediate user interaction
     if (window.confirm('Are you sure you want to delete this word?')) {
       onDeleteWord(wordId);
       if (editingWordId === wordId) {
         cancelEditing();
       }
+      setToast({
+        show: true,
+        message: 'Word deleted successfully',
+        type: 'info'
+      });
     }
   };
 
   return (
     <div className="vocab-list-editor">
+      {toast.show && (
+        <Toast 
+          message={toast.message} 
+          type={toast.type} 
+          onClose={() => setToast({ ...toast, show: false })}
+        />
+      )}
       <div className="editor-header">
         <div className="search-container">
           <input

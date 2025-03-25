@@ -15,11 +15,11 @@ export default {
   },
   'w-a2': {
     maori: "ā",
-    english: "and, and then, plural of tā, future time marker",
+    english: "1. and, and then\n2. plural of tā\n3. future time marker",
     example: "Ā te pō nei ka hui mātou.",
     exampleTranslation: "Tonight we will meet.",
     note: "Has multiple meanings depending on context.",
-    validated: false
+    validated: true
   },
   'w-ae': {
     maori: "āe",
@@ -43,70 +43,79 @@ export default {
     example: "Ahakoa te ua, i haere tonu mātou.",
     exampleTranslation: "Despite the rain, we still went.",
     note: "Used to express contrast or concession.",
-    validated: false
+    validated: true
   },
   'w-ahatia': {
     maori: "ahatia",
-    english: "what happened to",
-    example: "Ahatia tēnā?",
-    exampleTranslation: "What happened to that?",
-    note: "Passive form of \"aha\" (what)."
+    english: "although, what happened to",
+    example: "Kia ahatia?",
+    exampleTranslation: "What can be done? So what? (An idiom to express a lack of interest in a topic).",
+    note: "Passive form of \"aha\" (what).",
+    validated: true
   },
   'w-ahau': {
     maori: "ahau",
     english: "I, me",
     example: "Ko ahau te kaiwhakahaere.",
     exampleTranslation: "I am the manager.",
-    note: "Another first person singular pronoun, similar to \"au\"."
+    note: "Another first person singular [[ref|pronoun|tukapi]], similar to \"au\".",
+    validated: true
   },
   'w-ahei': {
     maori: "āhei",
-    english: "to be able, to allow",
+    english: "to be able, to be allowed",
     example: "Ka āhei koe ki te haere.",
     exampleTranslation: "You are able to go.",
-    note: "Describes ability or permission."
+    note: "Describes ability or permission.",
+    validated: true
   },
   'w-ahi': {
     maori: "ahi",
     english: "fire",
     example: "Kei te ka te ahi.",
     exampleTranslation: "The fire is burning.",
-    note: "Refers to fire or flame."
+    note: "",
+    validated: true
   },
   'w-ahiahi': {
     maori: "ahiahi",
     english: "early evening, afternoon",
     example: "I te ahiahi ka hoki mai ia.",
     exampleTranslation: "In the afternoon he/she came back.",
-    note: "Refers to the later part of the day."
+    note: "Also used as the verb to describe the setting on the sun.",
+    validated: true
   },
   'w-aho': {
     maori: "aho",
-    english: "string, fishing line, light",
+    english: "1) string, fishing line\n2) to shine\n3) radiant light",
     example: "He aho ika tēnei.",
     exampleTranslation: "This is a fishing line.",
-    note: "Has multiple meanings including string for fishing and light/radiance."
+    note: "Has multiple meanings including string for fishing and light/radiance, among several others.",
+    validated: true
   },
   'w-ahu': {
     maori: "ahu",
-    english: "move in a direction, heap up, look after",
+    english: "1) to nurture, to look after\n2) to heap up\n3) to move in a certain direction",
     example: "Kei te ahu whakamua tātou.",
     exampleTranslation: "We are moving forward.",
-    note: "Has multiple meanings related to direction and care."
+    note: "Has multiple meanings related to direction and care.",
+    validated: true
   },
   'w-ahua': {
     maori: "āhua",
-    english: "shape, form, appearance",
+    english: "shape, form, appearance, character",
     example: "He āhua rerekē tōna.",
     exampleTranslation: "Its appearance is different.",
-    note: "Describes the look or form of something."
+    note: "Describes the look or form of something.",
+    validated: true
   },
   'w-ahuatanga': {
     maori: "āhuatanga",
     english: "characteristic, feature, circumstance, property",
     example: "He āhuatanga o te ao Māori tēnei.",
     exampleTranslation: "This is a characteristic of the Māori world.",
-    note: "Formed from āhua + nominal suffix -tanga."
+    note: "Formed from āhua + nominal suffix -tanga.",
+    validated: false
   },
   'w-ai': {
     maori: "ai",

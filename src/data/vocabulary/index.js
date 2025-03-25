@@ -20,7 +20,10 @@ export const getWordsForList = (listId) => {
   const list = findVocabListById(listId);
   if (!list) return null;
   
-  return getWordsByIds(list.wordIds);
+  // Remove duplicates - ensure each word ID appears only once
+  const uniqueWordIds = [...new Set(list.wordIds)];
+  
+  return getWordsByIds(uniqueWordIds);
 };
 
 /**
@@ -40,13 +43,17 @@ export const getWordsForPractice = (listId, includeKnown, count, vocabularyProgr
   
   // Filter words based on settings
   let wordIds = [...list.wordIds];
+  
+  // Remove duplicates - ensure each word ID appears only once
+  wordIds = [...new Set(wordIds)];
+  
   if (!includeKnown) {
     wordIds = wordIds.filter(id => !knownWords.includes(id));
   }
   
   // If no words available, use all words
   if (wordIds.length === 0) {
-    wordIds = [...list.wordIds];
+    wordIds = [...new Set([...list.wordIds])];
   }
   
   // Shuffle and limit to requested count
