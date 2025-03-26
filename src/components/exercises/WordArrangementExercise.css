@@ -53,6 +53,7 @@
   gap: 5px;
   align-items: center;
   transition: all 0.2s ease;
+  position: relative; /* For absolute positioning of insertion indicators */
 }
 
 .sentence-arrangement.drag-over {
@@ -76,10 +77,26 @@
   position: relative;
   cursor: grab;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, margin 0.25s ease;
   display: flex;
   align-items: center;
   z-index: 2;
+  will-change: transform; /* Optimize for animations */
+}
+
+/* Add styling for words being dragged */
+.arranged-word.being-dragged {
+  opacity: 0.5;
+  transform: scale(0.95);
+}
+
+/* Style for the words to move when a gap nearby is active */
+.arranged-word.shift-right {
+  transform: translateX(12px);
+}
+
+.arranged-word.shift-left {
+  transform: translateX(-12px);
 }
 
 .arranged-word:hover {
@@ -89,16 +106,18 @@
 
 /* Word gaps for inserting between words */
 .word-gap {
-  width: 30px;
+  width: 25px;
   height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 -2px;
+  margin: 0 0;
   position: relative;
   z-index: 1;
-  transition: all 0.2s ease;
-  border-radius: 50%;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  position: relative;
+  opacity: 0.6;
 }
 
 .word-gap.beginning {
@@ -109,11 +128,36 @@
   font-size: 1.2rem;
   color: var(--medium-gray);
   opacity: 0.2;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.word-gap.drag-over .gap-indicator {
+  opacity: 1;
+  color: var(--primary-color);
+  transform: scale(1.5);
 }
 
 .word-gap:hover {
   background-color: rgba(33, 150, 243, 0.1);
+}
+
+/* Style for the gap when it's being dragged over */
+.word-gap.drag-over {
+  background-color: rgba(33, 150, 243, 0.3);
+  width: 30px; /* More modest expansion for drop target */
+  border-radius: 4px;
+  margin: 0 3px;
+  position: relative;
+  opacity: 1;
+}
+
+/* Add a visual indicator when dragging over */
+.word-gap.drag-over::before {
+  content: '';
+  position: absolute;
+  height: 80%;
+  border-left: 2px dashed var(--primary-color);
+  opacity: 1;
 }
 
 .word-gap:hover .gap-indicator {
@@ -243,15 +287,34 @@
     height: 35px;
   }
   
+  .word-gap.drag-over {
+    width: 40px; /* Slightly smaller on mobile */
+  }
+  
+  .arranged-word.shift-right {
+    transform: translateX(15px); /* Slightly smaller shift on mobile */
+  }
+  
+  .arranged-word.shift-left {
+    transform: translateX(-15px);
+  }
+  
   .tap-hint {
     opacity: 0.6; /* More visible on mobile */
     bottom: -4px;
     right: 3px;
   }
   
-  /* Increase tap target size on mobile */
+  /* Improve tap targets on mobile */
   .word-bank-item {
     padding: 12px 15px;
     margin-bottom: 5px;
+    min-width: 60px; /* Ensure a minimum width for better tapping */
+    text-align: center;
+  }
+  
+  /* Improve empty state visibility */
+  .empty-arrangement {
+    padding: 20px 10px;
   }
 }

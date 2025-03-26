@@ -274,7 +274,7 @@ const DragDropMatchingExercise = ({ question, onAnswer, disabled }) => {
                     </div>
                   ) : (
                     <div className="drop-placeholder">
-                      {selectedAnswerIndex !== null ? 'Click to place selected answer here' : 'Drag or click an answer, then click here'}
+                      {selectedAnswerIndex !== null ? 'Click to place here' : 'Tap answer, then here'}
                     </div>
                   )}
                 </div>

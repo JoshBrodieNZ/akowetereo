@@ -1,12 +1,35 @@
 import React, { createContext, useState, useEffect } from 'react';
 import { migrateVocabularyProgress } from '../utils/vocabularyMigration';
 
+/**
+ * ProgressContext
+ * 
+ * This context manages all user progress data throughout the application, including:
+ * - Completed lessons and exercises
+ * - Current lesson tracking
+ * - Score and achievement data
+ * - Vocabulary learning progress with spaced repetition data
+ * 
+ * The context handles persistence of progress data to localStorage,
+ * as well as import/export functionality for transferring progress
+ * between devices or creating backups.
+ */
 export const ProgressContext = createContext();
 
+// Key used for storing progress data in localStorage
 const STORAGE_KEY = 'teReoGrammarProgress';
 
+/**
+ * Provider component for the ProgressContext
+ * 
+ * Manages all user progress state and provides methods for tracking completion,
+ * managing scores, and handling vocabulary learning progress.
+ * 
+ * @param {Object} props - Component props
+ * @param {React.ReactNode} props.children - Child components that will have access to this context
+ */
 export const ProgressProvider = ({ children }) => {
-  // Default progress state
+  // Default progress state structure with initial values
   const defaultProgress = {
     completedLessons: [],
     completedExercises: [],
@@ -22,10 +45,16 @@ export const ProgressProvider = ({ children }) => {
     }
   };
 
-  // State to hold the user's progress
+  /**
+   * Main progress state object that contains all user progress data
+   * This is the source of truth for progress throughout the application
+   */
   const [progress, setProgress] = useState(defaultProgress);
 
-  // Load progress from localStorage on initial load
+  /**
+   * Load saved progress from localStorage when the component mounts
+   * Also handles data migration for vocabulary progress if needed
+   */
   useEffect(() => {
     const savedProgress = localStorage.getItem(STORAGE_KEY);
     if (savedProgress) {
@@ -44,7 +73,11 @@ export const ProgressProvider = ({ children }) => {
     }
   }, []);
 
-  // Save progress to localStorage whenever it changes, with debouncing
+  /**
+   * Save progress to localStorage whenever it changes
+   * Uses debouncing to prevent excessive writes to localStorage
+   * when multiple rapid updates occur
+   */
   useEffect(() => {
     // Use a timeout to debounce multiple rapid updates
     const saveTimeout = setTimeout(() => {
@@ -55,7 +88,12 @@ export const ProgressProvider = ({ children }) => {
     return () => clearTimeout(saveTimeout);
   }, [progress]);
 
-  // Mark a lesson as completed
+  /**
+   * Marks a lesson as completed in the user's progress
+   * Only adds the lesson if it's not already marked as complete
+   * 
+   * @param {string} lessonId - ID of the lesson to mark as completed
+   */
   const completeLesson = (lessonId) => {
     setProgress(prev => {
       // Only add if not already in the array
@@ -70,7 +108,12 @@ export const ProgressProvider = ({ children }) => {
     });
   };
 
-  // Mark an exercise as completed and update score
+  /**
+   * Marks an exercise as completed and updates the user's score
+   * 
+   * @param {string} exerciseId - ID of the exercise to mark as completed
+   * @param {number} score - Points to add to the user's total score
+   */
   const completeExercise = (exerciseId, score) => {
     setProgress(prev => {
       return {
@@ -82,7 +125,12 @@ export const ProgressProvider = ({ children }) => {
     });
   };
 
-  // Set the current lesson
+  /**
+   * Sets the current lesson the user is viewing
+   * This helps track where the user left off
+   * 
+   * @param {string} lessonId - ID of the current lesson
+   */
   const setCurrentLesson = (lessonId) => {
     setProgress(prev => {
       // Only update if the current lesson has changed
@@ -97,7 +145,10 @@ export const ProgressProvider = ({ children }) => {
     });
   };
 
-  // Toggle unlock all lessons setting
+  /**
+   * Toggles the setting to unlock all lessons
+   * When enabled, users can access any lesson regardless of completion order
+   */
   const toggleUnlockAllLessons = () => {
     setProgress(prev => ({
       ...prev,
@@ -105,18 +156,32 @@ export const ProgressProvider = ({ children }) => {
     }));
   };
 
-  // Reset all progress
+  /**
+   * Resets all user progress to the default initial state
+   * This is typically used with a confirmation dialog to prevent accidental data loss
+   */
   const resetProgress = () => {
     setProgress(defaultProgress);
   };
 
-  // Export progress as base64
+  /**
+   * Exports the user's progress as a base64-encoded string
+   * This allows users to save their progress and import it on another device
+   * 
+   * @returns {string} Base64-encoded progress data
+   */
   const exportProgress = () => {
     const progressString = JSON.stringify(progress);
     return btoa(progressString);
   };
 
-  // Import progress from base64
+  /**
+   * Imports progress from a base64-encoded string
+   * Validates the input to prevent corruption of progress data
+   * 
+   * @param {string} base64String - Base64-encoded progress data
+   * @returns {boolean} True if import succeeded, false otherwise
+   */
   const importProgress = (base64String) => {
     try {
       const progressString = atob(base64String);
@@ -129,7 +194,12 @@ export const ProgressProvider = ({ children }) => {
     }
   };
 
-  // Mark a word as known
+  /**
+   * Marks a vocabulary word as "known" in the spaced repetition system
+   * This affects how frequently the word appears in practice sessions
+   * 
+   * @param {string} wordId - ID of the word to mark as known
+   */
   const markWordAsKnown = (wordId) => {
     setProgress(prev => {
       // Ensure vocabularyProgress exists
@@ -178,7 +248,12 @@ export const ProgressProvider = ({ children }) => {
     });
   };
   
-  // Mark a word as still learning
+  /**
+   * Marks a vocabulary word as "still learning" in the spaced repetition system
+   * Words marked as still learning will appear more frequently in practice sessions
+   * 
+   * @param {string} wordId - ID of the word to mark as still learning
+   */
   const markWordAsLearning = (wordId) => {
     setProgress(prev => {
       // Ensure vocabularyProgress exists
@@ -227,7 +302,12 @@ export const ProgressProvider = ({ children }) => {
     });
   };
   
-  // Set the last vocabulary list the user was working on
+  /**
+   * Sets the last vocabulary list the user was working on
+   * This helps maintain continuity between sessions
+   * 
+   * @param {string} listId - ID of the vocabulary list
+   */
   const setLastWordList = (listId) => {
     setProgress(prev => {
       // Ensure vocabularyProgress exists

@@ -26,49 +26,151 @@ const WordArrangementExercise = ({ question, onAnswer, disabled }) => {
   }, [question]);
   
   // Handle drag start
-  const handleDragStart = (word, index, sourceType) => {
+  const handleDragStart = (e, word, index, sourceType) => {
     if (disabled) return;
+    
+    // Add a class to the dragged element for visual feedback
+    if (e.currentTarget) {
+      e.currentTarget.classList.add('being-dragged');
+      
+      // Set the drag image to be the current target
+      // This improves the drag visual on most browsers
+      if (e.dataTransfer.setDragImage) {
+        e.dataTransfer.setDragImage(e.currentTarget, 10, 10);
+      }
+    }
     
     setDraggedItem(word);
     setDragSourceIndex(index);
     setDragSourceType(sourceType);
   };
   
+  // Debounce timer for drag effects to prevent flickering
+  const [debounceTimer, setDebounceTimer] = useState(null);
+  
   // Handle drag over to enable dropping
   const handleDragOver = (e, targetType, index) => {
     e.preventDefault();
     
-    // Add visual indicator
+    // Store the target index for the drop handler
+    if (index !== undefined) {
+      setDropTargetIndex(index);
+    }
+    
+    // Add visual indicator with debouncing to prevent flickering
     if ((targetType === 'arrangement' && dragSourceType === 'bank') || 
         (targetType === 'arrangement' && dragSourceType === 'arrangement')) {
+      
+      // First, clear existing timer
+      if (debounceTimer) {
+        clearTimeout(debounceTimer);
+      }
+      
+      // Add drag-over class immediately
       e.currentTarget.classList.add('drag-over');
+      
+      // Debounce the word shifting effect
+      const newTimer = setTimeout(() => {
+        // Calculate if we need to shift other words for visual feedback
+        if (targetType === 'arrangement' && dragSourceType) {
+          // Get all arranged words
+          const words = document.querySelectorAll('.arranged-word');
+          
+          // Clear any previous shifting
+          words.forEach(word => {
+            word.classList.remove('shift-right', 'shift-left');
+          });
+          
+          // Add shifting class to words to create space for insertion
+          if (index !== undefined) {
+            words.forEach((word, wordIndex) => {
+              // Words after the insertion point move right
+              if (wordIndex >= index) {
+                word.classList.add('shift-right');
+              }
+            });
+          }
+        }
+      }, 100); // 100ms debounce
+      
+      setDebounceTimer(newTimer);
     }
   };
   
   // Handle drag leave for styling
   const handleDragLeave = (e) => {
+    // Only remove the drag-over class from the current element
     e.currentTarget.classList.remove('drag-over');
+    
+    // We'll handle the shift classes separately to avoid flickering
+    // when moving between adjacent elements
+    const removeShiftTimeout = setTimeout(() => {
+      // Check if we're currently over any drop target
+      const anyElementHasDragOver = document.querySelector('.drag-over');
+      
+      if (!anyElementHasDragOver) {
+        // If not hovering over any drop target, remove all shifts
+        const words = document.querySelectorAll('.arranged-word');
+        words.forEach(word => {
+          word.classList.remove('shift-right', 'shift-left');
+        });
+      }
+    }, 150); // Slightly longer delay
+    
+    // Clean up previous timer if it exists
+    if (debounceTimer) {
+      clearTimeout(debounceTimer);
+      setDebounceTimer(null);
+    }
+    
+    // Set new timer
+    setDebounceTimer(removeShiftTimeout);
   };
+  
+  // Store target index for drops
+  const [dropTargetIndex, setDropTargetIndex] = useState(null);
   
   // Handle dropping a word
   const handleDrop = (e, targetType, targetIndex) => {
     e.preventDefault();
     e.currentTarget.classList.remove('drag-over');
     
+    // Remove all UI indicators
+    document.querySelectorAll('.drag-over').forEach(el => {
+      el.classList.remove('drag-over');
+    });
+    
+    document.querySelectorAll('.shift-right, .shift-left, .being-dragged').forEach(el => {
+      el.classList.remove('shift-right', 'shift-left', 'being-dragged');
+    });
+    
+    // If no targetIndex was provided explicitly, use the stored one from dragOver
+    if (targetIndex === undefined && dropTargetIndex !== null) {
+      targetIndex = dropTargetIndex;
+      console.log('Using stored targetIndex:', targetIndex);
+    } else if (targetIndex === undefined) {
+      // Default to end of arrangement if no stored index
+      targetIndex = arrangement.length;
+      console.log('Using arrangement length as targetIndex:', targetIndex);
+    }
+    
+    console.log('Drop handler called with:', { targetType, targetIndex, draggedItem });
+    
     if (disabled || !draggedItem) return;
+    
+    // Reset the stored index after using it
+    setDropTargetIndex(null);
     
     // If dropping from word bank to arrangement
     if (dragSourceType === 'bank' && targetType === 'arrangement') {
       // Add to arrangement
       const newArrangement = [...arrangement];
       
-      // If dropping between words
-      if (targetIndex !== undefined) {
-        newArrangement.splice(targetIndex, 0, draggedItem);
-      } else {
-        // Dropping at the end
-        newArrangement.push(draggedItem);
-      }
+      // Log what's happening for debugging
+      console.log('Adding from bank at index:', targetIndex);
+      
+      // Place the word at the specified target index
+      newArrangement.splice(targetIndex, 0, draggedItem);
       
       // Remove from word bank
       const newWordBank = wordBank.filter((_, idx) => idx !== dragSourceIndex);
@@ -215,12 +317,17 @@ const WordArrangementExercise = ({ question, onAnswer, disabled }) => {
           className="sentence-arrangement"
           onDragOver={(e) => {
             e.preventDefault();
+            // When dragging over the main container, set the target index to the end
             if (dragSourceType === 'bank' || dragSourceType === 'arrangement') {
-              e.currentTarget.classList.add('drag-over');
+              setDropTargetIndex(arrangement.length);
             }
           }}
           onDragLeave={(e) => e.currentTarget.classList.remove('drag-over')}
-          onDrop={(e) => handleDrop(e, 'arrangement')}
+          onDrop={(e) => {
+            // When dropping on the general container, use the stored target index
+            // This helps ensure we're using the correct position
+            handleDrop(e, 'arrangement', dropTargetIndex);
+          }}
         >
           {arrangement.length > 0 ? (
             <>
@@ -229,7 +336,10 @@ const WordArrangementExercise = ({ question, onAnswer, disabled }) => {
                 className="word-gap beginning"
                 onDragOver={(e) => handleDragOver(e, 'arrangement', 0)}
                 onDragLeave={handleDragLeave}
-                onDrop={(e) => handleDrop(e, 'arrangement', 0)}
+                onDrop={(e) => {
+                  e.stopPropagation();
+                  handleDrop(e, 'arrangement', 0);
+                }}
                 onClick={() => handleArrangementGapClick(0)}
               >
                 <span className="gap-indicator">+</span>
@@ -240,14 +350,14 @@ const WordArrangementExercise = ({ question, onAnswer, disabled }) => {
                   <div
                     className="arranged-word"
                     draggable={!disabled}
-                    onDragStart={() => handleDragStart(word, index, 'arrangement')}
+                    onDragStart={(e) => handleDragStart(e, word, index, 'arrangement')}
                     onDragOver={(e) => {
                       e.stopPropagation();
                       handleDragOver(e, 'arrangement', index);
                     }}
                     onDragLeave={handleDragLeave}
                     onDrop={(e) => {
-                      e.stopPropagation();
+                      e.stopPropagation(); // Important to stop event bubbling
                       handleDrop(e, 'arrangement', index);
                     }}
                   >
@@ -268,7 +378,10 @@ const WordArrangementExercise = ({ question, onAnswer, disabled }) => {
                     className="word-gap"
                     onDragOver={(e) => handleDragOver(e, 'arrangement', index + 1)}
                     onDragLeave={handleDragLeave}
-                    onDrop={(e) => handleDrop(e, 'arrangement', index + 1)}
+                    onDrop={(e) => {
+                  e.stopPropagation();
+                  handleDrop(e, 'arrangement', index + 1);
+                }}
                     onClick={() => handleArrangementGapClick(index + 1)}
                   >
                     <span className="gap-indicator">+</span>
@@ -300,7 +413,7 @@ const WordArrangementExercise = ({ question, onAnswer, disabled }) => {
               key={`bank-${index}`}
               className="word-bank-item"
               draggable={!disabled}
-              onDragStart={() => handleDragStart(word, index, 'bank')}
+              onDragStart={(e) => handleDragStart(e, word, index, 'bank')}
               onClick={() => handleWordBankItemClick(word, index)}
             >
               {word}

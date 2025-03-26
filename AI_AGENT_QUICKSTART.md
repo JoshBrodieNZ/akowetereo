@@ -174,7 +174,69 @@ Check out the [[vocab|Common Verbs|common-verbs]] vocabulary list to learn more.
 
 This will display "te reo Māori" and "verbal sentences" as clickable terms that open the glossary to the corresponding entries, and "Common Verbs" as a link to that vocabulary list.
 
-### 5. Adding New Components
+### 5. Adding Example Breakdown Structure
+
+Example sentences can include multi-level grammatical breakdowns:
+
+```javascript
+breakdown: {
+  // Sentence level analysis
+  sentence: [
+    {
+      text: "Kei te ako au i te reo Māori",
+      explanation: "This is a verbal sentence using the present continuous form 'kei te'.",
+      translation: "I am learning te reo Māori"
+    }
+  ],
+  // Clause level analysis
+  clause: [
+    {
+      text: "Kei te ako au",
+      explanation: "The main clause showing the subject performing the action.",
+      translation: "I am learning"
+    },
+    {
+      text: "i te reo Māori",
+      explanation: "The object clause showing what is being learned.",
+      translation: "te reo Māori"
+    }
+  ],
+  // Phrase level analysis (can include structure data)
+  phrase: [
+    {
+      text: "Kei te ako",
+      explanation: "The verb phrase with present continuous marker.",
+      translation: "am learning",
+      structure: {
+        preposed: "Kei te",
+        nucleus: "ako",
+        postposed: null
+      }
+    },
+    {
+      text: "i te reo Māori",
+      explanation: "The direct object phrase.",
+      translation: "te reo Māori"
+    }
+  ],
+  // Word level analysis
+  word: [
+    {
+      text: "Kei te",
+      explanation: "Present continuous tense marker.",
+      translation: "am/is/are (continuous)"
+    },
+    {
+      text: "ako",
+      explanation: "Verb meaning 'to learn' or 'to teach'.",
+      translation: "learn/study"
+    },
+    // Additional words...
+  ]
+}
+```
+
+### 6. Adding New Components
 
 Example structure for a new component:
 

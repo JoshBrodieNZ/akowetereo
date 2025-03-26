@@ -1,91 +1,194 @@
-# Vocabulary Feature Architecture
+# Vocabulary System Architecture
 
 ## Overview
 
-The vocabulary feature has been redesigned to address the issue of duplicate words across different vocabulary lists. The new architecture separates word data from word lists, ensuring consistent progress tracking regardless of which list a user is practicing from.
+The vocabulary system is a key feature of the Te Reo Māori Grammar Learning Application, providing users with a spaced repetition learning experience for building their vocabulary. This document outlines the technical architecture of the vocabulary system.
 
-## Key Components
+## Data Structure
 
-### 1. Central Word Database
+The vocabulary system uses a modular, normalized data structure with separate files for organization and maintainability:
 
-All vocabulary words are now stored in a central database, organized by category:
+### 1. Lists Definition
 
-- **Path**: `/src/data/vocabulary/words/`
-- **Files**:
-  - `index.js` - Exports centralized word access functions
-  - `verbs.js` - Verb vocabulary
-  - `common.js` - Common words and particles
-  - `colors.js` - Color terms
-  - `family.js` - Family relationship terms
+Lists are defined in `src/data/vocabulary/lists.js` and provide metadata about vocabulary categories:
 
-Each word has a unique ID prefixed with `w-` that is consistent across all vocabulary lists.
-
-### 2. Vocabulary Lists
-
-Vocabulary lists now simply reference word IDs instead of containing the full word data:
-
-- **Path**: `/src/data/vocabulary/lists.js`
-- **Structure**:
-  ```javascript
+```javascript
+export const vocabularyLists = [
   {
-    id: 'vocab-verbs',
-    title: 'Common Verbs',
-    description: 'Essential verbs for everyday conversation',
-    category: 'core',
-    wordIds: ['w-korero', 'w-haere', ...]
-  }
-  ```
+    id: 'common-verbs',
+    title: 'Common Verbs / Kupu Mahi',
+    description: 'Frequently used verbs in te reo Māori',
+    wordIds: ['verb-1', 'verb-2', 'verb-3'] // References to words in the word database
+  },
+  // More lists...
+];
+```
 
-### 3. Migration Utility
+### 2. Word Database
 
-A migration utility has been implemented to handle the transition from the old data structure to the new one:
+Individual words are stored in `src/data/vocabulary/words.js` and accessed through a normalized map structure:
 
-- **Path**: `/src/utils/vocabularyMigration.js`
-- **Purpose**: Convert old word IDs to new ones and merge progress data for words that appeared in multiple lists
+```javascript
+const wordDatabase = {
+  'verb-1': {
+    id: 'verb-1',
+    maori: 'haere',
+    english: 'to go',
+    example: 'Kei te haere au ki te kura.',
+    exampleTranslation: 'I am going to school.',
+    level: 'beginner'
+  },
+  // More words...
+};
+```
 
-## User Progress Handling
+### 3. Word Source Files
 
-Progress is now tracked at the word level rather than the list level:
+For advanced organization, words can also be defined in separate files within the `src/data/vocabulary/words/` directory:
 
-1. When a user marks a word as "known" or "learning", this status is applied globally
-2. Progress metrics for lists are calculated based on the overlap between the list's wordIds and the user's known/learning words
-3. The same word appearing in multiple lists is counted only once in the user's progress data
+```javascript
+// src/data/vocabulary/words/verbs.js
+export default {
+  'verb-1': {
+    id: 'verb-1',
+    maori: 'haere',
+    english: 'to go',
+    // ...
+  },
+  // More verbs...
+};
+```
 
-## Adding New Words and Lists
+## Component Architecture
 
-### To add a new word:
+The vocabulary system consists of several key components:
 
-1. Add the word to the appropriate category file in `/src/data/vocabulary/words/`
-2. Ensure the word has a unique ID prefixed with `w-`
-3. Include all required properties (id, maori, english, example, exampleTranslation)
-4. Add optional properties as needed (note, relatedGlossaryTerms)
+### 1. VocabularyDashboard.js
 
-### To add a new vocabulary list:
+The main entry point for the vocabulary feature, displaying:
+- Available vocabulary lists with descriptive cards
+- Progress statistics for each list
+- Navigation to individual list details
 
-1. Add a new list object to the `vocabularyLists` array in `/src/data/vocabulary/lists.js`
-2. Include the required properties (id, title, description, category)
-3. Add an array of word IDs to the `wordIds` property, referencing existing words from the central database
+```jsx
+// Component hierarchy
+<VocabularyDashboard>
+  <ListProgressCard> (for each vocabulary list)
+</VocabularyDashboard>
+```
 
-## Benefits of the New Architecture
+### 2. VocabListDetail.js
 
-1. **Consistent Progress Tracking**: Words are tracked once, regardless of which list they appear in
-2. **Reduced Data Duplication**: Word data is defined once and referenced from multiple lists
-3. **Simpler Maintenance**: Adding or updating a word automatically updates all lists that reference it
-4. **Better Performance**: Less data processing required to manage user progress
+Displays details for a specific vocabulary list:
+- List metadata (title, description)
+- Statistics about mastery level
+- List of all words with translations
+- Practice options and configuration
 
-## Implementation Details
+```jsx
+// Component hierarchy
+<VocabListDetail>
+  <ListProgressStats>
+  <PracticeConfigForm>
+  <WordList>
+    <WordItem> (for each word)
+  </WordList>
+</VocabListDetail>
+```
 
-### Key Functions
+### 3. FlashcardSession.js
 
-- `getWordById(id)`: Get a single word by its ID
-- `getWordsByIds(ids)`: Get multiple words by their IDs
-- `getWordsForList(listId)`: Get all words for a specific vocabulary list
-- `getWordsForPractice(listId, includeKnown, count, vocabularyProgress)`: Get a filtered set of words for practice
+Manages the active flashcard practice session:
+- Loads and prioritizes words based on learning status
+- Tracks responses and updates progress
+- Displays session summary on completion
 
-### Data Flow
+```jsx
+// Component hierarchy
+<FlashcardSession>
+  <SessionProgressBar>
+  <Flashcard> (current flashcard)
+  <ResponseButtons>
+  <SessionCompleteSummary> (conditionally at end)
+</FlashcardSession>
+```
 
-1. Component requests words for a specific list or practice session
-2. Word IDs are retrieved from the list definition
-3. Full word objects are retrieved from the central word database using these IDs
-4. Progress information is applied based on the user's known/learning words
-5. Words are displayed to the user with their progress status
+### 4. Flashcard.js
+
+The core interactive component for individual vocabulary words:
+- Displays word in te reo Māori on front
+- Shows translation and example on back
+- Manages flip animation state
+
+## State Management
+
+### ProgressContext
+
+The vocabulary system uses the main ProgressContext to track learning progress:
+
+```javascript
+// Key vocabulary-related state in ProgressContext
+vocabularyProgress: {
+  knownWords: [], // Array of word IDs that are "known"
+  learningWords: [], // Array of word IDs currently being learned
+  wordHistory: {}, // Object mapping wordId to {lastSeen, correctCount, incorrectCount}
+  lastWordList: null // Last vocabulary list the user was working on
+}
+```
+
+### Key Progress Operations
+
+1. `markWordAsKnown(wordId)` - When a user correctly identifies a word
+2. `markWordAsLearning(wordId)` - When a user is still learning a word
+3. `setLastWordList(listId)` - Tracks the last list the user practiced
+
+## Spaced Repetition Algorithm
+
+The algorithm for prioritizing words during practice sessions:
+
+```javascript
+// Simplified version of the algorithm
+function prioritizeWords(words, progress) {
+  return words.sort((a, b) => {
+    // Get history for both words
+    const historyA = progress.wordHistory[a.id] || { lastSeen: 0, correctCount: 0, incorrectCount: 0 };
+    const historyB = progress.wordHistory[b.id] || { lastSeen: 0, correctCount: 0, incorrectCount: 0 };
+    
+    // Calculate scores based on:
+    // 1. Time since last seen (older = higher priority)
+    // 2. Success rate (lower success = higher priority)
+    // 3. Learning status (learning words > known words)
+    
+    const scoreA = calculatePriorityScore(historyA, progress.learningWords.includes(a.id));
+    const scoreB = calculatePriorityScore(historyB, progress.learningWords.includes(b.id));
+    
+    return scoreB - scoreA; // Higher scores first
+  });
+}
+```
+
+## Debug Tools
+
+The vocabulary system includes debugging tools for content creation:
+
+### VocabDebugPage.js
+
+Provides an interface for:
+- Viewing and editing vocabulary lists
+- Adding new words
+- Detecting and resolving duplicate words
+- Generating export code for updating source files
+
+## Extension Points
+
+The vocabulary system is designed for extension in the following ways:
+
+1. **New Word Categories**: Add new list definitions in `lists.js`
+2. **Additional Metadata**: Extend the word schema with new fields (e.g., part of speech, difficulty)
+3. **Alternative Learning Algorithms**: Replace the prioritization algorithm
+4. **Enhanced Interactive Elements**: Add audio pronunciation, images, or other media
+
+## Related Documentation
+
+- [Vocabulary Feature Overview](vocabulary_feature.md) - User-focused feature overview
+- [Simplified Vocabulary Data Task](tasks/simplified_vocabulary_data.md) - Documentation of data structure improvements

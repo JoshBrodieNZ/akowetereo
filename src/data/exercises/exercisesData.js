@@ -112,16 +112,6 @@ export const exercisesData = [
         incorrectFeedback: 'That\'s not quite right. The correct translation is "I am going to the library".',
       },
       {
-        type: 'word-arrangement',
-        questionText: 'Arrange the words to form a correct sentence in te reo Māori.',
-        sourceText: 'She is eating an apple.',
-        targetLanguage: 'te reo Māori',
-        words: ['Kei', 'te', 'kai', 'ia', 'i', 'te', 'āporo'],
-        correctSentence: 'Kei te kai ia i te āporo',
-        correctFeedback: 'Tino pai! You\'ve correctly arranged the sentence in te reo Māori.',
-        incorrectFeedback: 'That\'s not quite right. The correct arrangement in te reo Māori is "Kei te kai ia i te āporo".',
-      },
-      {
         type: 'section-selection',
         questionText: 'Identify the verb phrase in this sentence:',
         sections: ['Kei te', 'kōrero', 'te tamaiti', 'ki', 'tōna hoa'],
@@ -130,15 +120,6 @@ export const exercisesData = [
         note: 'The verb phrase indicates the action being performed.',
         correctFeedback: 'Excellent! "kōrero" (to speak/talk) is indeed the verb in this sentence.',
         incorrectFeedback: 'Not quite. The verb in this sentence is "kōrero", which means "to speak" or "to talk".',
-      },
-      {
-        type: 'section-selection',
-        questionText: 'Select the tense marker in this sentence:',
-        sections: ['I', 'haere', 'au', 'ki', 'te', 'kura', 'inanahi'],
-        correctSectionIndex: 0,
-        instructionText: 'Click on the word that indicates when the action occurred.',
-        correctFeedback: 'Ka pai! "I" is the past tense marker in this sentence.',
-        incorrectFeedback: 'That\'s not correct. The tense marker is "I", which indicates past tense in te reo Māori.',
       }
     ]
   }

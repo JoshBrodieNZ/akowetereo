@@ -1,3 +1,13 @@
+/**
+ * Te Reo Māori Grammar Learning Application
+ * 
+ * This is the main application component that sets up:
+ * - Context providers for state management
+ * - Routing for navigation between different sections
+ * - Core layout structure with header, main content, and footer
+ * - Glossary sidebar for reference information
+ */
+
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './styles/App.css';
@@ -31,8 +41,15 @@ import LessonDebugPage from './components/debug/lessons/LessonDebugPage';
 import GrammarDebugPage from './components/debug/grammar/GrammarDebugPage';
 import ExerciseDebugPage from './components/debug/exercises/ExerciseDebugPage';
 
-// Main app content with access to Glossary context
+/**
+ * Main application content component with routing configuration
+ * This component has access to the context hooks and sets up the
+ * application structure with responsive layout adjustments
+ * 
+ * @returns {React.ReactElement} The main application UI
+ */
 const AppContent = () => {
+  // Access glossary state to adjust main content area when sidebar is open
   const { isOpen, isExpanded } = useGlossary();
   
   return (
@@ -69,6 +86,13 @@ const AppContent = () => {
   );
 };
 
+/**
+ * Root App component that wraps the application with necessary context providers
+ * The order of providers is important - providers needed by other providers
+ * should be higher in the hierarchy
+ * 
+ * @returns {React.ReactElement} The application with all context providers
+ */
 function App() {
   return (
     <ProgressProvider>

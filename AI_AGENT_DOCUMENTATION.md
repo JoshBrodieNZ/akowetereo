@@ -208,6 +208,16 @@ The application follows a clean, intuitive design:
 
 ## Working with the Project
 
+### Documentation Resources
+
+To understand the project thoroughly, refer to the documentation in the docs directory:
+
+1. `docs/index.md` - Documentation index and overview
+2. `docs/architecture.md` - Detailed component architecture
+3. `docs/project_summary.md` - Concise project summary
+4. `docs/vocabulary_architecture.md` - Vocabulary system architecture
+5. `docs/tasks.md` - Task tracking and status
+
 ### Key Components to Understand
 
 1. `App.js` - Main application component and routing
@@ -216,8 +226,9 @@ The application follows a clean, intuitive design:
 4. `ExerciseView.js` - Manages exercise interactions
 5. `GlossarySidebar.js` - Grammar reference sidebar
 6. `ProgressContext.js` - User progress tracking
-7. `MarkdownWithGlossary.js` - Renders Markdown content with special link handling for glossary and vocabulary references
-8. Components in the `vocabulary` directory for flashcard functionality
+7. `GlossaryContext.js` - Grammar reference state management
+8. `MarkdownWithGlossary.js` - Renders Markdown content with special link handling for glossary and vocabulary references
+9. Components in the `vocabulary` directory for flashcard functionality
 
 ### Adding Content
 

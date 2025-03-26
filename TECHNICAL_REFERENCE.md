@@ -280,37 +280,7 @@ export const lessonsData = [
   lesson1,
   // ... other lessons
 ];
-
-### Lesson Data
-
-```javascript
-// lessonsData.js - Basic structure
-export const lessonsData = [
-  {
-    id: 'lesson-1',
-    title: 'Basic Sentence Structure',
-    description: 'Learn about basic sentence structures in te reo Māori.',
-    exercise: 'exercise-1',
-    content: [
-      {
-        title: 'Introduction to Te Reo Māori Sentences',
-        text: 'Text content with grammar concepts...',
-        examples: [
-          {
-            sentence: 'Kei te ako au i te reo Māori.',
-            translation: 'I am learning te reo Māori.',
-            breakdown: {
-              sentence: [ /* ... */ ],
-              clause: [ /* ... */ ],
-              phrase: [ /* ... */ ],
-              word: [ /* ... */ ]
-            }
-          }
-        ]
-      }
-    ]
-  }
-];
+```
 ```
 
 ### Exercise Data
@@ -378,6 +348,34 @@ export const exercisesData = [
   exercise1,
   // ... other exercises
 ];
+```
+
+### Vocabulary Data
+
+Vocabulary is organized into lists and words with separate modules for maintainability:
+
+```javascript
+// src/data/vocabulary/lists.js - List definitions
+export const vocabularyLists = [
+  {
+    id: 'common-verbs',
+    title: 'Common Verbs',
+    description: 'Everyday verbs in te reo Māori',
+    wordIds: ['verb-1', 'verb-2', 'verb-3'] // References to words in the database
+  }
+];
+
+// src/data/vocabulary/words.js - Word database
+const wordDatabase = {
+  'verb-1': {
+    id: 'verb-1',
+    maori: 'haere',
+    english: 'to go',
+    example: 'Kei te haere au ki te kura.',
+    exampleTranslation: 'I am going to school.'
+  },
+  // ... more words
+};
 ```
 
 ### Glossary Data

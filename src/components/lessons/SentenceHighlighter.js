@@ -2,13 +2,38 @@ import React, { useState, useEffect } from 'react';
 import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
 import './SentenceHighlighter.css';
 
+/**
+ * SentenceHighlighter
+ * 
+ * An interactive component that enables users to analyze and break down
+ * te reo Māori sentences at different grammatical levels. This is a core
+ * feature of the application that allows learners to understand sentence
+ * structure through interactive exploration.
+ * 
+ * The component has two states:
+ * 1. Collapsed - Shows just an "Analyse this sentence" button
+ * 2. Expanded - Shows the full analysis interface with level selection
+ * 
+ * The analysis interface allows users to:
+ * - Select a grammatical level (sentence, clause, phrase, word)
+ * - Click on elements within the sentence to see explanations
+ * - View phrase structure for phrase-level elements
+ * 
+ * Props:
+ * - sentence: The te reo Māori sentence to analyze
+ * - translation: The English translation of the sentence
+ * - breakdown: Object containing the grammatical breakdown at different levels
+ *   with the structure: { sentence: [...], clause: [...], phrase: [...], word: [...] }
+ *   where each array contains objects with { text, explanation, translation }
+ */
 const SentenceHighlighter = ({ sentence, translation, breakdown }) => {
   const [selectedLevel, setSelectedLevel] = useState(null);
   const [selectedElement, setSelectedElement] = useState(null);
   const [showBreakdown, setShowBreakdown] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   
-  // Define all possible levels
+  // Define all possible grammatical analysis levels in order of granularity
+  // from the broadest (sentence) to the most specific (word)
   const allLevels = [
     { id: 'sentence', label: 'Sentence' },
     { id: 'clause', label: 'Clause' },
@@ -16,12 +41,18 @@ const SentenceHighlighter = ({ sentence, translation, breakdown }) => {
     { id: 'word', label: 'Word' }
   ];
   
-  // Filter to only include levels that exist in the breakdown
+  // Filter to only include levels that exist in the breakdown data
+  // This prevents showing options for levels where no data exists
+  // and adapts the UI to the available content for each sentence
   const availableLevels = allLevels.filter(level => 
     breakdown && breakdown[level.id] && breakdown[level.id].length > 0
   );
   
-  // Reset expanded state and other states when the sentence changes
+  /**
+   * Reset component state when the sentence changes
+   * This ensures each new sentence starts in collapsed state
+   * and clears any previous selections
+   */
   useEffect(() => {
     // Reset expanded state when sentence changes
     setIsExpanded(false);
@@ -30,12 +61,16 @@ const SentenceHighlighter = ({ sentence, translation, breakdown }) => {
     setShowBreakdown(false);
   }, [sentence]); // Only run when the sentence changes
   
-  // Set default selections when expanded
+  /**
+   * Set default selections when the component is expanded
+   * This provides a better UX by automatically selecting the first
+   * level and element instead of requiring user to make initial selections
+   */
   useEffect(() => {
     if (isExpanded && breakdown && availableLevels.length > 0) {
       // Only set defaults if no level is currently selected
       if (!selectedLevel) {
-        // Default to the first available level
+        // Default to the first available level (usually 'sentence')
         const defaultLevel = availableLevels[0].id;
         setSelectedLevel(defaultLevel);
         
@@ -46,28 +81,42 @@ const SentenceHighlighter = ({ sentence, translation, breakdown }) => {
         }
       }
     }
+    // We only depend on isExpanded changing to set initial defaults
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isExpanded]); // Only run when expanded state changes
   
+  /**
+   * Handles changing the selected grammatical analysis level
+   * @param {string} levelId - ID of the level to switch to (e.g., 'sentence', 'phrase')
+   */
   const handleLevelChange = (levelId) => {
     setSelectedLevel(levelId);
     
-    // Auto-select the first element of the newly selected level
+    // Auto-select the first element of the newly selected level for better UX
+    // This prevents the user from having to make two selections
     if (breakdown && breakdown[levelId] && breakdown[levelId].length > 0) {
       setSelectedElement(breakdown[levelId][0]);
       setShowBreakdown(true);
     } else {
+      // If no elements exist for this level, clear the selection
       setSelectedElement(null);
       setShowBreakdown(false);
     }
   };
   
+  /**
+   * Handles selection of a specific element within the current level
+   * @param {Object} element - The grammatical element object that was clicked
+   */
   const handleElementClick = (element) => {
     setSelectedElement(element);
     setShowBreakdown(true);
   };
   
-  // Render explanation for selected element
+  /**
+   * Renders the explanation for the currently selected element
+   * @returns {JSX.Element|null} The explanation component or null if nothing selected
+   */
   const renderBreakdown = () => {
     if (!showBreakdown || !selectedElement) return null;
     
@@ -79,6 +128,7 @@ const SentenceHighlighter = ({ sentence, translation, breakdown }) => {
   };
   
   // If there's no breakdown information, return null so the parent can handle rendering
+  // This allows the parent component to fallback to a simple display for sentences without analysis
   if (!breakdown || availableLevels.length === 0) {
     return null;
   }

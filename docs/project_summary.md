@@ -2,17 +2,20 @@
 
 ## Project Overview
 
-This is a client-side React application designed for learning te reo Māori grammar. The app provides an interactive experience for learners to understand grammar concepts through sentence highlighting, interactive exercises, and vocabulary practice.
+This is a client-side React application designed for learning te reo Māori grammar. The app provides an interactive experience for learners to understand grammar concepts through sentence highlighting, interactive exercises, and vocabulary practice with spaced repetition learning.
 
 ## Key Features
 
-- **Interactive Grammar Breakdowns**: The SentenceHighlighter component allows analysis of sentences at various levels (sentence, clause, phrase, word)
-- **Modular Lesson Structure**: Lessons are organized in modules with clear progression
-- **Exercises**: Interactive questions to test understanding
-- **Glossary Reference**: Comprehensive grammar term reference with linking within lessons
-- **Vocabulary Flashcards**: Spaced repetition learning system for vocabulary
-- **Progress Tracking**: Local storage-based progress tracking
-- **Markdown Support**: Rich text formatting in lessons and glossary
+- **Interactive Grammar Breakdowns**: The SentenceHighlighter component allows analysis of sentences at various levels (sentence, clause, phrase, word) with phrase structure visualization
+- **Modular Lesson Structure**: Lessons are organized in modules with clear progression and interactive content
+- **Exercises**: Interactive questions to test understanding with immediate feedback
+- **Hierarchical Grammar Reference**: Comprehensive grammar term reference with hierarchical organization
+- **Glossary Integration**: In-context access to grammar terms with interactive links
+- **Vocabulary Flashcards**: Spaced repetition learning system for vocabulary with progress tracking
+- **Progress Tracking**: Local storage-based progress tracking with import/export functionality
+- **Markdown Support**: Rich text formatting in lessons and glossary, including tables and embedded links
+- **Responsive Design**: Optimized for both desktop and mobile devices
+- **Developer Tools**: Integrated debugging and content management tools
 
 ## Technical Stack
 
@@ -53,20 +56,25 @@ app_test/
 
 ## Current Development Status
 
-The application has a solid foundation with most core features implemented:
+The application has a solid foundation with all core features implemented and refined:
 
-- Modular lesson and exercise structure is in place
-- Interactive sentence analysis is working
-- Vocabulary flashcards with spaced repetition implemented
-- Glossary with term linking in lesson content
-- Progress tracking for lessons and vocabulary
+- Modular lesson and exercise structure is in place and fully functional
+- Interactive sentence analysis is working with multi-level breakdown support
+- Vocabulary flashcards with spaced repetition implemented and optimized
+- Hierarchical glossary with term linking in lesson content
+- Comprehensive progress tracking for lessons and vocabulary
+- Mobile-responsive design with optimized interfaces
+- Developer tools for content management
 
 Recent work has focused on:
-- Enhancing the glossary search functionality
+- Enhancing the glossary search functionality across all views
 - Adding sentence analyzer functionality to glossary examples
-- Phrase structure highlighting in sentence analyzer
-- Grammar hierarchical organization
-- Various UI improvements and bug fixes
+- Implementing phrase structure highlighting in the sentence analyzer
+- Developing hierarchical organization for grammar references
+- Improving mobile responsiveness and UI consistency
+- Refining vocabulary debug tools and validation systems
+- Implementing toast notifications for improved user feedback
+- Fixing various UI issues and optimizing performance
 
 ## Development Workflow
 
