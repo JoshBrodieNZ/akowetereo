@@ -50,10 +50,14 @@ const AppContent = () => {
             <Route path="/vocabulary/:listId/practice" element={<FlashcardSession />} />
             <Route path="/grammar" element={<GrammarReference />} />
             <Route path="/settings" element={<Settings />} />
-            <Route path="/debug" element={<DebugDashboard />} />
-            <Route path="/debug/vocabulary" element={<VocabDebugPage />} />
-            <Route path="/debug/lessons" element={<LessonDebugPage />} />
-            <Route path="/debug/grammar" element={<GrammarDebugPage />} />
+            {process.env.REACT_APP_DEBUG_MODE === 'true' && (
+              <>
+                <Route path="/debug" element={<DebugDashboard />} />
+                <Route path="/debug/vocabulary" element={<VocabDebugPage />} />
+                <Route path="/debug/lessons" element={<LessonDebugPage />} />
+                <Route path="/debug/grammar" element={<GrammarDebugPage />} />
+              </>
+            )}
           </Routes>
         </main>
         <Footer />

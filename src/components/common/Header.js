@@ -66,6 +66,16 @@ const Header = () => {
               </Link>
             </li>
           </ul>
+          {process.env.REACT_APP_DEBUG_MODE === 'true' && (
+            <div className="debug-nav">
+              <Link 
+                to="/debug" 
+                className={`debug-link ${location.pathname === '/debug' ? 'active' : ''}`}
+              >
+                Debug Tools
+              </Link>
+            </div>
+          )}
         </nav>
       </div>
     </header>

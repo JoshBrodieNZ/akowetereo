@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { vocabularyLists, getWordsForList, getWordById, getAllWords } from '../../data/vocabulary';
+import { wordCollections } from '../../data/vocabulary/words';
 import VocabListEditor from './VocabListEditor';
 import Toast from '../ui/Toast';
 import './VocabDebugPage.css';
@@ -19,32 +20,19 @@ const VocabDebugPage = () => {
 
   // Function to detect words defined in multiple word files (actual duplicates)
   const findDuplicateWords = () => {
-    // Import all the word definition files separately to check for duplicates in source files
-    const commonWords = require('../../data/vocabulary/words/common').default;
-    const colorWords = require('../../data/vocabulary/words/colors').default;
-    const familyWords = require('../../data/vocabulary/words/family').default;
-    const feelingWords = require('../../data/vocabulary/words/feelings').default;
-    const top1000Words = require('../../data/vocabulary/words/top1000').default;
-
     // Create a map to track which word IDs appear in which files
     const wordFileMap = {};
     
-    // Helper function to record word source
-    const recordWordSource = (wordCollection, sourceName) => {
-      Object.keys(wordCollection).forEach(wordId => {
+    // Process each word collection from the imported wordCollections array
+    wordCollections.forEach(({ name, words }) => {
+      // Record each word's source
+      Object.keys(words).forEach(wordId => {
         if (!wordFileMap[wordId]) {
           wordFileMap[wordId] = [];
         }
-        wordFileMap[wordId].push(`Defined in: ${sourceName}`);
+        wordFileMap[wordId].push(`Defined in: ${name}`);
       });
-    };
-    
-    // Check each word file
-    recordWordSource(commonWords, 'common.js');
-    recordWordSource(colorWords, 'colors.js');
-    recordWordSource(familyWords, 'family.js');
-    recordWordSource(feelingWords, 'feelings.js');
-    recordWordSource(top1000Words, 'top1000.js');
+    });
     
     // Find words that are defined in more than one file (actual duplicates)
     const duplicates = Object.keys(wordFileMap).filter(id => 

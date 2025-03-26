@@ -1,10 +1,17 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ProgressContext } from '../../contexts/ProgressContext';
+import { lessonsData } from '../../data/lessons';
 import './Dashboard.css';
 
 const Dashboard = () => {
   const { progress } = useContext(ProgressContext);
+  const [totalLessons, setTotalLessons] = useState(0);
+  
+  useEffect(() => {
+    // Get the total number of lessons dynamically
+    setTotalLessons(lessonsData.length);
+  }, []);
   
   return (
     <div className="dashboard">
@@ -32,10 +39,10 @@ const Dashboard = () => {
           <div className="progress-bar">
             <div 
               className="progress-fill" 
-              style={{ width: `${(progress.completedLessons.length / 10) * 100}%` }}
+              style={{ width: `${totalLessons > 0 ? (progress.completedLessons.length / totalLessons) * 100 : 0}%` }}
             ></div>
           </div>
-          <p>{progress.completedLessons.length} of 10 lessons completed</p>
+          <p>{progress.completedLessons.length} of {totalLessons} lessons completed</p>
         </div>
         
         <div className="stat-card card">

@@ -13,7 +13,7 @@ const Footer = () => {
           <a href="#" className="footer-link">Terms</a>
           <a href="#" className="footer-link">Privacy</a>
           <a href="#" className="footer-link">Help</a>
-          <Link to="/debug" className="footer-link">Debug</Link>
+          {process.env.REACT_APP_DEBUG_MODE === 'true' && <Link to="/debug" className="footer-link">Debug</Link>}
         </div>
       </div>
     </footer>

@@ -14,6 +14,16 @@ import familyWords from './family';
 import feelingWords from './feelings';
 import top1000Words from './top1000';
 
+// Export the individual word collections with their source names for debugging
+export const wordCollections = [
+  { name: 'common.js', words: commonWords },
+  { name: 'colors.js', words: colorWords },
+  { name: 'family.js', words: familyWords },
+  { name: 'feelings.js', words: feelingWords },
+  { name: 'top1000.js', words: top1000Words },
+  // Add new word collections here as they are created
+];
+
 // Combine all words into a single map with word IDs as keys
 const allWords = {
   ...commonWords,
@@ -63,5 +73,8 @@ export const getWordsByIds = (ids) => {
 export const getAllWords = () => {
   return { ...allWords };
 };
+
+// Export the individual word modules directly for use in debugging tools
+export { commonWords, colorWords, familyWords, feelingWords, top1000Words };
 
 export default allWords;
