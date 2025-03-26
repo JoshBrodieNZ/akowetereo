@@ -29,6 +29,7 @@ import VocabDebugPage from './components/debug/VocabDebugPage';
 import DebugDashboard from './components/debug/dashboard/DebugDashboard';
 import LessonDebugPage from './components/debug/lessons/LessonDebugPage';
 import GrammarDebugPage from './components/debug/grammar/GrammarDebugPage';
+import ExerciseDebugPage from './components/debug/exercises/ExerciseDebugPage';
 
 // Main app content with access to Glossary context
 const AppContent = () => {
@@ -56,6 +57,7 @@ const AppContent = () => {
                 <Route path="/debug/vocabulary" element={<VocabDebugPage />} />
                 <Route path="/debug/lessons" element={<LessonDebugPage />} />
                 <Route path="/debug/grammar" element={<GrammarDebugPage />} />
+                <Route path="/debug/exercises" element={<ExerciseDebugPage />} />
               </>
             )}
           </Routes>

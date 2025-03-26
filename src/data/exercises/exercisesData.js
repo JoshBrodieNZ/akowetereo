@@ -43,6 +43,26 @@ export const exercisesData = [
         ],
         correctFeedback: 'Ka pai! You\'ve correctly matched all the sentence parts with their functions.',
         incorrectFeedback: 'Some matches are incorrect. Review the sentence parts and their functions.'
+      },
+      {
+        type: 'word-arrangement',
+        questionText: 'Arrange the words to form a correct sentence in te reo Māori following VSO order.',
+        sourceText: 'Mary is eating the apple.',
+        targetLanguage: 'te reo Māori',
+        words: ['Kei', 'te', 'kai', 'a', 'Mere', 'i', 'te', 'āporo'],
+        correctSentence: 'Kei te kai a Mere i te āporo',
+        correctFeedback: 'Ka pai! You\'ve correctly applied the Verb-Subject-Object order in te reo Māori.',
+        incorrectFeedback: 'Not quite right. Remember that te reo Māori uses Verb-Subject-Object order, so the verb phrase "Kei te kai" comes first, followed by the subject "a Mere", and then the object "i te āporo".'
+      },
+      {
+        type: 'section-selection',
+        questionText: 'Identify the subject in this sentence:',
+        sections: ['Kei te', 'mahi', 'a Hemi', 'i te', 'whare', 'nui'],
+        correctSectionIndex: 2,
+        instructionText: 'Click on the part of the sentence that tells us who is performing the action.',
+        note: 'The subject is the person or thing doing the action in the sentence.',
+        correctFeedback: 'Tino pai! "a Hemi" is the subject of this sentence. In te reo Māori, the subject typically follows the verb phrase.',
+        incorrectFeedback: 'That\'s not right. The subject is "a Hemi" - the person who is performing the action of working.'
       }
     ]
   },
@@ -74,6 +94,51 @@ export const exercisesData = [
         ],
         correctFeedback: 'Excellent work! You understand the different verb markers and their meanings.',
         incorrectFeedback: 'Some matches are incorrect. Review the verb markers and their meanings.'
+      }
+    ]
+  },
+  {
+    id: 'exercise-3',
+    title: 'Advanced Sentence Structure Practice',
+    questions: [
+      {
+        type: 'word-arrangement',
+        questionText: 'Arrange the words to form a correct sentence in English.',
+        sourceText: 'Kei te haere au ki te whare pukapuka.',
+        targetLanguage: 'English',
+        words: ['I', 'am', 'going', 'to', 'the', 'library'],
+        correctSentence: 'I am going to the library',
+        correctFeedback: 'Ka pai! That\'s the correct English translation.',
+        incorrectFeedback: 'That\'s not quite right. The correct translation is "I am going to the library".',
+      },
+      {
+        type: 'word-arrangement',
+        questionText: 'Arrange the words to form a correct sentence in te reo Māori.',
+        sourceText: 'She is eating an apple.',
+        targetLanguage: 'te reo Māori',
+        words: ['Kei', 'te', 'kai', 'ia', 'i', 'te', 'āporo'],
+        correctSentence: 'Kei te kai ia i te āporo',
+        correctFeedback: 'Tino pai! You\'ve correctly arranged the sentence in te reo Māori.',
+        incorrectFeedback: 'That\'s not quite right. The correct arrangement in te reo Māori is "Kei te kai ia i te āporo".',
+      },
+      {
+        type: 'section-selection',
+        questionText: 'Identify the verb phrase in this sentence:',
+        sections: ['Kei te', 'kōrero', 'te tamaiti', 'ki', 'tōna hoa'],
+        correctSectionIndex: 1,
+        instructionText: 'Click on the part of the sentence that functions as the verb.',
+        note: 'The verb phrase indicates the action being performed.',
+        correctFeedback: 'Excellent! "kōrero" (to speak/talk) is indeed the verb in this sentence.',
+        incorrectFeedback: 'Not quite. The verb in this sentence is "kōrero", which means "to speak" or "to talk".',
+      },
+      {
+        type: 'section-selection',
+        questionText: 'Select the tense marker in this sentence:',
+        sections: ['I', 'haere', 'au', 'ki', 'te', 'kura', 'inanahi'],
+        correctSectionIndex: 0,
+        instructionText: 'Click on the word that indicates when the action occurred.',
+        correctFeedback: 'Ka pai! "I" is the past tense marker in this sentence.',
+        incorrectFeedback: 'That\'s not correct. The tense marker is "I", which indicates past tense in te reo Māori.',
       }
     ]
   }

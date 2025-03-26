@@ -1,0 +1,257 @@
+.word-arrangement-exercise {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 30px;
+}
+
+.question-text {
+  margin-bottom: 20px;
+  color: var(--text-color);
+  font-size: 1.2rem;
+}
+
+.target-language {
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+}
+
+.target-label {
+  font-weight: 500;
+}
+
+.target-value {
+  font-weight: bold;
+  color: var(--secondary-color);
+}
+
+.source-text {
+  margin-bottom: 25px;
+  padding: 15px;
+  background-color: var(--light-gray);
+  border-radius: var(--border-radius);
+  border-left: 4px solid var(--secondary-color);
+}
+
+.arrangement-container {
+  margin-bottom: 20px;
+}
+
+.arrangement-label, .word-bank-label {
+  margin-bottom: 10px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.sentence-arrangement {
+  min-height: 70px;
+  padding: 15px;
+  background-color: rgba(200, 200, 200, 0.1);
+  border: 2px dashed var(--medium-gray);
+  border-radius: var(--border-radius);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.sentence-arrangement.drag-over {
+  background-color: rgba(33, 150, 243, 0.1);
+  border-color: var(--primary-color);
+}
+
+.empty-arrangement {
+  width: 100%;
+  color: var(--medium-gray);
+  font-style: italic;
+  text-align: center;
+  padding: 10px;
+}
+
+.arranged-word {
+  background-color: white;
+  border: 1px solid var(--success-color);
+  border-radius: var(--border-radius);
+  padding: 10px 30px 10px 15px;
+  position: relative;
+  cursor: grab;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  align-items: center;
+  z-index: 2;
+}
+
+.arranged-word:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Word gaps for inserting between words */
+.word-gap {
+  width: 30px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 -2px;
+  position: relative;
+  z-index: 1;
+  transition: all 0.2s ease;
+  border-radius: 50%;
+}
+
+.word-gap.beginning {
+  margin-right: 3px;
+}
+
+.word-gap .gap-indicator {
+  font-size: 1.2rem;
+  color: var(--medium-gray);
+  opacity: 0.2;
+  transition: opacity 0.2s ease;
+}
+
+.word-gap:hover {
+  background-color: rgba(33, 150, 243, 0.1);
+}
+
+.word-gap:hover .gap-indicator {
+  opacity: 1;
+  color: var(--secondary-color);
+}
+
+.word-gap.active {
+  background-color: rgba(33, 150, 243, 0.2);
+}
+
+.word-gap.active .gap-indicator {
+  opacity: 1;
+  color: var(--secondary-color);
+}
+
+.remove-word-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background-color: transparent;
+  color: var(--medium-gray);
+  cursor: pointer;
+  font-size: 0.8rem;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.remove-word-btn:hover {
+  opacity: 1;
+  color: var(--error-color);
+}
+
+.word-bank {
+  margin-bottom: 30px;
+  padding: 15px;
+  background-color: var(--light-gray);
+  border-radius: var(--border-radius);
+  transition: all 0.2s ease;
+}
+
+.word-bank.drag-over {
+  background-color: rgba(33, 150, 243, 0.1);
+  box-shadow: 0 0 0 2px var(--secondary-color);
+}
+
+.word-bank-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 50px;
+}
+
+.word-bank-item {
+  background-color: white;
+  border: 1px solid var(--medium-gray);
+  border-radius: var(--border-radius);
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.word-bank-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background-color: rgba(33, 150, 243, 0.05);
+}
+
+.tap-hint {
+  position: absolute;
+  bottom: -5px;
+  right: 5px;
+  font-size: 0.6rem;
+  color: var(--medium-gray);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.word-bank-item:hover .tap-hint {
+  opacity: 0.8;
+}
+
+.empty-bank {
+  width: 100%;
+  color: var(--medium-gray);
+  font-style: italic;
+  text-align: center;
+  padding: 10px;
+}
+
+.submit-btn {
+  align-self: center;
+  padding: 12px 30px;
+  margin-top: 10px;
+}
+
+.submit-btn:disabled {
+  background-color: var(--medium-gray);
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .word-bank-items, .sentence-arrangement {
+    gap: 8px;
+  }
+  
+  .arranged-word, .word-bank-item {
+    font-size: 0.9rem;
+    padding: 8px 25px 8px 12px;
+  }
+  
+  .remove-word-btn {
+    top: 3px;
+    right: 3px;
+  }
+  
+  .word-gap {
+    width: 25px;
+    height: 35px;
+  }
+  
+  .tap-hint {
+    opacity: 0.6; /* More visible on mobile */
+    bottom: -4px;
+    right: 3px;
+  }
+  
+  /* Increase tap target size on mobile */
+  .word-bank-item {
+    padding: 12px 15px;
+    margin-bottom: 5px;
+  }
+}

@@ -1,0 +1,106 @@
+.section-selection-exercise {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 30px;
+}
+
+.question-text {
+  margin-bottom: 15px;
+  color: var(--text-color);
+  font-size: 1.2rem;
+}
+
+.instruction-text {
+  margin-bottom: 20px;
+  color: var(--text-color);
+  font-style: italic;
+}
+
+.sentence-container {
+  margin-bottom: 25px;
+  padding: 20px;
+  background-color: var(--light-gray);
+  border-radius: var(--border-radius);
+  border-left: 4px solid var(--secondary-color);
+}
+
+.sentence-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  line-height: 1.6;
+}
+
+.sentence-section {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+}
+
+.sentence-section:hover {
+  background-color: rgba(33, 150, 243, 0.1);
+}
+
+.sentence-section.selected {
+  background-color: rgba(76, 175, 80, 0.2);
+  border-color: var(--success-color);
+  font-weight: 500;
+}
+
+.selection-display {
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: white;
+  border: 1px solid var(--medium-gray);
+  border-radius: var(--border-radius);
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+}
+
+.selection-display.empty {
+  font-style: italic;
+  color: var(--medium-gray);
+  justify-content: center;
+}
+
+.selected-text {
+  font-weight: 500;
+  color: var(--primary-color);
+  padding: 2px 6px;
+  background-color: rgba(33, 150, 243, 0.1);
+  border-radius: 3px;
+}
+
+.submit-btn {
+  align-self: center;
+  padding: 12px 30px;
+  margin-top: 10px;
+}
+
+.submit-btn:disabled {
+  background-color: var(--medium-gray);
+  cursor: not-allowed;
+}
+
+.exercise-note {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: rgba(255, 235, 59, 0.2);
+  border-radius: var(--border-radius);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .sentence-container {
+    padding: 15px;
+  }
+  
+  .sentence-section {
+    padding: 4px 6px;
+  }
+}

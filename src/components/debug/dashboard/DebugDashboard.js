@@ -46,6 +46,20 @@ const DebugDashboard = () => {
         
         <div 
           className="debug-tool-card" 
+          onClick={() => navigate('/debug/exercises')}
+        >
+          <h3>Exercise Editor</h3>
+          <p>Create and edit learning exercises</p>
+          <ul>
+            <li>Create different exercise types</li>
+            <li>Edit multiple choice questions</li>
+            <li>Create matching and word arrangement activities</li>
+            <li>Generate exportable code</li>
+          </ul>
+        </div>
+        
+        <div 
+          className="debug-tool-card" 
           onClick={() => navigate('/debug/grammar')}
         >
           <h3>Grammar Editor</h3>

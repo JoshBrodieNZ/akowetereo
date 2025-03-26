@@ -4,7 +4,9 @@ import { ProgressContext } from '../../contexts/ProgressContext';
 import { exercisesData } from '../../data/exercises/exercisesData';
 import { findLessonByExercise, findNextLesson } from '../../data/lessons';
 import MultipleChoiceExercise from './MultipleChoiceExercise';
-import MatchingExercise from './MatchingExercise';
+import DragDropMatchingExercise from './DragDropMatchingExercise';
+import WordArrangementExercise from './WordArrangementExercise';
+import SectionSelectionExercise from './SectionSelectionExercise';
 import './ExerciseView.css';
 
 const ExerciseView = () => {
@@ -114,7 +116,23 @@ const ExerciseView = () => {
         );
       case 'matching':
         return (
-          <MatchingExercise
+          <DragDropMatchingExercise
+            question={question}
+            onAnswer={handleAnswer}
+            disabled={showFeedback}
+          />
+        );
+      case 'word-arrangement':
+        return (
+          <WordArrangementExercise
+            question={question}
+            onAnswer={handleAnswer}
+            disabled={showFeedback}
+          />
+        );
+      case 'section-selection':
+        return (
+          <SectionSelectionExercise
             question={question}
             onAnswer={handleAnswer}
             disabled={showFeedback}
