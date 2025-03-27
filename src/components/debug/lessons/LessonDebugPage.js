@@ -4,6 +4,7 @@ import { lessonsData } from '../../../data/lessons';
 import LessonSelector from './LessonSelector';
 import LessonEditor from './LessonEditor';
 import Toast from '../../ui/Toast';
+import { formatLessonToJsCode } from '../../../utils/debug/codeFormatter';
 import './LessonDebugPage.css';
 
 const LessonDebugPage = () => {
@@ -82,25 +83,8 @@ const LessonDebugPage = () => {
     // Create a deep copy of the lesson to modify for export
     const lessonForExport = JSON.parse(JSON.stringify(editedLesson));
     
-    // Convert to JSON with proper spacing
-    const lessonJson = JSON.stringify(lessonForExport, null, 2);
-    
-    // Convert to JavaScript object syntax
-    let jsObjectCode = lessonJson
-      .replace(/"([^"]+)":/g, '$1:'); // Remove quotes from property names
-
-    // String handling - always use backticks for text that contains newlines or apostrophes
-    jsObjectCode = jsObjectCode
-      // First handle all text that contains newlines or apostrophes with backticks (maintaining the newlines)
-      .replace(/"((?:[^"]|\\")*?)\\n((?:[^"]|\\")*?)"/gs, '`$1\n$2`') // Replace \n with actual newlines
-      .replace(/"((?:[^"]|\\")*?)'((?:[^"]|\\")*?)"/gs, '`$1\'$2`') // Preserve apostrophes
-      // Handle remaining strings with backticks to ensure consistency
-      .replace(/"([^"]+)"/g, '`$1`')
-      // Fix empty strings
-      .replace(/""/g, '``')
-    
-    const exportText = `// ${editedLesson.title}
-export default ${jsObjectCode};`;
+    // Use the centralized formatting utility
+    const exportText = formatLessonToJsCode(lessonForExport);
     
     setLessonExport(exportText);
     setShowExport(true);
@@ -175,16 +159,17 @@ export default ${jsObjectCode};`;
             <h3>Editing: {editedLesson.title}</h3>
             <button 
               onClick={() => {
-                generateLessonExport(true);
-                setTimeout(() => {
-                  if (lessonExport) {
-                    copyToClipboard(lessonExport, 'Lesson code copied to clipboard!');
-                  }
-                }, 100);
+                // For the first click, just generate the export if needed
+                if (!showExport) {
+                  generateLessonExport(true);
+                } else {
+                  // For subsequent clicks when export is already visible, copy it
+                  copyToClipboard(lessonExport, 'Lesson code copied to clipboard!');
+                }
               }}
               className="export-btn"
             >
-              Copy Code
+              {showExport ? 'Copy Code' : 'Generate Code'}
             </button>
           </div>
           

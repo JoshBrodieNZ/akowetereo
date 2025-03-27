@@ -4,6 +4,7 @@ import { vocabularyLists, getWordsForList, getWordById, getAllWords } from '../.
 import { wordCollections } from '../../data/vocabulary/words';
 import VocabListEditor from './VocabListEditor';
 import Toast from '../ui/Toast';
+import { formatVocabListToJsCode, formatObjectToJsCode } from '../../utils/debug/codeFormatter';
 import './VocabDebugPage.css';
 
 const VocabDebugPage = () => {
@@ -193,106 +194,35 @@ const VocabDebugPage = () => {
       const { id, ...wordWithoutId } = word;
       
       // Create a clean copy without any quote processing flags
-      // (we'll handle the quote formatting differently)
       const cleanWordData = { ...wordWithoutId };
       
       acc[id] = cleanWordData;
       return acc;
     }, {});
 
-    // We're now using direct string construction instead of converting from JSON
-    
-    // Helper function to properly format a string value with appropriate quotes
-    const formatStringValue = (value) => {
-      if (!value) return "''";
-      
-      // Check if the string contains any special characters that require backticks
-      const needsBackticks = value.includes("'") || value.includes('\n') || value.includes('"');
-      
-      if (needsBackticks) {
-        // Use backticks for strings with special characters
-        // No need for escaping with backticks - they handle apostrophes and newlines naturally
-        return `\`${value}\``;
-      } else {
-        // Use single quotes for simple strings
-        return `'${value}'`;
-      }
-    };
-    
-    // 1. Words file export - direct string construction without regex
-    let wordsFileContent = '{\n';
-    
-    // Add each word entry with proper formatting
-    Object.entries(wordsDataForExport).sort().forEach(([wordId, wordData], index, array) => {
-      const { maori, english, example, exampleTranslation, note, validated } = wordData;
-      
-      // Start the word entry with the ID
-      wordsFileContent += `  '${wordId}': {\n`;
-      
-      // Add each field with appropriate quote formatting
-      wordsFileContent += `    maori: ${formatStringValue(maori)}`;      
-      wordsFileContent += `,\n    english: ${formatStringValue(english)}`;
-      
-      if (example !== undefined) {
-        wordsFileContent += `,\n    example: ${formatStringValue(example)}`;
-      }
-      
-      if (exampleTranslation !== undefined) {
-        wordsFileContent += `,\n    exampleTranslation: ${formatStringValue(exampleTranslation)}`;
-      }
-      
-      if (note !== undefined) {
-        wordsFileContent += `,\n    note: ${formatStringValue(note)}`;
-      }
-      
-      if (validated !== undefined) {
-        wordsFileContent += `,\n    validated: ${validated}`;
-      }
-      
-      // Close the word entry
-      wordsFileContent += '\n  }';
-      
-      // Add comma if not the last entry
-      if (index < array.length - 1) {
-        wordsFileContent += ',';
-      }
-      
-      wordsFileContent += '\n';
-    });
-    
-    wordsFileContent += '}';
-    
-    // No need for regex replacements - our formatStringValue handles the quoting correctly
-    
-    // Words file export with proper header comments
+    // Use the centralized formatter for the words export
     const wordsOutput = `/**
  * ${selectedList.title} vocabulary words
  * 
  * Each word has a unique ID prefixed with 'w-' to distinguish
  * from the older ID format and to avoid collisions.
  */
-export default ${wordsFileContent};`;
+export default ${formatObjectToJsCode(wordsDataForExport)};`;
 
     // Set the words file export
     setWordsFileExport(wordsOutput);
 
-    // 2. List entry export (with proper quotes around ID fields)
-    // Make sure list wordIds are also deduplicated - use sortedWords which is already deduped
-    const uniqueWordIds = sortedWords.map(word => word.id);
-    
-    // Build the list entry output using our formatStringValue helper
-    const listOutput = `{
-  id: ${formatStringValue(listData.id)},
-  title: ${formatStringValue(listData.title)},
-  description: ${formatStringValue(listData.description)},
-  category: ${formatStringValue(listData.category)},
-  wordIds: [
-    ${uniqueWordIds.map(id => `'${id}'`).join(',\n    ')}
-  ]
-}`;
+    // Use the centralized formatter for the list entry export
+    const listOutput = formatVocabListToJsCode(listData);
+
+    // Remove the export default and comment from the list output for clean integration into vocabularyLists array
+    const cleanListOutput = listOutput
+      .replace(/\/\/ Vocabulary List: .*\n/, '')
+      .replace(/export default /, '')
+      .replace(/;$/, '');
 
     // Set the list entry export
-    setListEntryExport(listOutput);
+    setListEntryExport(cleanListOutput);
     
     // Show the export section
     setShowJsonExport(true);
@@ -491,33 +421,31 @@ export default ${wordsFileContent};`;
             <div className="export-buttons-container">
               <button 
                 onClick={() => {
-                  // Always regenerate exports before copying to ensure freshness
-                  generateJsonExport(true);
-                  setTimeout(() => {
-                    // Only copy if we have export data
-                    if (wordsFileExport) {
-                      copyToClipboard(wordsFileExport, 'Words file code copied to clipboard!');
-                    }
-                  }, 100);
+                  if (!showJsonExport) {
+                    // Generate the export if not already visible
+                    generateJsonExport(true);
+                  } else {
+                    // Copy if export is already generated
+                    copyToClipboard(wordsFileExport, 'Words file code copied to clipboard!');
+                  }
                 }}
                 className="export-btn"
               >
-                Copy Words File
+                {showJsonExport ? 'Copy Words File' : 'Generate Code'}
               </button>
               <button 
                 onClick={() => {
-                  // Always regenerate exports before copying to ensure freshness
-                  generateJsonExport(true);
-                  setTimeout(() => {
-                    // Only copy if we have export data
-                    if (listEntryExport) {
-                      copyToClipboard(listEntryExport, 'List entry code copied to clipboard!');
-                    }
-                  }, 100);
+                  if (!showJsonExport) {
+                    // Generate the export if not already visible
+                    generateJsonExport(true);
+                  } else {
+                    // Copy if export is already generated
+                    copyToClipboard(listEntryExport, 'List entry code copied to clipboard!');
+                  }
                 }}
                 className="export-btn"
               >
-                Copy List Entry
+                {showJsonExport ? 'Copy List Entry' : 'Generate Code'}
               </button>
             </div>
           </div>

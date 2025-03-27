@@ -84,6 +84,12 @@ const StreamLessonList = () => {
     return false;
   };
   
+  // Calculate if a stream has unavailable lessons that haven't been created yet
+  const streamHasUnimplementedLessons = (stream) => {
+    // Check if any of the lessons in the stream don't exist in lessonsData
+    return stream.lessons.some(lessonId => !findLessonById(lessonId));
+  };
+
   // Calculate how many streams are expanded
   const expandedCount = Object.values(expandedStreams).filter(Boolean).length;
   const allExpanded = expandedCount === streams.length;
@@ -135,6 +141,7 @@ const StreamLessonList = () => {
                     <h3>{stream.title}</h3>
                     {isCompleted && <span className="stream-completed-badge">✓</span>}
                     {!isStreamAvailable && <span className="stream-locked-badge">🔒</span>}
+                    {streamHasUnimplementedLessons(stream) && <span className="coming-soon-badge">Coming Soon</span>}
                   </div>
                   <div className="stream-progress">
                     <div className="progress-bar">
@@ -164,7 +171,25 @@ const StreamLessonList = () => {
                   <div className="lessons-list">
                     {stream.lessons.map((lessonId, lessonIndex) => {
                       const lesson = findLessonById(lessonId);
-                      if (!lesson) return null;
+                      
+                      // If lesson doesn't exist, show a coming soon placeholder
+                      if (!lesson) {
+                        return (
+                          <div 
+                            key={`unimplemented-${lessonId}`}
+                            className="lesson-item coming-soon-lesson"
+                          >
+                            <div className="lesson-index">{lessonIndex + 1}</div>
+                            <div className="lesson-details">
+                              <h4>Coming Soon</h4>
+                              <p>This lesson is currently in development and will be available soon.</p>
+                            </div>
+                            <div className="lesson-status">
+                              <span className="coming-soon-badge">Coming Soon</span>
+                            </div>
+                          </div>
+                        );
+                      }
                       
                       const isCompleted = progress.completedLessons.includes(lessonId);
                       const isAvailable = isStreamAvailable && isLessonAvailable(lessonId, streamIndex, lessonIndex);

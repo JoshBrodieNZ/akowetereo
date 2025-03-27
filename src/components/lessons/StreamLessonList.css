@@ -121,6 +121,19 @@
   min-width: 24px; /* Ensure fixed width */
 }
 
+.coming-soon-badge {
+  background: #1a73e8;
+  color: white;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin-left: 8px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .stream-progress {
   display: flex;
   align-items: center;
@@ -218,6 +231,12 @@
 
 .lesson-item.unvalidated {
   border-right: 4px solid #ff9800;
+}
+
+.lesson-item.coming-soon-lesson {
+  background-color: #f5f9ff;
+  border-left: 4px solid #1a73e8;
+  opacity: 0.9;
 }
 
 .lesson-index {

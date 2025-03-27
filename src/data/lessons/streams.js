@@ -167,63 +167,6 @@ export const lessonStreams = [
       nextSteps: 'Continue practicing te reo Māori in increasingly complex contexts.'
     }
   },
-  
-  {
-    id: 'beginner',
-    title: 'Beginner Level',
-    description: 'Fundamental concepts for beginners, covering basic sentence structure and common patterns.',
-    level: 1,
-    lessons: ['intro-1', 'intro-2', 'lesson-1', 'lesson-2', 'lesson-3'],
-    wrapUpContent: {
-      title: 'Beginner Level Complete!',
-      summary: 'You\'ve mastered the fundamentals of te reo Māori grammar! These lessons have introduced you to the basic building blocks of the language, including sentence patterns that differ from English.',
-      keyPoints: [
-        'Verb-Subject-Object (VSO) pattern in te reo Māori',
-        'Basic sentence components and their roles',
-        'Present tense markers and their usage',
-        'Simple noun and verb phrases',
-        'Basic prepositional phrases'
-      ],
-      nextSteps: 'Move on to the Intermediate level to learn more complex sentence structures, tenses, and expand your grammatical toolkit.'
-    }
-  },
-  {
-    id: 'intermediate',
-    title: 'Intermediate Level',
-    description: 'Building on the basics with more complex structures and tenses.',
-    level: 2,
-    lessons: ['lesson-4', 'lesson-5', 'lesson-6', 'lesson-7'],
-    wrapUpContent: {
-      title: 'Intermediate Level Complete!',
-      summary: 'Congratulations on completing the intermediate level! You\'ve now expanded your understanding of te reo Māori grammar with more sophisticated structures and concepts.',
-      keyPoints: [
-        'Past and future tense structures',
-        'Complex sentence patterns',
-        'Various types of phrases and their functions',
-        'More advanced modifiers and their placement'
-      ],
-      nextSteps: 'Continue to the Advanced level to master complex grammatical structures, nuanced expressions, and specialized language patterns.'
-    }
-  },
-  {
-    id: 'advanced',
-    title: 'Advanced Level',
-    description: 'Advanced grammatical concepts, complex sentence structures, and nuanced expressions.',
-    level: 3,
-    lessons: ['lesson-8', 'lesson-9', 'lesson-10', 'lesson-11', 'lesson-12'],
-    wrapUpContent: {
-      title: 'Advanced Level Complete!',
-      summary: 'Exceptional work completing the advanced level! You now have a sophisticated understanding of te reo Māori grammar that will serve as a strong foundation for fluency.',
-      keyPoints: [
-        'Complex sentence structures and nested clauses',
-        'Nuanced tense and aspect markers',
-        'Special linguistic constructions',
-        'Advanced modifier patterns',
-        'Formal language structures'
-      ],
-      nextSteps: 'Apply your knowledge in conversation practice and continue exploring specialized topics in te reo Māori.'
-    }
-  },
   {
     id: 'specialized',
     title: 'Specialized Topics',

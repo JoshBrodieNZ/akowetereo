@@ -1,43 +1,41 @@
-// Punga (Particles) glossary term
+// Particles (Punga) glossary term
 export default {
   id: 'punga',
+  validated: true,
   term: 'Particles',
   maoriTerm: 'Punga',
   shortDefinition: 'Small words that provide grammatical information and context in te reo Māori sentences.',
-  // This is a top-level parent term
   isParent: true,
-  childTerms: ['pumahi', 'puwahi', 'puanga', 'puhea', 'puingoa', 'puriro'],
+  childTerms: [
+    'pumahi',
+    'puwahi',
+    'puanga',
+    'puhea',
+    'puingoa',
+    'puriro'
+  ],
   hierarchyLevel: 1,
   categoryTitle: 'Types of Particles',
-  longDefinition: `
-    Punga (particles) are small but crucial elements in te reo Māori grammar. Unlike tumu (base words) 
-    which carry the core meaning, particles provide grammatical structure, context, and additional 
-    information about how the base words relate to each other.
+  longDefinition: `Punga (particles) are small but crucial elements in te reo Māori grammar. Unlike tumu (base words) which carry the core meaning, particles provide grammatical structure, context, and additional information about how the base words relate to each other.
     
-    Particles typically come before or after a base word and help to:
-    - Indicate tense, aspect, and mood
-    - Show relationships between words
-    - Mark location or direction
-    - Identify possession
-    - Structure questions
-    - Link parts of sentences together
+Particles typically come before or after a base word and help to:
+  - Indicate tense, aspect, and mood
+  - Show relationships between words
+  - Mark location or direction
+  - Identify possession
+  - Structure questions
+  - Link parts of sentences together
     
-    The main types of particles include:
+The main types of particles include:
     
-    1. Pūmahi (verbal particles) - Words like "ka," "kua," "i," "e...ana," and "kei te" that indicate 
-       when an action occurs and how it unfolds
+  1. [[ref|Pūmahi|pumahi]] (verbal particles) - Words like "ka," "kua," "i," "e...ana," and "kei te" that indicate when an action occurs and how it unfolds
+  2. [[ref|Pūwahi|puwahi]] (locative particles) - Words like "i," "hei," and "kei" used with locations
+  3. [[ref|Pūanga|puanga]] (directional particles) - Words like "mai," "atu," "ake," and "iho" that show direction
+  4. [[ref|Pūhea|puhea]] (positional particles) - Words like "nei," "nā," and "rā" that show proximity
+  5. [[ref|Pūingoa|puingoa]] (nominal particles) - Words like "te," "ngā," "he," "a," and "o" that introduce nouns
+  6. [[ref|Pūriro|puriro]] (possessive particles) - Words like "tā," "tō," "ā," and "ō" that indicate possession
     
-    2. Pūwahi (locative particles) - Words like "i," "hei," and "kei" used with locations
-    
-    3. Pūanga (directional particles) - Words like "mai," "atu," "ake," and "iho" that show direction
-    
-    4. Pūhea (positional particles) - Words like "nei," "nā," and "rā" that show proximity
-    
-    5. Pūingoa (nominal particles) - Words like "te," "ngā," "he," "a," and "o" that introduce nouns
-    
-    6. Pūriro (possessive particles) - Words like "tā," "tō," "ā," and "ō" that indicate possession
-    
-    Understanding particles is essential for constructing grammatically correct sentences in te reo Māori.
+Understanding particles is essential for constructing grammatically correct sentences in te reo Māori.
   `,
   examples: [
     {
@@ -51,5 +49,7 @@ export default {
       explanation: 'Particles include: "i" (past tense marker), "atu" (directional particle meaning "away"), "ki" (directional particle), and "te" (definite article).'
     }
   ],
-  relatedTerms: ['tumu']
+  relatedTerms: [
+    'tumu'
+  ]
 };

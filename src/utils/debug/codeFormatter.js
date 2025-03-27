@@ -1,0 +1,149 @@
+/**
+ * Utility functions for formatting and encoding JavaScript code in debug tools
+ */
+
+/**
+ * Converts a JavaScript object to a formatted JavaScript code string
+ * that can be used directly in code (not JSON).
+ * 
+ * @param {Object} obj - The object to convert
+ * @param {Object} options - Formatting options
+ * @param {boolean} options.exportDefault - Whether to wrap in export default
+ * @param {string} options.comment - Optional comment to add at the top
+ * @param {number} options.indent - Indentation level (number of spaces)
+ * @returns {string} Formatted JavaScript code
+ */
+export const formatObjectToJsCode = (obj, options = {}) => {
+  const { 
+    exportDefault = false, 
+    comment = null,
+    indent = 2
+  } = options;
+  
+  // First convert to JSON with proper spacing
+  const jsonStr = JSON.stringify(obj, null, indent);
+  
+  // Convert JSON to JS object syntax (remove quotes from property names)
+  let jsCode = jsonStr.replace(/"([^"]+)":/g, '$1:');
+  
+  // Properly format string values with appropriate quote style and escaping
+  jsCode = formatStringValues(jsCode);
+  
+  // Wrap with export default if requested
+  if (exportDefault) {
+    jsCode = `export default ${jsCode};`;
+  }
+  
+  // Add comment if provided
+  if (comment) {
+    jsCode = `// ${comment}\n${jsCode}`;
+  }
+  
+  return jsCode;
+};
+
+/**
+ * Formats string values in JavaScript code, ensuring proper escaping of quotes
+ * and using appropriate quote style (backticks for multiline, quotes for single line)
+ * 
+ * @param {string} jsCode - JavaScript code to format
+ * @returns {string} Formatted JavaScript code
+ */
+export const formatStringValues = (jsCode) => {
+  // Use a more robust and simpler approach to string formatting
+  // by replacing each string value individually
+  
+  // Pattern to match JSON string values (including possible escaped characters)
+  const stringPattern = /"((?:\\.|[^"\\])*?)"/g;
+  
+  return jsCode.replace(stringPattern, (match, capturedStr) => {
+    // Unescape the JSON string to get the actual content
+    const unescapedStr = JSON.parse(`"${capturedStr}"`);
+    
+    if (unescapedStr.includes('\n')) {
+      // For multiline strings, use backticks and preserve the newlines
+      return `\`${unescapedStr.replace(/`/g, '\\`')}\``;
+    } else if (unescapedStr.includes("'") && !unescapedStr.includes('"')) {
+      // If string contains single quotes but not double quotes, use double quotes
+      return `"${unescapedStr.replace(/"/g, '\\"')}"`;
+    } else {
+      // Default to single quotes for regular strings
+      return `'${unescapedStr.replace(/'/g, "\\'")}'`;
+    }
+  });
+};
+
+/**
+ * Specialized formatter for exercises which have a specific structure
+ * 
+ * @param {Object} exercise - The exercise object to format
+ * @returns {string} Formatted JavaScript code
+ */
+export const formatExerciseToJsCode = (exercise) => {
+  if (!exercise) return '';
+  
+  return formatObjectToJsCode(exercise, {
+    comment: `Exercise: ${exercise.title}`,
+    exportDefault: true
+  });
+};
+
+/**
+ * Specialized formatter for lessons which have a specific structure
+ * 
+ * @param {Object} lesson - The lesson object to format
+ * @returns {string} Formatted JavaScript code
+ */
+export const formatLessonToJsCode = (lesson) => {
+  if (!lesson) return '';
+  
+  return formatObjectToJsCode(lesson, {
+    comment: `Lesson: ${lesson.title}`,
+    exportDefault: true
+  });
+};
+
+/**
+ * Specialized formatter for grammar terms which have a specific structure
+ * 
+ * @param {Object} term - The grammar term object to format
+ * @returns {string} Formatted JavaScript code
+ */
+export const formatGrammarTermToJsCode = (term) => {
+  if (!term) return '';
+  
+  return formatObjectToJsCode(term, {
+    comment: `${term.term} (${term.maoriTerm}) glossary term`,
+    exportDefault: true
+  });
+};
+
+/**
+ * Specialized formatter for vocabulary lists which have a specific structure
+ * 
+ * @param {Object} vocabList - The vocabulary list object to format
+ * @returns {string} Formatted JavaScript code
+ */
+export const formatVocabListToJsCode = (vocabList) => {
+  if (!vocabList) return '';
+  
+  return formatObjectToJsCode(vocabList, {
+    comment: `Vocabulary List: ${vocabList.title}`,
+    exportDefault: true
+  });
+};
+
+/**
+ * Specialized formatter for vocabulary words which have a specific structure
+ * 
+ * @param {Object} word - The vocabulary word object to format
+ * @returns {string} Formatted JavaScript code
+ */
+export const formatVocabWordToJsCode = (word) => {
+  if (!word) return '';
+  
+  return formatObjectToJsCode(word, {
+    comment: `Word: ${word.maori} - ${word.english}`,
+    exportDefault: true
+  });
+};

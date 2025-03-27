@@ -1,50 +1,48 @@
-// Tūkapi (Pronouns) glossary term
+// Pronouns (Tūkapi) glossary term
 export default {
   id: 'tukapi',
+  validated: true,
   term: 'Pronouns',
   maoriTerm: 'Tūkapi',
   shortDefinition: 'Words that substitute for nouns or noun phrases, conveying person, number, and inclusivity/exclusivity.',
-  // Child of tumu
   parentTerm: 'tumu',
   hierarchyLevel: 2,
-  breadcrumbPath: ['tumu'],
+  breadcrumbPath: [
+    'tumu'
+  ],
   categoryInfo: 'Part of the Base Words (Tumu) series',
   longDefinition: `
-    Tūkapi (pronouns) in te reo Māori are words that take the place of nouns or noun phrases. 
-    They are an important class of [[ref|tumu|tumu]] (base words) that communicate a significant amount of 
-    contextual information within a compact form.
+    Tūkapi (pronouns) in te reo Māori are words such as "he", "she" or "them" that take the place of nouns or noun phrases. 
+    They are an important class of [[ref|tumu|tumu]] (base words) that communicate a significant amount of contextual information within a compact form.
     
-    Te reo Māori pronouns are more complex and informative than English pronouns. They distinguish:
+Te reo Māori pronouns are more complex and informative than English pronouns. They distinguish:
     
-    1. **Person**: Whether you're talking about:
-       - First person (the speaker - "I/we")
-       - Second person (the listener - "you")
-       - Third person (someone else - "he/she/they")
+1. **Person**: Whether you're talking about:
+  * Kiritūnei (first person) - the speaker - "I/we"
+  * Kiritūnei (second person) - the listener - "you"
+  * Kiritūrā (third person) - someone else - "he/she/they"
     
-    2. **Number**: Whether you're referring to:
-       - Takitahi (singular) - one person
-       - Takirua (dual) - two people
-       - Takitini (plural) - three or more people
+2. **Number**: Whether you're referring to:
+  * Takitahi (singular) - one person
+  * Takirua (dual) - two people
+  * Takitini (plural) - three or more people
     
-    3. **Inclusivity/Exclusivity**: For first person dual and plural, whether:
-       - Kauawhi (inclusive) - including the listener ("you and I"/"you and us")
-       - Kaupare (exclusive) - excluding the listener ("someone else and I"/"others and I")
+3. **Inclusivity/Exclusivity**: For first person dual and plural, whether:
+  * Kauawhi (inclusive) - including the listener ("you and I"/"you and us")
+  * Kaupare (exclusive) - excluding the listener ("someone else and I"/"others and I")
     
-    This creates a more detailed pronoun system than in English. The full set of personal pronouns is:
+Using these terms, the first person exclusive dual pronoun would be called the "tūkapi kaupare kiritūnei takirua". 
+
+This creates a more detailed pronoun system than in English. The full set of personal pronouns is:
     
-    | | Takitahi (singular) | Takirua (dual) | Takitini (plural) |
-    |---|---|---|---|
-    | **First person inclusive** | - | tāua | tātou |
-    | **First person exclusive** | au, ahau | māua | mātou |
-    | **Second person** | koe | kōrua | koutou |
-    | **Third person** | ia | rāua | rātou |
+| | Takitahi (singular) | Takirua (dual) | Takitini (plural) |
+|---|---|---|---|
+| **First person inclusive** | - | tāua | tātou |
+| **First person exclusive** | au, ahau | māua | mātou |
+| **Second person** | koe | kōrua | koutou |
+| **Third person** | ia | rāua | rātou |
     
-    Pronouns can also function as possessives when combined with possessive particles, 
-    forming tūkapi riro (possessive pronouns) like "tāku" (my), "tōna" (his/her/its), 
-    "ā mātou" (our), etc.
-    
-    Understanding the nuances of te reo Māori pronouns is essential for precise and 
-    culturally appropriate communication.
+Pronouns can also function as possessives when combined with possessive particles, forming [[ref|tūkapi riro|tukapi-riro]] (possessive pronouns) like "tāku" (my), "tōna" (his/her/its), "ā mātou" (our), etc.
   `,
   examples: [
     {
@@ -68,5 +66,8 @@ export default {
       explanation: 'The pronoun "mātou" is first person plural exclusive, meaning "we" excluding the person being spoken to.'
     }
   ],
-  relatedTerms: ['tukapi-riro', 'tuingoa']
+  relatedTerms: [
+    'tukapi-riro',
+    'tuingoa'
+  ]
 };

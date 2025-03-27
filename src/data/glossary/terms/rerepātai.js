@@ -1,6 +1,6 @@
 // Interrogative Sentences glossary term
 export default {
-  id: 'rerepātai',
+  id: 'rerepatai',
   term: 'Interrogative Sentences',
   maoriTerm: 'Rerepātai',
   shortDefinition: 'Sentences that ask questions in order to obtain information, confirmation, or clarification.',

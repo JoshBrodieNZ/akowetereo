@@ -1,47 +1,38 @@
-// Tūingoa (Nouns) glossary term
+// Nouns (Tūingoa) glossary term
 export default {
   id: 'tuingoa',
   term: 'Nouns',
   maoriTerm: 'Tūingoa',
   shortDefinition: 'Words that name people, places, things, animals, or abstract concepts in te reo Māori.',
-  // Child of tumu
   parentTerm: 'tumu',
   hierarchyLevel: 2,
-  breadcrumbPath: ['tumu'],
+  breadcrumbPath: [
+    'tumu'
+  ],
   categoryInfo: 'Part of the Base Words (Tumu) series',
   longDefinition: `
-    Tūingoa (nouns) are a fundamental type of tumu (base word) in te reo Māori that name people, 
-    places, things, animals, ideas, or concepts. They form the core of noun phrases and can function 
-    as the subject or object in a sentence.
+    Tūingoa (nouns) are a fundamental type of tumu (base word) in te reo Māori that name people, places, things, animals, ideas, or concepts. They form the core of noun phrases and can function as the subject or object in a sentence.
     
     Nouns in te reo Māori can be categorized into several types:
     
-    1. Tūingoa ōkiko (concrete nouns) - These refer to tangible, physical things that can be 
-       perceived with the senses, such as:
+    1. Tūingoa ōkiko (concrete nouns) - These refer to tangible, physical things that can be perceived with the senses, such as:
        - "rākau" (tree)
        - "whare" (house)
        - "ngeru" (cat)
        
-    2. Tūingoa tūrehurehu (abstract nouns) - These refer to intangible concepts, ideas, qualities, 
-       or states that cannot be physically touched, such as:
+    2. Tūingoa tūrehurehu (abstract nouns) - These refer to intangible concepts, ideas, qualities, or states that cannot be physically touched, such as:
        - "aroha" (love)
        - "wairua" (spirit)
        - "matemate" (illness)
        
-    3. Tūmoko (proper nouns) - These are specific names of people, places, iwi (tribes), waka (canoes), 
-       and months, such as:
+    3. Tūmoko (proper nouns) - These are specific names of people, places, iwi (tribes), waka (canoes) and months, such as:
        - "Aotearoa" (New Zealand)
        - "Rangi" (a person's name)
        - "Ngāti Porou" (a tribe)
        
     Unlike English, nouns in te reo Māori:
-    - Do not change form to indicate plural (plurality is shown by determiners like "ngā")
-    - Do not have grammatical gender
-    - Are typically preceded by particles like "te," "ngā," "he," or "a"
-    
-    Understanding the different types of nouns and how they function in sentences is essential for 
-    building a strong foundation in te reo Māori.
-  `,
+    - Do not change form to indicate plural, except for a small number of words related to people (plurality is otherwise shown by plural determiners like "ngā")
+    - Are typically preceded by particles like "te," "ngā," "he," or "a"`,
   examples: [
     {
       maori: 'Kei te oma te kurī.',
@@ -59,5 +50,9 @@ export default {
       explanation: 'The words "Mere" (Mary) and "Tāmaki Makaurau" (Auckland) are tūmoko (proper nouns) for a person and a place.'
     }
   ],
-  relatedTerms: ['tumoko', 'kianga-tuingoa']
+  relatedTerms: [
+    'tumoko',
+    'kianga-tuingoa'
+  ],
+  validated: true
 };

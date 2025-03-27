@@ -4,6 +4,7 @@ import { glossaryData, getTermsByHierarchyLevel } from '../../../data/glossary';
 import GrammarSelector from './GrammarSelector';
 import GrammarTermEditor from './GrammarTermEditor';
 import Toast from '../../ui/Toast';
+import { formatGrammarTermToJsCode } from '../../../utils/debug/codeFormatter';
 import './GrammarDebugPage.css';
 
 const GrammarDebugPage = () => {
@@ -70,25 +71,8 @@ const GrammarDebugPage = () => {
     // Create a deep copy of the term to modify for export
     const termForExport = JSON.parse(JSON.stringify(editedTerm));
     
-    // Convert to JSON with proper spacing
-    const termJson = JSON.stringify(termForExport, null, 2);
-    
-    // Convert to JavaScript object syntax
-    let jsObjectCode = termJson
-      .replace(/"([^"]+)":/g, '$1:'); // Remove quotes from property names
-
-    // String handling - always use backticks for text that contains newlines or apostrophes
-    jsObjectCode = jsObjectCode
-      // First handle all text that contains newlines or apostrophes with backticks (maintaining the newlines)
-      .replace(/"((?:[^"]|\\")*?)\\n((?:[^"]|\\")*?)"/gs, '`$1\n$2`') // Replace \n with actual newlines
-      .replace(/"((?:[^"]|\\")*?)'((?:[^"]|\\")*?)"/gs, '`$1\'$2`') // Preserve apostrophes
-      // Handle remaining strings with backticks to ensure consistency
-      .replace(/"([^"]+)"/g, '`$1`')
-      // Fix empty strings
-      .replace(/""/g, '``')
-    
-    const exportText = `// ${editedTerm.term} (${editedTerm.maoriTerm}) glossary term
-export default ${jsObjectCode};`;
+    // Use the centralized formatting utility
+    const exportText = formatGrammarTermToJsCode(termForExport);
     
     setTermExport(exportText);
     setShowExport(true);
@@ -166,16 +150,17 @@ export default ${jsObjectCode};`;
                 <h3>Editing: {editedTerm.term} ({editedTerm.maoriTerm})</h3>
                 <button 
                   onClick={() => {
-                    generateTermExport(true);
-                    setTimeout(() => {
-                      if (termExport) {
-                        copyToClipboard(termExport, 'Grammar term code copied to clipboard!');
-                      }
-                    }, 100);
+                    // For the first click, just generate the export if needed
+                    if (!showExport) {
+                      generateTermExport(true);
+                    } else {
+                      // For subsequent clicks when export is already visible, copy it
+                      copyToClipboard(termExport, 'Grammar term code copied to clipboard!');
+                    }
                   }}
                   className="export-btn"
                 >
-                  Copy Code
+                  {showExport ? 'Copy Code' : 'Generate Code'}
                 </button>
               </div>
               

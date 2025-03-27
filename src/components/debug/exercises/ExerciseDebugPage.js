@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { exercisesData } from '../../../data/exercises/exercisesData';
 import Toast from '../../ui/Toast';
+import { formatExerciseToJsCode } from '../../../utils/debug/codeFormatter';
 import './ExerciseDebugPage.css';
 import ExerciseEditor from './ExerciseEditor';
 
@@ -65,54 +66,8 @@ const ExerciseDebugPage = () => {
   const generateExport = (exercise = selectedExercise) => {
     if (!exercise) return;
     
-    // Format the exercise as JS code
-    const formatValue = (value) => {
-      if (typeof value === 'string') {
-        // Escape quotes and handle line breaks
-        const escapedValue = value
-          .replace(/'/g, "\\'")
-          .replace(/"/g, '\\"')
-          .replace(/\n/g, '\\n');
-        
-        return `'${escapedValue}'`;
-      } else if (Array.isArray(value)) {
-        return `[\n      ${value.map(item => formatValue(item)).join(',\n      ')}\n    ]`;
-      } else if (typeof value === 'object' && value !== null) {
-        const entries = Object.entries(value).map(([key, val]) => {
-          return `${key}: ${formatValue(val)}`;
-        });
-        return `{\n      ${entries.join(',\n      ')}\n    }`;
-      }
-      
-      return value;
-    };
-    
-    // Format questions
-    const formattedQuestions = exercise.questions.map(question => {
-      const entries = Object.entries(question).map(([key, val]) => {
-        if (key === 'pairs' && Array.isArray(val)) {
-          // Special formatting for pairs
-          const formattedPairs = val.map(pair => {
-            return `{ left: '${pair.left}', right: '${pair.right}' }`;
-          }).join(',\n          ');
-          
-          return `${key}: [\n          ${formattedPairs}\n        ]`;
-        } else {
-          return `${key}: ${formatValue(val)}`;
-        }
-      });
-      
-      return `{\n        ${entries.join(',\n        ')}\n      }`;
-    }).join(',\n      ');
-    
-    // Format the complete exercise
-    const formattedExercise = `{
-  id: '${exercise.id}',
-  title: '${exercise.title}',
-  questions: [
-      ${formattedQuestions}
-  ]
-}`;
+    // Use the centralized formatting utility
+    const formattedExercise = formatExerciseToJsCode(exercise);
     
     setJsonExport(formattedExercise);
     setShowExport(true);

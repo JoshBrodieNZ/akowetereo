@@ -20,6 +20,7 @@ import tumahi from './terms/tumahi';
 import tumahiAhua from './terms/tumahi-ahua';
 import tumahiPoro from './terms/tumahi-poro';
 import tumahiOti from './terms/tumahi-oti';
+import verbClassification from './terms/verb-classification';
 import pumahi from './terms/pumahi';
 import pumahiTamAi from './terms/pumahi-tamAi';
 import tumahiWhiti from './terms/tumahi-whiti';
@@ -80,6 +81,7 @@ export const glossaryData = [
   tumahiAhua,
   tumahiPoro,
   tumahiOti,
+  verbClassification,
   pumahi,
   tumahiWhiti,
   tuahua,

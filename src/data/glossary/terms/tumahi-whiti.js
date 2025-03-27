@@ -1,54 +1,25 @@
-// Tūmahi Whiti (Transitive Verbs) glossary term
+// Transitive Verbs (Tūmahi Whiti) glossary term
 export default {
   id: 'tumahi-whiti',
   term: 'Transitive Verbs',
   maoriTerm: 'Tūmahi Whiti',
   shortDefinition: 'Verbs that describe an action affecting someone or something else, requiring a direct object.',
-  // This is a child term with full hierarchy path
   parentTerm: 'tumahi',
   hierarchyLevel: 3,
-  breadcrumbPath: ['tumu', 'tumahi'],
+  breadcrumbPath: [
+    'tumu',
+    'tumahi'
+  ],
   categoryInfo: 'Part of the series on Verbs (Tūmahi)',
   longDefinition: `
-    Tūmahi whiti (transitive verbs) are a major class of verbs in te reo Māori that describe 
-    actions which affect or are directed toward another person or thing. These verbs require 
-    a direct object—someone or something that receives the action of the verb.
+Tūmahi whiti (transitive verbs) are a major class of verbs in te reo Māori that describe actions which affect or are directed toward another person or thing. These verbs require a direct object—someone or something that receives the action of the verb.
     
-    Key characteristics of transitive verbs include:
-    
-    1. **They require a direct object**
-       - The direct object is typically marked with the particle "i"
-       - Example: "Kei te patu ia i te ika" - "He is hitting the fish"
-       - Here, "ika" (fish) is the direct object of the transitive verb "patu" (hit)
-    
-    2. **They can be used in passive voice**
-       - Transitive verbs can take special suffixes to form the passive voice
-       - When used in active voice, they are called "tūmahi hāoho"
-       - When used in passive voice, they are called "tūmahi hāngū"
-       - Example: "Kei te patua te ika e ia" - "The fish is being hit by him"
-    
-    3. **Passive forms require specific suffixes**
-       - Each transitive verb takes one of several possible passive suffixes
-       - Common suffixes include -a, -ia, -hia, -kia, -mia, -ria, -tia, -na, -nga, -ina
-       - The appropriate suffix for each verb must be learned or checked in a dictionary
-       - Some verbs have irregular passive forms
-    
-    4. **They can incorporate objects for non-specific actions**
-       - When the object is non-specific, it can be incorporated into the verb
-       - Example: "Kei te hī ika rātou" - "They are fishing" (literally "fish-catching")
-       - This differs from "Kei te hī rātou i tēnei ika" - "They are catching this fish"
-       
-    Common examples of transitive verbs include:
-    - āwhina (help)
-    - kai (eat)
-    - kite (see)
-    - mahi (do, make)
-    - patu (hit, strike)
-    - whakaako (teach)
-    
-    Understanding transitive verbs and their passive forms is crucial for mastering 
-    sentence structure in te reo Māori, particularly for shifting emphasis between 
-    the doer of an action and the receiver of that action.
+Transitive verbs can be used in either active or passive forms depending on the type of sentence or "voice" they are being used in. When used in an active sentence they are called "tūmahi hāoho" (active verbs) and when used in a passive sentence they are called "tūmahi hāngū" (passive verbs). To make an tūmahi hāoho into a tūmahi hāngū you add a special kūmuri (suffix) or whiore (tail) to the word such as in adding the suffix "-tia" to "whakapai" to get the tūmahi hāngū whakapaitia. Each tūmahi hāoho can only take a limited subset of suffixes and a dictionary is required to know which are appropriate for each word. Some tūmahi hāoho have irregular passive forms where the word is transformed more than adding a simple suffix.
+
+Māori has a special construction for expressing transitive actions where the second participant (patient) is indefinite and non-specific (where the listener has no information about which particular individual is involved), for example:
+- Kei te ruku kōura rātou. - They are diving for crayfish. (Not a specific crayfish.)
+
+Non-specific patients form compound verbs, so the object 'kōura' is incorporated into the verb to form the compound verb "ruku kōura" or "crayfish diving".
   `,
   examples: [
     {
@@ -72,5 +43,12 @@ export default {
       explanation: 'The transitive verb "whakamārama" (explain) affects the direct object "tikanga" (meaning/custom).'
     }
   ],
-  relatedTerms: ['tumahi', 'tumahi-poro', 'rerehaoho', 'rerehanga', 'kianga-tumahi']
+  relatedTerms: [
+    'tumahi',
+    'tumahi-poro',
+    'rerehaoho',
+    'rerehanga',
+    'kianga-tumahi'
+  ],
+  validated: true
 };

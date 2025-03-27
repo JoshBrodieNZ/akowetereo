@@ -5,6 +5,7 @@ import { lessonsData } from '../../../data/lessons';
 import StreamEditor from './StreamEditor';
 import StreamSelector from './StreamSelector';
 import Toast from '../../ui/Toast';
+import { formatObjectToJsCode } from '../../../utils/debug/codeFormatter';
 import './StreamDebugPage.css';
 
 const StreamDebugPage = () => {
@@ -87,45 +88,20 @@ const StreamDebugPage = () => {
     // Create a deep copy of the stream to modify for export
     const streamForExport = JSON.parse(JSON.stringify(editedStream));
     
-    // Convert to JSON with proper spacing
-    const streamJson = JSON.stringify(streamForExport, null, 2);
-    
-    // Convert to JavaScript object syntax
-    let jsObjectCode = streamJson
-      .replace(/"([^"]+)":/g, '$1:'); // Remove quotes from property names
-
-    // String handling - always use backticks for text that contains newlines or apostrophes
-    jsObjectCode = jsObjectCode
-      // First handle all text that contains newlines or apostrophes with backticks (maintaining the newlines)
-      .replace(/"((?:[^"]|\\")*?)\\n((?:[^"]|\\")*?)"/gs, '`$1\n$2`') // Replace \n with actual newlines
-      .replace(/"((?:[^"]|\\")*?)'((?:[^"]|\\")*?)"/gs, '`$1\'$2`') // Preserve apostrophes
-      // Handle remaining strings with backticks to ensure consistency
-      .replace(/"([^"]+)"/g, '`$1`')
-      // Fix empty strings
-      .replace(/""/g, '``')
-    
-    // Create a complete file content that could replace the streams.js file
-    // We want to make it easy to update the lessonStreams array with the new/updated stream
-    
-    // First, create a representation of the updated streams array
+    // Create a representation of the updated streams array
     const updatedStreams = lessonStreams.map(stream => 
-      stream.id === editedStream.id ? editedStream : stream
+      stream.id === editedStream.id ? streamForExport : stream
     );
     
     // If this is a new stream that doesn't exist in the original array, add it
     if (!lessonStreams.find(stream => stream.id === editedStream.id)) {
-      updatedStreams.push(editedStream);
+      updatedStreams.push(streamForExport);
     }
     
-    // Convert the entire array to string representation
-    const streamsArrayString = JSON.stringify(updatedStreams, null, 2)
-      .replace(/"([^"]+)":/g, '$1:')
-      .replace(/"((?:[^"]|\\")*?)\\n((?:[^"]|\\")*?)"/gs, '`$1\n$2`')
-      .replace(/"((?:[^"]|\\")*?)'((?:[^"]|\\")*?)"/gs, '`$1\'$2`')
-      .replace(/"([^"]+)"/g, '`$1`')
-      .replace(/""/g, '``');
+    // Use the centralized formatting utility for the streams array
+    const streamsArrayString = formatObjectToJsCode(updatedStreams);
     
-    // Create the export text
+    // Create the export text - this will be the full file content
     const exportText = `/**
  * Lesson Streams
  * 
@@ -291,16 +267,17 @@ export const isStreamCompleted = (streamId, completedLessons) => {
             <h3>Editing: {editedStream.title}</h3>
             <button 
               onClick={() => {
-                generateStreamExport(true);
-                setTimeout(() => {
-                  if (streamExport) {
-                    copyToClipboard(streamExport, 'Stream code copied to clipboard!');
-                  }
-                }, 100);
+                // For the first click, just generate the export if needed
+                if (!showExport) {
+                  generateStreamExport(true);
+                } else {
+                  // For subsequent clicks when export is already visible, copy it
+                  copyToClipboard(streamExport, 'Stream code copied to clipboard!');
+                }
               }}
               className="export-btn"
             >
-              Copy Full streams.js Code
+              {showExport ? 'Copy Full streams.js Code' : 'Generate streams.js Code'}
             </button>
           </div>
           

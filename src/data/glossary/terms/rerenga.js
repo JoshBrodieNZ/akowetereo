@@ -11,7 +11,7 @@ export default {
   categoryInfo: 'Part of the Sentence Structure (Hanganga Rerenga) series',
   // This term is also a parent
   isParent: true,
-  childTerms: ['reremama', 'rerepuhui', 'reremahi', 'rerehaoho', 'rerehanga', 'rerepātai', 'rerewhakahau', 'verbal-sentence', 'nominal-sentence'],
+  childTerms: ['reremama', 'rerepuhui', 'reremahi', 'rerehaoho', 'rerehanga', 'rerepatai', 'rerewhakahau', 'verbal-sentence', 'nominal-sentence'],
   categoryTitle: 'Types of Sentences',
   longDefinition: `
     Rerenga (sentences) are complete units of speech or writing in te reo Māori that express a coherent thought. They typically consist of at least one clause (aho) that contains a predicate and a subject, though some types of sentences may omit one of these elements.

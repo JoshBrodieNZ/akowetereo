@@ -1,36 +1,38 @@
-// Tumu (Base Words) glossary term
+// Base Words (Tumu) glossary term
 export default {
   id: 'tumu',
+  validated: true,
   term: 'Base Words',
   maoriTerm: 'Tumu',
   shortDefinition: 'Words that convey the core meaning of a sentence in te reo Māori.',
-  // This is a top-level parent term
   isParent: true,
-  childTerms: ['tuingoa', 'tumahi', 'tuahua', 'tukapi', 'tupatai'],
+  childTerms: [
+    'tuingoa',
+    'tumahi',
+    'tuahua',
+    'tukapi',
+    'tupatai'
+  ],
   hierarchyLevel: 1,
   categoryTitle: 'Types of Base Words',
   longDefinition: `
-    In te reo Māori, words are typically classified as either tumu (bases) or punga (particles). 
+    In te reo Māori, words are typically classified as either tumu (bases) or [[ref|punga|punga]] (particles). 
     
-    Tumu (base words) convey the core meaning of the sentence and are also known as "kupu kiko" 
-    or "content words." They are the essential building blocks that carry the main information in 
-    communication.
+    These are essential word categories to understand when considering [[ref|phrases|kianga]] because a phrase is made up of a base surrounded by optional particles.
+    
+    Tumu (base words) convey the core meaning of the sentence and are also known as "kupu kiko" or "content words." They are the essential building blocks that carry the main information in communication.
     
     Base words include:
     
-    - Tūingoa (nouns) - Words referring to things, people, animals, or ideas
-    - Tūmahi (verbs) - Words describing actions or states of being
-    - Tūāhua (adjectives) - Words describing qualities of nouns
-    - Tūkapi (pronouns) - Words that substitute for nouns
-    - Tūpātai (interrogatives) - Words used to form questions
+    - [[ref|Tūingoa|tuingoa]] (nouns) - Words referring to things, people, animals, or ideas
+    - [[ref|Tūmahi|tumahi]] (verbs) - Words describing actions or states of being
+    - [[ref|Tūāhua|tuahua]] (adjectives) - Words describing qualities of nouns
+    - [[ref|Tūkapi|tukapi]] (pronouns) - Words that substitute for nouns
+    - [[ref|Tūpātai|tupatai]] (interrogatives) - Words used to form questions
     
     For example, in the sentence "Kei te kai au i te āporo" (I am eating the apple), 
-    the words "kai" (eat), "au" (I), and "āporo" (apple) are tumu—they provide the key 
-    information about who is doing what to what. The other words are particles that 
+    the words "kai" (eat), "au" (I), and "āporo" (apple) are tumu—they provide the key information about who is doing what to what. The other words are particles that 
     provide grammatical structure.
-    
-    Understanding the distinction between base words and particles is fundamental to 
-    mastering te reo Māori grammar.
   `,
   examples: [
     {
@@ -44,5 +46,7 @@ export default {
       explanation: 'The base words are "haere" (go), "tātou" (we), "moana" (beach/sea), and "āpōpō" (tomorrow).'
     }
   ],
-  relatedTerms: ['punga']
+  relatedTerms: [
+    'punga'
+  ]
 };
