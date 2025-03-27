@@ -97,9 +97,10 @@ const GlossarySidebar = () => {
         <h3>Te Reo Māori Grammar Terms</h3>
         <ul>
           {glossaryData.map(term => (
-            <li key={term.id} onClick={() => handleTermClick(term)}>
+            <li key={term.id} onClick={() => handleTermClick(term)} className={term.validated !== true ? 'unvalidated-term' : ''}>
               <div className="term-title">{term.term}</div>
               <div className="term-maori">{term.maoriTerm}</div>
+              {term.validated !== true && <div className="unvalidated-label">Placeholder</div>}
             </li>
           ))}
         </ul>
@@ -141,7 +142,7 @@ const GlossarySidebar = () => {
             <li 
               key={term.id} 
               onClick={() => handleTermClick(term)}
-              className="search-result-item"
+              className={`search-result-item ${term.validated !== true ? 'unvalidated-term' : ''}`}
             >
               <div className="result-header">
                 <div className="term-title">
@@ -164,6 +165,8 @@ const GlossarySidebar = () => {
               <div className="term-short-def">
                 {term.shortDefinition ? highlightMatch(term.shortDefinition, searchQuery) : ''}
               </div>
+              
+              {term.validated !== true && <div className="unvalidated-label">Placeholder</div>}
             </li>
           ))}
         </ul>

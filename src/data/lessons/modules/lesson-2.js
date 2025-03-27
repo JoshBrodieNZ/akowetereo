@@ -4,6 +4,8 @@ export default {
   title: 'Basic Sentence Structure in Te Reo Māori',
   description: 'Learn about the fundamental VSO word order and how it differs from English.',
   exercise: 'exercise-2',
+  tags: ['grammar', 'verb-forms', 'beginner'],
+  level: 1,
   content: [
     {
       title: 'Word Order in Te Reo Māori',

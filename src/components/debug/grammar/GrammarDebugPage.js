@@ -34,8 +34,8 @@ const GrammarDebugPage = () => {
       maoriTerm: 'Kupu Hou',
       shortDefinition: 'Short definition for the new term',
       hierarchyLevel: 0,
-      examples: []
-    };
+      validated: false,
+      examples: []};
     
     setSelectedTermId(newTerm.id);
     setEditedTerm(newTerm);

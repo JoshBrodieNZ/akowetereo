@@ -153,6 +153,24 @@
   border-radius: var(--border-radius);
   cursor: pointer;
   transition: all 0.2s ease;
+  position: relative;
+}
+
+.glossary-terms-list li.unvalidated-term,
+.search-result-item.unvalidated-term {
+  border-left: 3px solid #ff9800;
+}
+
+.unvalidated-label {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  background-color: #ff9800;
+  color: white;
+  padding: 3px 6px;
+  font-size: 0.65rem;
+  font-weight: bold;
+  border-radius: 10px;
 }
 
 /* Remove bottom margin in grid view */

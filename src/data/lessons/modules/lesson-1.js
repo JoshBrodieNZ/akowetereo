@@ -4,6 +4,8 @@ export default {
   title: 'Basic Sentence Structure',
   description: 'Learn the fundamental word order in te reo Māori sentences.',
   exercise: 'exercise-1',
+  tags: ['grammar', 'sentence-structure', 'beginner'],
+  level: 1,
   content: [
     {
       title: 'Word Order in Te Reo Māori',

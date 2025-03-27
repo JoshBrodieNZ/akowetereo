@@ -4,6 +4,9 @@ export default {
   title: `Pronunciation`,
   description: `Learn how to pronounce Māori words.`,
   exercise: null,
+  validated: true,
+  tags: ['pronunciation', 'beginner'],
+  level: 1,
   content: [
     {
       title: `Whakahuatanga - Pronunciation`,

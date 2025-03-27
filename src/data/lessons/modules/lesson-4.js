@@ -4,6 +4,8 @@ export default {
   title: 'Location and Possession',
   description: 'Learn how to express where things are and who things belong to in te reo Māori.',
   exercise: 'exercise-4',
+  tags: ['grammar', 'verb-forms', 'intermediate'],
+  level: 2,
   content: [
     {
       title: 'Location Sentences in Te Reo Māori',

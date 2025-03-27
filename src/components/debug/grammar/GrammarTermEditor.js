@@ -246,6 +246,21 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
             rows={10}
           />
         </div>
+        
+        <div className="form-group checkbox-group">
+          <label>
+            <input 
+              type="checkbox" 
+              checked={term.validated || false} 
+              onChange={(e) => handleFieldChange('validated', e.target.checked)}
+            />
+            Validated Content
+          </label>
+          <div className="field-help">
+            Check if this content is validated and ready for production use.
+            Unvalidated content will be marked as placeholder in the application.
+          </div>
+        </div>
       </div>
     );
   };

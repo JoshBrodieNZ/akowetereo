@@ -26,6 +26,40 @@ const LessonDebugPage = () => {
     }
   };
   
+  // Create a new empty lesson
+  const handleCreateNewLesson = () => {
+    // Generate a new lesson ID based on the current date/time
+    const currentTime = new Date();
+    const newLessonId = `lesson-new-${currentTime.getTime()}`;
+    
+    // Create an empty lesson with the required fields
+    const newLesson = {
+      id: newLessonId,
+      title: 'New Lesson',
+      description: 'Description of this new lesson',
+      exercise: '',
+      validated: false,
+      content: [
+        {
+          title: 'First Slide',
+          text: '## New Lesson Content\n\nThis is the first slide of your new lesson. Edit this content to get started.'
+        }
+      ]
+    };
+    
+    // Set the new lesson as the current edited lesson
+    setSelectedLessonId(newLessonId);
+    setEditedLesson(newLesson);
+    setShowExport(false);
+    
+    // Show a toast message to confirm creation
+    setToast({
+      show: true,
+      message: 'New lesson created. Edit the content and copy the code when finished.',
+      type: 'success'
+    });
+  };
+  
   // Handle changes to the edited lesson
   const handleLessonChange = (updatedLesson) => {
     setEditedLesson(updatedLesson);
@@ -117,11 +151,23 @@ export default ${jsObjectCode};`;
         the appropriate files in the codebase.</p>
       </div>
       
-      <LessonSelector 
-        lessons={lessonsData}
-        selectedLessonId={selectedLessonId}
-        onLessonSelect={handleLessonSelect}
-      />
+      <div className="lesson-selector-container">
+        <div className="selector-header">
+          <h3>Lessons</h3>
+          <button 
+            className="create-lesson-btn"
+            onClick={handleCreateNewLesson}
+          >
+            Create New Lesson
+          </button>
+        </div>
+        
+        <LessonSelector 
+          lessons={lessonsData}
+          selectedLessonId={selectedLessonId}
+          onLessonSelect={handleLessonSelect}
+        />
+      </div>
       
       {editedLesson && (
         <>

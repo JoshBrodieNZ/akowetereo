@@ -5,6 +5,7 @@ import { lessonsData, findLessonById } from '../../data/lessons'; // Updated imp
 import SentenceHighlighter from './SentenceHighlighter';
 import GlossaryLink from '../glossary/GlossaryLink';
 import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
+import EndOfLessonModal from './EndOfLessonModal';
 import './LessonDetail.css';
 
 
@@ -13,6 +14,7 @@ const LessonDetail = () => {
   const navigate = useNavigate();
   const { progress, completeLesson, setCurrentLesson } = useContext(ProgressContext);
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [showCompletionModal, setShowCompletionModal] = useState(false);
   
   // We now use the dedicated MarkdownWithGlossary component
   // for rendering markdown content with glossary links
@@ -79,24 +81,12 @@ const LessonDetail = () => {
       // Last slide, mark lesson as complete
       completeLesson(lessonId);
       
-      // Log current lesson and next lesson for debugging
+      // Show completion modal instead of navigating directly
+      setShowCompletionModal(true);
+      
+      // Log for debugging
       console.log('Current lesson:', lessonId);
       console.log('Next lesson available:', nextLesson ? nextLesson.id : 'none');
-      
-      // NAVIGATION LOGIC: This section determines where to go after completing a lesson
-      // If there's an exercise for this lesson, go to it
-      if (lesson.exercise) {
-        console.log(`Navigating to exercise: ${lesson.exercise}`);
-        navigate(`/exercises/${lesson.exercise}`);
-      } else if (nextLesson && nextLesson.id) {
-        // Go to next lesson if available and valid (ONLY IF NO EXERCISE EXISTS)
-        console.log(`No exercise found, navigating to next lesson: ${nextLesson.id}`);
-        navigate(`/lessons/${nextLesson.id}`);
-      } else {
-        // Go back to lessons list if no next lesson
-        console.log('No next lesson found, returning to lessons list');
-        navigate('/lessons');
-      }
     }
   };
   
@@ -121,8 +111,21 @@ const LessonDetail = () => {
     return null;
   }
   
+  // Handle closing the completion modal
+  const handleCloseModal = () => {
+    setShowCompletionModal(false);
+  };
+  
   return (
     <div className="lesson-detail">
+      {showCompletionModal && (
+        <EndOfLessonModal 
+          lesson={lesson} 
+          onClose={handleCloseModal} 
+          hasExercise={!!lesson.exercise}
+        />
+      )}
+      
       <div className="lesson-header">
         <h2>{lesson.title}</h2>
         <div className="lesson-progress">

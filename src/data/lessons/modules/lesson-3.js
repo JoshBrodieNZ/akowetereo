@@ -4,6 +4,8 @@ export default {
   title: 'Simple Sentences Without Verbs',
   description: 'Learn about he and ko sentences in te reo Māori - two important non-verbal sentence types.',
   exercise: 'exercise-3',
+  tags: ['grammar', 'sentence-structure', 'intermediate'],
+  level: 2,
   content: [
     {
       title: 'Introduction to Non-Verbal Sentences',

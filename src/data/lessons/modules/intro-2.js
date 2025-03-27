@@ -4,6 +4,9 @@ export default {
   title: `Introductions`,
   description: `A quick intro to some simple greetings and phrases.`,
   exercise: null,
+  tags: ['pronunciation', 'beginner'],
+  level: 1,
+  validated: true,
   content: [
     {
       title: `Greetings - Kia Ora!`,

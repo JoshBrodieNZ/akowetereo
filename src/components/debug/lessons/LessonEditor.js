@@ -150,6 +150,21 @@ const LessonEditor = ({ lesson, onLessonChange }) => {
             placeholder="exercise-id"
           />
         </div>
+        
+        <div className="form-group checkbox-group">
+          <label>
+            <input 
+              type="checkbox" 
+              checked={lesson.validated || false} 
+              onChange={(e) => handleLessonChange('validated', e.target.checked)}
+            />
+            Validated Content
+          </label>
+          <div className="field-help">
+            Check if this content is validated and ready for production use.
+            Unvalidated content will be marked as placeholder in the application.
+          </div>
+        </div>
       </div>
       
       <div className="slides-editor">

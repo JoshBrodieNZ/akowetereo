@@ -34,6 +34,31 @@
   color: #856404;
 }
 
+.lesson-selector-container {
+  margin-bottom: 2rem;
+}
+
+.selector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.create-lesson-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.create-lesson-btn:hover {
+  background-color: var(--primary-color-dark);
+}
+
 .lesson-actions {
   display: flex;
   justify-content: space-between;

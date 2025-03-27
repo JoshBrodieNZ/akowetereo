@@ -17,6 +17,15 @@ export default {
   // ID of the associated exercise, if any
   exercise: 'exercise-id',
   
+  // Flag to indicate if this is validated content or placeholder/draft content
+  validated: false,
+  
+  // Tags for grouping and filtering lessons (e.g., 'beginner', 'intermediate', 'tikanga', 'grammar')
+  tags: ['tag1', 'tag2'],
+  
+  // Optional level indicator (e.g., 1, 2, 3) for progressive learning paths
+  level: 1,
+  
   // Array of slides that make up this lesson
   content: [
     // First slide

@@ -18,6 +18,9 @@ export default {
   // Brief definition displayed on cards and in quick references
   shortDefinition: 'Brief one-line definition for quick reference',
   
+  // Flag to indicate if this is validated content or placeholder/draft content
+  validated: false,
+  
   // Detailed explanation of the grammar concept
   longDefinition: `
     Full explanation of the grammar concept. This can be a multi-paragraph 

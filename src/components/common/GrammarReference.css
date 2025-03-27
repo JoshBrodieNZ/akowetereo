@@ -144,6 +144,14 @@
   align-items: flex-start;
 }
 
+/* Adjust unvalidated label position for parent header */
+.parent-term-header .unvalidated-label {
+  position: static;
+  display: inline-block;
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
 /* Removed the hover translateX effect */
 
 @media (max-width: 768px) {
@@ -353,6 +361,25 @@
 /* Child term styles */
 .child-term-card {
   border-left: 3px solid var(--accent-color);
+  position: relative;
+}
+
+/* Styling for unvalidated terms */
+.grammar-reference-card.unvalidated-term {
+  border-right: 4px solid #ff9800;
+}
+
+.unvalidated-label {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  background-color: #ff9800;
+  color: white;
+  padding: 3px 6px;
+  font-size: 0.65rem;
+  font-weight: bold;
+  border-radius: 10px;
+  z-index: 1;
 }
 
 .child-term-card h5 {
@@ -552,6 +579,7 @@
 
 .search-result-card {
   border-left: 3px solid var(--primary-color);
+  position: relative;
 }
 
 .parent-term-info {

@@ -9,11 +9,27 @@
   padding: 0 20px;
 }
 
+.term-header-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 5px;
+}
+
 .term-header {
   color: var(--primary-color);
   margin-top: 0;
-  margin-bottom: 5px;
+  margin-bottom: 0;
   font-size: 1.5rem;
+}
+
+.unvalidated-term-badge {
+  background-color: #ff9800;
+  color: white;
+  padding: 4px 8px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  border-radius: 12px;
 }
 
 /* Larger heading in expanded view */

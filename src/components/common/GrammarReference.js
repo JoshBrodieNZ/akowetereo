@@ -167,7 +167,7 @@ const GrammarReference = () => {
             {flatResults.map((term) => (
               <div 
                 key={term.id} 
-                className="grammar-reference-card card search-result-card" 
+                className={`grammar-reference-card card search-result-card ${term.validated !== true ? 'unvalidated-term' : ''}`}
                 onClick={() => handleOpenGlossary(term.id)}
               >
                 <h4>{term.term}</h4>
@@ -178,6 +178,7 @@ const GrammarReference = () => {
                   </div>
                 )}
                 <p className="term-definition">{term.shortDefinition}</p>
+                {term.validated !== true && <div className="unvalidated-label">Placeholder</div>}
                 <button className="read-more-btn">Read More</button>
               </div>
             ))}
@@ -196,6 +197,7 @@ const GrammarReference = () => {
                 <div className="header-content">
                   <h3>{topLevelTerm.term} ({topLevelTerm.maoriTerm})</h3>
                   <p>{topLevelTerm.shortDefinition}</p>
+                  {topLevelTerm.validated !== true && <div className="unvalidated-label">Placeholder</div>}
                 </div>
                 <div className="header-controls">
                   <button 
@@ -230,6 +232,7 @@ const GrammarReference = () => {
                       </div>
                       <h4>{midLevelTerm.term} ({midLevelTerm.maoriTerm})</h4>
                       <p>{midLevelTerm.shortDefinition}</p>
+                      {midLevelTerm.validated !== true && <div className="unvalidated-label">Placeholder</div>}
                     </div>
                     <div className="header-controls">
                       <button 
@@ -253,7 +256,7 @@ const GrammarReference = () => {
                   {/* Leaf-level (Level 3) children */}
                   <div className="grammar-reference-grid child-terms-grid">
                     {(childTermsByParent[midLevelTerm.id] || []).map((leafTerm) => (
-                      <div key={leafTerm.id} className="grammar-reference-card card child-term-card" onClick={() => handleOpenGlossary(leafTerm.id)}>
+                      <div key={leafTerm.id} className={`grammar-reference-card card child-term-card ${leafTerm.validated !== true ? 'unvalidated-term' : ''}`} onClick={() => handleOpenGlossary(leafTerm.id)}>
                         <div className="leaf-level-breadcrumb">
                           <span className="breadcrumb-parent">{midLevelTerm.term}</span>
                           <span className="breadcrumb-separator">›</span>
@@ -261,6 +264,7 @@ const GrammarReference = () => {
                         <h5>{leafTerm.term}</h5>
                         <p className="maori-term">{leafTerm.maoriTerm}</p>
                         <p className="term-definition">{leafTerm.shortDefinition}</p>
+                        {leafTerm.validated !== true && <div className="unvalidated-label">Placeholder</div>}
                         <button className="read-more-btn">Read More</button>
                       </div>
                     ))}
@@ -278,10 +282,11 @@ const GrammarReference = () => {
               <h3 className="standalone-terms-header">Other Grammar Terms</h3>
               <div className="grammar-reference-grid">
                 {sortedStandaloneTerms.map((term) => (
-                  <div key={term.id} className="grammar-reference-card card" onClick={() => handleOpenGlossary(term.id)}>
+                  <div key={term.id} className={`grammar-reference-card card ${term.validated !== true ? 'unvalidated-term' : ''}`} onClick={() => handleOpenGlossary(term.id)}>
                     <h3>{term.term}</h3>
                     <p className="maori-term">{term.maoriTerm}</p>
                     <p className="term-definition">{term.shortDefinition}</p>
+                    {term.validated !== true && <div className="unvalidated-label">Placeholder</div>}
                     <button className="read-more-btn">Read More</button>
                   </div>
                 ))}

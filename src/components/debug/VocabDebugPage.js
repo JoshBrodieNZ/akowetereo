@@ -17,6 +17,14 @@ const VocabDebugPage = () => {
   const [duplicateWordIds, setDuplicateWordIds] = useState([]);
   const [wordSources, setWordSources] = useState({});
   const [toast, setToast] = useState({ show: false, message: '', type: 'info' });
+  const [showNewListForm, setShowNewListForm] = useState(false);
+  const [newList, setNewList] = useState({
+    id: '',
+    title: '',
+    description: '',
+    category: 'thematic',
+    wordIds: []
+  });
 
   // Function to detect words defined in multiple word files (actual duplicates)
   const findDuplicateWords = () => {
@@ -53,6 +61,7 @@ const VocabDebugPage = () => {
     setSelectedListId(listId);
     const list = vocabularyLists.find(list => list.id === listId);
     setSelectedList(list);
+    setShowNewListForm(false);
     
     // Load words for the selected list and sort alphabetically
     if (list) {
@@ -73,6 +82,69 @@ const VocabDebugPage = () => {
         }, 100);
       }
     }
+  };
+  
+  // Toggle the new list form
+  const toggleNewListForm = () => {
+    setShowNewListForm(!showNewListForm);
+    if (!showNewListForm) {
+      // Reset the form when opening
+      setNewList({
+        id: `vocab-new-${Date.now()}`,
+        title: '',
+        description: '',
+        category: 'thematic',
+        wordIds: []
+      });
+    }
+    // Clear any selected list
+    setSelectedListId(null);
+    setSelectedList(null);
+    setWordsData([]);
+  };
+  
+  // Handle changes to the new list form
+  const handleNewListChange = (field, value) => {
+    setNewList(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+  
+  // Create a new list
+  const handleCreateList = () => {
+    // Basic validation
+    if (!newList.id || !newList.title) {
+      setToast({
+        show: true,
+        message: 'List ID and title are required',
+        type: 'warning'
+      });
+      return;
+    }
+    
+    // Create a new empty list
+    const createdList = {
+      ...newList,
+      wordIds: [] // Start with empty word list
+    };
+    
+    // Set the new list as selected
+    setSelectedListId(createdList.id);
+    setSelectedList(createdList);
+    setWordsData([]);
+    setShowNewListForm(false);
+    
+    // Generate the export code for the empty list
+    setTimeout(() => {
+      generateJsonExport(false);
+    }, 100);
+    
+    setToast({
+      show: true,
+      message: 'New vocabulary list created. Add words to the list and copy the export code when finished.',
+      type: 'success'
+    });
   };
 
   // Generate code export for the current list and words
@@ -335,20 +407,81 @@ export default ${wordsFileContent};`;
       </div>
       
       <div className="vocab-lists-selector">
-        <h3>Select a Vocabulary List</h3>
-        <div className="lists-grid">
-          {vocabularyLists.map(list => (
-            <div 
-              key={list.id} 
-              className={`list-item ${selectedListId === list.id ? 'selected' : ''}`}
-              onClick={() => handleListSelect(list.id)}
-            >
-              <h4>{list.title}</h4>
-              <p>{list.wordIds.length} words</p>
-              <span className="category-tag">{list.category}</span>
-            </div>
-          ))}
+        <div className="selector-header">
+          <h3>Select a Vocabulary List</h3>
+          <button 
+            className="create-list-btn"
+            onClick={toggleNewListForm}
+          >
+            {showNewListForm ? 'Cancel' : 'Create New List'}
+          </button>
         </div>
+        
+        {showNewListForm ? (
+          <div className="new-list-form">
+            <h4>Create New Vocabulary List</h4>
+            <div className="form-group">
+              <label>List ID</label>
+              <input
+                type="text"
+                value={newList.id}
+                onChange={(e) => handleNewListChange('id', e.target.value)}
+                placeholder="vocab-new-list"
+              />
+              <div className="field-help">Unique identifier for this list (no spaces)</div>
+            </div>
+            <div className="form-group">
+              <label>Title</label>
+              <input
+                type="text"
+                value={newList.title}
+                onChange={(e) => handleNewListChange('title', e.target.value)}
+                placeholder="List Title"
+              />
+            </div>
+            <div className="form-group">
+              <label>Description</label>
+              <textarea
+                value={newList.description}
+                onChange={(e) => handleNewListChange('description', e.target.value)}
+                placeholder="Brief description of this vocabulary list"
+                rows={3}
+              />
+            </div>
+            <div className="form-group">
+              <label>Category</label>
+              <select
+                value={newList.category}
+                onChange={(e) => handleNewListChange('category', e.target.value)}
+              >
+                <option value="core">Core Vocabulary</option>
+                <option value="thematic">Thematic</option>
+                <option value="comprehensive">Comprehensive</option>
+                <option value="grammar">Grammar-specific</option>
+              </select>
+            </div>
+            <button
+              onClick={handleCreateList}
+              className="create-btn"
+            >
+              Create List
+            </button>
+          </div>
+        ) : (
+          <div className="lists-grid">
+            {vocabularyLists.map(list => (
+              <div 
+                key={list.id} 
+                className={`list-item ${selectedListId === list.id ? 'selected' : ''}`}
+                onClick={() => handleListSelect(list.id)}
+              >
+                <h4>{list.title}</h4>
+                <p>{list.wordIds.length} words</p>
+                <span className="category-tag">{list.category}</span>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
       
       {selectedList && (

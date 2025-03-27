@@ -86,7 +86,12 @@ const GlossaryTermDetail = ({ term }) => {
   
   return (
     <div className="glossary-term-detail">
-      <h3 className="term-header">{term.term}</h3>
+      <div className="term-header-container">
+        <h3 className="term-header">{term.term}</h3>
+        {term.validated !== true && (
+          <div className="unvalidated-term-badge">Placeholder Content</div>
+        )}
+      </div>
       <p className="term-maori-name">{term.maoriTerm}</p>
       
       {/* Show ancestor path if this term has one */}

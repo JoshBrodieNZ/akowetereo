@@ -4,6 +4,8 @@ export default {
   title: 'Verbal Particles',
   description: 'Learn about the particles that indicate tense, aspect, and mood in te reo Māori.',
   exercise: 'exercise-5',
+  tags: ['tikanga', 'culture', 'intermediate'],
+  level: 2,
   content: [
     {
       title: 'Introduction to Verbal Particles',

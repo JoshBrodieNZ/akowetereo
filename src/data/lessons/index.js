@@ -13,6 +13,7 @@ import lesson9 from './modules/lesson-9';
 import lesson10 from './modules/lesson-10';
 import lesson11 from './modules/lesson-11';
 import lesson12 from './modules/lesson-12';
+import lessonTest from './modules/lesson-test';
 
 /**
  * All lesson modules array
@@ -37,6 +38,7 @@ export const lessonsData = [
   lesson10,
   lesson11,
   lesson12,
+  lessonTest,
 ];
 
 /**
@@ -99,4 +101,100 @@ export const findLessonByExercise = (exerciseId) => {
   
   const lesson = lessonsData.find(lesson => lesson.exercise === exerciseId);
   return lesson || null;
+};
+
+/**
+ * Get all unique tags from all lessons
+ * @returns {string[]} Array of unique tags
+ */
+export const getAllTags = () => {
+  const allTags = new Set();
+  
+  lessonsData.forEach(lesson => {
+    if (Array.isArray(lesson.tags)) {
+      lesson.tags.forEach(tag => allTags.add(tag));
+    }
+  });
+  
+  return Array.from(allTags).sort();
+};
+
+/**
+ * Get all unique levels from all lessons
+ * @returns {number[]} Array of unique levels
+ */
+export const getAllLevels = () => {
+  const allLevels = new Set();
+  
+  lessonsData.forEach(lesson => {
+    if (typeof lesson.level === 'number') {
+      allLevels.add(lesson.level);
+    }
+  });
+  
+  return Array.from(allLevels).sort((a, b) => a - b);
+};
+
+/**
+ * Find related lessons based on shared tags
+ * @param {string} currentLessonId - The current lesson ID
+ * @param {number} limit - Maximum number of related lessons to return
+ * @returns {object[]} Array of related lessons
+ */
+export const findRelatedLessons = (currentLessonId, limit = 3) => {
+  const currentLesson = findLessonById(currentLessonId);
+  if (!currentLesson || !Array.isArray(currentLesson.tags) || currentLesson.tags.length === 0) {
+    return [];
+  }
+  
+  // Find lessons that share tags with the current lesson
+  const relatedLessons = lessonsData
+    .filter(lesson => {
+      // Don't include the current lesson
+      if (lesson.id === currentLessonId) return false;
+      
+      // Check if the lesson has tags
+      if (!Array.isArray(lesson.tags) || lesson.tags.length === 0) return false;
+      
+      // Check if any tags match
+      return lesson.tags.some(tag => currentLesson.tags.includes(tag));
+    })
+    .map(lesson => {
+      // Calculate how many tags match
+      const matchingTags = lesson.tags.filter(tag => currentLesson.tags.includes(tag));
+      return {
+        ...lesson,
+        matchScore: matchingTags.length
+      };
+    })
+    // Sort by matching tag count (highest first)
+    .sort((a, b) => b.matchScore - a.matchScore);
+  
+  // Return limited number of related lessons
+  return relatedLessons.slice(0, limit);
+};
+
+/**
+ * Get lessons filtered by tag and/or level
+ * @param {string} tag - Tag to filter by (optional)
+ * @param {number} level - Level to filter by (optional)
+ * @returns {object[]} Filtered lessons
+ */
+export const getFilteredLessons = (tag, level) => {
+  return lessonsData.filter(lesson => {
+    // If no filters are applied, return all lessons
+    if (!tag && !level) return true;
+    
+    // Filter by tag if specified
+    if (tag && (!lesson.tags || !lesson.tags.includes(tag))) {
+      return false;
+    }
+    
+    // Filter by level if specified
+    if (level && lesson.level !== level) {
+      return false;
+    }
+    
+    return true;
+  });
 };
