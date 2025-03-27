@@ -226,7 +226,7 @@
 
 /* Validation row styling */
 .validated-word {
-  background-color: rgba(40, 167, 69, 0.05);
+  background-color: rgba(40, 167, 70, 0.683);
 }
 
 .validated-word:hover {

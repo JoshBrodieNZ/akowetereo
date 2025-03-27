@@ -119,68 +119,66 @@ const VocabDebugPage = () => {
     const wordsDataForExport = sortedWords.reduce((acc, word) => {
       // Preserve the validated property in the export
       const { id, ...wordWithoutId } = word;
-      acc[id] = wordWithoutId;
+      
+      // Create a clean copy without any quote processing flags
+      // (we'll handle the quote formatting differently)
+      const cleanWordData = { ...wordWithoutId };
+      
+      acc[id] = cleanWordData;
       return acc;
     }, {});
 
-    // Convert to JS object format (quotes around keys removed, but keep quotes around IDs)
-    // This regex only removes quotes around keys while preserving the quotes in values
-    const jsObjectConvert = (jsonStr) => {
-      return jsonStr.replace(/\"([^\"]+)\":/g, '$1:');
+    // We're now using direct string construction instead of converting from JSON
+    
+    // Helper function to properly format a string value with appropriate quotes
+    const formatStringValue = (value) => {
+      if (!value) return "''";
+      
+      // Check if the string contains any special characters that require backticks
+      const needsBackticks = value.includes("'") || value.includes('\n') || value.includes('"');
+      
+      if (needsBackticks) {
+        // Use backticks for strings with special characters
+        // No need for escaping with backticks - they handle apostrophes and newlines naturally
+        return `\`${value}\``;
+      } else {
+        // Use single quotes for simple strings
+        return `'${value}'`;
+      }
     };
     
-    // 1. Words file export - Keep quotes around IDs (keys) since that's the format used
-    // Format the words file export with quoted keys
+    // 1. Words file export - direct string construction without regex
     let wordsFileContent = '{\n';
     
-    // Add each word entry with proper formatting, keeping quotes around keys
+    // Add each word entry with proper formatting
     Object.entries(wordsDataForExport).sort().forEach(([wordId, wordData], index, array) => {
-      // Process fields that might need backticks
-      const processedWordData = { ...wordData };
+      const { maori, english, example, exampleTranslation, note, validated } = wordData;
       
-      // Convert fields with apostrophes or newlines to use backtick strings
-      if (processedWordData.example && (processedWordData.example.includes("'") || processedWordData.example.includes('\n'))) {
-        processedWordData._exampleUseBackticks = true;
+      // Start the word entry with the ID
+      wordsFileContent += `  '${wordId}': {\n`;
+      
+      // Add each field with appropriate quote formatting
+      wordsFileContent += `    maori: ${formatStringValue(maori)}`;      
+      wordsFileContent += `,\n    english: ${formatStringValue(english)}`;
+      
+      if (example !== undefined) {
+        wordsFileContent += `,\n    example: ${formatStringValue(example)}`;
       }
       
-      if (processedWordData.exampleTranslation && (processedWordData.exampleTranslation.includes("'") || processedWordData.exampleTranslation.includes('\n'))) {
-        processedWordData._translationUseBackticks = true;
+      if (exampleTranslation !== undefined) {
+        wordsFileContent += `,\n    exampleTranslation: ${formatStringValue(exampleTranslation)}`;
       }
       
-      if (processedWordData.note && (processedWordData.note.includes("'") || processedWordData.note.includes('\n'))) {
-        processedWordData._noteUseBackticks = true;
+      if (note !== undefined) {
+        wordsFileContent += `,\n    note: ${formatStringValue(note)}`;
       }
       
-      // Format the word data with quotes removed from keys but preserved in values
-      let formattedWordData = jsObjectConvert(JSON.stringify(processedWordData, null, 2))
-        .split('\n')
-        .map((line, i) => i === 0 ? line : '  ' + line)
-        .join('\n');
-      
-      // Convert double quotes to single quotes for regular strings
-      formattedWordData = formattedWordData.replace(/"([^"]+)"/g, "'$1'");
-      
-      // Apply backticks for fields that need them
-      if (processedWordData._exampleUseBackticks) {
-        formattedWordData = formattedWordData.replace(/example: '(.+?)'/gs, "example: `$1`");
+      if (validated !== undefined) {
+        wordsFileContent += `,\n    validated: ${validated}`;
       }
       
-      if (processedWordData._translationUseBackticks) {
-        formattedWordData = formattedWordData.replace(/exampleTranslation: '(.+?)'/gs, "exampleTranslation: `$1`");
-      }
-      
-      if (processedWordData._noteUseBackticks) {
-        formattedWordData = formattedWordData.replace(/note: '(.+?)'/gs, "note: `$1`");
-      }
-      
-      // Remove the helper properties
-      formattedWordData = formattedWordData
-        .replace(/,\s*_exampleUseBackticks: true/g, '')
-        .replace(/,\s*_translationUseBackticks: true/g, '')
-        .replace(/,\s*_noteUseBackticks: true/g, '');
-      
-      // Add the entry with quoted ID
-      wordsFileContent += `  '${wordId}': ${formattedWordData}`;
+      // Close the word entry
+      wordsFileContent += '\n  }';
       
       // Add comma if not the last entry
       if (index < array.length - 1) {
@@ -192,7 +190,7 @@ const VocabDebugPage = () => {
     
     wordsFileContent += '}';
     
-    // We'll handle special characters in the regex replacements below
+    // No need for regex replacements - our formatStringValue handles the quoting correctly
     
     // Words file export with proper header comments
     const wordsOutput = `/**
@@ -207,15 +205,15 @@ export default ${wordsFileContent};`;
     setWordsFileExport(wordsOutput);
 
     // 2. List entry export (with proper quotes around ID fields)
-    // Make sure list wordIds are also deduplicated - use uniqueWords which is already deduped
+    // Make sure list wordIds are also deduplicated - use sortedWords which is already deduped
     const uniqueWordIds = sortedWords.map(word => word.id);
     
-    // List entry export
+    // Build the list entry output using our formatStringValue helper
     const listOutput = `{
-  id: '${listData.id}',
-  title: '${listData.title}',
-  description: '${listData.description}',
-  category: '${listData.category}',
+  id: ${formatStringValue(listData.id)},
+  title: ${formatStringValue(listData.title)},
+  description: ${formatStringValue(listData.description)},
+  category: ${formatStringValue(listData.category)},
   wordIds: [
     ${uniqueWordIds.map(id => `'${id}'`).join(',\n    ')}
   ]

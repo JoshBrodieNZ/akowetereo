@@ -1,0 +1,70 @@
+/**
+ * Styles for policy pages including terms, privacy, and AI policy
+ */
+
+.policy-page {
+  padding: 2rem 1rem;
+  max-width: 100%;
+  color: var(--text-color);
+}
+
+.policy-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: var(--card-bg-color);
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  min-height: calc(100vh - 320px);
+}
+
+.policy-title {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--primary-color);
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+.policy-content {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.policy-section {
+  margin-bottom: 2rem;
+}
+
+.policy-section h2 {
+  font-size: 1.5rem;
+  margin: 1.5rem 0 1rem;
+  color: var(--primary-color);
+}
+
+.policy-section p {
+  margin-bottom: 1rem;
+}
+
+.policy-section ul {
+  margin: 1rem 0;
+  padding-left: 1.5rem;
+}
+
+.policy-section li {
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .policy-container {
+    padding: 1.5rem;
+  }
+  
+  .policy-title {
+    font-size: 1.75rem;
+  }
+  
+  .policy-section h2 {
+    font-size: 1.25rem;
+  }
+}

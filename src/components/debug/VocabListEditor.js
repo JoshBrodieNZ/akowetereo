@@ -505,10 +505,7 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
             {filteredWords.map((word, index) => (
               <tr 
                 key={`${word.id}-${index}`}
-                className={`
-                  ${duplicateWordIds.includes(word.id) ? 'duplicate-word' : ''}
-                  ${editingWordId === word.id ? 'editing-row' : ''}
-                  ${word.validated ? 'validated-word' : 'unvalidated-word'}
+                className={`${duplicateWordIds.includes(word.id) ? 'duplicate-word' : ''} ${editingWordId === word.id ? 'editing-row' : ''} ${word.validated ? 'validated-word' : 'unvalidated-word'}
                 `}
                 data-word-id={word.id}
               >

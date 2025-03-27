@@ -35,6 +35,7 @@ import VocabularyDashboard from './components/vocabulary/VocabularyDashboard';
 import GrammarReference from './components/common/GrammarReference';
 import VocabListDetail from './components/vocabulary/VocabListDetail';
 import FlashcardSession from './components/vocabulary/FlashcardSession';
+import AIPolicy from './components/policies/AIPolicy';
 import VocabDebugPage from './components/debug/VocabDebugPage';
 import DebugDashboard from './components/debug/dashboard/DebugDashboard';
 import LessonDebugPage from './components/debug/lessons/LessonDebugPage';
@@ -68,6 +69,7 @@ const AppContent = () => {
             <Route path="/vocabulary/:listId/practice" element={<FlashcardSession />} />
             <Route path="/grammar" element={<GrammarReference />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/policies/ai" element={<AIPolicy />} />
             {process.env.REACT_APP_DEBUG_MODE === 'true' && (
               <>
                 <Route path="/debug" element={<DebugDashboard />} />
