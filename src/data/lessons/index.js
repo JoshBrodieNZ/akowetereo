@@ -2,8 +2,6 @@
 // It also includes stream-aware functions for navigating lessons within streams
 
 // Original lessons
-import intro1 from './modules/intro-1';
-import intro2 from './modules/intro-2';
 import lesson1 from './modules/lesson-1';
 import lesson2 from './modules/lesson-2';
 import lesson3 from './modules/lesson-3';
@@ -19,11 +17,9 @@ import lesson12 from './modules/lesson-12';
 import lessonTest from './modules/lesson-test';
 
 // Curriculum Lessons - Level 1
-import level1Greetings from './modules/curriculum/level1-greetings';
+import level1Pronunciation from './modules/curriculum/level1-pronunciation';
 import level1Introductions from './modules/curriculum/level1-introductions';
-import level1Origin from './modules/curriculum/level1-origin';
-import level1Vowels from './modules/curriculum/level1-vowels';
-import level1Consonants from './modules/curriculum/level1-consonants';
+import level1Phrases from './modules/curriculum/level1-phrases';
 import level1KoSentences from './modules/curriculum/level1-ko-sentences';
 import level1HeSentences from './modules/curriculum/level1-he-sentences';
 
@@ -46,8 +42,6 @@ import { findStreamByLessonId, findStreamById, findNextStream, getAllStreams, ca
 
 export const lessonsData = [
   // Original lessons
-  intro1,
-  intro2,
   lesson1,
   lesson2,
   lesson3,
@@ -63,11 +57,9 @@ export const lessonsData = [
   lessonTest,
   
   // Curriculum Lessons - Level 1
-  level1Greetings,
+  level1Pronunciation,
   level1Introductions,
-  level1Origin,
-  level1Vowels,
-  level1Consonants,
+  level1Phrases,
   level1KoSentences,
   level1HeSentences,
   

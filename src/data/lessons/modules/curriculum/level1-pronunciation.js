@@ -1,11 +1,11 @@
 // Pronunciation
 export default {
-  id: `intro-1`,
+  id: `level1-pronunciation`,
   title: `Pronunciation`,
   description: `Learn how to pronounce Māori words.`,
   exercise: null,
   validated: true,
-  tags: ['pronunciation', 'beginner'],
+  tags: ['beginner', 'pronunciation'],
   level: 1,
   content: [
     {
