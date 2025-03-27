@@ -367,12 +367,12 @@
 /* Styling for unvalidated terms */
 .grammar-reference-card.unvalidated-term {
   border-right: 4px solid #ff9800;
+  /* Establish a positioning context for absolute children */
+  position: relative;
 }
 
-.unvalidated-label {
-  position: absolute;
-  right: 10px;
-  top: 10px;
+/* Unvalidated label styling for cards */
+.grammar-reference-card .unvalidated-label {
   background-color: #ff9800;
   color: white;
   padding: 3px 6px;
@@ -380,6 +380,24 @@
   font-weight: bold;
   border-radius: 10px;
   z-index: 1;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+}
+
+/* Parent header labels */
+.parent-term-header .unvalidated-label {
+  background-color: #ff9800;
+  color: white;
+  padding: 3px 6px;
+  font-size: 0.65rem;
+  font-weight: bold;
+  border-radius: 10px;
+  z-index: 1;
+  position: static;
+  display: inline-block;
+  margin-top: 5px;
+  margin-bottom: 5px;
 }
 
 .child-term-card h5 {
@@ -447,6 +465,7 @@
   display: flex;
   flex-direction: column;
   cursor: pointer;
+  position: relative; /* Establish positioning context for badges */
 }
 
 

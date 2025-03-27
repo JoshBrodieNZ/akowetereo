@@ -33,6 +33,7 @@ export const ProgressProvider = ({ children }) => {
   const defaultProgress = {
     completedLessons: [],
     completedExercises: [],
+    completedStreams: [], // Track completed streams
     currentLesson: null,
     score: 0,
     lastAccessed: Date.now(),
@@ -327,12 +328,33 @@ export const ProgressProvider = ({ children }) => {
       };
     });
   };
+  
+  /**
+   * Marks a stream as completed in the user's progress
+   * Only adds the stream if it's not already marked as complete
+   * 
+   * @param {string} streamId - ID of the stream to mark as completed
+   */
+  const completeStream = (streamId) => {
+    setProgress(prev => {
+      // Only add if not already in the array
+      if (!prev.completedStreams.includes(streamId)) {
+        return {
+          ...prev,
+          completedStreams: [...(prev.completedStreams || []), streamId],
+          lastAccessed: Date.now(),
+        };
+      }
+      return prev;
+    });
+  };
 
   return (
     <ProgressContext.Provider value={{
       progress,
       completeLesson,
       completeExercise,
+      completeStream,
       setCurrentLesson,
       toggleUnlockAllLessons,
       resetProgress,

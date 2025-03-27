@@ -1,6 +1,12 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { findNextLesson, findRelatedLessons } from '../../data/lessons';
+import { 
+  findNextLesson, 
+  findRelatedLessons, 
+  findNextLessonInStream, 
+  isLastLessonInStream, 
+  findStreamByLessonId 
+} from '../../data/lessons';
 import './EndOfLessonModal.css';
 
 const EndOfLessonModal = ({ 
@@ -9,7 +15,19 @@ const EndOfLessonModal = ({
   hasExercise = false 
 }) => {
   const navigate = useNavigate();
-  const nextLesson = findNextLesson(lesson.id);
+  
+  // Stream-aware navigation - find next lesson in the same stream
+  const nextLessonInStream = findNextLessonInStream(lesson.id);
+  
+  // Check if this is the last lesson in its stream
+  const isLastInStream = isLastLessonInStream(lesson.id);
+  
+  // Get the current stream (for wrap-up navigation)
+  const currentStream = findStreamByLessonId(lesson.id);
+  
+  // For backward compatibility
+  const nextLesson = nextLessonInStream || findNextLesson(lesson.id);
+  
   const relatedLessons = findRelatedLessons(lesson.id, 3);
   
   // Handle continue to exercise
@@ -18,10 +36,16 @@ const EndOfLessonModal = ({
     navigate(`/exercises/${lesson.exercise}`);
   };
   
-  // Handle continue to next lesson
+  // Handle continue to next lesson within the stream
   const handleContinueToNextLesson = () => {
     onClose();
     navigate(`/lessons/${nextLesson.id}`);
+  };
+  
+  // Handle continue to stream wrap-up (for last lesson in a stream)
+  const handleContinueToStreamWrapUp = () => {
+    onClose();
+    navigate(`/streams/${currentStream.id}/wrap-up`);
   };
   
   // Handle related lesson selection
@@ -59,7 +83,14 @@ const EndOfLessonModal = ({
               </button>
             )}
             
-            {nextLesson && (
+            {isLastInStream && currentStream ? (
+              <button 
+                className="continue-option primary-btn" 
+                onClick={handleContinueToStreamWrapUp}
+              >
+                Continue to Stream Wrap-Up
+              </button>
+            ) : nextLesson && (
               <button 
                 className="continue-option primary-btn" 
                 onClick={handleContinueToNextLesson}

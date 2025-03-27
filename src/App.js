@@ -9,7 +9,7 @@
  */
 
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route } from 'react-router-dom';
 import './styles/App.css';
 
 // Contexts
@@ -27,7 +27,8 @@ import GlossarySidebar from './components/glossary/GlossarySidebar';
 import Header from './components/common/Header';
 import Footer from './components/common/Footer';
 import Dashboard from './components/common/Dashboard';
-import LessonList from './components/lessons/LessonList';
+import StreamLessonList from './components/lessons/StreamLessonList';
+import StreamWrapUp from './components/lessons/StreamWrapUp';
 import LessonDetail from './components/lessons/LessonDetail';
 import ExerciseView from './components/exercises/ExerciseView';
 import Settings from './components/common/Settings';
@@ -36,6 +37,8 @@ import GrammarReference from './components/common/GrammarReference';
 import VocabListDetail from './components/vocabulary/VocabListDetail';
 import FlashcardSession from './components/vocabulary/FlashcardSession';
 import AIPolicy from './components/policies/AIPolicy';
+import TermsOfUse from './components/policies/TermsOfUse';
+import PrivacyPolicy from './components/policies/PrivacyPolicy';
 import VocabDebugPage from './components/debug/VocabDebugPage';
 import DebugDashboard from './components/debug/dashboard/DebugDashboard';
 import LessonDebugPage from './components/debug/lessons/LessonDebugPage';
@@ -61,8 +64,9 @@ const AppContent = () => {
         <main className={`main-content ${isOpen && isExpanded ? 'with-expanded-sidebar' : ''}`}>
           <Routes>
             <Route path="/" element={<Dashboard />} />
-            <Route path="/lessons" element={<LessonList />} />
+            <Route path="/lessons" element={<StreamLessonList />} />
             <Route path="/lessons/:lessonId" element={<LessonDetail />} />
+            <Route path="/streams/:streamId/wrap-up" element={<StreamWrapUp />} />
             <Route path="/exercises/:exerciseId" element={<ExerciseView />} />
             <Route path="/vocabulary" element={<VocabularyDashboard />} />
             <Route path="/vocabulary/:listId" element={<VocabListDetail />} />
@@ -70,6 +74,8 @@ const AppContent = () => {
             <Route path="/grammar" element={<GrammarReference />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="/policies/ai" element={<AIPolicy />} />
+            <Route path="/policies/terms" element={<TermsOfUse />} />
+            <Route path="/policies/privacy" element={<PrivacyPolicy />} />
             {process.env.REACT_APP_DEBUG_MODE === 'true' && (
               <>
                 <Route path="/debug" element={<DebugDashboard />} />

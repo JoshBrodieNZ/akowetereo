@@ -1,4 +1,5 @@
 // This file dynamically imports all lesson modules and exports them as an array
+// It also includes stream-aware functions for navigating lessons within streams
 import intro1 from './modules/intro-1';
 import intro2 from './modules/intro-2';
 import lesson1 from './modules/lesson-1';
@@ -14,6 +15,9 @@ import lesson10 from './modules/lesson-10';
 import lesson11 from './modules/lesson-11';
 import lesson12 from './modules/lesson-12';
 import lessonTest from './modules/lesson-test';
+
+// Import stream-related utilities
+import { findStreamByLessonId, findStreamById, findNextStream, getAllStreams, calculateStreamCompletion, isStreamCompleted } from './streams';
 
 /**
  * All lesson modules array
@@ -50,8 +54,11 @@ export const findLessonById = (id) => {
   return lessonsData.find(lesson => lesson.id === id);
 };
 
+// Continue with function definitions
+
 /**
- * Find the next lesson in sequence
+ * Find the next lesson in sequence (linear approach)
+ * This is kept for backward compatibility but the stream-aware versions below are preferred
  * @param {string} currentId - The current lesson ID
  * @returns {Object|null} - The next lesson object if found, null otherwise
  */
@@ -88,6 +95,52 @@ export const findNextLesson = (currentId) => {
   }
   
   return nextLesson;
+};
+
+/**
+ * Find the next lesson within the same stream
+ * @param {string} currentId - The current lesson ID
+ * @returns {Object|null} - The next lesson object if found, null otherwise
+ */
+export const findNextLessonInStream = (currentId) => {
+  // Find the stream containing this lesson
+  const stream = findStreamByLessonId(currentId);
+  if (!stream) return null;
+  
+  // Find the position of the current lesson in the stream
+  const currentIndex = stream.lessons.indexOf(currentId);
+  if (currentIndex === -1 || currentIndex === stream.lessons.length - 1) {
+    // This is the last lesson in the stream or not found
+    return null;
+  }
+  
+  // Get the next lesson ID in the stream
+  const nextLessonId = stream.lessons[currentIndex + 1];
+  return findLessonById(nextLessonId);
+};
+
+/**
+ * Check if a lesson is the last one in its stream
+ * @param {string} lessonId - The lesson ID to check
+ * @returns {boolean} - True if it's the last lesson, false otherwise
+ */
+export const isLastLessonInStream = (lessonId) => {
+  const stream = findStreamByLessonId(lessonId);
+  if (!stream) return false;
+  
+  return stream.lessons[stream.lessons.length - 1] === lessonId;
+};
+
+/**
+ * Find the first lesson in a stream
+ * @param {string} streamId - The stream ID
+ * @returns {Object|null} - The first lesson object if found, null otherwise
+ */
+export const findFirstLessonInStream = (streamId) => {
+  const stream = findStreamById(streamId);
+  if (!stream || !stream.lessons.length) return null;
+  
+  return findLessonById(stream.lessons[0]);
 };
 
 /**
@@ -197,4 +250,14 @@ export const getFilteredLessons = (tag, level) => {
     
     return true;
   });
+};
+
+// Re-export stream utilities for convenience
+export { 
+  findStreamById,
+  findStreamByLessonId,
+  findNextStream,
+  getAllStreams,
+  calculateStreamCompletion,
+  isStreamCompleted 
 };

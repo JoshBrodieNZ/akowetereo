@@ -1,0 +1,184 @@
+.stream-wrap-up {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.stream-wrap-up h2 {
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.wrap-up-card {
+  padding: 30px;
+  margin-top: 20px;
+}
+
+.stream-completion-status {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--light-gray);
+}
+
+.completion-indicator {
+  position: relative;
+  width: 100px;
+  height: 100px;
+}
+
+.completion-circle {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.completion-value {
+  position: absolute;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+.completion-chart {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.completion-bg {
+  fill: none;
+  stroke: var(--light-gray);
+  stroke-width: 2.8;
+}
+
+.completion-fill {
+  fill: none;
+  stroke: var(--primary-color);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+}
+
+.completion-details {
+  flex: 1;
+}
+
+.completion-details h3 {
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.completion-stats {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.remaining-lessons-link {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.remaining-lessons-link:hover {
+  text-decoration: underline;
+}
+
+.stream-summary {
+  margin-bottom: 30px;
+}
+
+.stream-summary h3 {
+  color: var(--dark-gray);
+  margin-bottom: 15px;
+}
+
+.stream-summary p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.key-points {
+  margin-bottom: 30px;
+}
+
+.key-points h3 {
+  color: var(--dark-gray);
+  margin-bottom: 15px;
+}
+
+.key-points ul {
+  margin-left: 20px;
+}
+
+.key-points li {
+  margin-bottom: 10px;
+  line-height: 1.5;
+  padding-left: 5px;
+}
+
+.next-steps {
+  margin-bottom: 30px;
+}
+
+.next-steps h3 {
+  color: var(--dark-gray);
+  margin-bottom: 15px;
+}
+
+.next-steps p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.wrap-up-navigation {
+  margin-top: 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+}
+
+.continue-btn,
+.lessons-btn {
+  padding: 12px 24px;
+  font-size: 1.1rem;
+  min-width: 250px;
+}
+
+.stream-wrap-up-error {
+  max-width: 600px;
+  margin: 100px auto;
+  text-align: center;
+}
+
+.stream-wrap-up-error h2 {
+  color: var(--error-color);
+  margin-bottom: 20px;
+}
+
+.stream-wrap-up-error p {
+  margin-bottom: 30px;
+}
+
+@media (max-width: 600px) {
+  .stream-completion-status {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .wrap-up-card {
+    padding: 20px;
+  }
+  
+  .continue-btn,
+  .lessons-btn {
+    width: 100%;
+  }
+}
