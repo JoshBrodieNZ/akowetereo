@@ -1,0 +1,118 @@
+.stream-debug-page {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.stream-debug-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.page-title {
+  margin: 0;
+  color: var(--primary-color);
+}
+
+.back-to-dashboard {
+  background-color: var(--light-gray);
+  color: var(--dark-gray);
+  border: none;
+  padding: 8px 15px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.back-to-dashboard:hover {
+  background-color: var(--medium-gray);
+}
+
+.debug-warning {
+  background-color: #fff3cd;
+  border: 1px solid #ffecb5;
+  border-radius: var(--border-radius);
+  padding: 10px 15px;
+  margin-bottom: 20px;
+  color: #856404;
+}
+
+.stream-selector-container {
+  margin-bottom: 20px;
+}
+
+.selector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.selector-header h3 {
+  margin: 0;
+}
+
+.create-stream-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.create-stream-btn:hover {
+  background-color: var(--primary-color-dark);
+}
+
+.stream-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  background-color: var(--bg-light);
+  padding: 15px;
+  border-radius: var(--border-radius);
+}
+
+.stream-actions h3 {
+  margin: 0;
+  color: var(--primary-color);
+}
+
+.export-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  font-weight: 500;
+}
+
+.export-btn:hover {
+  background-color: var(--primary-color-dark);
+}
+
+.hidden-export-content {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .stream-debug-header,
+  .selector-header,
+  .stream-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .back-to-dashboard,
+  .create-stream-btn,
+  .export-btn {
+    margin-top: 10px;
+  }
+}

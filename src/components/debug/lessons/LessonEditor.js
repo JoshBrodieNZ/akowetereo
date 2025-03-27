@@ -1,9 +1,22 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import SlideEditor from './SlideEditor';
+import TagsEditor from './TagsEditor';
+import { findStreamByLessonId } from '../../../data/lessons/streams';
 import './LessonEditor.css';
 
 const LessonEditor = ({ lesson, onLessonChange }) => {
   const [expandedSlides, setExpandedSlides] = useState({});
+  const [streamInfo, setStreamInfo] = useState(null);
+  
+  // Find which stream this lesson belongs to
+  useEffect(() => {
+    if (lesson && lesson.id) {
+      const stream = findStreamByLessonId(lesson.id);
+      setStreamInfo(stream);
+    } else {
+      setStreamInfo(null);
+    }
+  }, [lesson]);
   
   // Handle changes to lesson properties
   const handleLessonChange = (field, value) => {
@@ -117,6 +130,26 @@ const LessonEditor = ({ lesson, onLessonChange }) => {
     <div className="lesson-editor">
       <div className="lesson-properties">
         <h3>Lesson Properties</h3>
+        
+        {streamInfo && (
+          <div className="stream-info-box">
+            <p>This lesson is part of stream: <strong>{streamInfo.title}</strong> ({streamInfo.id})</p>
+            <p>Stream level: {streamInfo.level}</p>
+            <p>Position: {streamInfo.lessons.indexOf(lesson.id) + 1} of {streamInfo.lessons.length}</p>
+            <div className="info-note">
+              To change stream membership, use the Stream Editor tool from the debug dashboard.
+            </div>
+          </div>
+        )}
+        
+        {!streamInfo && (
+          <div className="stream-info-box no-stream">
+            <p>This lesson is not currently part of any stream.</p>
+            <div className="info-note">
+              Use the Stream Editor tool from the debug dashboard to add this lesson to a stream.
+            </div>
+          </div>
+        )}
         <div className="form-group">
           <label>Lesson ID</label>
           <input 
@@ -148,6 +181,29 @@ const LessonEditor = ({ lesson, onLessonChange }) => {
             value={lesson.exercise || ''} 
             onChange={(e) => handleLessonChange('exercise', e.target.value)}
             placeholder="exercise-id"
+          />
+        </div>
+        
+        <div className="form-group">
+          <label>Level</label>
+          <input 
+            type="number" 
+            value={lesson.level || ''} 
+            onChange={(e) => handleLessonChange('level', e.target.value ? parseInt(e.target.value, 10) : null)}
+            placeholder="1-10"
+            min="1"
+            max="10"
+          />
+          <div className="field-help">
+            Difficulty level of the lesson (1=beginner, 2=intermediate, etc.)
+          </div>
+        </div>
+        
+        <div className="form-group">
+          <label>Tags</label>
+          <TagsEditor 
+            tags={lesson.tags || []} 
+            onTagsChange={(tags) => handleLessonChange('tags', tags)} 
           />
         </div>
         

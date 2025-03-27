@@ -7,6 +7,7 @@ import MultipleChoiceExercise from './MultipleChoiceExercise';
 import DragDropMatchingExercise from './DragDropMatchingExercise';
 import WordArrangementExercise from './WordArrangementExercise';
 import SectionSelectionExercise from './SectionSelectionExercise';
+import EndOfLessonModal from '../lessons/EndOfLessonModal';
 import './ExerciseView.css';
 
 const ExerciseView = () => {
@@ -18,10 +19,13 @@ const ExerciseView = () => {
   const [score, setScore] = useState(0);
   const [showFeedback, setShowFeedback] = useState(false);
   const [isCorrect, setIsCorrect] = useState(false);
-  const [completed, setCompleted] = useState(false);
+  const [showLessonCompleteModal, setShowLessonCompleteModal] = useState(false);
   
   // Find the current exercise
   const exercise = exercisesData.find(ex => ex.id === exerciseId);
+  
+  // Find the lesson associated with this exercise
+  const associatedLesson = findLessonByExercise(exerciseId);
   
   useEffect(() => {
     // Reset states when exercise changes
@@ -29,7 +33,7 @@ const ExerciseView = () => {
     setScore(0);
     setShowFeedback(false);
     setIsCorrect(false);
-    setCompleted(false);
+    setShowLessonCompleteModal(false);
     
     // Only scroll to top on initial exercise load
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -67,38 +71,33 @@ const ExerciseView = () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       // Exercise completed
-      setCompleted(true);
-      
       // Record completion in progress
       const finalScore = isCorrect ? score + 1 : score;
       completeExercise(exerciseId, finalScore);
+      
+      // Check if we have a valid associated lesson before showing the modal
+      if (associatedLesson) {
+        // Show the lesson complete modal directly
+        setShowLessonCompleteModal(true);
+      } else {
+        // Fallback if no associated lesson is found
+        console.error('No associated lesson found for exercise:', exerciseId);
+        navigate('/lessons');
+      }
     }
   };
   
   const handleFinish = () => {
-    // Find the current lesson that this exercise belongs to
-    const currentLesson = findLessonByExercise(exerciseId);
-    console.log('Current lesson associated with exercise:', currentLesson);
+    // Instead of navigating, we'll show the lesson completion modal
+    // which will handle navigation to the next lesson
+    setShowLessonCompleteModal(true);
+  };
+  
+  // Handle closing the lesson complete modal
+  const handleCloseLessonCompleteModal = () => {
+    setShowLessonCompleteModal(false);
     
-    if (currentLesson) {
-      // Find the next lesson in sequence
-      const nextLesson = findNextLesson(currentLesson.id);
-      console.log('Next lesson in sequence:', nextLesson);
-      
-      if (nextLesson) {
-        // If there is a next lesson, navigate to it
-        console.log('Navigating to next lesson after exercise:', nextLesson.id);
-        navigate(`/lessons/${nextLesson.id}`);
-        return;
-      } else {
-        console.log('No next lesson found for', currentLesson.id);
-      }
-    } else {
-      console.log('Could not find lesson associated with exercise:', exerciseId);
-    }
-    
-    // If no next lesson or can't determine the lesson path, go back to lessons list
-    console.log('Falling back to lessons list');
+    // Default navigation if modal is dismissed
     navigate('/lessons');
   };
   
@@ -145,63 +144,50 @@ const ExerciseView = () => {
   
   return (
     <div className="exercise-view">
-      {!completed ? (
-        <>
-          <div className="exercise-header">
-            <h2>{exercise.title}</h2>
-            <div className="exercise-progress">
-              <div className="progress-text">
-                Question {currentQuestionIndex + 1} of {exercise.questions.length}
-              </div>
-              <div className="progress-bar">
-                <div 
-                  className="progress-fill" 
-                  style={{ width: `${((currentQuestionIndex + 1) / exercise.questions.length) * 100}%` }}
-                ></div>
-              </div>
-            </div>
-          </div>
-          
-          <div className="exercise-content card">
-            {renderQuestion()}
-            
-            {showFeedback && (
-              <div className={`feedback ${isCorrect ? 'correct' : 'incorrect'}`}>
-                <p>
-                  {isCorrect 
-                    ? currentQuestion.correctFeedback || 'Correct!' 
-                    : currentQuestion.incorrectFeedback || 'Try again!'}
-                </p>
-                {!isCorrect && currentQuestion.explanation && (
-                  <p className="feedback-explanation">{currentQuestion.explanation}</p>
-                )}
-                <button onClick={handleNext} className="primary-btn feedback-btn">
-                  {currentQuestionIndex < exercise.questions.length - 1 ? 'Next Question' : 'Finish Exercise'}
-                </button>
-              </div>
-            )}
-          </div>
-        </>
-      ) : (
-        <div className="exercise-completed card">
-          <h2>Exercise Completed!</h2>
-          <div className="score-display">
-            <div className="score-circle">
-              <span className="score-number">{score}</span>
-              <span className="score-total">/{exercise.questions.length}</span>
-            </div>
-          </div>
-          <p className="completion-message">
-            {score === exercise.questions.length 
-              ? 'Perfect score! Ka pai! (Well done!)' 
-              : `Good effort! You scored ${score} out of ${exercise.questions.length}.`}
-          </p>
-          
-          <button onClick={handleFinish} className="primary-btn finish-btn">
-            Back to Lessons
-          </button>
-        </div>
+      {/* Show the lesson complete modal when exercise is finished */}
+      {showLessonCompleteModal && associatedLesson && exercise && (
+        <EndOfLessonModal 
+          lesson={associatedLesson} 
+          onClose={handleCloseLessonCompleteModal}
+          exerciseScore={score}
+          exerciseTotal={exercise.questions ? exercise.questions.length : 0}
+        />
       )}
+      
+      <div className="exercise-header">
+        <h2>{exercise.title}</h2>
+        <div className="exercise-progress">
+          <div className="progress-text">
+            Question {currentQuestionIndex + 1} of {exercise.questions.length}
+          </div>
+          <div className="progress-bar">
+            <div 
+              className="progress-fill" 
+              style={{ width: `${((currentQuestionIndex + 1) / exercise.questions.length) * 100}%` }}
+            ></div>
+          </div>
+        </div>
+      </div>
+      
+      <div className="exercise-content card">
+        {renderQuestion()}
+        
+        {showFeedback && (
+          <div className={`feedback ${isCorrect ? 'correct' : 'incorrect'}`}>
+            <p>
+              {isCorrect 
+                ? currentQuestion.correctFeedback || 'Correct!' 
+                : currentQuestion.incorrectFeedback || 'Try again!'}
+            </p>
+            {!isCorrect && currentQuestion.explanation && (
+              <p className="feedback-explanation">{currentQuestion.explanation}</p>
+            )}
+            <button onClick={handleNext} className="primary-btn feedback-btn">
+              {currentQuestionIndex < exercise.questions.length - 1 ? 'Next Question' : 'Finish Exercise'}
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 };

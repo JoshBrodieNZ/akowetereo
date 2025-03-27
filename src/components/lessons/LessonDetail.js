@@ -81,12 +81,24 @@ const LessonDetail = () => {
       // Last slide, mark lesson as complete
       completeLesson(lessonId);
       
-      // Show completion modal instead of navigating directly
-      setShowCompletionModal(true);
+      // Check if this lesson has an associated exercise
+      const hasExercise = !!lesson.exercise;
       
       // Log for debugging
       console.log('Current lesson:', lessonId);
-      console.log('Next lesson available:', nextLesson ? nextLesson.id : 'none');
+      console.log('Has exercise:', hasExercise);
+      console.log('Exercise ID:', lesson.exercise);
+      
+      if (hasExercise) {
+        // If there's an exercise, always navigate to it immediately
+        // regardless of whether it's been completed before
+        console.log('Navigating to exercise:', lesson.exercise);
+        navigate(`/exercises/${lesson.exercise}`);
+      } else {
+        // Only show completion modal if there's no exercise
+        console.log('No exercise associated with this lesson, showing completion modal');
+        setShowCompletionModal(true);
+      }
     }
   };
   
@@ -121,8 +133,7 @@ const LessonDetail = () => {
       {showCompletionModal && (
         <EndOfLessonModal 
           lesson={lesson} 
-          onClose={handleCloseModal} 
-          hasExercise={!!lesson.exercise}
+          onClose={handleCloseModal}
         />
       )}
       

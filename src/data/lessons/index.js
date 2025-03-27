@@ -1,5 +1,7 @@
 // This file dynamically imports all lesson modules and exports them as an array
 // It also includes stream-aware functions for navigating lessons within streams
+
+// Original lessons
 import intro1 from './modules/intro-1';
 import intro2 from './modules/intro-2';
 import lesson1 from './modules/lesson-1';
@@ -16,6 +18,21 @@ import lesson11 from './modules/lesson-11';
 import lesson12 from './modules/lesson-12';
 import lessonTest from './modules/lesson-test';
 
+// Curriculum Lessons - Level 1
+import level1Greetings from './modules/curriculum/level1-greetings';
+import level1Introductions from './modules/curriculum/level1-introductions';
+import level1Origin from './modules/curriculum/level1-origin';
+import level1Vowels from './modules/curriculum/level1-vowels';
+import level1Consonants from './modules/curriculum/level1-consonants';
+import level1KoSentences from './modules/curriculum/level1-ko-sentences';
+import level1HeSentences from './modules/curriculum/level1-he-sentences';
+
+// Curriculum Lessons - Level 2 (placeholder)
+import level2Possessives from './modules/curriculum/level2-possessives';
+
+// Curriculum Lessons - Level 3 (placeholder)
+import level3ACategory from './modules/curriculum/level3-a-category';
+
 // Import stream-related utilities
 import { findStreamByLessonId, findStreamById, findNextStream, getAllStreams, calculateStreamCompletion, isStreamCompleted } from './streams';
 
@@ -28,6 +45,7 @@ import { findStreamByLessonId, findStreamById, findNextStream, getAllStreams, ca
  */
 
 export const lessonsData = [
+  // Original lessons
   intro1,
   intro2,
   lesson1,
@@ -43,6 +61,21 @@ export const lessonsData = [
   lesson11,
   lesson12,
   lessonTest,
+  
+  // Curriculum Lessons - Level 1
+  level1Greetings,
+  level1Introductions,
+  level1Origin,
+  level1Vowels,
+  level1Consonants,
+  level1KoSentences,
+  level1HeSentences,
+  
+  // Curriculum Lessons - Level 2
+  level2Possessives,
+  
+  // Curriculum Lessons - Level 3
+  level3ACategory
 ];
 
 /**

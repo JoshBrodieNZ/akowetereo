@@ -42,6 +42,7 @@ import PrivacyPolicy from './components/policies/PrivacyPolicy';
 import VocabDebugPage from './components/debug/VocabDebugPage';
 import DebugDashboard from './components/debug/dashboard/DebugDashboard';
 import LessonDebugPage from './components/debug/lessons/LessonDebugPage';
+import StreamDebugPage from './components/debug/streams/StreamDebugPage';
 import GrammarDebugPage from './components/debug/grammar/GrammarDebugPage';
 import ExerciseDebugPage from './components/debug/exercises/ExerciseDebugPage';
 
@@ -81,6 +82,7 @@ const AppContent = () => {
                 <Route path="/debug" element={<DebugDashboard />} />
                 <Route path="/debug/vocabulary" element={<VocabDebugPage />} />
                 <Route path="/debug/lessons" element={<LessonDebugPage />} />
+                <Route path="/debug/streams" element={<StreamDebugPage />} />
                 <Route path="/debug/grammar" element={<GrammarDebugPage />} />
                 <Route path="/debug/exercises" element={<ExerciseDebugPage />} />
               </>

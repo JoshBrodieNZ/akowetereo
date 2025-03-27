@@ -46,6 +46,20 @@ const DebugDashboard = () => {
         
         <div 
           className="debug-tool-card" 
+          onClick={() => navigate('/debug/streams')}
+        >
+          <h3>Stream Editor</h3>
+          <p>Manage lesson streams and progression</p>
+          <ul>
+            <li>Create and edit streams</li>
+            <li>Organize lessons into streams</li>
+            <li>Edit stream wrap-up content</li>
+            <li>Manage level progression</li>
+          </ul>
+        </div>
+        
+        <div 
+          className="debug-tool-card" 
           onClick={() => navigate('/debug/exercises')}
         >
           <h3>Exercise Editor</h3>

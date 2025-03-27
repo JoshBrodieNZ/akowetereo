@@ -37,7 +37,7 @@ const TermsOfUse = () => {
                 learning resource, not as a definitive source of linguistic knowledge.
               </li>
               <li>
-                <strong>Respectful Usage:</strong> Users agree to approach the language with respect, 
+                <strong>Respectful Usage:</strong> Approach the language with respect, 
                 acknowledging te reo Māori as a taonga (treasure) of Māori culture.
               </li>
               <li>
@@ -48,52 +48,34 @@ const TermsOfUse = () => {
           </section>
           
           <section className="policy-section">
-            <h2>Content Status</h2>
-            <p>
-              Content in this application may be marked with validation status:
-            </p>
-            <ul>
-              <li>
-                <strong>Placeholder Content:</strong> Clearly labeled content that is awaiting review 
-                by language experts and should be treated as potentially inaccurate.
-              </li>
-              <li>
-                <strong>Validated Content:</strong> Content that has undergone review but should 
-                still be approached with an understanding of the non-expert nature of this resource.
-              </li>
-            </ul>
-          </section>
-          
-          <section className="policy-section">
-            <h2>External Resources</h2>
-            <p>
-              We recommend the following authoritative resources for te reo Māori learning:
-            </p>
-            <ul>
-              <li>He Pātaka Kupu (Māori Dictionary)</li>
-              <li>Te Taura Whiri i te Reo Māori (Māori Language Commission)</li>
-              <li>University and wānanga te reo Māori courses</li>
-              <li>Publications by established Māori language scholars</li>
-            </ul>
-          </section>
-          
-          <section className="policy-section">
             <h2>License and Usage</h2>
             <p>
-              This application is provided for personal educational use. Users may not:
+              The educational content provided by this application is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)</a>.
+            </p>
+            <p>
+              This means you are free to:
             </p>
             <ul>
-              <li>Redistribute or commercially exploit the content</li>
-              <li>Misrepresent the content as authoritative or officially endorsed</li>
-              <li>Modify or create derivative works without permission</li>
+              <li>
+                <strong>Share</strong> — copy and redistribute the material in any medium or format
+              </li>
+              <li>
+                <strong>Adapt</strong> — remix, transform, and build upon the material for any purpose, even commercially
+              </li>
             </ul>
-          </section>
-          
-          <section className="policy-section">
-            <h2>Feedback and Corrections</h2>
             <p>
-              We welcome feedback on content accuracy and invite corrections from knowledgeable users.
-              This collaborative approach helps improve the quality of the resource for all learners.
+              Under the following terms:
+            </p>
+            <ul>
+              <li>
+                <strong>Attribution</strong> — You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.
+              </li>
+              <li>
+                <strong>ShareAlike</strong> — If you remix, transform, or build upon the material, you must distribute your contributions under the same license as the original.
+              </li>
+            </ul>
+            <p>
+              This licensing ensures that our educational materials remain freely accessible while encouraging community contribution and improvement. It also respects the communal nature of knowledge sharing that is fundamental to language preservation and education.
             </p>
           </section>
         </div>

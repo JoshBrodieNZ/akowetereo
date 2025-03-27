@@ -65,17 +65,17 @@ const Header = () => {
                 Settings
               </Link>
             </li>
+            {process.env.REACT_APP_DEBUG_MODE === 'true' && (
+              <li className="nav-item debug-nav">
+                <Link 
+                  to="/debug" 
+                  className={`debug-link ${location.pathname.includes('/debug') ? 'active' : ''}`}
+                >
+                  <span role="img" aria-label="Tools">🛠️</span> Debug
+                </Link>
+              </li>
+            )}
           </ul>
-          {process.env.REACT_APP_DEBUG_MODE === 'true' && (
-            <div className="debug-nav">
-              <Link 
-                to="/debug" 
-                className={`debug-link ${location.pathname === '/debug' ? 'active' : ''}`}
-              >
-                Debug Tools
-              </Link>
-            </div>
-          )}
         </nav>
       </div>
     </header>

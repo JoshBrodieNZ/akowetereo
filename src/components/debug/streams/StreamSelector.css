@@ -1,0 +1,91 @@
+.stream-selector {
+  background-color: white;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--light-gray);
+  overflow: hidden;
+}
+
+.stream-search {
+  padding: 10px;
+  border-bottom: 1px solid var(--light-gray);
+}
+
+.stream-search input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--light-gray);
+  border-radius: var(--border-radius);
+  font-size: 14px;
+}
+
+.streams-list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.stream-item {
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--light-gray);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.stream-item:last-child {
+  border-bottom: none;
+}
+
+.stream-item:hover {
+  background-color: var(--bg-light);
+}
+
+.stream-item.selected {
+  background-color: var(--primary-color-light);
+  border-left: 4px solid var(--primary-color);
+}
+
+.stream-info h4 {
+  margin: 0 0 5px 0;
+  color: var(--primary-color);
+}
+
+.stream-meta {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--dark-gray);
+}
+
+.stream-id {
+  font-family: monospace;
+  background-color: var(--light-gray);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.stream-level,
+.stream-lessons-count {
+  background-color: var(--bg-light);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.stream-description {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-dark);
+  line-height: 1.4;
+}
+
+.no-streams-found {
+  padding: 20px;
+  text-align: center;
+  color: var(--dark-gray);
+}
+
+@media (max-width: 768px) {
+  .stream-meta {
+    flex-direction: column;
+    gap: 5px;
+  }
+}

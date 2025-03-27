@@ -11,8 +11,9 @@ import './EndOfLessonModal.css';
 
 const EndOfLessonModal = ({ 
   lesson, 
-  onClose, 
-  hasExercise = false 
+  onClose,
+  exerciseScore = null,
+  exerciseTotal = null
 }) => {
   const navigate = useNavigate();
   
@@ -30,11 +31,8 @@ const EndOfLessonModal = ({
   
   const relatedLessons = findRelatedLessons(lesson.id, 3);
   
-  // Handle continue to exercise
-  const handleContinueToExercise = () => {
-    onClose();
-    navigate(`/exercises/${lesson.exercise}`);
-  };
+  // Note: We no longer need handleContinueToExercise as the modal 
+  // is only shown when the exercise is already completed
   
   // Handle continue to next lesson within the stream
   const handleContinueToNextLesson = () => {
@@ -73,16 +71,25 @@ const EndOfLessonModal = ({
             You've completed <strong>{lesson.title}</strong>!
           </p>
           
+          {/* Show exercise score if available and valid */}
+          {exerciseScore !== null && exerciseTotal !== null && exerciseTotal > 0 && (
+            <div className="exercise-score-summary">
+              <div className="score-display">
+                <div className="score-circle">
+                  <span className="score-number">{exerciseScore || 0}</span>
+                  <span className="score-total">/{exerciseTotal}</span>
+                </div>
+              </div>
+              
+              <p className="score-message">
+                {(exerciseScore || 0) === exerciseTotal 
+                  ? 'Perfect score! Ka pai! (Well done!)' 
+                  : `Good effort! You scored ${exerciseScore || 0} out of ${exerciseTotal}.`}
+              </p>
+            </div>
+          )}
+          
           <div className="navigation-options">
-            {hasExercise && (
-              <button 
-                className="continue-option primary-btn" 
-                onClick={handleContinueToExercise}
-              >
-                Continue to Exercise
-              </button>
-            )}
-            
             {isLastInStream && currentStream ? (
               <button 
                 className="continue-option primary-btn" 

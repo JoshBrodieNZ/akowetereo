@@ -77,28 +77,12 @@ const PrivacyPolicy = () => {
               of any third-party sites.
             </p>
           </section>
-          
-          <section className="policy-section">
-            <h2>Children's Privacy</h2>
-            <p>
-              This application does not collect personal information from anyone, including children
-              under the age of 13. All learning progress is stored locally on the user's device.
-            </p>
-          </section>
-          
+                   
           <section className="policy-section">
             <h2>Changes to This Policy</h2>
             <p>
               Any changes to our privacy policy will be posted on this page. Since we don't collect
               user contact information, we cannot notify users directly of policy changes.
-            </p>
-          </section>
-          
-          <section className="policy-section">
-            <h2>Contact</h2>
-            <p>
-              If you have questions about this privacy policy or our data practices, please contact
-              the application administrators through the provided feedback channels.
             </p>
           </section>
         </div>

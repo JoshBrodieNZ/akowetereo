@@ -202,15 +202,17 @@ const StreamLessonList = () => {
                       );
                     })}
                     
-                    {/* Stream wrap-up link */}
-                    <div className="stream-wrap-up-link">
-                      <Link 
-                        to={`/streams/${stream.id}/wrap-up`} 
-                        className={`wrap-up-button ${isCompleted ? 'completed-stream' : ''}`}
-                      >
-                        {isCompleted ? 'Review Stream Summary' : 'View Stream Summary'}
-                      </Link>
-                    </div>
+                    {/* Stream wrap-up link - only show when stream is completed */}
+                    {isCompleted && (
+                      <div className="stream-wrap-up-link">
+                        <Link 
+                          to={`/streams/${stream.id}/wrap-up`} 
+                          className="wrap-up-button completed-stream"
+                        >
+                          Review Stream Summary
+                        </Link>
+                      </div>
+                    )}
                   </div>
                 </div>
               )}

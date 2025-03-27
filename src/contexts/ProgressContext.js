@@ -51,6 +51,11 @@ export const ProgressProvider = ({ children }) => {
    * This is the source of truth for progress throughout the application
    */
   const [progress, setProgress] = useState(defaultProgress);
+  
+  // Ensure progress has all the required properties to prevent undefined errors
+  if (!progress.completedLessons) progress.completedLessons = [];
+  if (!progress.completedExercises) progress.completedExercises = [];
+  if (!progress.completedStreams) progress.completedStreams = [];
 
   /**
    * Load saved progress from localStorage when the component mounts
