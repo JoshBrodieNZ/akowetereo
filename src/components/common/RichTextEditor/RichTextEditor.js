@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { useEditor, EditorContent } from '@tiptap/react';
 import { convert } from 'html-to-markdown';
 import StarterKit from '@tiptap/starter-kit';
@@ -67,9 +67,22 @@ const RichTextEditor = ({
   const [isInitialized, setIsInitialized] = useState(false);
   const [markdownMode, setMarkdownMode] = useState(false);
   
+  // Create refs for cursor position handling
+  const textareaRef = useRef(null);
+  const cursorPositionRef = useRef(null);
+  
   // Handle manual markdown edits
   const handleMarkdownChange = (e) => {
-    const markdown = e.target.value;
+    // Save cursor position before state update
+    const textarea = e.target;
+    cursorPositionRef.current = { 
+      start: textarea.selectionStart, 
+      end: textarea.selectionEnd 
+    };
+    textareaRef.current = textarea;
+    
+    // Update content state
+    const markdown = textarea.value;
     setInternalContent(markdown);
     onChange(markdown);
   };
@@ -77,14 +90,19 @@ const RichTextEditor = ({
   // Handle tab key in markdown textarea for indentation
   const handleMarkdownKeyDown = (e) => {
     // Only handle tab and shift+tab
-    if (e.key !== 'Tab') return;
+    if (e.key !== 'Tab') {
+      // Allow all other keys (including space) to behave normally
+      return;
+    }
     
-    e.preventDefault(); // Prevent focus change
+    e.preventDefault(); // Prevent focus change for Tab key only
     
     const textarea = e.target;
     const start = textarea.selectionStart;
     const end = textarea.selectionEnd;
     const value = textarea.value;
+    let newValue = '';
+    let newCursorPos = { start: start, end: end };
     
     // If text is selected across multiple lines
     if (start !== end && value.substring(start, end).includes('\n')) {
@@ -106,16 +124,8 @@ const RichTextEditor = ({
       }
       
       const newText = lines.join('\n');
-      const newValue = value.substring(0, start) + newText + value.substring(end);
-      
-      // Update the textarea
-      textarea.value = newValue;
-      setInternalContent(newValue);
-      onChange(newValue);
-      
-      // Restore selection with new offsets
-      textarea.selectionStart = start;
-      textarea.selectionEnd = start + newText.length;
+      newValue = value.substring(0, start) + newText + value.substring(end);
+      newCursorPos = { start: start, end: start + newText.length };
     } else {
       // No multiline selection, just insert or remove tab at cursor position
       if (e.shiftKey) {
@@ -126,42 +136,45 @@ const RichTextEditor = ({
         
         if (currentLine.startsWith('  ')) {
           // Remove two spaces
-          const newValue = value.substring(0, lineStart) + currentLine.substring(2) + 
-                          value.substring(lineEnd === -1 ? value.length : lineEnd);
-          textarea.value = newValue;
-          setInternalContent(newValue);
-          onChange(newValue);
-          textarea.selectionStart = Math.max(lineStart, start - 2);
-          textarea.selectionEnd = Math.max(lineStart, end - 2);
+          newValue = value.substring(0, lineStart) + currentLine.substring(2) + 
+                    value.substring(lineEnd === -1 ? value.length : lineEnd);
+          newCursorPos = { 
+            start: Math.max(lineStart, start - 2), 
+            end: Math.max(lineStart, end - 2) 
+          };
         } else if (currentLine.startsWith(' ')) {
           // Remove one space
-          const newValue = value.substring(0, lineStart) + currentLine.substring(1) + 
-                          value.substring(lineEnd === -1 ? value.length : lineEnd);
-          textarea.value = newValue;
-          setInternalContent(newValue);
-          onChange(newValue);
-          textarea.selectionStart = Math.max(lineStart, start - 1);
-          textarea.selectionEnd = Math.max(lineStart, end - 1);
+          newValue = value.substring(0, lineStart) + currentLine.substring(1) + 
+                    value.substring(lineEnd === -1 ? value.length : lineEnd);
+          newCursorPos = { 
+            start: Math.max(lineStart, start - 1), 
+            end: Math.max(lineStart, end - 1) 
+          };
         } else if (currentLine.startsWith('\t')) {
           // Remove tab
-          const newValue = value.substring(0, lineStart) + currentLine.substring(1) + 
-                          value.substring(lineEnd === -1 ? value.length : lineEnd);
-          textarea.value = newValue;
-          setInternalContent(newValue);
-          onChange(newValue);
-          textarea.selectionStart = Math.max(lineStart, start - 1);
-          textarea.selectionEnd = Math.max(lineStart, end - 1);
+          newValue = value.substring(0, lineStart) + currentLine.substring(1) + 
+                    value.substring(lineEnd === -1 ? value.length : lineEnd);
+          newCursorPos = { 
+            start: Math.max(lineStart, start - 1), 
+            end: Math.max(lineStart, end - 1) 
+          };
+        } else {
+          // Nothing to dedent, keep current text and cursor
+          return;
         }
       } else {
         // Insert two spaces at cursor position
-        const newValue = value.substring(0, start) + '  ' + value.substring(end);
-        textarea.value = newValue;
-        setInternalContent(newValue);
-        onChange(newValue);
-        textarea.selectionStart = start + 2;
-        textarea.selectionEnd = start + 2;
+        newValue = value.substring(0, start) + '  ' + value.substring(end);
+        newCursorPos = { start: start + 2, end: start + 2 };
       }
     }
+    
+    // Update the value using the controlled component approach
+    setInternalContent(newValue);
+    onChange(newValue);
+    
+    // Save the new cursor position we want to have after the update
+    cursorPositionRef.current = newCursorPos;
   };
   
   // Use the markdown content directly with the markdown extension
@@ -190,28 +203,31 @@ const RichTextEditor = ({
         tightLists: true,    // Render lists in tight mode
         tightListClass: '',  // No extra class for tight lists
         bulletListMarker: '*', // Use asterisks for bullet lists
-        linkify: true,       // Convert URLs to links
+        linkify: false,      // DON'T auto-convert URLs to links - can cause issues
         breaks: true,        // Convert line breaks to <br>s
-        typographer: true    // Enable smartypants and other transformations
+        typographer: false   // DISABLE smartypants - causes HTML entity issues
       }),
     ],
     // Handle keyboard shortcuts including tab for indentation
     editorProps: {
       handleKeyDown: (view, event) => {
-        // Handle tab key in the editor
+        // Only handle tab key in the editor
         if (event.key === 'Tab') {
           // Prevent the default tab behavior
           event.preventDefault();
           
           if (event.shiftKey) {
             // Unindent with Shift+Tab
-            return view.dispatch(view.state.tr.deleteSelection());
+            view.dispatch(view.state.tr.deleteSelection());
           } else {
             // Indent with Tab
-            return view.dispatch(view.state.tr.insertText('  '));
+            view.dispatch(view.state.tr.insertText('  '));
           }
+          return true; // We handled this event completely
         }
-        return false;
+        
+        // For all other keys, don't interfere with default behavior
+        return false; // Let TipTap handle other keys normally
       },
       attributes: {
         class: 'rich-text-editor-content',
@@ -247,19 +263,33 @@ const RichTextEditor = ({
     }
   }, [editor]);
 
+  // Only try to restore cursor position when we have cursor data and in markdown mode
+  useEffect(() => {
+    if (markdownMode && textareaRef.current && cursorPositionRef.current) {
+      const { start, end } = cursorPositionRef.current;
+      textareaRef.current.selectionStart = start;
+      textareaRef.current.selectionEnd = end;
+    }
+  });  // No dependencies = run after every render
+  
   // Update content when value changes externally
   useEffect(() => {
     if (editor && isInitialized && value !== internalContent) {
       setInternalContent(value);
-      editor.commands.setContent(value || '');
+      
+      // Only update editor content if editor is empty
+      // This avoids resetting cursor position during active editing
+      if (editor.isEmpty) {
+        editor.commands.setContent(value || '');
+      }
     }
   }, [editor, value, isInitialized, internalContent]);
   
   // Handle markdown mode changes
   useEffect(() => {
     if (!markdownMode && editor && isInitialized) {
-      // When switching to rich text mode, ensure the editor has the latest content
-      editor.commands.setContent(internalContent || '');
+      // We don't need this effect since we handle content updating 
+      // directly in the toggleMarkdownMode function
     }
   }, [markdownMode, editor, isInitialized, internalContent]);
 
@@ -271,7 +301,20 @@ const RichTextEditor = ({
   const toggleMarkdownMode = () => {
     if (markdownMode && editor) {
       // When switching from markdown to rich text, update the editor content
-      editor.commands.setContent(internalContent);
+      // Get content directly from textarea if possible
+      const content = textareaRef.current ? textareaRef.current.value : internalContent;
+      
+      // Update our internal state first
+      setInternalContent(content);
+      
+      // Use a simpler approach to set content that won't cause HTML entity issues
+      try {
+        // Try to parse markdown directly using the markdown extension
+        editor.storage.markdown.setMarkdown(content);
+      } catch (error) {
+        // Fallback to regular setContent
+        editor.commands.setContent(content);
+      }
     }
     
     setMarkdownMode(!markdownMode);
@@ -302,8 +345,9 @@ const RichTextEditor = ({
       
       {markdownMode ? (
         <textarea
+          ref={textareaRef}
           className="markdown-editor"
-          value={internalContent}
+          defaultValue={internalContent} // Use uncontrolled component for cursor stability
           onChange={handleMarkdownChange}
           onKeyDown={handleMarkdownKeyDown}
           placeholder={placeholder}

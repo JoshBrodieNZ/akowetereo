@@ -345,6 +345,7 @@ export default NewComponent;
 Consult these resources:
 - `AI_AGENT_DOCUMENTATION.md` - Comprehensive project overview
 - `TECHNICAL_REFERENCE.md` - Detailed technical implementation
+- `docs/ai_guidance/implementation_guidelines.md` - Guidelines for implementation approaches
 - Component code and comments for specific functionality
 
 ---

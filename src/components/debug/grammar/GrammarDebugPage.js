@@ -165,6 +165,7 @@ const GrammarDebugPage = () => {
               </div>
               
               <GrammarTermEditor 
+                key={selectedTermId} // Stable key prevents remounting when only content changes
                 term={editedTerm}
                 onTermChange={handleTermChange}
                 allTerms={glossaryData}
