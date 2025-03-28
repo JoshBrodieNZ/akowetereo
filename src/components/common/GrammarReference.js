@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { glossaryData, getChildTerms, getTermsByHierarchyLevel, getAllDescendants, findTermById } from '../../data/glossary'; // Updated import
+import { glossaryData, getChildTerms, getTermsByHierarchyLevel, getAllDescendants, findTermById, getHierarchyLevel, isParentTerm, getChildIds, findParentId, termsHierarchy } from '../../data/glossary'; // Added missing imports
 import useGlossary from '../../hooks/useGlossary';
 import './GrammarReference.css';
 
@@ -24,61 +24,89 @@ const GrammarReference = () => {
     if (isSearching) {
       return {
         flatResults: terms, // Keep original order from searchTerms() which prioritizes name matches
-        isFlat: true
+        isFlat: true,
+        // Include an empty childTermsByParent to avoid null reference errors
+        childTermsByParent: {},
+        // Include other empty collections for safety
+        topLevelTerms: [],
+        midLevelTerms: [],
+        level3Terms: [],
+        level4Terms: [],
+        level4ByLevel3Parent: {},
+        standaloneTerms: []
       };
     }
     
     // Otherwise, use hierarchy organization for normal browsing
-    // Group terms by their hierarchy level
+    // Group terms by their hierarchy level (derived from the centralized hierarchy)
     const termsByLevel = {};
     terms.forEach(term => {
-      const level = term.hierarchyLevel || 0;
+      const level = getHierarchyLevel(term.id);
       if (!termsByLevel[level]) {
         termsByLevel[level] = [];
       }
       termsByLevel[level].push(term);
     });
     
-    // Get top-level terms (level 1)
-    const topLevelTerms = termsByLevel[1] || [];
+    // Get top-level terms (level 0 - these are the roots of our hierarchy like 'tumu', 'sentence-structure', 'punga')
+    const topLevelTerms = termsByLevel[0] || [];
     
-    // Get mid-level terms (level 2)
-    const midLevelTerms = termsByLevel[2] || [];
+    // Get mid-level terms (level 1 - direct children of root categories)
+    const midLevelTerms = termsByLevel[1] || [];
     
-    // Get level 3 terms 
-    const level3Terms = termsByLevel[3] || [];
+    // Get level 3 terms (level 2 in our hierarchy)
+    const level3Terms = termsByLevel[2] || [];
     
-    // Get level 4 terms 
-    const level4Terms = termsByLevel[4] || [];
+    // Get level 4 terms (level 3 in our hierarchy)
+    const level4Terms = termsByLevel[3] || [];
     
-    // Get other leaf terms (level 5+)
+    // Get other leaf terms (level 4+)
     const otherLeafTerms = Object.keys(termsByLevel)
-      .filter(level => level >= 5)
+      .filter(level => level >= 4)
       .flatMap(level => termsByLevel[level]);
     
-    // Get standalone terms (level 0 or no level specified)
-    const standaloneTerms = termsByLevel[0] || [];
+    // Define standalone terms - any terms that aren't part of our main hierarchy
+    // This includes orphaned terms and terms that don't fit in our taxonomy
+    const standaloneTerms = [];
     
-    // Create a map of parent IDs to their child terms
-    const childTermsByParent = {};
-    [...midLevelTerms, ...level3Terms, ...level4Terms, ...otherLeafTerms].forEach(childTerm => {
-      if (!childTerm.parentTerm) return;
-      
-      const parentId = childTerm.parentTerm;
-      if (!childTermsByParent[parentId]) {
-        childTermsByParent[parentId] = [];
+    // Find terms that aren't in the hierarchy
+    const topLevelIds = Object.keys(termsHierarchy);
+    const allChildIds = Object.values(termsHierarchy).flat();
+    
+    // A term is standalone if it's not a top-level term and not a child of any term
+    glossaryData.forEach(term => {
+      const isTopLevel = topLevelIds.includes(term.id);
+      const isChildTerm = allChildIds.includes(term.id);
+      if (!isTopLevel && !isChildTerm && !topLevelTerms.includes(term)) {
+        standaloneTerms.push(term);
       }
-      childTermsByParent[parentId].push(childTerm);
     });
     
-    // Create a map of level 3 parents to their level 4 children
+    // Create a map of parent IDs to their child terms using the centralized hierarchy
+    const childTermsByParent = {};
+    terms.forEach(term => {
+      // Check if this term is a parent in the hierarchy
+      if (isParentTerm(term.id)) {
+        const childTermIds = getChildIds(term.id);
+        if (childTermIds.length > 0) {
+          childTermsByParent[term.id] = terms.filter(t => childTermIds.includes(t.id));
+        }
+      }
+    });
+    
+    // Create a map of level 2 parents to their level 3 children
     const level4ByLevel3Parent = {};
     level4Terms.forEach(level4Term => {
-      if (!level4Term.parentTerm) return;
-      const parentId = level4Term.parentTerm;
-      // Make sure parent is a level 3 term
-      const parentTerm = findTermById(parentId);
-      if (parentTerm && parentTerm.hierarchyLevel === 3) {
+      // Use the hierarchy structure to get the parent ID
+      const parentId = Object.entries(childTermsByParent).find(([parent, children]) => 
+        children.some(child => child.id === level4Term.id)
+      )?.[0];
+      
+      if (!parentId) return;
+      
+      // Make sure parent is a level 2 term
+      const parentLevel = getHierarchyLevel(parentId);
+      if (parentLevel === 2) {
         if (!level4ByLevel3Parent[parentId]) {
           level4ByLevel3Parent[parentId] = [];
         }
@@ -200,11 +228,23 @@ const GrammarReference = () => {
                 )}
                 <h4>{term.term}</h4>
                 <p className="maori-term">{term.maoriTerm}</p>
-                {term.parentTerm && (
-                  <div className="parent-term-info">
-                    <span>{findTermById(term.parentTerm)?.term || ''}</span>
-                  </div>
-                )}
+                {/* Show parent term if available in the hierarchy */}
+                {(() => {
+                  // Use null-safe access with fallback to empty object
+                  const safeChildTermsByParent = childTermsByParent || {};
+                  
+                  // Find parent ID if it exists
+                  const parentId = Object.entries(safeChildTermsByParent).length > 0 ?
+                    Object.entries(safeChildTermsByParent).find(([parent, children]) => 
+                      children && children.some(child => child && child.id === term.id)
+                    )?.[0] : null;
+                  
+                  return parentId ? (
+                    <div className="parent-term-info">
+                      <span>{findTermById(parentId)?.term || ''}</span>
+                    </div>
+                  ) : null;
+                })()}
                 <p className="term-definition">{term.shortDefinition}</p>
                 <button className="read-more-btn">Read More</button>
               </div>
@@ -283,7 +323,7 @@ const GrammarReference = () => {
                   {/* Leaf-level (Level 3) children */}
                   <div className="grammar-reference-grid child-terms-grid">
                     {(childTermsByParent[midLevelTerm.id] || []).map((leafTerm) => {
-                      // Get level 4 children for this level 3 term
+                      // Get level 3 children for this level 2 term
                       const level4Children = level4ByLevel3Parent[leafTerm.id] || [];
                       const hasLevel4Children = level4Children.length > 0;
                       

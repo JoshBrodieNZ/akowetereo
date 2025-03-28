@@ -1,5 +1,5 @@
 import React, { useState, useContext, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ProgressContext } from '../../contexts/ProgressContext';
 import { 
   lessonsData, 
@@ -20,6 +20,7 @@ const StreamLessonList = () => {
   const { progress } = useContext(ProgressContext);
   const [expandedStreams, setExpandedStreams] = useState({});
   const [streams, setStreams] = useState([]);
+  const navigate = useNavigate();
   
   // Initialize streams data
   useEffect(() => {
@@ -198,13 +199,19 @@ const StreamLessonList = () => {
                         <div 
                           key={lessonId}
                           className={`lesson-item ${isCompleted ? 'completed' : ''} ${!isAvailable ? 'locked' : ''} ${lesson.validated !== true ? 'unvalidated' : ''}`}
+                          onClick={() => {
+                            if (isAvailable) {
+                              // Navigate using React Router's navigate function
+                              navigate(`/lessons/${lessonId}`);
+                            }
+                          }}
                         >
                           <div className="lesson-index">{lessonIndex + 1}</div>
                           <div className="lesson-details">
                             <h4>{lesson.title}</h4>
                             <p>{lesson.description}</p>
                             
-                            <div className="lesson-tags">
+                            <div className="lesson-tags" onClick={(e) => e.stopPropagation()}>
                               {lesson.tags && lesson.tags.map(tag => (
                                 <span key={tag} className="tag">{tag}</span>
                               ))}
@@ -216,7 +223,13 @@ const StreamLessonList = () => {
                             {isCompleted && <span className="completed-badge">✓</span>}
                             
                             {isAvailable ? (
-                              <Link to={`/lessons/${lessonId}`} className="lesson-link">
+                              <Link 
+                                to={`/lessons/${lessonId}`} 
+                                className="lesson-link"
+                                onClick={(e) => {
+                                  e.stopPropagation(); // Prevent triggering parent click handler
+                                }}
+                              >
                                 {isCompleted ? 'Review' : 'Start'}
                               </Link>
                             ) : (

@@ -23,8 +23,6 @@ The singular tūkapi take a special form when use in this way:
 
 * ia becomes the suffix -na
 
-For each pronoun, I’ll list out the tūkapi riro takitahi (singular possessive pronoun) and the tūkapi riro takitini (plural possessive pronoun).
-
-[table]`,
+For each pronoun, I’ll list out the tūkapi riro takitahi (singular possessive pronoun) and the tūkapi riro takitini (plural possessive pronoun).`,
   validated: true
 };

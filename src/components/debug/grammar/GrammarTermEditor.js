@@ -228,7 +228,7 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
           </div>
           <div className="hierarcy-fields-info">
             <p>
-              The following fields are now automatically derived from the central hierarchy:
+              The following fields are now automatically derived from the central hierarchy and will be removed from the exported code:
             </p>
             <ul>
               <li><code>isParent</code> - Whether this term has child terms</li>
@@ -236,7 +236,11 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
               <li><code>parentTerm</code> - ID of the parent term</li>
               <li><code>breadcrumbPath</code> - Array of ancestor term IDs for navigation</li>
               <li><code>hierarchyLevel</code> - Level in the term hierarchy (0 = top level)</li>
+              <li><code>categoryTitle</code> - Title used for displaying child terms groups</li>
             </ul>
+            <p className="export-note">
+              <strong>Note:</strong> These properties will be automatically removed when you export the term code, so you don't need to manually delete them from existing terms.
+            </p>
           </div>
         </div>
       </div>

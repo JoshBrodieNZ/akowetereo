@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import ReactDOM from 'react-dom';
 import useGlossary from '../../hooks/useGlossary';
 import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
-import { getParentTerm, getChildTerms, getAncestorPath } from '../../data/glossary';
+import { getParentTerm, getChildTerms, getAncestorPath, isParentTerm, getAncestorIds } from '../../data/glossary';
 import SentenceAnalyzerModal from '../lessons/SentenceAnalyzerModal';
 import './GlossaryTermDetail.css';
 
@@ -42,14 +42,14 @@ const GlossaryTermDetail = ({ term }) => {
   
   if (!term) return null;
   
-  // Get parent term if this is a child term
-  const parentTerm = term.parentTerm ? getParentTerm(term.id) : null;
+  // Get parent term using the centralized hierarchy
+  const parentTerm = getParentTerm(term.id);
   
-  // Get child terms if this is a parent term
-  const childTerms = term.isParent ? getChildTerms(term.id) : [];
+  // Get child terms using the centralized hierarchy
+  const childTerms = isParentTerm(term.id) ? getChildTerms(term.id) : [];
   
-  // Get the full ancestor path if this term has one
-  const ancestorPath = term.breadcrumbPath ? getAncestorPath(term.id) : [];
+  // Get the full ancestor path using the centralized hierarchy
+  const ancestorPath = getAncestorPath(term.id);
   
   const handleTermClick = (termId) => {
     openGlossary(termId);
@@ -150,7 +150,7 @@ const GlossaryTermDetail = ({ term }) => {
       )}
       
       {/* Show child terms if this is a parent term */}
-      {term.isParent && childTerms.length > 0 && (
+      {childTerms.length > 0 && (
         <div className="child-terms">
           <h4>{term.categoryTitle || 'Subtypes'}</h4>
           <div className="child-terms-list">

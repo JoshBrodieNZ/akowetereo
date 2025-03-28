@@ -1,11 +1,9 @@
 // This file dynamically imports all glossary term modules and exports them as an array
 
 // Import existing glossary terms with Māori filenames
-import verbMarker from './terms/tohu-mahi';
 import nounPhrase from './terms/kianga-tuingoa';
 import verbPhrase from './terms/kianga-tumahi';
 import prepositionalPhrase from './terms/kianga-puhono';
-import sentenceStructure from './terms/hanganga-rerenga';
 import verbalSentence from './terms/rerenga-mahi';
 import nominalSentence from './terms/rerenga-ingoa';
 
@@ -39,7 +37,7 @@ import rerenga from './terms/rerenga';
 import putohu from './terms/putohu';
 
 // Import sentence structure hierarchy terms
-import sentenceComponents from './terms/sentence-components';
+import sentenceConstituents from './terms/sentence-constituents';
 import aho from './terms/aho';
 import ahoMotuhake from './terms/aho-motuhake';
 import ahoWhakawhirinaki from './terms/aho-whakawhirinaki';
@@ -63,36 +61,91 @@ import demonstratives from './terms/demonstratives';
  * and display the hierarchy in the grammar reference.
  *
  * Format: { [parentId]: [childId1, childId2, ...] }
+ *
+ * IMPORTANT: This hierarchy is defined as a tree where:
+ * - Level 0: Root terms with no parent (tumu, sentence-structure, punga) 
+ * - Level 1: Direct children of root terms
+ * - Level 2+: Subsequent levels of nesting
  */
 export const termsHierarchy = {
-  // Top-level grammatical categories
-  'tumu': ['tuingoa', 'tumahi', 'tuahua', 'tupatai', 'tuwahi', 'putohu'],
-  'pumahi': ['pumahi-tamAi'],
-  'kianga': ['kianga-tuingoa', 'kianga-tumahi', 'kianga-puhono'],
-  'rerenga': ['rerenga-mahi', 'rerenga-ingoa'],
-  'sentence-components': [
-    'aho', 
-    'predicate-subject-comment',
-    'reremama',
-    'rerepuhui',
-    'rerehaoho',
-    'rerehanga',
-    'rerepātai',
-    'rerewhakahau'
-  ],
+  // Root level categories (Level 0 - top of hierarchy) 
+  'tumu': ['tuingoa', 'tumahi', 'tuahua', 'tupatai', 'tukapi', 'tuwahi'],
+  'sentence-constituents': ['aho', 'kianga', 'rerenga'],
+  'punga': ['puingoa', 'pumahi', 'puhono', 'puwahi', 'puanga', 'puhea', 'puriro'],
   
-  // Second-level categories
-  'tuingoa': ['punga'],
-  'tumahi': [
-    'tumahi-whiti', 
-    'tumahi-poro', 
-    'tumahi-ahua', 
-    'tumahi-oti',
-    'verb-classification'
+  // Level 1 categories (children of root terms)
+  'tuingoa': ['tuwahi','tukapi'],
+  'tumahi': ['tumahi-whiti', 'tumahi-poro', 'tumahi-ahua', 'tumahi-oti', 'verb-classification'],
+  'tuahua': [], // Has no child terms currently
+  'tupatai': [], // Has no child terms currently
+  'tukapi': ['tukapi-riro'], // Has tukapi-riro as a child term
+  
+  'kianga': ['kianga-tuingoa', 'kianga-tumahi', 'kianga-puhono', 'kianga-tuke', 'kianga-tuahua'],
+  'rerenga': [
+    'verbal-sentence', 'nominal-sentence', // Direct mappings
+    'reremama', 'rerepuhui', 'rerehaoho', 'rerehanga', 'rerepātai', 'rerewhakahau', 'rerepatai'
   ],
-  'aho': ['aho-motuhake', 'aho-whakawhirinaki', 'aho-tuingoa', 'aho-tuke', 'aho-whakamahuki'],
+  'aho': ['aho-motuhake', 'aho-whakawhirinaki', 'predicate-subject-comment'],
+  'sentence-components': [],
+  
+  // Children of punga (particles) - Level 1
+  'puingoa': ['pumau'],
+  'pumahi': ['pumahi-tamAi'],
+  'puwahi': [], 
+  'puanga': [], 
+  'puhea': [], 
   'puhono': ['puriro'],
-  'puinga': ['pumau']
+  'puriro': [],
+  
+  
+  
+  // Level 2 categories (grandchildren of root terms)
+  // Children of aho (level 1 under sentence-structure)
+  'aho-whakawhirinaki': ['aho-tuingoa', 'aho-tuke', 'aho-whakamahuki'],
+  
+  // Children of puingoa (level 1 under punga)
+  'pumau': ['demonstratives', 'putohu'],
+  
+  // Additional relationships based on term files
+  'verbal-sentence': [], // rerenga-mahi
+  'nominal-sentence': [], // rerenga-ingoa
+  'kianga-tuingoa': [], // Noun phrases
+  'kianga-tumahi': [], // Verb phrases
+  'kianga-puhono': [] // Prepositional phrases
+};
+
+/**
+ * ID mapping for terms where the variable name doesn't match the term ID
+ * This helps the system understand which terms correspond to which IDs in the hierarchy
+ */
+const termIdMapping = {
+  // Map imported variable names to their actual term IDs
+  nounPhrase: 'kianga-tuingoa',
+  verbPhrase: 'kianga-tumahi',
+  prepositionalPhrase: 'kianga-puhono',
+  sentenceConstituents: 'sentence-constituents',
+  verbalSentence: 'verbal-sentence',
+  nominalSentence: 'nominal-sentence',
+  tukapiRiro: 'tukapi-riro',
+  tumahiAhua: 'tumahi-ahua',
+  tumahiPoro: 'tumahi-poro',
+  tumahiOti: 'tumahi-oti',
+  verbClassification: 'verb-classification',
+  tumahiWhiti: 'tumahi-whiti',
+  pumahiTamAi: 'pumahi-tamAi',
+  aOCategories: 'a-o-categories',
+  ahoMotuhake: 'aho-motuhake',
+  ahoWhakawhirinaki: 'aho-whakawhirinaki',
+  ahoTuingoa: 'aho-tuingoa',
+  ahoTuke: 'aho-tuke',
+  ahoWhakamahuki: 'aho-whakamahuki',
+  predicateSubjectComment: 'predicate-subject-comment',
+  reremama: 'reremama',
+  rerepuhui: 'rerepuhui',
+  rerehaoho: 'rerehaoho',
+  rerehanga: 'rerehanga',
+  rerepātai: 'rerepātai',
+  rerewhakahau: 'rerewhakahau'
 };
 
 /**
@@ -104,13 +157,12 @@ export const termsHierarchy = {
  */
 export const glossaryData = [
   // Existing terms with Māori filenames
-  verbMarker,
   nounPhrase,
   verbPhrase,
   prepositionalPhrase,
-  sentenceStructure,
   verbalSentence,
   nominalSentence,
+  sentenceConstituents,
   
   // New grammatical terms
   tumu,
@@ -143,7 +195,6 @@ export const glossaryData = [
   demonstratives,
   
   // Sentence structure hierarchy terms
-  sentenceComponents,
   aho,
   ahoMotuhake,
   ahoWhakawhirinaki,
@@ -165,6 +216,7 @@ export const glossaryData = [
  * @returns {Object|undefined} - The term object if found, undefined otherwise
  */
 export const findTermById = (id) => {
+  if (!id) return undefined;
   return glossaryData.find(term => term.id === id);
 };
 
@@ -183,6 +235,7 @@ export const isParentTerm = (termId) => {
  * @returns {Array} - Array of child term IDs
  */
 export const getChildIds = (parentId) => {
+  if (!parentId) return [];
   return termsHierarchy[parentId] || [];
 };
 
@@ -202,8 +255,12 @@ export const getChildTerms = (parentId) => {
  * @returns {string|null} - Parent term ID or null if no parent
  */
 export const findParentId = (childId) => {
+  if (!childId) return null;
+  // First check if we need to map the ID (for terms with different import names vs IDs)
+  const idToCheck = childId;
+  
   for (const [parentId, children] of Object.entries(termsHierarchy)) {
-    if (children.includes(childId)) {
+    if (children.includes(idToCheck)) {
       return parentId;
     }
   }
@@ -261,16 +318,18 @@ export const getAncestorPath = (termId) => {
  * @returns {Array} - Array of all descendant term objects
  */
 export const getAllDescendants = (parentId) => {
-  if (!termsHierarchy[parentId]) return [];
+  if (!parentId || !termsHierarchy[parentId]) return [];
   
   // Get immediate children  
-  const childIds = termsHierarchy[parentId];
+  const childIds = termsHierarchy[parentId] || [];
   const descendants = [...childIds];
   
-  // Get descendants of each child
+  // Get descendants of each child recursively
   childIds.forEach(childId => {
-    const childDescendants = getAllDescendants(childId);
-    descendants.push(...childDescendants);
+    if (childId) {
+      const childDescendants = getAllDescendants(childId);
+      descendants.push(...childDescendants);
+    }
   });
   
   // Return unique descendants as term objects
@@ -280,9 +339,13 @@ export const getAllDescendants = (parentId) => {
 /**
  * Calculate the hierarchy level for a term based on its position in the hierarchy
  * @param {string} termId - The term ID
- * @returns {number} - The hierarchy level (0 = top level)
+ * @returns {number} - The hierarchy level (0 = root level with no parents)
  */
 export const getHierarchyLevel = (termId) => {
+  // The number of ancestors determines the level
+  // Level 0: Root terms (like tumu, sentence-structure) - no ancestors
+  // Level 1: Direct children of root terms - 1 ancestor
+  // Level 2+: Further nested terms - 2+ ancestors
   return getAncestorIds(termId).length;
 };
 

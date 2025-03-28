@@ -125,11 +125,19 @@ export const formatLessonToJsCode = (lesson) => {
 export const formatGrammarTermToJsCode = (term) => {
   if (!term) return '';
   
+  // Make a copy of the term to avoid modifying the original
+  const processedTerm = {...term};
+  
+  // Remove hierarchy-related properties that are now derived from the central hierarchy
+  delete processedTerm.isParent;
+  delete processedTerm.childTerms;
+  delete processedTerm.hierarchyLevel;
+  delete processedTerm.breadcrumbPath;
+  delete processedTerm.parentTerm;
+  delete processedTerm.categoryTitle; // This property is used for display but not needed for hierarchy
+  
   // Pre-process longDefinition to ensure proper markdown formatting
-  if (term.longDefinition) {
-    // Make a copy of the term to avoid modifying the original
-    const processedTerm = {...term};
-    
+  if (processedTerm.longDefinition) {
     // Normalize formatting in longDefinition
     let longDef = processedTerm.longDefinition;
     
@@ -145,14 +153,9 @@ export const formatGrammarTermToJsCode = (term) => {
     
     // Update the term with fixed longDefinition
     processedTerm.longDefinition = longDef;
-    
-    return formatObjectToJsCode(processedTerm, {
-      comment: `${term.term} (${term.maoriTerm}) glossary term`,
-      exportDefault: true
-    });
   }
   
-  return formatObjectToJsCode(term, {
+  return formatObjectToJsCode(processedTerm, {
     comment: `${term.term} (${term.maoriTerm}) glossary term`,
     exportDefault: true
   });

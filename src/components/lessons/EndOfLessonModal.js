@@ -102,7 +102,7 @@ const EndOfLessonModal = ({
                 className="continue-option primary-btn" 
                 onClick={handleContinueToNextLesson}
               >
-                Continue to Next Lesson
+                Continue to Next Lesson: {nextLesson.title}
               </button>
             )}
             
