@@ -68,6 +68,16 @@
   font-family: monospace;
 }
 
+/* Rich Text Editor specific styles */
+.form-group .rich-text-editor {
+  margin-top: 5px;
+  border-color: #ced4da;
+}
+
+.form-group .rich-text-editor .toolbar-group {
+  margin-bottom: 0;
+}
+
 .field-help {
   font-size: 0.85rem;
   color: #6c757d;

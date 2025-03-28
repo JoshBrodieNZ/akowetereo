@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import GrammarExampleBreakdownEditor from './GrammarExampleBreakdownEditor';
+import RichTextEditor from '../../common/RichTextEditor';
 import './GrammarTermEditor.css';
 
 const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
@@ -239,12 +240,15 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
         
         <div className="form-group">
           <label>Long Definition (Markdown supported)</label>
-          <textarea 
-            value={term.longDefinition || ''} 
-            onChange={(e) => handleFieldChange('longDefinition', e.target.value)}
-            placeholder="Detailed explanation with Markdown support"
-            rows={10}
+          <RichTextEditor
+            value={term.longDefinition || ''}
+            onChange={(value) => handleFieldChange('longDefinition', value)}
+            placeholder="Detailed explanation with formatting support"
+            minHeight={250}
           />
+          <div className="field-help">
+            Use the toolbar to format text. You can also paste formatted content from other sources.
+          </div>
         </div>
         
         <div className="form-group checkbox-group">

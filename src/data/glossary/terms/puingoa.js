@@ -1,53 +1,45 @@
-// Pūingoa (Nominal Particles) glossary term
+// Nominal Particles (Pūingoa) glossary term
 export default {
   id: 'puingoa',
   term: 'Nominal Particles',
   maoriTerm: 'Pūingoa',
   shortDefinition: 'Particles that introduce nouns or noun phrases and indicate their role in a sentence.',
-  // This is a child term of punga
   parentTerm: 'punga',
   hierarchyLevel: 2,
-  breadcrumbPath: ['punga'],
+  breadcrumbPath: [
+    'punga'
+  ],
   categoryInfo: 'Part of the Particles (Punga) series',
-  // This term is also a parent to subtypes
   isParent: true,
-  childTerms: ['pumau', 'puhono'],
+  childTerms: [
+    'pumau',
+    'puhono'
+  ],
   categoryTitle: 'Types of Nominal Particles',
-  longDefinition: `
-    Pūingoa (nominal particles) are a fundamental class of punga (particles) in te reo Māori that 
-    precede nouns or noun phrases. These particles serve to introduce nouns and provide crucial 
-    information about their role in the sentence, their specificity, and whether they are singular 
-    or plural.
-    
-    Nominal particles in te reo Māori fall into two main categories:
-    
-    1. **Pūmau (Determiners)**
-       - These particles specify the identity or quantity of the noun
-       - Include articles like "te" (the, singular), "ngā" (the, plural), "he" (a/some)
-       - Include demonstratives like "tēnei" (this), "tēnā" (that), "tērā" (that over there)
-       - Example: "te whare" (the house), "ngā whare" (the houses), "he whare" (a house/houses)
-    
-    2. **Pūhono (Prepositions)**
-       - These particles show the relationship between the noun and other elements
-       - Include prepositions like "ki" (to), "i" (from, by), "mō" (for), "ko" (topic marker)
-       - Example: "ki te whare" (to the house), "i te whare" (from the house)
-    
-    The choice of nominal particle is crucial for constructing grammatically correct sentences 
-    in te reo Māori. For example:
-    
-    - "te" specifies a singular, definite noun: "te whare" (the house)
-    - "ngā" specifies a plural, definite noun: "ngā whare" (the houses)
-    - "he" indicates an indefinite noun (either singular or plural): "he whare" (a house/houses)
-    - "a" is used before personal names and some pronouns: "a Mere" (Mary)
-    
-    Within the pūhono (prepositions) category, particles can indicate various relationships:
-    - "ki" shows movement towards or recipient: "ki a Mere" (to Mary)
-    - "i" indicates source, location, or agent: "i te whare" (from/at the house)
-    - "mō" indicates purpose or beneficiary: "mō te tamaiti" (for the child)
-    
-    Understanding and correctly using nominal particles is essential for forming proper 
-    noun phrases and sentences in te reo Māori.
-  `,
+  longDefinition: `Pūingoa (nominal particles) are a fundamental class of [[ref|punga|punga]] (particles) in te reo Māori that precede [[ref|nouns|tuingoa]] or [[ref|noun phrases|kianga-tuingoa]]. These particles serve to introduce nouns and provide crucial information about their role in the sentence, their specificity, and whether they are singular or plural. 
+
+  
+Nominal particles in te reo Māori fall into two main categories:   
+1. **[[ref|Pūmau|pumau]] (Determiners)** - These particles specify the identity or quantity of the noun - Include articles like "te" (the, singular), "ngā" (the, plural), "he" (a/some) - Include demonstratives like "tēnei" (this), "tēnā" (that), "tērā" (that over there) - Example: "te whare" (the house), "ngā whare" (the houses), "he whare" (a house/houses)   
+2. **[[ref|Pūhono|puhono]] (Prepositions)** - These particles show the relationship between the noun and other elements - Include prepositions like "ki" (to), "i" (from, by), "mō" (for), "ko" (topic marker) - Example: "ki te whare" (to the house), "i te whare" (from the house)   
+
+The choice of nominal particle is crucial for constructing grammatically correct sentences in te reo Māori. For example: 
+
+- "te" specifies a singular, definite noun: "te whare" (the house) 
+
+- "ngā" specifies a plural, definite noun: "ngā whare" (the houses)
+
+- "he" indicates an indefinite noun (either singular or plural): "he whare" (a house/houses) 
+
+- "a" is used before personal names and some pronouns: "a Mere" (Mary)   
+
+Within the pūhono (prepositions) category, particles can indicate various relationships:
+
+- "ki" shows movement towards or recipient: "ki a Mere" (to Mary)
+
+- "i" indicates source, location, or agent: "i te whare" (from/at the house)
+
+- "mō" indicates purpose or beneficiary: "mō te tamaiti" (for the child)`,
   examples: [
     {
       maori: 'Kei te haere te tamaiti ki te kura.',
@@ -70,5 +62,9 @@ export default {
       explanation: 'The nominal particles "he" (indefinite) introduces "koha", "mō" indicates purpose, and "ngā" (definite, plural) introduces "manuhiri".'
     }
   ],
-  relatedTerms: ['kianga-tuingoa', 'tuingoa']
+  relatedTerms: [
+    'kianga-tuingoa',
+    'tuingoa'
+  ],
+  validated: true
 };

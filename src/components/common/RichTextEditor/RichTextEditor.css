@@ -1,0 +1,210 @@
+/* RichTextEditor.css */
+.rich-text-editor {
+  border: 1px solid var(--light-gray, #ddd);
+  border-radius: var(--border-radius, 4px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+}
+
+.editor-content {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.rich-text-editor-content {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  outline: none;
+  font-family: var(--font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-color, #333);
+  min-height: 150px;
+  height: 100%;
+  word-break: break-word;
+}
+
+/* Placeholder styling */
+.rich-text-editor-content.is-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--medium-gray, #aaa);
+  pointer-events: none;
+  height: 0;
+}
+
+.rich-text-editor-content p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--medium-gray, #aaa);
+  pointer-events: none;
+  height: 0;
+}
+
+/* Toolbar styling */
+.editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 8px;
+  background-color: var(--light-gray, #f0f0f0);
+  border-bottom: 1px solid var(--medium-gray, #ddd);
+  gap: 8px;
+}
+
+.toolbar-group {
+  display: flex;
+  gap: 4px;
+  border-right: 1px solid var(--medium-gray, #ddd);
+  padding-right: 8px;
+  margin-right: 4px;
+}
+
+.toolbar-group:last-child {
+  border-right: none;
+}
+
+.menu-button {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  color: var(--dark-gray, #555);
+  transition: all 0.2s ease;
+}
+
+.menu-button:hover {
+  background-color: var(--primary-color-light, rgba(76, 175, 80, 0.1));
+}
+
+.menu-button.is-active {
+  background-color: var(--primary-color-light, rgba(76, 175, 80, 0.2));
+  color: var(--primary-color, #4CAF50);
+}
+
+/* Content styling */
+.rich-text-editor-content h1 {
+  font-size: 1.8em;
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+  color: var(--primary-color-dark, #2E7D32);
+}
+
+.rich-text-editor-content h2 {
+  font-size: 1.5em;
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+  color: var(--primary-color-dark, #2E7D32);
+}
+
+.rich-text-editor-content h3 {
+  font-size: 1.2em;
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+  color: var(--primary-color-dark, #2E7D32);
+}
+
+.rich-text-editor-content p {
+  margin-top: 0.75em;
+  margin-bottom: 0.75em;
+}
+
+.rich-text-editor-content ul,
+.rich-text-editor-content ol {
+  padding-left: 2em;
+  margin: 0.75em 0;
+}
+
+.rich-text-editor-content li > p {
+  margin: 0.25em 0;
+}
+
+.rich-text-editor-content blockquote {
+  border-left: 3px solid var(--primary-color, #4CAF50);
+  padding-left: 1em;
+  margin-left: 0;
+  color: var(--dark-gray, #555);
+  font-style: italic;
+}
+
+.rich-text-editor-content code {
+  background-color: var(--light-gray, #f0f0f0);
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 0.9em;
+}
+
+.rich-text-editor-content pre {
+  background-color: var(--light-gray, #f0f0f0);
+  padding: 1em;
+  border-radius: 4px;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+
+.rich-text-editor-content pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.9em;
+}
+
+.rich-text-editor-content a {
+  color: var(--secondary-color, #2196F3);
+  text-decoration: underline;
+}
+
+.rich-text-editor-content hr {
+  border: none;
+  border-top: 2px solid var(--light-gray, #e0e0e0);
+  margin: 1.5em 0;
+}
+
+.rich-text-editor-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+  overflow-x: auto;
+  display: block;
+}
+
+.rich-text-editor-content table td,
+.rich-text-editor-content table th {
+  border: 1px solid var(--medium-gray, #ddd);
+  padding: 0.5em;
+}
+
+.rich-text-editor-content table th {
+  background-color: var(--light-gray, #f0f0f0);
+  font-weight: bold;
+}
+
+/* In read-only mode, hide toolbar and change border */
+.rich-text-editor.read-only {
+  border: 1px solid transparent;
+  background-color: transparent;
+}
+
+.rich-text-editor.read-only .editor-toolbar {
+  display: none;
+}
+
+.rich-text-editor.read-only .rich-text-editor-content {
+  padding: 0;
+}
