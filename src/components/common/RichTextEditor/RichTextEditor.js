@@ -75,13 +75,14 @@ const RichTextEditor = ({
   const handleMarkdownChange = (e) => {
     // Save cursor position before state update
     const textarea = e.target;
-    cursorPositionRef.current = { 
-      start: textarea.selectionStart, 
-      end: textarea.selectionEnd 
-    };
+    const selectionStart = textarea.selectionStart;
+    const selectionEnd = textarea.selectionEnd;
+    
+    // Important: Store reference and position for post-render restoration
+    cursorPositionRef.current = { start: selectionStart, end: selectionEnd };
     textareaRef.current = textarea;
     
-    // Update content state
+    // Update content state - this will trigger re-render
     const markdown = textarea.value;
     setInternalContent(markdown);
     onChange(markdown);
@@ -274,13 +275,17 @@ const RichTextEditor = ({
   
   // Update content when value changes externally
   useEffect(() => {
-    if (editor && isInitialized && value !== internalContent) {
+    if (value !== internalContent) {
+      // Always update internal state for controlled component
       setInternalContent(value);
       
-      // Only update editor content if editor is empty
-      // This avoids resetting cursor position during active editing
-      if (editor.isEmpty) {
-        editor.commands.setContent(value || '');
+      // For TipTap, only update if editor exists and is initialized
+      if (editor && isInitialized) {
+        // Only update editor content if editor is empty
+        // This avoids resetting cursor position during active editing
+        if (editor.isEmpty) {
+          editor.commands.setContent(value || '');
+        }
       }
     }
   }, [editor, value, isInitialized, internalContent]);
@@ -300,20 +305,15 @@ const RichTextEditor = ({
   // Toggle between rich text and markdown mode
   const toggleMarkdownMode = () => {
     if (markdownMode && editor) {
-      // When switching from markdown to rich text, update the editor content
-      // Get content directly from textarea if possible
-      const content = textareaRef.current ? textareaRef.current.value : internalContent;
-      
-      // Update our internal state first
-      setInternalContent(content);
-      
-      // Use a simpler approach to set content that won't cause HTML entity issues
+      // When switching from markdown to rich text mode, use the current content
+      // Since we're using a controlled component, internalContent is always up-to-date
       try {
         // Try to parse markdown directly using the markdown extension
-        editor.storage.markdown.setMarkdown(content);
+        // This method is less likely to cause HTML entity issues
+        editor.storage.markdown.setMarkdown(internalContent);
       } catch (error) {
         // Fallback to regular setContent
-        editor.commands.setContent(content);
+        editor.commands.setContent(internalContent);
       }
     }
     
@@ -347,7 +347,7 @@ const RichTextEditor = ({
         <textarea
           ref={textareaRef}
           className="markdown-editor"
-          defaultValue={internalContent} // Use uncontrolled component for cursor stability
+          value={internalContent} // Switch back to controlled component
           onChange={handleMarkdownChange}
           onKeyDown={handleMarkdownKeyDown}
           placeholder={placeholder}
