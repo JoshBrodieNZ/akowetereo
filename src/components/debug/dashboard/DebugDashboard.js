@@ -85,6 +85,20 @@ const DebugDashboard = () => {
             <li>Generate exportable code</li>
           </ul>
         </div>
+        
+        <div 
+          className="debug-tool-card" 
+          onClick={() => navigate('/debug/markdown-test')}
+        >
+          <h3>Markdown Parser Test</h3>
+          <p>Test new React-friendly Markdown implementation</p>
+          <ul>
+            <li>View custom glossary link parsing</li>
+            <li>Test vocabulary list references</li>
+            <li>Verify table and formatting support</li>
+            <li>Compare with original component</li>
+          </ul>
+        </div>
       </div>
     </div>
   );

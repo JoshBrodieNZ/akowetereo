@@ -45,6 +45,7 @@ import LessonDebugPage from './components/debug/lessons/LessonDebugPage';
 import StreamDebugPage from './components/debug/streams/StreamDebugPage';
 import GrammarDebugPage from './components/debug/grammar/GrammarDebugPage';
 import ExerciseDebugPage from './components/debug/exercises/ExerciseDebugPage';
+import MarkdownWithGlossaryTest from './components/common/MarkdownWithGlossaryTest';
 
 /**
  * Main application content component with routing configuration
@@ -85,6 +86,7 @@ const AppContent = () => {
                 <Route path="/debug/streams" element={<StreamDebugPage />} />
                 <Route path="/debug/grammar" element={<GrammarDebugPage />} />
                 <Route path="/debug/exercises" element={<ExerciseDebugPage />} />
+                <Route path="/debug/markdown-test" element={<MarkdownWithGlossaryTest />} />
               </>
             )}
           </Routes>

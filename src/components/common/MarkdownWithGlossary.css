@@ -119,6 +119,12 @@
   color: #333;
 }
 
+/* Add a class to make inline tables scrollable */
+.table-container {
+  overflow-x: auto;
+  margin-bottom: 1em;
+}
+
 .markdown-content h1,
 .markdown-content h2,
 .markdown-content h3,
@@ -202,9 +208,8 @@
   border-collapse: collapse;
   margin: 1em 0;
   width: 100%;
-  overflow-x: auto;
-  display: block;
-  max-width: fit-content;
+  min-width: 400px;
+  max-width: 100%;
 }
 
 .markdown-content th,

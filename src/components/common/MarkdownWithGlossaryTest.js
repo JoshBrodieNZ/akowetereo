@@ -1,0 +1,72 @@
+import React from 'react';
+import MarkdownWithGlossary from './MarkdownWithGlossary';
+
+/**
+ * Test component for the new MarkdownWithGlossary implementation
+ */
+const MarkdownWithGlossaryTest = () => {
+  // Test content with various link formats
+  const testContent = `
+# Testing Markdown with Glossary Links
+
+This paragraph contains a [[ref|glossary term|kianga]] link and these vocabulary links: [[vocab|common verbs|vocab-verbs]] or [[vocab|colors|vocab-colors]]. Click any of these to see them in action.
+
+Here's a term that doesn't exist: [[ref|non-existent term|nonexistent-term]].
+
+## Table Test
+
+| Term | Explanation |
+|------|-------------|
+| [[ref|Verb|tumahi]] | A word that describes an action |
+| [[ref|Noun|tuingoa]] | A word that names a person, place, or thing |
+| [[ref|Adjective|tuahua]] | A word that describes a noun |
+
+## Code Block Test
+
+\`\`\`javascript
+// This is a code block
+function test() {
+  console.log("Testing code blocks");
+}
+\`\`\`
+
+## Blockquote Test
+
+> This is a blockquote with a [[ref|glossary term|rerenga]] inside it.
+
+## List Test
+
+* Item 1 with [[ref|term|tumahi]]
+* Item 2 with [[vocab|vocabulary|vocab-colors]]
+* Item 3 with regular text
+  `;
+
+  return (
+    <div className="test-container" style={{ padding: '20px', maxWidth: '800px', margin: '0 auto' }}>
+      <h1>MarkdownWithGlossary Test</h1>
+      <p>This component tests the new implementation of MarkdownWithGlossary that uses a React-friendly approach.</p>
+      
+      <div style={{ padding: '15px', backgroundColor: '#f0f8ff', borderRadius: '5px', marginBottom: '20px', border: '1px solid #add8e6' }}>
+        <h3 style={{ marginTop: 0 }}>How to Use This Test:</h3>
+        <ul>
+          <li><strong>Glossary terms</strong> (with ⓘ icon) - Click to open the glossary sidebar</li>
+          <li><strong>Vocabulary lists</strong> (with 📚 icon) - Click to navigate to that vocabulary list</li>
+          <li>To return to this test page after viewing a vocabulary list, use the browser's back button</li>
+        </ul>
+      </div>
+      
+      <div className="test-card" style={{ padding: '20px', border: '1px solid #ddd', borderRadius: '8px', marginTop: '20px' }}>
+        <MarkdownWithGlossary text={testContent} />
+      </div>
+      
+      <div style={{ marginTop: '20px', padding: '10px', backgroundColor: '#f5f5f5', borderRadius: '4px' }}>
+        <h3>Original Markdown Source:</h3>
+        <pre style={{ whiteSpace: 'pre-wrap', overflow: 'auto' }}>
+          {testContent}
+        </pre>
+      </div>
+    </div>
+  );
+};
+
+export default MarkdownWithGlossaryTest;
