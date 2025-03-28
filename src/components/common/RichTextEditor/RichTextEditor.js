@@ -16,6 +16,11 @@ import './RichTextEditor.css';
  * Converts HTML from TipTap editor to Markdown
  * Uses the html-to-markdown library for robust conversion
  */
+/**
+ * Converts HTML to Markdown with consistent formatting
+ * @param {string} html - HTML string to convert
+ * @returns {string} - Formatted markdown
+ */
 function editorHtmlToMarkdown(html) {
   if (!html) return '';
   
@@ -41,6 +46,19 @@ function editorHtmlToMarkdown(html) {
     console.error('Error converting HTML to Markdown:', error);
     // Fallback to raw HTML if conversion fails
     return html;
+  }
+}
+
+/**
+ * Standardized error handler for editor operations
+ * @param {Error} error - The error that occurred
+ * @param {string} operation - Description of the operation that failed
+ * @param {Function} fallbackFn - Optional fallback function to execute
+ */
+function handleEditorError(error, operation, fallbackFn) {
+  console.error(`Error ${operation}:`, error);
+  if (typeof fallbackFn === 'function') {
+    fallbackFn();
   }
 }
 
@@ -71,19 +89,22 @@ const RichTextEditor = ({
   const textareaRef = useRef(null);
   const cursorPositionRef = useRef(null);
   
+  // Helper function to save cursor position consistently
+  const saveCursorPosition = (element) => {
+    cursorPositionRef.current = {
+      start: element.selectionStart,
+      end: element.selectionEnd
+    };
+    textareaRef.current = element;
+  };
+  
   // Handle manual markdown edits
   const handleMarkdownChange = (e) => {
     // Save cursor position before state update
-    const textarea = e.target;
-    const selectionStart = textarea.selectionStart;
-    const selectionEnd = textarea.selectionEnd;
-    
-    // Important: Store reference and position for post-render restoration
-    cursorPositionRef.current = { start: selectionStart, end: selectionEnd };
-    textareaRef.current = textarea;
+    saveCursorPosition(e.target);
     
     // Update content state - this will trigger re-render
-    const markdown = textarea.value;
+    const markdown = e.target.value;
     setInternalContent(markdown);
     onChange(markdown);
   };
@@ -174,7 +195,7 @@ const RichTextEditor = ({
     setInternalContent(newValue);
     onChange(newValue);
     
-    // Save the new cursor position we want to have after the update
+    // Save the new cursor position using our helper (but preserve the custom position)
     cursorPositionRef.current = newCursorPos;
   };
   
@@ -246,12 +267,13 @@ const RichTextEditor = ({
         setInternalContent(markdown);
         onChange(markdown);
       } catch (error) {
-        console.error('Error getting markdown from editor:', error);
-        // Fallback to html-to-markdown if the extension fails
-        const html = editor.getHTML();
-        const markdown = convert(html);
-        setInternalContent(markdown);
-        onChange(markdown);
+        handleEditorError(error, 'getting markdown from editor', () => {
+          // Fallback to our custom html-to-markdown converter if the extension fails
+          const html = editor.getHTML();
+          const markdown = editorHtmlToMarkdown(html);
+          setInternalContent(markdown);
+          onChange(markdown);
+        });
       }
     },
     editable: !readOnly,
@@ -297,13 +319,7 @@ const RichTextEditor = ({
     }
   }, [editor, value, isInitialized, internalContent]);
   
-  // Handle markdown mode changes
-  useEffect(() => {
-    if (!markdownMode && editor && isInitialized) {
-      // We don't need this effect since we handle content updating 
-      // directly in the toggleMarkdownMode function
-    }
-  }, [markdownMode, editor, isInitialized, internalContent]);
+  // No separate effect needed for markdown mode changes as we handle this in toggleMarkdownMode
 
   if (!editor && !markdownMode) {
     return <div>Loading editor...</div>;
@@ -313,14 +329,15 @@ const RichTextEditor = ({
   const toggleMarkdownMode = () => {
     if (markdownMode && editor) {
       // When switching from markdown to rich text mode, use the current content
-      // Since we're using a controlled component, internalContent is always up-to-date
       try {
         // Try to parse markdown directly using the markdown extension
-        // This method is less likely to cause HTML entity issues
+        // This method prevents HTML entity issues
         editor.storage.markdown.setMarkdown(internalContent);
       } catch (error) {
-        // Fallback to regular setContent
-        editor.commands.setContent(internalContent);
+        handleEditorError(error, 'setting markdown content', () => {
+          // Fallback to regular setContent if the markdown extension fails
+          editor.commands.setContent(internalContent);
+        });
       }
     }
     
