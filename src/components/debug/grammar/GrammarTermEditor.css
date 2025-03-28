@@ -213,6 +213,60 @@
   border-top: 1px solid #dee2e6;
 }
 
+/* Hierarchy info styling */
+.hierarchy-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-box {
+  background-color: #f8f9fa;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.info-box p {
+  margin: 10px 0;
+}
+
+.info-box code {
+  background-color: #e9ecef;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-family: monospace;
+}
+
+.hierarchy-status {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #ddd;
+}
+
+.hierarcy-fields-info {
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 15px;
+}
+
+.hierarcy-fields-info ul {
+  margin-left: 20px;
+}
+
+.hierarcy-fields-info li {
+  margin: 5px 0;
+}
+
+.hierarcy-fields-info code {
+  background-color: #f1f1f1;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-family: monospace;
+}
+
 /* Breakdown toggle styling */
 .breakdown-toggle {
   margin: 1rem 0;

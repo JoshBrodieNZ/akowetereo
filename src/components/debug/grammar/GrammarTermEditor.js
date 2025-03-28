@@ -116,78 +116,13 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
     });
   };
   
-  // Add a term to child terms
-  const handleAddChildTerm = (termId) => {
-    if (!termId || (term.childTerms || []).includes(termId)) return;
-    
-    // If not already a parent, make it a parent
-    const updates = { childTerms: [...(term.childTerms || []), termId] };
-    if (!term.isParent) {
-      updates.isParent = true;
-    }
-    
-    onTermChange({
-      ...term,
-      ...updates
-    });
-  };
-  
-  // Remove a term from child terms
-  const handleRemoveChildTerm = (index) => {
-    const updatedChildTerms = [...(term.childTerms || [])];
-    updatedChildTerms.splice(index, 1);
-    
-    // If no children left, set isParent to false
-    const updates = { childTerms: updatedChildTerms };
-    if (updatedChildTerms.length === 0) {
-      updates.isParent = false;
-    }
-    
-    onTermChange({
-      ...term,
-      ...updates
-    });
-  };
-  
-  // Add a term to breadcrumb path
-  const handleAddBreadcrumb = (termId) => {
-    if (!termId || (term.breadcrumbPath || []).includes(termId)) return;
-    
-    onTermChange({
-      ...term,
-      breadcrumbPath: [...(term.breadcrumbPath || []), termId]
-    });
-  };
-  
-  // Remove a term from breadcrumb path
-  const handleRemoveBreadcrumb = (index) => {
-    const updatedBreadcrumbPath = [...(term.breadcrumbPath || [])];
-    updatedBreadcrumbPath.splice(index, 1);
-    
-    onTermChange({
-      ...term,
-      breadcrumbPath: updatedBreadcrumbPath
-    });
-  };
+  // These handler functions for hierarchy have been removed as they're now derived from the central hierarchy structure
   
   // Get available terms for selection (excluding self)
   const getAvailableTerms = (excludeIds = []) => {
     return allTerms
       .filter(t => t.id !== term.id && !excludeIds.includes(t.id))
       .sort((a, b) => a.term.localeCompare(b.term));
-  };
-  
-  // Get potential parent terms (exclude current term and its descendants)
-  const getPotentialParents = () => {
-    // We need to exclude this term and all its descendants
-    const excludeIds = [term.id];
-    
-    // This is a simple approach - for a complete solution, we'd need to traverse the hierarchy
-    if (term.childTerms) {
-      excludeIds.push(...term.childTerms);
-    }
-    
-    return getAvailableTerms(excludeIds);
   };
   
   // Render the basic information tab
@@ -269,139 +204,40 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
     );
   };
   
-  // Render the hierarchy tab
+  // Render the hierarchy tab - this is now a view-only information panel
   const renderHierarchyTab = () => {
-    const potentialParents = getPotentialParents();
-    
     return (
       <div className="editor-tab hierarchy-tab">
-        <div className="hierarchy-settings">
-          <div className="form-row">
-            <div className="form-group">
-              <label>Hierarchy Level</label>
-              <input 
-                type="number" 
-                value={term.hierarchyLevel || 0} 
-                onChange={(e) => handleFieldChange('hierarchyLevel', parseInt(e.target.value) || 0)}
-                min={0}
-              />
-              <div className="field-help">
-                The level of this term in the hierarchy (0 = top level)
-              </div>
-            </div>
-            
-            <div className="form-group checkbox-group">
-              <label>
-                <input 
-                  type="checkbox" 
-                  checked={term.isParent || false} 
-                  onChange={(e) => handleFieldChange('isParent', e.target.checked)}
-                />
-                Is Parent Term
-              </label>
-              <div className="field-help">
-                Check if this term has child terms
-              </div>
+        <div className="hierarchy-info">
+          <h3>Hierarchy Information</h3>
+          <div className="info-box">
+            <p>
+              <strong>The hierarchy structure has been changed.</strong> 
+            </p>
+            <p>
+              The term nesting (parent/child relationships) and breadcrumb paths are now centrally defined in 
+              <code>/src/data/glossary/index.js</code> rather than in individual term files.
+            </p>
+            <p>
+              To modify the hierarchy, please edit the <code>termsHierarchy</code> object in that file.
+            </p>
+            <div className="hierarchy-status">
+              <h4>Current Term ID: <code>{term.id}</code></h4>
+              <p>This information is now derived from the central hierarchy structure.</p>
             </div>
           </div>
-          
-          <div className="form-group">
-            <label>Parent Term</label>
-            <select 
-              value={term.parentTerm || ''} 
-              onChange={(e) => handleFieldChange('parentTerm', e.target.value || null)}
-            >
-              <option value="">None (Top Level Term)</option>
-              {potentialParents.map(parent => (
-                <option key={parent.id} value={parent.id}>
-                  {parent.term} ({parent.maoriTerm})
-                </option>
-              ))}
-            </select>
+          <div className="hierarcy-fields-info">
+            <p>
+              The following fields are now automatically derived from the central hierarchy:
+            </p>
+            <ul>
+              <li><code>isParent</code> - Whether this term has child terms</li>
+              <li><code>childTerms</code> - Array of child term IDs</li>
+              <li><code>parentTerm</code> - ID of the parent term</li>
+              <li><code>breadcrumbPath</code> - Array of ancestor term IDs for navigation</li>
+              <li><code>hierarchyLevel</code> - Level in the term hierarchy (0 = top level)</li>
+            </ul>
           </div>
-          
-          <div className="form-group">
-            <label>Breadcrumb Path</label>
-            <div className="breadcrumb-editor">
-              <div className="selected-items">
-                {(term.breadcrumbPath || []).map((breadcrumbId, index) => {
-                  const breadcrumbTerm = allTerms.find(t => t.id === breadcrumbId);
-                  return (
-                    <div key={breadcrumbId} className="selected-item">
-                      <span>{breadcrumbTerm?.term || breadcrumbId}</span>
-                      <button 
-                        onClick={() => handleRemoveBreadcrumb(index)}
-                        className="remove-btn"
-                      >
-                        ×
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
-              
-              <div className="add-item">
-                <select 
-                  value="" 
-                  onChange={(e) => {
-                    handleAddBreadcrumb(e.target.value);
-                    e.target.value = '';
-                  }}
-                >
-                  <option value="">Add to breadcrumb path...</option>
-                  {getAvailableTerms().map(t => (
-                    <option key={t.id} value={t.id}>
-                      {t.term} ({t.maoriTerm})
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-            <div className="field-help">
-              The path of ancestor terms leading to this term
-            </div>
-          </div>
-          
-          {term.isParent && (
-            <div className="form-group">
-              <label>Child Terms</label>
-              <div className="child-terms-editor">
-                <div className="selected-items">
-                  {(term.childTerms || []).map((childId, index) => {
-                    const childTerm = allTerms.find(t => t.id === childId);
-                    return (
-                      <div key={childId} className="selected-item">
-                        <span>{childTerm?.term || childId}</span>
-                        <button 
-                          onClick={() => handleRemoveChildTerm(index)}
-                          className="remove-btn"
-                        >
-                          ×
-                        </button>
-                      </div>
-                    );
-                  })}
-                </div>
-                
-                <div className="add-item">
-                  <select 
-                    value="" 
-                    onChange={(e) => {
-                      handleAddChildTerm(e.target.value);
-                      e.target.value = '';
-                    }}
-                  >
-                    <option value="">Add a child term...</option>
-                    {getAvailableTerms().map(t => (
-                      <option key={t.id} value={t.id}>
-                        {t.term} ({t.maoriTerm})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-            </div>
-          )}
         </div>
       </div>
     );

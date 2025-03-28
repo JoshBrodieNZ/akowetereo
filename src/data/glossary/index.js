@@ -169,44 +169,45 @@ export const findTermById = (id) => {
 };
 
 /**
+ * Check if a term is a parent term according to the hierarchy
+ * @param {string} termId - The term ID to check
+ * @returns {boolean} - True if the term is a parent in the hierarchy
+ */
+export const isParentTerm = (termId) => {
+  return !!termsHierarchy[termId] && termsHierarchy[termId].length > 0;
+};
+
+/**
+ * Get all child IDs for a parent term from the hierarchy
+ * @param {string} parentId - The parent term ID
+ * @returns {Array} - Array of child term IDs
+ */
+export const getChildIds = (parentId) => {
+  return termsHierarchy[parentId] || [];
+};
+
+/**
  * Get all child terms for a parent term
  * @param {string} parentId - The parent term ID
  * @returns {Array} - Array of child term objects
  */
 export const getChildTerms = (parentId) => {
-  // First check if the parent term exists and has childTerms property
-  const parentTerm = findTermById(parentId);
-  if (!parentTerm || !parentTerm.childTerms) return [];
-  
-  // Return all terms whose IDs are in the parent's childTerms array
-  return glossaryData.filter(term => parentTerm.childTerms.includes(term.id));
+  const childIds = getChildIds(parentId);
+  return glossaryData.filter(term => childIds.includes(term.id));
 };
 
 /**
- * Get all descendant terms for a parent term at any level
- * @param {string} parentId - The parent term ID
- * @returns {Array} - Array of all descendant term objects
+ * Find the parent ID of a term from the hierarchy
+ * @param {string} childId - The child term ID
+ * @returns {string|null} - Parent term ID or null if no parent
  */
-export const getAllDescendants = (parentId) => {
-  const parentTerm = findTermById(parentId);
-  if (!parentTerm || !parentTerm.childTerms) return [];
-  
-  // Get immediate children
-  const children = getChildTerms(parentId);
-  
-  // Get descendants of each child
-  const descendants = [];
-  children.forEach(child => {
-    descendants.push(child);
-    
-    // If this child is also a parent, get its descendants
-    if (child.isParent) {
-      const childDescendants = getAllDescendants(child.id);
-      descendants.push(...childDescendants);
+export const findParentId = (childId) => {
+  for (const [parentId, children] of Object.entries(termsHierarchy)) {
+    if (children.includes(childId)) {
+      return parentId;
     }
-  });
-  
-  return descendants;
+  }
+  return null;
 };
 
 /**
@@ -215,10 +216,33 @@ export const getAllDescendants = (parentId) => {
  * @returns {Object|null} - The parent term object if found, null otherwise
  */
 export const getParentTerm = (childId) => {
-  const childTerm = findTermById(childId);
-  if (!childTerm || !childTerm.parentTerm) return null;
+  const parentId = findParentId(childId);
+  return parentId ? findTermById(parentId) : null;
+};
+
+/**
+ * Get all ancestor IDs for a term (the full path from root to the term)
+ * @param {string} termId - The term ID
+ * @returns {Array} - Array of ancestor term IDs in order from top to bottom
+ */
+export const getAncestorIds = (termId) => {
+  const result = [];
+  let currentId = termId;
   
-  return findTermById(childTerm.parentTerm);
+  // Prevent infinite loops
+  const maxDepth = 10;
+  let depth = 0;
+  
+  while (depth < maxDepth) {
+    const parentId = findParentId(currentId);
+    if (!parentId) break;
+    
+    result.unshift(parentId); // Add to beginning of array
+    currentId = parentId;
+    depth++;
+  }
+  
+  return result;
 };
 
 /**
@@ -227,11 +251,39 @@ export const getParentTerm = (childId) => {
  * @returns {Array} - Array of ancestor term objects in order from top to bottom
  */
 export const getAncestorPath = (termId) => {
-  const term = findTermById(termId);
-  if (!term || !term.breadcrumbPath) return [];
+  const ancestorIds = getAncestorIds(termId);
+  return ancestorIds.map(id => findTermById(id));
+};
+
+/**
+ * Get all descendant terms for a parent term at any level
+ * @param {string} parentId - The parent term ID
+ * @returns {Array} - Array of all descendant term objects
+ */
+export const getAllDescendants = (parentId) => {
+  if (!termsHierarchy[parentId]) return [];
   
-  // Return the ancestors in order
-  return term.breadcrumbPath.map(ancestorId => findTermById(ancestorId));
+  // Get immediate children  
+  const childIds = termsHierarchy[parentId];
+  const descendants = [...childIds];
+  
+  // Get descendants of each child
+  childIds.forEach(childId => {
+    const childDescendants = getAllDescendants(childId);
+    descendants.push(...childDescendants);
+  });
+  
+  // Return unique descendants as term objects
+  return [...new Set(descendants)].map(id => findTermById(id)).filter(Boolean);
+};
+
+/**
+ * Calculate the hierarchy level for a term based on its position in the hierarchy
+ * @param {string} termId - The term ID
+ * @returns {number} - The hierarchy level (0 = top level)
+ */
+export const getHierarchyLevel = (termId) => {
+  return getAncestorIds(termId).length;
 };
 
 /**
@@ -242,7 +294,7 @@ export const getTermsByHierarchyLevel = () => {
   const result = {};
   
   glossaryData.forEach(term => {
-    const level = term.hierarchyLevel || 0;
+    const level = getHierarchyLevel(term.id);
     if (!result[level]) {
       result[level] = [];
     }
@@ -283,19 +335,21 @@ export const searchTerms = (query) => {
   
   // Step 2: Add ancestors (parent terms and their parents) for context
   [...nameMatches, ...contentMatches].forEach(term => {
-    if (term.breadcrumbPath && term.breadcrumbPath.length > 0) {
-      // Add all ancestors in the breadcrumb path
-      term.breadcrumbPath.forEach(ancestorId => {
-        const ancestor = findTermById(ancestorId);
-        if (ancestor) {
-          ancestorTerms.add(ancestor);
-        }
-      });
-    }
+    // Get ancestor IDs from the hierarchy
+    const ancestorIds = getAncestorIds(term.id);
+    
+    // Add all ancestors
+    ancestorIds.forEach(ancestorId => {
+      const ancestor = findTermById(ancestorId);
+      if (ancestor) {
+        ancestorTerms.add(ancestor);
+      }
+    });
     
     // Also add direct parent
-    if (term.parentTerm) {
-      const parent = findTermById(term.parentTerm);
+    const parentId = findParentId(term.id);
+    if (parentId) {
+      const parent = findTermById(parentId);
       if (parent) {
         ancestorTerms.add(parent);
       }
