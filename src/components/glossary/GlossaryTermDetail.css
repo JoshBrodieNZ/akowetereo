@@ -225,6 +225,11 @@
   border-radius: 4px;
 }
 
+.breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+}
+
 .ancestor-link {
   background: none;
   border: none;

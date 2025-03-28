@@ -1,0 +1,289 @@
+import React, { useEffect, useState } from 'react';
+import { useEditor, EditorContent } from '@tiptap/react';
+import StarterKit from '@tiptap/starter-kit';
+import Link from '@tiptap/extension-link';
+import Image from '@tiptap/extension-image';
+import Table from '@tiptap/extension-table';
+import TableRow from '@tiptap/extension-table-row';
+import TableCell from '@tiptap/extension-table-cell';
+import TableHeader from '@tiptap/extension-table-header';
+import Toolbar from './Toolbar';
+import './RichTextEditor.css';
+
+/**
+ * Simple utility to convert markdown to HTML
+ * This properly handles linebreaks according to markdown standards:
+ * - Single linebreaks are ignored (unless preceded by two spaces)
+ * - Double linebreaks create new paragraphs
+ */
+function markdownToHtml(markdown) {
+  if (!markdown) return '';
+  
+  // This is a complete rewrite of the markdown to HTML conversion
+  // to properly handle all the edge cases we're encountering
+  
+  // First, normalize line endings and remove excessive blank lines
+  let processed = markdown
+    .replace(/\r\n/g, '\n') // Normalize line endings
+    .replace(/\n{4,}/g, '\n\n\n'); // Limit consecutive blank lines to max 2
+  
+  // Convert line breaks with two spaces to special marker
+  processed = processed.replace(/  \n/g, 'HARD_BREAK\n');
+  
+  // Mark list items for special handling
+  processed = processed.replace(/^(\s*)((?:[*-]|\d+\.)) (.*?)$/gm, 'LIST_ITEM$1$2 $3');
+  
+  // Now convert to HTML
+  let html = '';
+  
+  // Split into paragraphs
+  let paragraphs = processed.split(/\n\n+/);
+  
+  // Process each paragraph separately
+  paragraphs.forEach(paragraph => {
+    // Skip empty paragraphs
+    if (!paragraph.trim()) return;
+    
+    // Handle list items
+    if (paragraph.startsWith('LIST_ITEM')) {
+      // Extract list type and items
+      const lines = paragraph.split('\n');
+      const firstLine = lines[0];
+      
+      // Determine if it's a numbered or bulleted list
+      let listType = 'ul';
+      if (firstLine.match(/LIST_ITEM\s*\d+\./)) {
+        listType = 'ol';
+      }
+      
+      // Start list
+      html += `<${listType}>`;
+      
+      // Process each list item
+      lines.forEach(line => {
+        if (line.startsWith('LIST_ITEM')) {
+          // Replace list marker and add list item
+          const content = line.replace(/LIST_ITEM\s*((?:[*-]|\d+\.)) /, '');
+          html += `<li>${content}</li>`;
+        }
+      });
+      
+      // End list
+      html += `</${listType}>`;
+    }
+    else {
+      // Handle headers
+      if (paragraph.startsWith('# ')) {
+        html += `<h1>${paragraph.substring(2)}</h1>`;
+      }
+      else if (paragraph.startsWith('## ')) {
+        html += `<h2>${paragraph.substring(3)}</h2>`;
+      }
+      else if (paragraph.startsWith('### ')) {
+        html += `<h3>${paragraph.substring(4)}</h3>`;
+      }
+      else if (paragraph.startsWith('#### ')) {
+        html += `<h4>${paragraph.substring(5)}</h4>`;
+      }
+      else if (paragraph.startsWith('##### ')) {
+        html += `<h5>${paragraph.substring(6)}</h5>`;
+      }
+      else if (paragraph.startsWith('###### ')) {
+        html += `<h6>${paragraph.substring(7)}</h6>`;
+      }
+      else {
+        // Regular paragraph - process inline formatting
+        let content = paragraph
+          // Convert hard breaks
+          .replace(/HARD_BREAK\n/g, '<br>\n')
+          // Replace single newlines with <br>
+          .replace(/([^\n])\n([^\n])/g, '$1<br>$2')
+          // Bold and Italic
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*(.*?)\*/g, '<em>$1</em>')
+          // Code
+          .replace(/`([^`]+)`/g, '<code>$1</code>')
+          // Links
+          .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+          
+        html += `<p>${content}</p>`;
+      }
+    }
+  });
+  
+  // Finally, convert remaining single newlines to <br> to preserve in editor
+  // But avoid adding <br> inside list items as it breaks list formatting
+  html = html.replace(/(?<!<br>|<\/li>)\n(?!<\/p>|<p>|<li>)/g, '<br>');
+  
+  // If there was no content, add an empty paragraph
+  if (!html) {
+    html = '<p></p>';
+  }
+  
+  // Replace any remaining special markers
+  html = html.replace(/HARD_BREAK/g, '<br>');
+  
+  return html;
+}
+
+/**
+ * Convert HTML content to Markdown
+ */
+function htmlToMarkdown(html) {
+  if (!html) return '';
+  
+  // More robust conversion for HTML elements
+  let markdown = html;
+  
+  // Handle paragraphs - remove <p> tags and add double line breaks
+  markdown = markdown.replace(/<p>([\s\S]*?)<\/p>/g, function(match, content) {
+    // Handle <br> tags within paragraphs
+    content = content.replace(/<br\s*\/?>/g, '\n');
+    return content + '\n\n';
+  });
+  
+  // Headings
+  markdown = markdown.replace(/<h1>([\s\S]*?)<\/h1>/g, '# $1\n\n');
+  markdown = markdown.replace(/<h2>([\s\S]*?)<\/h2>/g, '## $1\n\n');
+  markdown = markdown.replace(/<h3>([\s\S]*?)<\/h3>/g, '### $1\n\n');
+  markdown = markdown.replace(/<h4>([\s\S]*?)<\/h4>/g, '#### $1\n\n');
+  markdown = markdown.replace(/<h5>([\s\S]*?)<\/h5>/g, '##### $1\n\n');
+  markdown = markdown.replace(/<h6>([\s\S]*?)<\/h6>/g, '###### $1\n\n');
+  
+  // Bold and italic
+  markdown = markdown.replace(/<strong>([\s\S]*?)<\/strong>/g, '**$1**');
+  markdown = markdown.replace(/<b>([\s\S]*?)<\/b>/g, '**$1**');
+  markdown = markdown.replace(/<em>([\s\S]*?)<\/em>/g, '*$1*');
+  markdown = markdown.replace(/<i>([\s\S]*?)<\/i>/g, '*$1*');
+  
+  // Links
+  markdown = markdown.replace(/<a href="([^"]+)">([\s\S]*?)<\/a>/g, '[$2]($1)');
+  
+  // Unordered lists
+  markdown = markdown.replace(/<ul>([\s\S]*?)<\/ul>/g, function(match, list) {
+    return list.replace(/<li>([\s\S]*?)<\/li>/g, function(match, content) {
+      // Clean up any internal <br> tags
+      content = content.replace(/<br\s*\/?>/g, '\n    ');
+      return '* ' + content + '\n';
+    });
+  });
+  
+  // Ordered lists
+  markdown = markdown.replace(/<ol>([\s\S]*?)<\/ol>/g, function(match, list) {
+    let counter = 1;
+    return list.replace(/<li>([\s\S]*?)<\/li>/g, function(match, content) {
+      // Clean up any internal <br> tags
+      content = content.replace(/<br\s*\/?>/g, '\n    ');
+      return `${counter++}. ${content}\n`;
+    });
+  });
+  
+  // Code
+  markdown = markdown.replace(/<code>([\s\S]*?)<\/code>/g, '`$1`');
+  
+  // Any remaining line breaks
+  markdown = markdown.replace(/<br\s*\/?>/g, '\n');
+  
+  // Clean up excessive newlines
+  markdown = markdown.replace(/\n{3,}/g, '\n\n');
+  
+  return markdown.trim();
+}
+
+/**
+ * RichTextEditor - A reusable rich text editor that saves as markdown
+ * 
+ * @param {Object} props - Component props
+ * @param {string} props.value - Markdown string value
+ * @param {Function} props.onChange - Callback when content changes, receives markdown as argument
+ * @param {number} props.minHeight - Minimum editor height in pixels (default: 200)
+ * @param {string} props.placeholder - Placeholder text when editor is empty
+ * @param {boolean} props.readOnly - Whether the editor is read-only
+ * @returns {JSX.Element} Rich text editor component
+ */
+const RichTextEditor = ({ 
+  value, 
+  onChange,
+  minHeight = 200,
+  placeholder = 'Type or paste content here...',
+  readOnly = false
+}) => {
+  // Keep track of internal content to prevent issues with external updates
+  const [internalContent, setInternalContent] = useState('');
+  const [isInitialized, setIsInitialized] = useState(false);
+  
+  // Convert initial markdown to HTML
+  const initialContent = value ? markdownToHtml(value) : '';
+  
+  const editor = useEditor({
+    extensions: [
+      StarterKit,
+      Link.configure({
+        openOnClick: false,
+        HTMLAttributes: {
+          class: 'editor-link',
+        },
+      }),
+      Image.configure({
+        inline: true,
+      }),
+      Table.configure({
+        resizable: true,
+      }),
+      TableRow,
+      TableCell,
+      TableHeader,
+    ],
+    content: initialContent,
+    onUpdate: ({ editor }) => {
+      if (!isInitialized) return;
+      
+      // When content changes, convert to markdown and call onChange
+      try {
+        const html = editor.getHTML();
+        const markdown = htmlToMarkdown(html);
+        setInternalContent(markdown);
+        onChange(markdown);
+      } catch (error) {
+        console.error('Error converting to markdown:', error);
+      }
+    },
+    editable: !readOnly,
+    editorProps: {
+      attributes: {
+        class: 'rich-text-editor-content',
+        style: `min-height: ${minHeight}px`,
+        ...(placeholder ? { 'data-placeholder': placeholder } : {})
+      },
+    },
+  });
+
+  // Mark as initialized after first render
+  useEffect(() => {
+    if (editor) {
+      setIsInitialized(true);
+    }
+  }, [editor]);
+
+  // Update content when value changes externally
+  useEffect(() => {
+    if (editor && isInitialized && value !== internalContent) {
+      setInternalContent(value);
+      const html = markdownToHtml(value || '');
+      editor.commands.setContent(html);
+    }
+  }, [editor, value, isInitialized, internalContent]);
+
+  if (!editor) {
+    return <div>Loading editor...</div>;
+  }
+
+  return (
+    <div className={`rich-text-editor ${readOnly ? 'read-only' : ''}`}>
+      {!readOnly && <Toolbar editor={editor} />}
+      <EditorContent editor={editor} className="editor-content" />
+    </div>
+  );
+};
+
+export default RichTextEditor;

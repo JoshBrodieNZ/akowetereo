@@ -24,122 +24,147 @@ const MarkdownWithGlossary = ({ text }) => {
   useEffect(() => {
     if (!contentRef.current) return;
     
-    // Function to process text nodes
+    // Function to safely process text nodes with a try/catch block
     const processTextNode = (node) => {
-      if (node.nodeType !== Node.TEXT_NODE) return false;
-      
-      const text = node.nodeValue;
-      if (!text || !text.includes('[[')) return false;
-      
-      // Updated regex to handle the new format: [[type|display|id]]
-      const regex = /\[\[(ref|vocab)\|(.*?)\|(.*?)\]\]/g;
-      let match;
-      let lastIndex = 0;
-      let fragments = [];
-      let changed = false;
-      
-      // Process all matches
-      while ((match = regex.exec(text)) !== null) {
-        const [fullMatch, linkType, displayText, itemId] = match;
+      try {
+        if (node.nodeType !== Node.TEXT_NODE) return false;
         
-        // Add text before the match
-        if (match.index > lastIndex) {
+        const text = node.nodeValue;
+        if (!text || !text.includes('[[')) return false;
+        
+        // Updated regex to handle the new format: [[type|display|id]]
+        const regex = /\[\[(ref|vocab)\|(.*?)\|(.*?)\]\]/g;
+        let match;
+        let lastIndex = 0;
+        let fragments = [];
+        let changed = false;
+        
+        // Process all matches
+        while ((match = regex.exec(text)) !== null) {
+          const [fullMatch, linkType, displayText, itemId] = match;
+          
+          // Add text before the match
+          if (match.index > lastIndex) {
+            fragments.push(document.createTextNode(
+              text.substring(lastIndex, match.index)
+            ));
+          }
+          
+          // Create a button element for the term/vocab
+          const button = document.createElement('button');
+          button.textContent = displayText;
+          button.setAttribute('type', 'button');
+          button.setAttribute('data-item-id', itemId);
+          button.setAttribute('data-link-type', linkType);
+          
+          // Check if the item exists and set appropriate styling
+          let itemExists = false;
+          
+          if (linkType === 'ref') {
+            // Glossary term reference
+            itemExists = findTermById(itemId) !== undefined;
+            button.className = itemExists ? 'glossary-term-button' : 'glossary-term-button disabled';
+            
+            // Add info icon for glossary terms
+            const icon = document.createElement('span');
+            icon.className = 'glossary-link-icon';
+            icon.setAttribute('aria-hidden', 'true');
+            icon.textContent = 'ⓘ';
+            button.appendChild(icon);
+          } else if (linkType === 'vocab') {
+            // Vocabulary list reference
+            itemExists = findVocabListById(itemId) !== undefined;
+            button.className = itemExists ? 'vocab-list-button' : 'vocab-list-button disabled';
+            
+            // Add vocab icon
+            const icon = document.createElement('span');
+            icon.className = 'vocab-link-icon';
+            icon.setAttribute('aria-hidden', 'true');
+            icon.textContent = '📚';
+            button.appendChild(icon);
+          }
+          
+          // Add click handler
+          button.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            if (linkType === 'ref' && itemExists) {
+              openGlossary(itemId);
+            } else if (linkType === 'vocab' && itemExists) {
+              navigateToVocabList(itemId);
+            } else {
+              console.warn(`Item '${itemId}' of type '${linkType}' not found`);
+            }
+          });
+          
+          fragments.push(button);
+          lastIndex = match.index + fullMatch.length;
+          changed = true;
+        }
+        
+        // Add any remaining text
+        if (lastIndex < text.length) {
           fragments.push(document.createTextNode(
-            text.substring(lastIndex, match.index)
+            text.substring(lastIndex)
           ));
         }
         
-        // Create a button element for the term/vocab
-        const button = document.createElement('button');
-        button.textContent = displayText;
-        button.setAttribute('type', 'button');
-        button.setAttribute('data-item-id', itemId);
-        button.setAttribute('data-link-type', linkType);
-        
-        // Check if the item exists and set appropriate styling
-        let itemExists = false;
-        
-        if (linkType === 'ref') {
-          // Glossary term reference
-          itemExists = findTermById(itemId) !== undefined;
-          button.className = itemExists ? 'glossary-term-button' : 'glossary-term-button disabled';
+        // Replace this text node with the fragments
+        if (changed) {
+          const parent = node.parentNode;
           
-          // Add info icon for glossary terms
-          const icon = document.createElement('span');
-          icon.className = 'glossary-link-icon';
-          icon.setAttribute('aria-hidden', 'true');
-          icon.textContent = 'ⓘ';
-          button.appendChild(icon);
-        } else if (linkType === 'vocab') {
-          // Vocabulary list reference
-          itemExists = findVocabListById(itemId) !== undefined;
-          button.className = itemExists ? 'vocab-list-button' : 'vocab-list-button disabled';
-          
-          // Add vocab icon
-          const icon = document.createElement('span');
-          icon.className = 'vocab-link-icon';
-          icon.setAttribute('aria-hidden', 'true');
-          icon.textContent = '📚';
-          button.appendChild(icon);
+          // Check if the node is still in the document
+          if (parent && document.contains(node)) {
+            fragments.forEach(fragment => {
+              parent.insertBefore(fragment, node);
+            });
+            
+            // Verify the node is still a child of its parent before removing
+            if (parent.contains(node)) {
+              parent.removeChild(node);
+            }
+            return true;
+          }
         }
         
-        // Add click handler
-        button.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          
-          if (linkType === 'ref' && itemExists) {
-            openGlossary(itemId);
-          } else if (linkType === 'vocab' && itemExists) {
-            navigateToVocabList(itemId);
-          } else {
-            console.warn(`Item '${itemId}' of type '${linkType}' not found`);
-          }
-        });
-        
-        fragments.push(button);
-        lastIndex = match.index + fullMatch.length;
-        changed = true;
+        return false;
+      } catch (error) {
+        console.error('Error processing text node:', error);
+        return false;
       }
-      
-      // Add any remaining text
-      if (lastIndex < text.length) {
-        fragments.push(document.createTextNode(
-          text.substring(lastIndex)
-        ));
-      }
-      
-      // Replace this text node with the fragments
-      if (changed) {
-        const parent = node.parentNode;
-        
-        fragments.forEach(fragment => {
-          parent.insertBefore(fragment, node);
-        });
-        
-        parent.removeChild(node);
-        return true;
-      }
-      
-      return false;
     };
     
-    // Recursively process all nodes
+    // Recursively process all nodes with proper error handling
     const processNode = (node) => {
-      if (!node) return;
-      
-      // Handle child nodes first (depth-first)
-      const children = Array.from(node.childNodes);
-      children.forEach(processNode);
-      
-      // Process this node if it's a text node
-      if (node.nodeType === Node.TEXT_NODE) {
-        processTextNode(node);
+      try {
+        if (!node) return;
+        
+        // Make a copy of the child nodes array to avoid issues during modification
+        const children = Array.from(node.childNodes || []);
+        
+        // Process each child node
+        for (const child of children) {
+          processNode(child);
+        }
+        
+        // Process this node if it's a text node
+        if (node.nodeType === Node.TEXT_NODE) {
+          processTextNode(node);
+        }
+      } catch (error) {
+        console.error('Error in processNode:', error);
       }
     };
     
-    // Start processing from the container
-    processNode(contentRef.current);
+    // Start processing from the container with a try/catch wrapper
+    try {
+      if (contentRef.current) {
+        processNode(contentRef.current);
+      }
+    } catch (error) {
+      console.error('Error processing markdown content:', error);
+    }
     
   }, [text, openGlossary, navigateToVocabList]);
   

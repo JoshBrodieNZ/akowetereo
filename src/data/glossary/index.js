@@ -36,6 +36,7 @@ import puriro from './terms/puriro';
 import aOCategories from './terms/a-o-categories';
 import kianga from './terms/kianga';
 import rerenga from './terms/rerenga';
+import putohu from './terms/putohu';
 
 // Import sentence structure hierarchy terms
 import sentenceComponents from './terms/sentence-components';
@@ -52,7 +53,7 @@ import rerehaoho from './terms/rerehaoho';
 import rerehanga from './terms/rerehanga';
 import rerepātai from './terms/rerepātai';
 import rerewhakahau from './terms/rerewhakahau';
-
+import demonstratives from './terms/demonstratives';
 /**
  * All glossary terms array
  * To add a new term:
@@ -92,11 +93,13 @@ export const glossaryData = [
   puingoa,
   pumau,
   puhono,
+  putohu,
   puriro,
   pumahiTamAi,
   aOCategories,
   kianga,
   rerenga,
+  demonstratives,
   
   // Sentence structure hierarchy terms
   sentenceComponents,

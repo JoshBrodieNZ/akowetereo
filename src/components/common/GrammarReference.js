@@ -45,9 +45,15 @@ const GrammarReference = () => {
     // Get mid-level terms (level 2)
     const midLevelTerms = termsByLevel[2] || [];
     
-    // Get leaf terms (level 3+)
-    const leafTerms = Object.keys(termsByLevel)
-      .filter(level => level >= 3)
+    // Get level 3 terms 
+    const level3Terms = termsByLevel[3] || [];
+    
+    // Get level 4 terms 
+    const level4Terms = termsByLevel[4] || [];
+    
+    // Get other leaf terms (level 5+)
+    const otherLeafTerms = Object.keys(termsByLevel)
+      .filter(level => level >= 5)
       .flatMap(level => termsByLevel[level]);
     
     // Get standalone terms (level 0 or no level specified)
@@ -55,7 +61,7 @@ const GrammarReference = () => {
     
     // Create a map of parent IDs to their child terms
     const childTermsByParent = {};
-    [...midLevelTerms, ...leafTerms].forEach(childTerm => {
+    [...midLevelTerms, ...level3Terms, ...level4Terms, ...otherLeafTerms].forEach(childTerm => {
       if (!childTerm.parentTerm) return;
       
       const parentId = childTerm.parentTerm;
@@ -65,11 +71,28 @@ const GrammarReference = () => {
       childTermsByParent[parentId].push(childTerm);
     });
     
+    // Create a map of level 3 parents to their level 4 children
+    const level4ByLevel3Parent = {};
+    level4Terms.forEach(level4Term => {
+      if (!level4Term.parentTerm) return;
+      const parentId = level4Term.parentTerm;
+      // Make sure parent is a level 3 term
+      const parentTerm = findTermById(parentId);
+      if (parentTerm && parentTerm.hierarchyLevel === 3) {
+        if (!level4ByLevel3Parent[parentId]) {
+          level4ByLevel3Parent[parentId] = [];
+        }
+        level4ByLevel3Parent[parentId].push(level4Term);
+      }
+    });
+    
     return {
       topLevelTerms,
       midLevelTerms,
-      leafTerms,
+      level3Terms,
+      level4Terms,
       childTermsByParent,
+      level4ByLevel3Parent,
       standaloneTerms,
       isFlat: false
     };
@@ -80,7 +103,7 @@ const GrammarReference = () => {
   const organizedTerms = organizeTerms(filteredTerms, isSearching);
   
   // For normal browsing, extract hierarchy components
-  const { topLevelTerms, midLevelTerms, childTermsByParent, standaloneTerms, flatResults, isFlat } = organizedTerms;
+  const { topLevelTerms, midLevelTerms, childTermsByParent, level4ByLevel3Parent, standaloneTerms, flatResults, isFlat } = organizedTerms;
   
   // Alphabetically sort the standalone terms for normal browsing
   const sortedStandaloneTerms = !isFlat && standaloneTerms ? 
@@ -259,25 +282,54 @@ const GrammarReference = () => {
                   
                   {/* Leaf-level (Level 3) children */}
                   <div className="grammar-reference-grid child-terms-grid">
-                    {(childTermsByParent[midLevelTerm.id] || []).map((leafTerm) => (
-                      <div 
-                        key={leafTerm.id} 
-                        className={`grammar-reference-card card child-term-card ${leafTerm.validated !== true ? 'unvalidated-term' : ''}`} 
-                        onClick={() => handleOpenGlossary(leafTerm.id)}
-                      >
-                        {leafTerm.validated !== true && (
-                          <div className="unvalidated-label">Placeholder</div>
-                        )}
-                        <div className="leaf-level-breadcrumb">
-                          <span className="breadcrumb-parent">{midLevelTerm.term}</span>
-                          <span className="breadcrumb-separator">›</span>
+                    {(childTermsByParent[midLevelTerm.id] || []).map((leafTerm) => {
+                      // Get level 4 children for this level 3 term
+                      const level4Children = level4ByLevel3Parent[leafTerm.id] || [];
+                      const hasLevel4Children = level4Children.length > 0;
+                      
+                      return (
+                        <div 
+                          key={leafTerm.id} 
+                          className={`grammar-reference-card card child-term-card ${leafTerm.validated !== true ? 'unvalidated-term' : ''} ${hasLevel4Children ? 'has-level4-children' : ''}`} 
+                          onClick={() => handleOpenGlossary(leafTerm.id)}
+                        >
+                          {leafTerm.validated !== true && (
+                            <div className="unvalidated-label">Placeholder</div>
+                          )}
+                          <div className="leaf-level-breadcrumb">
+                            <span className="breadcrumb-parent">{midLevelTerm.term}</span>
+                            <span className="breadcrumb-separator">›</span>
+                          </div>
+                          <h5>{leafTerm.term}</h5>
+                          <p className="maori-term">{leafTerm.maoriTerm}</p>
+                          <p className="term-definition">{leafTerm.shortDefinition}</p>
+                          
+                          {/* Render level 4 children if there are any */}
+                          {hasLevel4Children && (
+                            <div className="level4-children-container">
+                              <div className="level4-children-label">Includes:</div>
+                              <div className="level4-children-list">
+                                {level4Children.map((level4Term, index) => (
+                                  <span 
+                                    key={level4Term.id} 
+                                    className="level4-child-term"
+                                    onClick={(e) => {
+                                      e.stopPropagation(); // Prevent triggering parent's onClick
+                                      handleOpenGlossary(level4Term.id);
+                                    }}
+                                  >
+                                    {level4Term.term}
+                                    {index < level4Children.length - 1 && <span className="level4-separator" key={`sep-${level4Term.id}`}>•</span>}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                          
+                          <button className="read-more-btn">Read More</button>
                         </div>
-                        <h5>{leafTerm.term}</h5>
-                        <p className="maori-term">{leafTerm.maoriTerm}</p>
-                        <p className="term-definition">{leafTerm.shortDefinition}</p>
-                        <button className="read-more-btn">Read More</button>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                   </div> {/* Close mid-level category-content */}
                 </div>

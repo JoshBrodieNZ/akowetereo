@@ -32,6 +32,49 @@ This document provides a rapid orientation for AI agents to start working with t
    - `ExerciseView.js` - Manages practice activities
    - `GlossarySidebar.js` - Reference panel for grammar terms
 
+## Package Management Best Practices
+
+AI agents should always favor using existing, well-maintained packages instead of implementing complex custom solutions, especially for text parsing, data transformations, or specialized functionality.
+
+1. **Identify Existing Solutions**:
+   - Before implementing a custom solution, check if there's an existing package that solves the problem
+   - Look for well-maintained packages with good documentation and community support
+
+2. **Recommend Package Installation**:
+   - If a package would solve a problem better than custom code, recommend it explicitly
+   - Update package.json and instruct the user to run `npm install`
+
+3. **Avoid Reinventing the Wheel**:
+   - Especially avoid custom implementations of:
+     - Text parsing/regex-based parsers when standard parsers exist
+     - Data format conversions (like HTML to Markdown)
+     - Complex algorithms with established solutions
+
+4. **Example: Using a Package vs. Custom Implementation**:
+
+   ❌ **Avoid custom regex-based parsing**:
+   ```javascript
+   // DON'T implement complex regex parsing
+   function htmlToMarkdown(html) {
+     return html
+       .replace(/<h1>([\s\S]*?)<\/h1>/g, '# $1\n')
+       .replace(/<p>([\s\S]*?)<\/p>/g, '$1\n\n')
+       // Many more error-prone regex replacements
+   }
+   ```
+
+   ✅ **DO use an existing package**:
+   ```javascript
+   // Update package.json to include: "html-to-markdown": "^1.0.0"
+   // Then tell user: "Please run 'npm install' to add the html-to-markdown package"
+   
+   import { convert } from 'html-to-markdown';
+   
+   function processContent(html) {
+     return convert(html, { /* options */ });
+   }
+   ```
+
 ## Common Tasks You Might Perform
 
 ### 1. Adding Lesson Content

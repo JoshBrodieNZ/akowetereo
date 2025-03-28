@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useEditor, EditorContent } from '@tiptap/react';
+import { convert } from 'html-to-markdown';
 import StarterKit from '@tiptap/starter-kit';
 import Link from '@tiptap/extension-link';
 import Image from '@tiptap/extension-image';
@@ -7,113 +8,40 @@ import Table from '@tiptap/extension-table';
 import TableRow from '@tiptap/extension-table-row';
 import TableCell from '@tiptap/extension-table-cell';
 import TableHeader from '@tiptap/extension-table-header';
+import { Markdown } from 'tiptap-markdown';
 import Toolbar from './Toolbar';
 import './RichTextEditor.css';
 
 /**
- * Simple utility to convert markdown to HTML
- * This properly handles linebreaks according to markdown standards:
- * - Single linebreaks are ignored (unless preceded by two spaces)
- * - Double linebreaks create new paragraphs
+ * Converts HTML from TipTap editor to Markdown
+ * Uses the html-to-markdown library for robust conversion
  */
-function markdownToHtml(markdown) {
-  if (!markdown) return '';
-  
-  // Pre-process the markdown to handle line breaks properly
-  // First, convert double line breaks to a paragraph break
-  let processed = markdown.replace(/\n\n+/g, '\n\n');
-  
-  // Now handle single line breaks:
-  // - If preceded by two spaces, convert to <br>
-  // - Otherwise, convert to a space
-  processed = processed.replace(/  \n/g, '<br>');
-  processed = processed.replace(/(?<!\s\s)\n(?!\n)/g, ' ');
-  
-  // Now convert to HTML
-  let html = processed
-    // Headers
-    .replace(/^# (.*$)/gm, '<h1>$1</h1>')
-    .replace(/^## (.*$)/gm, '<h2>$1</h2>')
-    .replace(/^### (.*$)/gm, '<h3>$1</h3>')
-    .replace(/^#### (.*$)/gm, '<h4>$1</h4>')
-    .replace(/^##### (.*$)/gm, '<h5>$1</h5>')
-    .replace(/^###### (.*$)/gm, '<h6>$1</h6>')
-    
-    // Bold and Italic
-    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*(.*?)\*/g, '<em>$1</em>')
-    
-    // Lists
-    .replace(/^- (.*$)/gm, '<ul><li>$1</li></ul>')
-    .replace(/^\d+\. (.*$)/gm, '<ol><li>$1</li></ol>')
-    .replace(/<\/ul>\s*<ul>/g, '')
-    .replace(/<\/ol>\s*<ol>/g, '')
-    
-    // Code
-    .replace(/`([^`]+)`/g, '<code>$1</code>')
-    
-    // Links
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
-    
-    // Convert double line breaks to paragraph breaks
-    .replace(/\n\n/g, '</p><p>');
-  
-  // Wrap in paragraph tags if not already wrapped
-  if (!html.startsWith('<h') && !html.startsWith('<ul') && !html.startsWith('<ol') && !html.startsWith('<p>')) {
-    html = `<p>${html}</p>`;
-  }
-  
-  return html;
-}
-
-/**
- * Convert HTML content to Markdown
- */
-function htmlToMarkdown(html) {
+function editorHtmlToMarkdown(html) {
   if (!html) return '';
   
-  // Simple conversion for common HTML elements
-  return html
-    // Remove wrapping paragraph tags
-    .replace(/<p>([\s\S]*?)<\/p>/g, '$1\n\n')
+  try {
+    // Use the html-to-markdown library for more robust conversion
+    let markdown = convert(html, {
+      ignoreTags: [], // Convert all tags
+      rewriteRules: []
+    });
     
-    // Headings
-    .replace(/<h1>([\s\S]*?)<\/h1>/g, '# $1\n\n')
-    .replace(/<h2>([\s\S]*?)<\/h2>/g, '## $1\n\n')
-    .replace(/<h3>([\s\S]*?)<\/h3>/g, '### $1\n\n')
-    .replace(/<h4>([\s\S]*?)<\/h4>/g, '#### $1\n\n')
-    .replace(/<h5>([\s\S]*?)<\/h5>/g, '##### $1\n\n')
-    .replace(/<h6>([\s\S]*?)<\/h6>/g, '###### $1\n\n')
+    // Additional cleanup specific to our needs
+    // Fix extra blank lines
+    markdown = markdown.replace(/\n{3,}/g, '\n\n');
     
-    // Bold and italic
-    .replace(/<strong>([\s\S]*?)<\/strong>/g, '**$1**')
-    .replace(/<b>([\s\S]*?)<\/b>/g, '**$1**')
-    .replace(/<em>([\s\S]*?)<\/em>/g, '*$1*')
-    .replace(/<i>([\s\S]*?)<\/i>/g, '*$1*')
+    // Ensure consistent bullet points
+    markdown = markdown.replace(/^\s*-\s+/gm, '* ');
     
-    // Links
-    .replace(/<a href="([^"]+)">([\s\S]*?)<\/a>/g, '[$2]($1)')
+    // Fix any broken list indentation
+    markdown = markdown.replace(/\n\s{1,3}\*/g, '\n*');
     
-    // Lists
-    .replace(/<ul>([\s\S]*?)<\/ul>/g, function(match, list) {
-      return list.replace(/<li>([\s\S]*?)<\/li>/g, '- $1\n');
-    })
-    .replace(/<ol>([\s\S]*?)<\/ol>/g, function(match, list) {
-      let counter = 1;
-      return list.replace(/<li>([\s\S]*?)<\/li>/g, function(match, content) {
-        return `${counter++}. ${content}\n`;
-      });
-    })
-    
-    // Code
-    .replace(/<code>([\s\S]*?)<\/code>/g, '`$1`')
-    
-    // Line breaks
-    .replace(/<br\s*\/?>/g, '  \n')
-    
-    // Clean up extra newlines
-    .replace(/\n\n\n+/g, '\n\n')
-    .trim();
+    return markdown.trim();
+  } catch (error) {
+    console.error('Error converting HTML to Markdown:', error);
+    // Fallback to raw HTML if conversion fails
+    return html;
+  }
 }
 
 /**
@@ -138,8 +66,8 @@ const RichTextEditor = ({
   const [internalContent, setInternalContent] = useState('');
   const [isInitialized, setIsInitialized] = useState(false);
   
-  // Convert initial markdown to HTML
-  const initialContent = value ? markdownToHtml(value) : '';
+  // Use the markdown content directly with the markdown extension
+  const initialContent = value || '';
   
   const editor = useEditor({
     extensions: [
@@ -159,19 +87,32 @@ const RichTextEditor = ({
       TableRow,
       TableCell,
       TableHeader,
+      Markdown.configure({
+        html: false,          // Allow HTML in markdown
+        tightLists: true,    // Render lists in tight mode
+        tightListClass: '',  // No extra class for tight lists
+        bulletListMarker: '*', // Use asterisks for bullet lists
+        linkify: true,       // Convert URLs to links
+        breaks: true,        // Convert line breaks to <br>s
+        typographer: true    // Enable smartypants and other transformations
+      }),
     ],
     content: initialContent,
     onUpdate: ({ editor }) => {
       if (!isInitialized) return;
       
-      // When content changes, convert to markdown and call onChange
+      // When content changes, get markdown directly from the editor
       try {
-        const html = editor.getHTML();
-        const markdown = htmlToMarkdown(html);
+        const markdown = editor.storage.markdown.getMarkdown();
         setInternalContent(markdown);
         onChange(markdown);
       } catch (error) {
-        console.error('Error converting to markdown:', error);
+        console.error('Error getting markdown from editor:', error);
+        // Fallback to html-to-markdown if the extension fails
+        const html = editor.getHTML();
+        const markdown = convert(html);
+        setInternalContent(markdown);
+        onChange(markdown);
       }
     },
     editable: !readOnly,
@@ -195,8 +136,7 @@ const RichTextEditor = ({
   useEffect(() => {
     if (editor && isInitialized && value !== internalContent) {
       setInternalContent(value);
-      const html = markdownToHtml(value || '');
-      editor.commands.setContent(html);
+      editor.commands.setContent(value || '');
     }
   }, [editor, value, isInitialized, internalContent]);
 

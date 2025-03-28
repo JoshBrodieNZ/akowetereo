@@ -12,7 +12,8 @@ export default {
     'puanga',
     'puhea',
     'puingoa',
-    'puriro'
+    'puriro',
+    'pumau'
   ],
   hierarchyLevel: 1,
   categoryTitle: 'Types of Particles',

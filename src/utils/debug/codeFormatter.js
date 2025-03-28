@@ -61,8 +61,21 @@ export const formatStringValues = (jsCode) => {
     const unescapedStr = JSON.parse(`"${capturedStr}"`);
     
     if (unescapedStr.includes('\n')) {
-      // For multiline strings, use backticks and preserve the newlines
-      return `\`${unescapedStr.replace(/`/g, '\\`')}\``;
+      // For multiline strings, format to ensure proper Markdown rendering
+      // 1. Replace any trailing spaces at the end of lines
+      let formattedStr = unescapedStr.replace(/[ \t]+$/gm, '');
+      
+      // 2. Ensure consistent indentation for lists
+      formattedStr = formattedStr.replace(/^(\s*)-\s+/gm, '$1* ');
+      
+      // 3. Ensure proper spacing for markdown lists
+      formattedStr = formattedStr.replace(/^(\d+)\.\s+/gm, '$1. ');
+      
+      // 4. Ensure double newlines between paragraphs and list items
+      formattedStr = formattedStr.replace(/\n\n\n+/g, '\n\n');
+      
+      // 5. Use backticks and preserve the newlines
+      return `\`${formattedStr.replace(/`/g, '\\`')}\``;
     } else if (unescapedStr.includes("'") && !unescapedStr.includes('"')) {
       // If string contains single quotes but not double quotes, use double quotes
       return `"${unescapedStr.replace(/"/g, '\\"')}"`;
@@ -111,6 +124,33 @@ export const formatLessonToJsCode = (lesson) => {
  */
 export const formatGrammarTermToJsCode = (term) => {
   if (!term) return '';
+  
+  // Pre-process longDefinition to ensure proper markdown formatting
+  if (term.longDefinition) {
+    // Make a copy of the term to avoid modifying the original
+    const processedTerm = {...term};
+    
+    // Normalize formatting in longDefinition
+    let longDef = processedTerm.longDefinition;
+    
+    // 1. Replace triple spaces (used for line breaks)
+    longDef = longDef.replace(/\s{3,}/g, ' ');
+    
+    // 2. Normalize list formatting
+    longDef = longDef.replace(/^-\s+/gm, '* ');
+    longDef = longDef.replace(/^(\d+)\.\s+/gm, '$1. ');
+    
+    // 3. Ensure proper spacing for markdown lists and paragraphs
+    longDef = longDef.replace(/\n\n\n+/g, '\n\n');
+    
+    // Update the term with fixed longDefinition
+    processedTerm.longDefinition = longDef;
+    
+    return formatObjectToJsCode(processedTerm, {
+      comment: `${term.term} (${term.maoriTerm}) glossary term`,
+      exportDefault: true
+    });
+  }
   
   return formatObjectToJsCode(term, {
     comment: `${term.term} (${term.maoriTerm}) glossary term`,

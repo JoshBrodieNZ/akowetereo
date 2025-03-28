@@ -99,7 +99,7 @@ const GlossaryTermDetail = ({ term }) => {
         <div className="ancestor-path">
           <div className="breadcrumb-trail">
             {ancestorPath.map((ancestor, index) => (
-              <React.Fragment key={ancestor.id}>
+              <div key={ancestor.id} className="breadcrumb-item">
                 <button 
                   className="ancestor-link"
                   onClick={() => handleTermClick(ancestor.id)}
@@ -107,7 +107,7 @@ const GlossaryTermDetail = ({ term }) => {
                   {ancestor.term}
                 </button>
                 <span className="breadcrumb-separator">›</span>
-              </React.Fragment>
+              </div>
             ))}
             <span className="current-term">{term.term}</span>
           </div>

@@ -8,8 +8,8 @@ const GrammarSelector = ({ terms, selectedTermId, onSelectTerm, termsByLevel }) 
   // Filter terms by search query
   const filteredTerms = searchTerm
     ? terms.filter(term => 
-        term.term.toLowerCase().includes(searchTerm.toLowerCase()) || 
-        term.maoriTerm.toLowerCase().includes(searchTerm.toLowerCase())
+        (term.term && term.term.toLowerCase().includes(searchTerm.toLowerCase())) || 
+        (term.maoriTerm && term.maoriTerm.toLowerCase().includes(searchTerm.toLowerCase()))
       )
     : terms;
   
@@ -26,8 +26,8 @@ const GrammarSelector = ({ terms, selectedTermId, onSelectTerm, termsByLevel }) 
               {termsByLevel[level]
                 .filter(term => 
                   !searchTerm || 
-                  term.term.toLowerCase().includes(searchTerm.toLowerCase()) || 
-                  term.maoriTerm.toLowerCase().includes(searchTerm.toLowerCase())
+                  (term.term && term.term.toLowerCase().includes(searchTerm.toLowerCase())) || 
+                  (term.maoriTerm && term.maoriTerm.toLowerCase().includes(searchTerm.toLowerCase()))
                 )
                 .sort((a, b) => a.term.localeCompare(b.term))
                 .map(term => (
@@ -46,8 +46,8 @@ const GrammarSelector = ({ terms, selectedTermId, onSelectTerm, termsByLevel }) 
               }
               {termsByLevel[level].filter(term => 
                 !searchTerm || 
-                term.term.toLowerCase().includes(searchTerm.toLowerCase()) || 
-                term.maoriTerm.toLowerCase().includes(searchTerm.toLowerCase())
+                (term.term && term.term.toLowerCase().includes(searchTerm.toLowerCase())) || 
+                (term.maoriTerm && term.maoriTerm.toLowerCase().includes(searchTerm.toLowerCase()))
               ).length === 0 && (
                 <div className="no-results">No terms match your search at this level</div>
               )}

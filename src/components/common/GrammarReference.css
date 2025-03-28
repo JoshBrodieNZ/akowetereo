@@ -407,6 +407,64 @@
   font-size: 1.1rem;
 }
 
+/* Level 4 children styles */
+.level4-children-container {
+  margin-top: 8px;
+  margin-bottom: 10px;
+  padding: 8px;
+  background-color: rgba(0, 0, 0, 0.02);
+  border-radius: 6px;
+}
+
+.level4-children-label {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: var(--dark-gray);
+  margin-bottom: 3px;
+}
+
+.level4-children-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+}
+
+.level4-child-term {
+  font-size: 0.8rem;
+  color: var(--secondary-color);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.level4-child-term:hover {
+  text-decoration: underline;
+  color: var(--accent-color);
+}
+
+.level4-separator {
+  margin: 0 4px;
+  color: var(--medium-gray);
+}
+
+.has-level4-children .term-definition {
+  margin-bottom: 6px;
+}
+
+.with-expanded-sidebar .level4-children-container {
+  padding: 5px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.with-expanded-sidebar .level4-children-label {
+  font-size: 0.7rem;
+}
+
+.with-expanded-sidebar .level4-child-term {
+  font-size: 0.7rem;
+}
+
 .child-terms-grid {
   padding-left: 0;
   gap: 10px; /* Adjusted from default 15px - this is the key change we're keeping */
