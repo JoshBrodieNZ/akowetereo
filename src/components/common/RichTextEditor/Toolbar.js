@@ -5,9 +5,11 @@ import React from 'react';
  * 
  * @param {Object} props - Component props
  * @param {Object} props.editor - TipTap editor instance
+ * @param {Function} props.toggleMarkdownMode - Function to toggle markdown mode
+ * @param {boolean} props.markdownMode - Current markdown mode state
  * @returns {JSX.Element} Toolbar component with formatting buttons
  */
-const Toolbar = ({ editor }) => {
+const Toolbar = ({ editor, toggleMarkdownMode, markdownMode }) => {
   if (!editor) {
     return null;
   }
@@ -125,6 +127,17 @@ const Toolbar = ({ editor }) => {
             editor.chain().focus().insertTable({ rows: 3, cols: 3 }).run();
           }}
         />
+      </div>
+      
+      <div className="toolbar-group mode-toggle-group">
+        <button 
+          type="button"
+          onClick={toggleMarkdownMode} 
+          className={`mode-toggle-btn ${markdownMode ? 'active' : ''}`}
+          title={markdownMode ? 'Switch to rich text editor' : 'Switch to markdown editor'}
+        >
+          View as Markdown
+        </button>
       </div>
     </div>
   );

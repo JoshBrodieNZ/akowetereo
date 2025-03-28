@@ -1,5 +1,6 @@
-import React, { createContext, useState, useCallback } from 'react';
+import React, { createContext, useState, useCallback, useEffect, useContext } from 'react';
 import { glossaryData, findTermById as findTerm, searchTerms as search } from '../data/glossary';
+import { useSettings } from './settings/SettingsContext';
 
 /**
  * GlossaryContext
@@ -27,6 +28,8 @@ export const GlossaryContext = createContext();
  * @param {React.ReactNode} props.children - Child components that will have access to this context
  */
 export const GlossaryProvider = ({ children }) => {
+  const { settings } = useSettings();
+  
   // Controls whether the glossary sidebar is visible
   const [isOpen, setIsOpen] = useState(false);
   
@@ -62,8 +65,13 @@ export const GlossaryProvider = ({ children }) => {
       setActiveTerm(term);
       setSidebarView('detail'); // Always show detail view when opening a specific term
       setIsOpen(true);
+      
+      // Auto-expand sidebar if setting is enabled
+      if (settings.autoExpandSidebar) {
+        setIsExpanded(true);
+      }
     }
-  }, [findTermById]);
+  }, [findTermById, settings.autoExpandSidebar]);
   
   /**
    * Closes the glossary sidebar

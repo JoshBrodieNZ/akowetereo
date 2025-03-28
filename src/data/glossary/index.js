@@ -55,6 +55,47 @@ import rerepātai from './terms/rerepātai';
 import rerewhakahau from './terms/rerewhakahau';
 import demonstratives from './terms/demonstratives';
 /**
+ * Glossary terms hierarchy structure
+ * 
+ * This structure defines the nesting relationships between grammatical terms.
+ * Each entry in the object represents a parent term with an array of child terms.
+ * The hierarchy is used to generate the breadcrumbs, determine parent/child relationships,
+ * and display the hierarchy in the grammar reference.
+ *
+ * Format: { [parentId]: [childId1, childId2, ...] }
+ */
+export const termsHierarchy = {
+  // Top-level grammatical categories
+  'tumu': ['tuingoa', 'tumahi', 'tuahua', 'tupatai', 'tuwahi', 'putohu'],
+  'pumahi': ['pumahi-tamAi'],
+  'kianga': ['kianga-tuingoa', 'kianga-tumahi', 'kianga-puhono'],
+  'rerenga': ['rerenga-mahi', 'rerenga-ingoa'],
+  'sentence-components': [
+    'aho', 
+    'predicate-subject-comment',
+    'reremama',
+    'rerepuhui',
+    'rerehaoho',
+    'rerehanga',
+    'rerepātai',
+    'rerewhakahau'
+  ],
+  
+  // Second-level categories
+  'tuingoa': ['punga'],
+  'tumahi': [
+    'tumahi-whiti', 
+    'tumahi-poro', 
+    'tumahi-ahua', 
+    'tumahi-oti',
+    'verb-classification'
+  ],
+  'aho': ['aho-motuhake', 'aho-whakawhirinaki', 'aho-tuingoa', 'aho-tuke', 'aho-whakamahuki'],
+  'puhono': ['puriro'],
+  'puinga': ['pumau']
+};
+
+/**
  * All glossary terms array
  * To add a new term:
  * 1. Create a new file in the terms directory (e.g., new-term.js)

@@ -46,11 +46,19 @@
   height: 0;
 }
 
-/* Toolbar styling */
+/* Editor Header and Toolbar styling */
+.editor-header {
+  display: flex;
+  background-color: var(--light-gray, #f0f0f0);
+  border-bottom: 1px solid var(--medium-gray, #ddd);
+}
+
 .editor-toolbar {
+  flex: 1;
   display: flex;
   flex-wrap: wrap;
   padding: 8px;
+  /* Removed padding-right that was making room for absolute toggle button */
   background-color: var(--light-gray, #f0f0f0);
   border-bottom: 1px solid var(--medium-gray, #ddd);
   gap: 8px;
@@ -195,13 +203,71 @@
   font-weight: bold;
 }
 
+/* Mode toggle button styling */
+.mode-toggle-group {
+  margin-left: auto; /* Push this group to the right */
+  border-left: 1px solid var(--medium-gray, #ddd);
+  border-right: none !important;
+}
+
+.mode-toggle-btn {
+  background-color: var(--light-gray, #eee);
+  border: 1px solid var(--medium-gray, #ccc);
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  min-width: 120px;
+}
+
+/* Markdown toolbar - simplified version of editor toolbar */
+.markdown-toolbar {
+  justify-content: flex-end;
+}
+
+.mode-toggle-btn:hover {
+  background-color: var(--primary-color-light, rgba(76, 175, 80, 0.1));
+}
+
+.mode-toggle-btn.active {
+  background-color: var(--primary-color-light, rgba(76, 175, 80, 0.2));
+  color: var(--primary-color, #4CAF50);
+}
+
+/* Markdown editor textarea styling */
+.markdown-editor {
+  flex: 1;
+  width: 100%;
+  padding: 16px;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-color, #333);
+  background-color: var(--light-gray, #f9f9f9);
+  tab-size: 2;
+  -moz-tab-size: 2;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* In markdown mode, adjust styling */
+.rich-text-editor.markdown-mode .editor-header {
+  border-bottom-color: var(--primary-color-light, rgba(76, 175, 80, 0.3));
+}
+
 /* In read-only mode, hide toolbar and change border */
 .rich-text-editor.read-only {
   border: 1px solid transparent;
   background-color: transparent;
 }
 
-.rich-text-editor.read-only .editor-toolbar {
+.rich-text-editor.read-only .editor-header {
   display: none;
 }
 

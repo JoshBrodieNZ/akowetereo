@@ -15,6 +15,7 @@ import './styles/App.css';
 // Contexts
 import { ProgressProvider } from './contexts/ProgressContext';
 import { GlossaryProvider } from './contexts/GlossaryContext';
+import { SettingsProvider } from './contexts/settings/SettingsContext';
 import useGlossary from './hooks/useGlossary';
 
 // Scroll management
@@ -107,11 +108,13 @@ const AppContent = () => {
  */
 function App() {
   return (
-    <ProgressProvider>
-      <GlossaryProvider>
-        <AppContent />
-      </GlossaryProvider>
-    </ProgressProvider>
+    <SettingsProvider>
+      <ProgressProvider>
+        <GlossaryProvider>
+          <AppContent />
+        </GlossaryProvider>
+      </ProgressProvider>
+    </SettingsProvider>
   );
 }
 

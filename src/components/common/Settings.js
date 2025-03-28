@@ -1,12 +1,18 @@
 import React, { useState, useContext } from 'react';
 import { ProgressContext } from '../../contexts/ProgressContext';
+import { useSettings } from '../../contexts/settings/SettingsContext';
+import logger from '../../utils/logging/logger';
 import './Settings.css';
 
 const Settings = () => {
   const { progress, resetProgress, exportProgress, importProgress, toggleUnlockAllLessons } = useContext(ProgressContext);
+  const { settings, updateSetting, updateNestedSetting, resetSettings } = useSettings();
   const [importCode, setImportCode] = useState('');
   const [exportCode, setExportCode] = useState('');
   const [message, setMessage] = useState({ text: '', type: '' });
+  
+  // Track active settings tab
+  const [activeTab, setActiveTab] = useState('general');
   
   const handleExportProgress = () => {
     const code = exportProgress();
@@ -64,6 +70,20 @@ const Settings = () => {
       });
   };
   
+  // Removed appearance-related handlers since we removed the appearance section
+  
+  // Removed vocab list handlers since they're already features in the vocab section by default
+  
+  const handleResetAllSettings = () => {
+    if (window.confirm('Are you sure you want to reset all settings to defaults? This cannot be undone.')) {
+      resetSettings();
+      setMessage({ text: 'All settings have been reset to defaults.', type: 'success' });
+      setTimeout(() => setMessage({ text: '', type: '' }), 3000);
+    }
+  };
+  
+  // Removed system settings handlers
+  
   return (
     <div className="settings">
       <h2>Settings</h2>
@@ -74,62 +94,126 @@ const Settings = () => {
         </div>
       )}
       
-      <div className="settings-section card">
-        <h3>Learning Options</h3>
-        <div className="setting-option">
-          <label className="toggle-label">
-            <span>Unlock All Lessons</span>
-            <div className="toggle-switch">
-              <input 
-                type="checkbox" 
-                checked={progress.unlockAllLessons} 
-                onChange={handleToggleUnlockAllLessons}
-              />
-              <span className="toggle-slider"></span>
-            </div>
-          </label>
+      <div className="settings-tabs">
+        <button 
+          className={`tab-button ${activeTab === 'general' ? 'active' : ''}`}
+          onClick={() => setActiveTab('general')}
+        >
+          General
+        </button>
+        <button 
+          className={`tab-button ${activeTab === 'learning' ? 'active' : ''}`}
+          onClick={() => setActiveTab('learning')}
+        >
+          Learning
+        </button>
+        <button 
+          className={`tab-button ${activeTab === 'progress' ? 'active' : ''}`}
+          onClick={() => setActiveTab('progress')}
+        >
+          Progress
+        </button>
+      </div>
+      
+      {/* General Settings */}
+      {activeTab === 'general' && (
+        <div className="settings-section card">
+          <h3>General Settings</h3>
           <p className="setting-description">
-            {progress.unlockAllLessons 
-              ? "All lessons are currently available regardless of completion order." 
-              : "Lessons follow the recommended learning sequence."}
+            Glossary terms are always highlighted in content.
           </p>
-        </div>
-      </div>
-      
-      <div className="settings-section card">
-        <h3>Export Progress</h3>
-        <p>Export your learning progress to use on another device or to save as a backup.</p>
-        <button onClick={handleExportProgress} className="primary-btn">Export Progress</button>
-        
-        {exportCode && (
-          <div className="export-code-container">
-            <textarea 
-              className="export-code" 
-              value={exportCode} 
-              readOnly 
-            />
-            <button onClick={copyToClipboard} className="secondary-btn">Copy Code</button>
+          
+          <div className="setting-option">
+            <label className="toggle-label">
+              <span>Auto-expand Sidebar</span>
+              <div className="toggle-switch">
+                <input 
+                  type="checkbox" 
+                  checked={settings.autoExpandSidebar} 
+                  onChange={() => updateSetting('autoExpandSidebar', !settings.autoExpandSidebar)}
+                />
+                <span className="toggle-slider"></span>
+              </div>
+            </label>
+            <p className="setting-description">
+              {settings.autoExpandSidebar 
+                ? "Glossary sidebar automatically expands when a term is clicked" 
+                : "Glossary sidebar opens in compact mode first"}
+            </p>
           </div>
-        )}
-      </div>
+        </div>
+      )}
       
-      <div className="settings-section card">
-        <h3>Import Progress</h3>
-        <p>Import your learning progress from another device or from a backup.</p>
-        <textarea 
-          className="import-code" 
-          value={importCode}
-          onChange={(e) => setImportCode(e.target.value)}
-          placeholder="Paste your import code here..."
-        />
-        <button onClick={handleImportProgress} className="primary-btn">Import Progress</button>
-      </div>
+      {/* Appearance Settings section removed */}
       
-      <div className="settings-section card danger-zone">
-        <h3>Reset Progress</h3>
-        <p>This will reset all your learning progress. This action cannot be undone.</p>
-        <button onClick={handleResetProgress} className="danger-btn">Reset All Progress</button>
-      </div>
+      {/* Learning Settings */}
+      {activeTab === 'learning' && (
+        <div className="settings-section card">
+          <h3>Learning Options</h3>
+          <div className="setting-option">
+            <label className="toggle-label">
+              <span>Unlock All Lessons</span>
+              <div className="toggle-switch">
+                <input 
+                  type="checkbox" 
+                  checked={progress.unlockAllLessons} 
+                  onChange={handleToggleUnlockAllLessons}
+                />
+                <span className="toggle-slider"></span>
+              </div>
+            </label>
+            <p className="setting-description">
+              {progress.unlockAllLessons 
+                ? "All lessons are currently available regardless of completion order." 
+                : "Lessons follow the recommended learning sequence."}
+            </p>
+          </div>
+          
+          {/* Other learning options removed as they're already features in the vocab section by default */}
+        </div>
+      )}
+      
+      {/* System Settings section removed */}
+      
+      {/* Progress Management */}
+      {activeTab === 'progress' && (
+        <>
+          <div className="settings-section card">
+            <h3>Export Progress</h3>
+            <p>Export your learning progress to use on another device or to save as a backup.</p>
+            <button onClick={handleExportProgress} className="primary-btn">Export Progress</button>
+            
+            {exportCode && (
+              <div className="export-code-container">
+                <textarea 
+                  className="export-code" 
+                  value={exportCode} 
+                  readOnly 
+                />
+                <button onClick={copyToClipboard} className="secondary-btn">Copy Code</button>
+              </div>
+            )}
+          </div>
+          
+          <div className="settings-section card">
+            <h3>Import Progress</h3>
+            <p>Import your learning progress from another device or from a backup.</p>
+            <textarea 
+              className="import-code" 
+              value={importCode}
+              onChange={(e) => setImportCode(e.target.value)}
+              placeholder="Paste your import code here..."
+            />
+            <button onClick={handleImportProgress} className="primary-btn">Import Progress</button>
+          </div>
+          
+          <div className="settings-section card danger-zone">
+            <h3>Reset Progress</h3>
+            <p>This will reset all your learning progress. This action cannot be undone.</p>
+            <button onClick={handleResetProgress} className="danger-btn">Reset All Progress</button>
+          </div>
+        </>
+      )}
     </div>
   );
 };

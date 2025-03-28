@@ -23,17 +23,37 @@ The application supports two custom link formats in Markdown content:
 1. **Glossary terms**: `[[ref|display text|term-id]]`
 2. **Vocabulary lists**: `[[vocab|display text|list-id]]`
 
-### Processing Approach
+### React-Friendly Processing Approach
 
-The new implementation uses a two-step process:
+The implementation follows React's best practices with a declarative approach:
 
-1. **Pre-processing**: Transform custom link syntax into standard Markdown links with special attributes
+1. **Pre-processing with useMemo**: Transform custom link syntax into standard Markdown links with special attributes
    ```javascript
    // From: [[ref|term name|term-id]]
    // To: [term name](#ref:term-id)
+   
+   // Memoized to avoid reprocessing on every render
+   const processedText = useMemo(() => processCustomLinks(text), [text]);
    ```
 
-2. **Custom renderer**: Use react-markdown's component override to render these special links as interactive buttons
+2. **Component composition**: Use specialized components for different link types
+   ```javascript
+   // Main link handler delegates to specialized components
+   const CustomLink = ({ href, children }) => {
+     if (isGlossaryLink(href)) {
+       return <GlossaryTermButton id={extractId(href)}>{children}</GlossaryTermButton>;
+     }
+     if (isVocabLink(href)) {
+       return <VocabListButton id={extractId(href)}>{children}</VocabListButton>;
+     }
+     // etc...
+   };
+   ```
+
+3. **Performance optimization**: Using React.memo for frequently reused components
+   ```javascript
+   th: React.memo(({node, ...props}) => <th {...props} />)
+   ```
 
 ### Navigation Handling
 
@@ -43,6 +63,14 @@ The component handles two types of navigation differently:
 2. **Vocabulary lists**: Uses React Router's `useNavigate` hook to navigate to the vocabulary list page
 
 This ensures a consistent user experience while maintaining the single-page application architecture.
+
+### Styling Approach
+
+The implementation uses proper React styling patterns:
+
+1. **CSS files**: All styles are defined in external CSS files instead of inline or injected styles
+2. **Responsive wrappers**: Table components are wrapped in responsive containers
+3. **Class-based styling**: Components use className props instead of inline styles
 
 ### Code Structure
 
@@ -63,6 +91,18 @@ A test component (`MarkdownWithGlossaryTest.js`) is available at the route `/deb
 - Blockquotes
 - Lists
 
+## React Patterns Implemented
+
+The implementation follows several key React patterns and best practices:
+
+1. **Declarative rendering**: Using React's component model instead of imperative DOM manipulation
+2. **Pure component functions**: Components focus on rendering based on props without side effects
+3. **Component composition**: Breaking complex components into smaller, focused components
+4. **Memoization**: Using useMemo to optimize expensive operations
+5. **Performance optimization**: React.memo for frequently reused components
+6. **External CSS**: Using proper CSS files instead of direct style injection
+7. **Accessibility**: Adding aria attributes for better screen reader support
+
 ## Future Improvements
 
 Potential future enhancements include:
@@ -71,7 +111,7 @@ Potential future enhancements include:
 2. **Custom Markdown Plugin**: Create a proper remark plugin for the custom link syntax
 3. **Schema Validation**: Add runtime validation of glossary terms and vocabulary list references
 4. **Content Preview**: Add ability to preview content with glossary terms highlighted
-5. **Accessibility Improvements**: Ensure all interactive elements meet WAI-ARIA standards
+5. **Additional Testing**: Add unit tests for the component and its functions
 
 ## Migration Notes
 
