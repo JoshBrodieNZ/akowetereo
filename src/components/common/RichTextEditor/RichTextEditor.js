@@ -264,14 +264,21 @@ const RichTextEditor = ({
     }
   }, [editor]);
 
-  // Only try to restore cursor position when we have cursor data and in markdown mode
+  // Restore cursor position after render
   useEffect(() => {
     if (markdownMode && textareaRef.current && cursorPositionRef.current) {
       const { start, end } = cursorPositionRef.current;
-      textareaRef.current.selectionStart = start;
-      textareaRef.current.selectionEnd = end;
+      
+      // Schedule cursor positioning after the render is complete
+      // This ensures React has finished updating the DOM
+      requestAnimationFrame(() => {
+        if (textareaRef.current) { // Check ref is still valid
+          textareaRef.current.selectionStart = start;
+          textareaRef.current.selectionEnd = end;
+        }
+      });
     }
-  });  // No dependencies = run after every render
+  }, [markdownMode, internalContent]);  // Re-run when content changes
   
   // Update content when value changes externally
   useEffect(() => {
