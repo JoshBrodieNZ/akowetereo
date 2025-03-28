@@ -27,3 +27,18 @@
   font-family: monospace;
   resize: vertical;
 }
+
+/* Rich Text Editor styling in slides */
+.slide-edit-form .rich-text-editor {
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  margin-top: 5px;
+}
+
+.slide-edit-form .editor-header {
+  border-bottom: 1px solid #ced4da;
+}
+
+.slide-edit-form .rich-text-editor-content {
+  padding: 10px;
+}

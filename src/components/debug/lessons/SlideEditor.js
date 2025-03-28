@@ -1,5 +1,6 @@
 import React from 'react';
 import ExamplesEditor from './ExamplesEditor';
+import RichTextEditor from '../../common/RichTextEditor/RichTextEditor';
 import './SlideEditor.css';
 
 const SlideEditor = ({ slide, onSlideChange }) => {
@@ -25,30 +26,30 @@ const SlideEditor = ({ slide, onSlideChange }) => {
       
       <div className="form-group">
         <label>Text (Markdown supported)</label>
-        <textarea 
+        <RichTextEditor 
           value={slide.text || ''} 
-          onChange={(e) => handleFieldChange('text', e.target.value)}
-          rows={8}
+          onChange={(value) => handleFieldChange('text', value)}
+          minHeight={200}
           placeholder="## Markdown Heading\n\nAdd your content here. You can use [[ref|term name|term-id]] syntax to link to glossary terms."
         />
       </div>
       
       <div className="form-group">
         <label>Explanation (optional, Markdown supported)</label>
-        <textarea 
+        <RichTextEditor 
           value={slide.explanation || ''} 
-          onChange={(e) => handleFieldChange('explanation', e.target.value)}
-          rows={4}
+          onChange={(value) => handleFieldChange('explanation', value)}
+          minHeight={150}
           placeholder="Optional additional explanation that appears below the main text."
         />
       </div>
       
       <div className="form-group">
         <label>Note (optional, Markdown supported)</label>
-        <textarea 
+        <RichTextEditor 
           value={slide.note || ''} 
-          onChange={(e) => handleFieldChange('note', e.target.value)}
-          rows={3}
+          onChange={(value) => handleFieldChange('note', value)}
+          minHeight={100}
           placeholder="Optional note that appears with a special 'Note:' label."
         />
       </div>

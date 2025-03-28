@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import SlideEditor from './SlideEditor';
 import TagsEditor from './TagsEditor';
+import RichTextEditor from '../../common/RichTextEditor/RichTextEditor';
 import { findStreamByLessonId } from '../../../data/lessons/streams';
 import './LessonEditor.css';
 
@@ -168,10 +169,11 @@ const LessonEditor = ({ lesson, onLessonChange }) => {
         </div>
         <div className="form-group">
           <label>Description</label>
-          <textarea 
+          <RichTextEditor 
             value={lesson.description} 
-            onChange={(e) => handleLessonChange('description', e.target.value)}
-            rows={3}
+            onChange={(value) => handleLessonChange('description', value)}
+            minHeight={120}
+            placeholder="Brief description of what this lesson covers"
           />
         </div>
         <div className="form-group">

@@ -57,6 +57,17 @@
   resize: vertical;
 }
 
+/* Rich Text Editor styling in lesson editor */
+.lesson-editor .rich-text-editor {
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  margin-top: 5px;
+}
+
+.lesson-editor .form-group .mode-toggle-group {
+  border-left: 1px solid #ddd;
+}
+
 .slides-editor {
   margin-top: 2rem;
 }
