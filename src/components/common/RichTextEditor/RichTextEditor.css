@@ -94,11 +94,11 @@
 }
 
 .menu-button:hover {
-  background-color: var(--primary-color-light, rgba(76, 175, 80, 0.1));
+  background-color: var(--primary-light, rgba(76, 175, 80, 0.1));
 }
 
 .menu-button.is-active {
-  background-color: var(--primary-color-light, rgba(76, 175, 80, 0.2));
+  background-color: var(--primary-light, rgba(76, 175, 80, 0.2));
   color: var(--primary-color, #4CAF50);
 }
 
@@ -108,7 +108,7 @@
   margin-top: 1em;
   margin-bottom: 0.5em;
   font-weight: 600;
-  color: var(--primary-color-dark, #2E7D32);
+  color: var(--primary-dark, #2E7D32);
 }
 
 .rich-text-editor-content h2 {
@@ -116,7 +116,7 @@
   margin-top: 1em;
   margin-bottom: 0.5em;
   font-weight: 600;
-  color: var(--primary-color-dark, #2E7D32);
+  color: var(--primary-dark, #2E7D32);
 }
 
 .rich-text-editor-content h3 {
@@ -124,7 +124,7 @@
   margin-top: 1em;
   margin-bottom: 0.5em;
   font-weight: 600;
-  color: var(--primary-color-dark, #2E7D32);
+  color: var(--primary-dark, #2E7D32);
 }
 
 .rich-text-editor-content p {
@@ -229,11 +229,11 @@
 }
 
 .mode-toggle-btn:hover {
-  background-color: var(--primary-color-light, rgba(76, 175, 80, 0.1));
+  background-color: var(--primary-light, rgba(76, 175, 80, 0.1));
 }
 
 .mode-toggle-btn.active {
-  background-color: var(--primary-color-light, rgba(76, 175, 80, 0.2));
+  background-color: var(--primary-light, rgba(76, 175, 80, 0.2));
   color: var(--primary-color, #4CAF50);
 }
 
@@ -258,7 +258,7 @@
 
 /* In markdown mode, adjust styling */
 .rich-text-editor.markdown-mode .editor-header {
-  border-bottom-color: var(--primary-color-light, rgba(76, 175, 80, 0.3));
+  border-bottom-color: var(--primary-light, rgba(76, 175, 80, 0.3));
 }
 
 /* In read-only mode, hide toolbar and change border */

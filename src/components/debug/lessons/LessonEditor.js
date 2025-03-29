@@ -31,7 +31,12 @@ const LessonEditor = ({ lesson, onLessonChange }) => {
   const handleAddSlide = () => {
     const newSlide = {
       title: 'New Slide',
-      text: '## New Slide Content\n\nAdd your content here.'
+      elements: [
+        {
+          type: 'text',
+          content: '## New Slide Content\n\nAdd your content here.'
+        }
+      ]
     };
     
     const updatedLesson = {
@@ -223,6 +228,7 @@ const LessonEditor = ({ lesson, onLessonChange }) => {
             Unvalidated content will be marked as placeholder in the application.
           </div>
         </div>
+
       </div>
       
       <div className="slides-editor">

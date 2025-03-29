@@ -1,4 +1,4 @@
-// Template for a new lesson
+// Template for a new lesson with flexible elements structure
 // To use:
 // 1. Copy this file with a new name (e.g., lesson-3.js)
 // 2. Fill in the content
@@ -28,32 +28,54 @@ export default {
   
   // Array of slides that make up this lesson
   content: [
-    // First slide
+    // First slide example
     {
       // Title shown at the top of each slide
       title: 'First Slide Title',
       
-      // Main text content - can include glossary terms that will be linked automatically
-      text: 'Main text content for this slide. Terms like verb marker or sentence structure will be automatically linked to the glossary.',
-      
-      // Optional additional explanatory text
-      explanation: 'Additional detailed explanation if needed',
-      
-      // Optional note to highlight important information
-      note: 'Optional note or important information'
+      // Array of elements that can be arranged in any order
+      elements: [
+        // Text element example
+        {
+          type: 'text',
+          content: 'Main text content for this slide. Terms like verb marker or sentence structure will be automatically linked to the glossary.'
+        },
+        
+        // Explanation element example
+        {
+          type: 'explanation',
+          content: 'Additional detailed explanation if needed'
+        },
+        
+        // Note element example
+        {
+          type: 'note',
+          content: 'Optional note or important information'
+        }
+      ]
     },
     
     // Slide with examples
     {
       title: 'Slide With Examples',
-      text: 'Introduction to the examples below.',
-      examples: [
+      elements: [
+        // Text introduction element
         {
+          type: 'text',
+          content: 'Introduction to the examples below.'
+        },
+        
+        // Example element
+        {
+          type: 'example',
           // The te reo Māori sentence
           sentence: 'Te reo Māori example sentence here.',
           
           // The English translation
           translation: 'English translation of the sentence.',
+          
+          // Optional note about this example
+          note: 'Optional note specific to this example',
           
           // The breakdown of the sentence at different levels
           breakdown: {
@@ -101,7 +123,7 @@ export default {
                 structure: {
                   nucleus: 'Nucleus text only'
                 }
-              },
+              }
               // Add more phrases as needed
             ],
             
@@ -116,19 +138,81 @@ export default {
                 text: 'word',
                 explanation: 'Explanation of the second word',
                 translation: 'Translation of the second word'
-              },
+              }
               // Add more words as needed
             ]
           }
+        },
+        
+        // Additional example element
+        {
+          type: 'example',
+          sentence: 'Another te reo Māori example.',
+          translation: 'Another English translation.',
+          breakdown: {
+            sentence: [
+              {
+                text: 'Another te reo Māori example.',
+                explanation: 'Explanation of this sentence',
+                translation: 'Another English translation.'
+              }
+            ]
+            // Add more breakdown levels as needed
+          }
+        },
+        
+        // Can add more explanation after examples
+        {
+          type: 'explanation',
+          content: 'Elements can be arranged in any order, allowing explanations to be placed after examples if needed.'
         }
-        // Add more examples as needed
       ]
     },
     
-    // Add more slides as needed
+    // Another slide example showing flexibility
     {
-      title: 'Another Slide',
-      text: 'Content for another slide...'
+      title: 'Slide With Mixed Element Order',
+      elements: [
+        // Start with a note
+        {
+          type: 'note',
+          content: 'Notes can appear at the beginning of a slide'
+        },
+        
+        // Text content
+        {
+          type: 'text',
+          content: 'Text elements can be interspersed throughout the slide'
+        },
+        
+        // Example in the middle
+        {
+          type: 'example',
+          sentence: 'Te reo Māori example in the middle of a slide.',
+          translation: 'English translation.'
+          // Breakdown is optional
+        },
+        
+        // More text after example
+        {
+          type: 'text',
+          content: 'More text can follow examples, creating a natural reading flow.'
+        },
+        
+        // Multiple explanations can be used
+        {
+          type: 'explanation',
+          content: 'Multiple explanation blocks can be used in a single slide'
+        },
+        
+        // Another explanation
+        {
+          type: 'explanation',
+          content: 'This allows for more complex, structured content'
+        }
+      ]
     }
+    
+    // Add more slides as needed
   ]
 };

@@ -13,7 +13,7 @@
 }
 
 .lesson-progress {
-  margin-bottom: 20px;
+  margin-bottom: 15px;
 }
 
 .progress-text {
@@ -38,48 +38,48 @@
 }
 
 .lesson-content {
-  padding: 30px;
-  margin-bottom: 20px;
+  padding: 20px;
+  margin-bottom: 15px;
 }
 
 .lesson-content h3 {
-  margin-bottom: 20px;
+  margin-bottom: 15px;
   color: var(--secondary-color);
 }
 
 .lesson-content p {
-  margin-bottom: 20px;
-  line-height: 1.6;
+  margin-bottom: 15px;
+  line-height: 1.5;
 }
 
 /* Styles for Markdown content */
 .lesson-text, .explanation-content, .note-text {
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 .lesson-text p, .explanation-content p, .note-text p {
-  margin-bottom: 1em;
+  margin-bottom: 0.8em;
 }
 
 .lesson-text ul, .lesson-text ol, .explanation-content ul, .explanation-content ol {
-  margin-bottom: 1em;
-  padding-left: 2em;
+  margin-bottom: 0.8em;
+  padding-left: 1.5em;
 }
 
 .lesson-text ul li, .explanation-content ul li {
   list-style-type: disc;
-  margin-bottom: 0.5em;
+  margin-bottom: 0.3em;
 }
 
 .lesson-text ol li, .explanation-content ol li {
   list-style-type: decimal;
-  margin-bottom: 0.5em;
+  margin-bottom: 0.3em;
 }
 
 .lesson-text h1, .lesson-text h2, .lesson-text h3, .lesson-text h4, .lesson-text h5, .lesson-text h6,
 .explanation-content h1, .explanation-content h2, .explanation-content h3, .explanation-content h4, .explanation-content h5, .explanation-content h6 {
-  margin-top: 1.5em;
-  margin-bottom: 0.75em;
+  margin-top: 1.2em;
+  margin-bottom: 0.6em;
 }
 
 .lesson-text code, .explanation-content code {
@@ -131,10 +131,15 @@
 }
 
 .explanation-box, .example-box, .note-box {
-  margin: 20px 0;
-  padding: 15px;
+  margin: 8px 0; /* Reduced from 12px to 8px */
+  padding: 12px;
   border-radius: var(--border-radius);
   background-color: var(--light-gray);
+}
+
+/* Tighter spacing when multiple examples are adjacent */
+.example-box + .example-box {
+  margin-top: 6px; /* Even less margin between consecutive examples */
 }
 
 .explanation-box {
@@ -143,6 +148,7 @@
 
 .example-box {
   border-left: 4px solid var(--accent-color);
+  padding: 8px; /* Further reduce padding */
 }
 
 .note-box {
@@ -151,34 +157,34 @@
 }
 
 .explanation-box h4 {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   color: var(--text-color);
 }
 
 .example-box h4 {
-  margin-bottom: 15px;
+  margin-bottom: 6px; /* Reduced from 10px */
   color: var(--text-color);
   font-style: italic;
   font-size: 1.1em;
   font-weight: 500;
   border-bottom: 1px solid var(--light-gray);
-  padding-bottom: 8px;
+  padding-bottom: 4px; /* Reduced from 6px */
 }
 
 .simple-example {
-  margin-top: 10px;
+  margin-top: 5px; /* Reduced from 8px */
 }
 
 .simple-example .sentence-translation {
   margin-bottom: 0;
-  line-height: 1.5;
+  line-height: 1.3; /* Reduced from 1.5 */
   color: var(--text-color);
 }
 
 .example-note {
-  margin-top: 15px;
+  margin-top: 6px; /* Reduced from 10px */
   color: var(--dark-gray);
-  padding-top: 8px;
+  padding-top: 4px; /* Reduced from 6px */
   border-top: 1px dashed var(--light-gray);
   font-size: 0.95em;
 }
@@ -193,6 +199,10 @@
 .example-note .markdown-content {
   display: inline;
   font-style: italic;
+}
+
+.example-note .markdown-content p {
+  margin-bottom: 0.4em; /* Ensure paragraphs in notes have minimal spacing */
 }
 
 .example-note .markdown-content p:last-child {
@@ -263,7 +273,7 @@
 
 @media (max-width: 768px) {
   .lesson-content {
-    padding: 20px;
+    padding: 15px;
   }
   
   .lesson-navigation {

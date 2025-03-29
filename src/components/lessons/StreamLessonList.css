@@ -96,7 +96,7 @@
 }
 
 .stream-title-row h3 {
-  color: var(--primary-color-dark);
+  color: var(--primary-dark);
   margin: 0;
   /* Removed overflow/text-overflow/white-space to allow wrapping */
   flex: 1; /* Allow title to take available space */
@@ -271,7 +271,7 @@
 .lesson-details h4 {
   margin-top: 0;
   margin-bottom: 5px;
-  color: var(--primary-color-dark);
+  color: var(--primary-dark);
 }
 
 .lesson-details p {
@@ -323,7 +323,7 @@
 }
 
 .lesson-link:hover {
-  background-color: var(--primary-color-dark);
+  background-color: var(--primary-dark);
 }
 
 .stream-wrap-up-link {
@@ -353,7 +353,7 @@
 }
 
 .wrap-up-button.completed-stream:hover {
-  background-color: var(--primary-color-dark);
+  background-color: var(--primary-dark);
 }
 
 .unvalidated-badge {

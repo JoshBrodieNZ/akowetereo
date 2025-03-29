@@ -17,6 +17,11 @@ export default {
     Aho Whakawhirinaki (subordinate clauses), also called dependent clauses, are clauses in te reo 
     Māori that cannot stand alone as complete sentences. They depend on the main clause (aho motuhake) 
     and serve to support or expand on it, providing additional information or context.
+    There are a number of different types of subordinate clause including:
+
+* [[ref|Aho Tūingoa|aho-tuingoa]]
+* [[ref|Aho Tūkē|aho-tuke]]
+* [[ref|Aho Whakamahuki|aho-whakamahuki]]
     
     ## Characteristics of Subordinate Clauses
     

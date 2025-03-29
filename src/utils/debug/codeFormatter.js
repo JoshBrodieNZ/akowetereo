@@ -136,9 +136,9 @@ export const formatGrammarTermToJsCode = (term) => {
   delete processedTerm.parentTerm;
   delete processedTerm.categoryTitle; // This property is used for display but not needed for hierarchy
   
-  // Pre-process longDefinition to ensure proper markdown formatting
-  if (processedTerm.longDefinition) {
-    // Normalize formatting in longDefinition
+  // Handle both old and new format terms
+  if (processedTerm.longDefinition && !processedTerm.elements) {
+    // Old format with longDefinition - normalize formatting
     let longDef = processedTerm.longDefinition;
     
     // 1. Replace triple spaces (used for line breaks)
@@ -153,6 +153,27 @@ export const formatGrammarTermToJsCode = (term) => {
     
     // Update the term with fixed longDefinition
     processedTerm.longDefinition = longDef;
+  } else if (processedTerm.elements) {
+    // New format with elements - format each element's content
+    processedTerm.elements = processedTerm.elements.map(element => {
+      if (element.content && typeof element.content === 'string') {
+        // Format content fields in text, explanation, and note elements
+        let content = element.content;
+        
+        // 1. Replace triple spaces (used for line breaks)
+        content = content.replace(/\s{3,}/g, ' ');
+        
+        // 2. Normalize list formatting
+        content = content.replace(/^-\s+/gm, '* ');
+        content = content.replace(/^(\d+)\.\s+/gm, '$1. ');
+        
+        // 3. Ensure proper spacing for markdown lists and paragraphs
+        content = content.replace(/\n\n\n+/g, '\n\n');
+        
+        return { ...element, content };
+      }
+      return element;
+    });
   }
   
   return formatObjectToJsCode(processedTerm, {

@@ -1,34 +1,49 @@
-// Lesson 1: Basic Sentence Structure
+// Lesson: Basic Sentence Structure
 export default {
   id: 'lesson-1',
   title: 'Basic Sentence Structure',
   description: 'Learn the fundamental word order in te reo Māori sentences.',
   exercise: 'exercise-1',
-  tags: ['grammar', 'sentence-structure', 'beginner'],
+  tags: [
+    'grammar',
+    'sentence-structure',
+    'beginner'
+  ],
   level: 1,
   content: [
     {
       title: 'Word Order in Te Reo Māori',
-      text: `## Word Order Differences
+      elements: [
+        {
+          type: 'text',
+          content: `## Word Order Differences
 
-In te reo Māori, [[ref|sentences|rerenga]] typically follow a different pattern than English. 
+In te reo Māori, [[ref|sentences|rerenga]] typically follow a different pattern than English.
 
 The basic word order is:
 * **[[ref|Verb-Subject-Object|sentence-structure]]** (VSO) in te reo Māori
 * Compared to English which uses Subject-Verb-Object (SVO)
 
 > Understanding this fundamental difference is key to forming correct sentences.`
+        }
+      ]
     },
     {
       title: 'Sentence Components',
-      text: `A te reo Māori [[ref|sentence|rerenga]] has three main components:
+      elements: [
+        {
+          type: 'text',
+          content: `A te reo Māori [[ref|sentence|rerenga]] has three main components:
 
 1. The [[ref|predicate|kianga]] - what is being said
 2. The [[ref|subject|tuingoa]] - who or what we're talking about
 3. Comments - additional information
 
-These form the building blocks of every sentence you'll create.`,
-      explanation: `These components form a complete thought and can be analysed at different levels:
+These form the building blocks of every sentence you'll create.`
+        },
+        {
+          type: 'explanation',
+          content: `These components form a complete thought and can be analysed at different levels:
 
 | Level | Description | Te Reo Term |
 |-------|-------------|-------------|
@@ -38,11 +53,14 @@ These form the building blocks of every sentence you'll create.`,
 | [[ref&#124;Word&#124;tumu]] | Single unit of language | Tumu |
 
 Understanding these levels helps break down complex sentences.`
+        }
+      ]
     },
     {
       title: 'Simple Verbal Sentence Example',
-      examples: [
+      elements: [
         {
+          type: 'example',
           sentence: 'Kei te kai a Mere i te āporo.',
           translation: 'Mary is eating the apple.',
           breakdown: {
@@ -77,7 +95,7 @@ Understanding these levels helps break down complex sentences.`
               },
               {
                 text: 'a Mere',
-                explanation: 'This is a noun phrase (kīanga tūingoa) with the personal article \'a\' and a proper noun.',
+                explanation: "This is a noun phrase (kīanga tūingoa) with the personal article 'a' and a proper noun.",
                 translation: 'Mary',
                 structure: {
                   preposed: 'a',
@@ -86,7 +104,7 @@ Understanding these levels helps break down complex sentences.`
               },
               {
                 text: 'i te āporo',
-                explanation: 'This is a prepositional phrase (kīanga pūhono) showing the direct object with the marker \'i\'.',
+                explanation: "This is a prepositional phrase (kīanga pūhono) showing the direct object with the marker 'i'.",
                 translation: 'the apple',
                 structure: {
                   preposed: 'i',
@@ -97,17 +115,17 @@ Understanding these levels helps break down complex sentences.`
             word: [
               {
                 text: 'Kei',
-                explanation: 'Present tense marker (pūmahi) forming part of \'kei te\'.',
+                explanation: "Present tense marker (pūmahi) forming part of 'kei te'.",
                 translation: 'present tense marker'
               },
               {
                 text: 'te',
-                explanation: 'Part of the verbal particle \'kei te\' indicating present continuous tense.',
+                explanation: "Part of the verbal particle 'kei te' indicating present continuous tense.",
                 translation: 'present continuous marker'
               },
               {
                 text: 'kai',
-                explanation: 'Transitive verb (tūmahi whiti) meaning \'to eat\'.',
+                explanation: "Transitive verb (tūmahi whiti) meaning 'to eat'.",
                 translation: 'eat'
               },
               {
@@ -117,7 +135,7 @@ Understanding these levels helps break down complex sentences.`
               },
               {
                 text: 'Mere',
-                explanation: 'Proper noun (tūmoko) - a person\'s name.',
+                explanation: "Proper noun (tūmoko) - a person's name.",
                 translation: 'Mary'
               },
               {
@@ -127,18 +145,19 @@ Understanding these levels helps break down complex sentences.`
               },
               {
                 text: 'te',
-                explanation: 'Definite article (pū tautuhi) - \'the\'.',
+                explanation: "Definite article (pū tautuhi) - 'the'.",
                 translation: 'the'
               },
               {
                 text: 'āporo',
-                explanation: 'Common noun (tūingoa) - \'apple\'.',
+                explanation: "Common noun (tūingoa) - 'apple'.",
                 translation: 'apple'
               }
             ]
           }
         },
         {
+          type: 'example',
           sentence: 'Kei te mahi a Hemi i te whare nui.',
           translation: 'Hemi is working on the big house.',
           breakdown: {
@@ -173,7 +192,7 @@ Understanding these levels helps break down complex sentences.`
               },
               {
                 text: 'a Hemi',
-                explanation: 'This is a noun phrase with the personal article \'a\' and a proper noun.',
+                explanation: "This is a noun phrase with the personal article 'a' and a proper noun.",
                 translation: 'Hemi',
                 structure: {
                   preposed: 'a',
@@ -194,17 +213,17 @@ Understanding these levels helps break down complex sentences.`
             word: [
               {
                 text: 'Kei',
-                explanation: 'Present tense marker forming part of \'kei te\'.',
+                explanation: "Present tense marker forming part of 'kei te'.",
                 translation: 'present tense marker'
               },
               {
                 text: 'te',
-                explanation: 'Part of the verbal particle \'kei te\' indicating present continuous tense.',
+                explanation: "Part of the verbal particle 'kei te' indicating present continuous tense.",
                 translation: 'present continuous marker'
               },
               {
                 text: 'mahi',
-                explanation: 'Transitive verb meaning \'to work\' or \'to do\'.',
+                explanation: "Transitive verb meaning 'to work' or 'to do'.",
                 translation: 'work/do'
               },
               {
@@ -214,7 +233,7 @@ Understanding these levels helps break down complex sentences.`
               },
               {
                 text: 'Hemi',
-                explanation: 'Proper noun - a person\'s name.',
+                explanation: "Proper noun - a person's name.",
                 translation: 'Hemi/James'
               },
               {
@@ -224,17 +243,17 @@ Understanding these levels helps break down complex sentences.`
               },
               {
                 text: 'te',
-                explanation: 'Definite article - \'the\'.',
+                explanation: "Definite article - 'the'.",
                 translation: 'the'
               },
               {
                 text: 'whare',
-                explanation: 'Common noun - \'house\'.',
+                explanation: "Common noun - 'house'.",
                 translation: 'house'
               },
               {
                 text: 'nui',
-                explanation: 'Adjective - \'big\' or \'large\', modifying the noun \'whare\'.',
+                explanation: "Adjective - 'big' or 'large', modifying the noun 'whare'.",
                 translation: 'big/large'
               }
             ]
@@ -244,7 +263,10 @@ Understanding these levels helps break down complex sentences.`
     },
     {
       title: 'Understanding Phrase Structure',
-      text: `## Phrase Components
+      elements: [
+        {
+          type: 'text',
+          content: `## Phrase Components
 
 In te reo Māori, phrases are structured with these components:
 
@@ -255,6 +277,8 @@ In te reo Māori, phrases are structured with these components:
 The example sentences in this lesson show these components highlighted for each phrase.
 
 > This **phrase structure** is important to understand as you build more complex sentences.`
+        }
+      ]
     }
   ]
 };

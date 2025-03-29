@@ -83,7 +83,7 @@
 }
 
 .section-header.expanded {
-  background-color: var(--primary-color-light);
+  background-color: var(--primary-light);
 }
 
 .expand-icon {
@@ -198,7 +198,7 @@
 }
 
 .add-btn:hover {
-  background-color: var(--primary-color-dark);
+  background-color: var(--primary-dark);
 }
 
 .available-lessons {
@@ -241,7 +241,7 @@
 }
 
 .add-key-point-btn:hover {
-  background-color: var(--primary-color-dark);
+  background-color: var(--primary-dark);
 }
 
 @media (max-width: 768px) {

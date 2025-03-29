@@ -25,12 +25,20 @@ import './SentenceHighlighter.css';
  * - breakdown: Object containing the grammatical breakdown at different levels
  *   with the structure: { sentence: [...], clause: [...], phrase: [...], word: [...] }
  *   where each array contains objects with { text, explanation, translation }
+ * - onOpenModal: Optional callback to open the analyzer in a modal view
+ * - alwaysExpanded: Optional flag to force the analyzer to always be expanded (used in modal)
  */
-const SentenceHighlighter = ({ sentence, translation, breakdown }) => {
+const SentenceHighlighter = ({ 
+  sentence, 
+  translation, 
+  breakdown, 
+  onOpenModal,
+  alwaysExpanded = false 
+}) => {
   const [selectedLevel, setSelectedLevel] = useState(null);
   const [selectedElement, setSelectedElement] = useState(null);
   const [showBreakdown, setShowBreakdown] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(alwaysExpanded);
   
   // Define all possible grammatical analysis levels in order of granularity
   // from the broadest (sentence) to the most specific (word)
@@ -54,12 +62,14 @@ const SentenceHighlighter = ({ sentence, translation, breakdown }) => {
    * and clears any previous selections
    */
   useEffect(() => {
-    // Reset expanded state when sentence changes
-    setIsExpanded(false);
+    // Reset expanded state when sentence changes (unless alwaysExpanded is true)
+    if (!alwaysExpanded) {
+      setIsExpanded(false);
+    }
     setSelectedLevel(null);
     setSelectedElement(null);
     setShowBreakdown(false);
-  }, [sentence]); // Only run when the sentence changes
+  }, [sentence, alwaysExpanded]); // Depend on sentence and alwaysExpanded
   
   /**
    * Set default selections when the component is expanded
@@ -81,9 +91,9 @@ const SentenceHighlighter = ({ sentence, translation, breakdown }) => {
         }
       }
     }
-    // We only depend on isExpanded changing to set initial defaults
+    // We depend on isExpanded and availableLevels to set initial defaults
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isExpanded]); // Only run when expanded state changes
+  }, [isExpanded, availableLevels.length]);
   
   /**
    * Handles changing the selected grammatical analysis level
@@ -127,6 +137,17 @@ const SentenceHighlighter = ({ sentence, translation, breakdown }) => {
     );
   };
   
+  // Handle opening in modal view when the expand button is clicked
+  const handleOpenModal = () => {
+    if (onOpenModal) {
+      onOpenModal({
+        sentence,
+        translation,
+        breakdown
+      });
+    }
+  };
+  
   // If there's no breakdown information, return null so the parent can handle rendering
   // This allows the parent component to fallback to a simple display for sentences without analysis
   if (!breakdown || availableLevels.length === 0) {
@@ -151,19 +172,32 @@ const SentenceHighlighter = ({ sentence, translation, breakdown }) => {
   return (
     <div className="sentence-highlighter expanded">
         <div className="analyser-container">
-          <div className="level-selector">
-            <p>Select a level to analyse:</p>
-            <div className="level-buttons">
-              {availableLevels.map(level => (
-                <button
-                  key={level.id}
-                  className={`level-btn ${selectedLevel === level.id ? 'active' : ''}`}
-                  onClick={() => handleLevelChange(level.id)}
-                >
-                  {level.label}
-                </button>
-              ))}
+          <div className="analyzer-header">
+            <div className="level-selector">
+              <p>Select a level to analyse:</p>
+              <div className="level-buttons">
+                {availableLevels.map(level => (
+                  <button
+                    key={level.id}
+                    className={`level-btn ${selectedLevel === level.id ? 'active' : ''}`}
+                    onClick={() => handleLevelChange(level.id)}
+                  >
+                    {level.label}
+                  </button>
+                ))}
+              </div>
             </div>
+            
+            {/* Add expand to modal button if there's a callback */}
+            {onOpenModal && (
+              <button 
+                className="modal-expand-btn" 
+                onClick={handleOpenModal}
+                title="Open in full screen"
+              >
+                <span className="expand-icon">⤢</span>
+              </button>
+            )}
           </div>
           
           {selectedLevel && (
@@ -225,12 +259,15 @@ const SentenceHighlighter = ({ sentence, translation, breakdown }) => {
             <p className="instruction">Click on a highlighted element to see its explanation.</p>
           )}
           
-          <button 
-            className="collapse-btn" 
-            onClick={() => setIsExpanded(false)}
-          >
-            Hide analysis
-          </button>
+          {/* Only show hide button if not alwaysExpanded */}
+          {!alwaysExpanded && (
+            <button 
+              className="collapse-btn" 
+              onClick={() => setIsExpanded(false)}
+            >
+              Hide analysis
+            </button>
+          )}
         </div>
     </div>
   );

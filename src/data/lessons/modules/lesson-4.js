@@ -1,57 +1,69 @@
-// Lesson 4: Location and Possession - Level 1-2 Curriculum
+// Lesson: Simple Sentences Without Verbs
 export default {
-  id: 'lesson-4',
-  title: 'Location and Possession',
-  description: 'Learn how to express where things are and who things belong to in te reo Māori.',
-  exercise: 'exercise-4',
-  tags: ['grammar', 'verb-forms', 'intermediate'],
+  id: 'lesson-3',
+  title: 'Simple Sentences Without Verbs',
+  description: 'Learn about he and ko sentences in te reo Māori - two important non-verbal sentence types.',
+  exercise: 'exercise-3',
+  tags: [
+    'grammar',
+    'sentence-structure',
+    'intermediate'
+  ],
   level: 2,
   content: [
     {
-      title: 'Location Sentences in Te Reo Māori',
-      text: 'Location sentences express where something is, was, or will be in space or time. In te reo Māori, these sentences typically begin with the particles kei (present), i (past), or hei (future).'
-    },
-    {
-      title: 'Present Location: Kei',
-      text: 'The particle kei is used to indicate where something is located in the present:',
-      examples: [
+      title: 'Introduction to Non-Verbal Sentences',
+      elements: [
         {
-          sentence: 'Kei te kāinga a Pita.',
-          translation: 'Peter is at home.'
+          type: 'text',
+          content: 'Unlike English, te reo Māori can form complete sentences without using verbs. These non-verbal sentences are used to express identity, classification, and characteristics without needing a word for "is" or "are".'
         }
       ]
     },
     {
-      title: 'Past Location: I',
-      text: 'The particle i is used to indicate where something was located in the past:',
-      examples: [
+      title: 'Ko Sentences - Identifying Who or What Something Is',
+      elements: [
         {
-          sentence: 'I te kura rātou inanahi.',
-          translation: 'They were at school yesterday.'
-        }
-      ]
-    },
-    {
-      title: 'Future Location: Hei',
-      text: 'The particle hei is used to indicate where something will be located in the future:',
-      examples: [
-        {
-          sentence: 'Hei te whare nui te hui āpōpō.',
-          translation: 'The meeting will be in the meeting house tomorrow.'
-        }
-      ]
-    },
-    {
-      title: 'Possession with Nō and Nā',
-      text: 'Te reo Māori uses the particles nō and nā to express ownership, origins, and belonging:',
-      examples: [
-        {
-          sentence: 'Nō Rotorua ia.',
-          translation: 'She/he is from Rotorua.'
+          type: 'text',
+          content: 'Ko sentences are used to express the identity of someone or something. They typically answer the question "Who is this?" or "What is this?"'
         },
         {
-          sentence: 'Nā Hemi tēnei pukapuka.',
-          translation: 'This book belongs to James.'
+          type: 'example',
+          sentence: 'Ko Hemi ahau.',
+          translation: 'I am James.'
+        },
+        {
+          type: 'example',
+          sentence: 'Ko Aotearoa tēnei.',
+          translation: 'This is New Zealand.'
+        }
+      ]
+    },
+    {
+      title: 'He Sentences - Classifying What Something Is',
+      elements: [
+        {
+          type: 'text',
+          content: 'He sentences are used to express the nature or characteristics of something. They describe what category or class something belongs to.'
+        },
+        {
+          type: 'example',
+          sentence: 'He kaiako ia.',
+          translation: 'She/he is a teacher.'
+        },
+        {
+          type: 'example',
+          sentence: 'He pai tēnei kai.',
+          translation: 'This food is good.'
+        }
+      ]
+    },
+    {
+      title: 'Comparing Ko and He Sentences',
+      elements: [
+        {
+          type: 'text',
+          content: 'Ko sentences identify something specific (This is X). He sentences classify something (This is a X) or describe its qualities (This is X-like).'
         }
       ]
     }

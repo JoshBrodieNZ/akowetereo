@@ -1,10 +1,14 @@
 import React, { useState } from 'react';
-import GrammarExampleBreakdownEditor from './GrammarExampleBreakdownEditor';
 import RichTextEditor from '../../common/RichTextEditor';
+import ElementEditor from './elements/ElementEditor';
+import { isOldFormatTerm } from '../../../utils/migration/glossaryMigration';
 import './GrammarTermEditor.css';
 
 const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
   const [activeTab, setActiveTab] = useState('basic');
+  
+  // Check if this is a new format term (with elements)
+  const isNewFormat = !isOldFormatTerm(term);
   
   // Handle changes to basic fields
   const handleFieldChange = (field, value) => {
@@ -14,84 +18,80 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
     });
   };
   
-  // Add a new example
-  const handleAddExample = () => {
-    const newExample = {
-      maori: '',
-      english: '',
-      explanation: ''
-    };
+  // Create and add a new element
+  const handleAddElement = (type) => {
+    let newElement = { type };
     
-    onTermChange({
-      ...term,
-      examples: [...(term.examples || []), newExample]
-    });
-  };
-  
-  // Toggle breakdown for an example
-  const handleToggleBreakdown = (index) => {
-    const updatedExamples = [...(term.examples || [])];
-    const example = updatedExamples[index];
-    
-    if (example.breakdown) {
-      // If breakdown exists, remove it
-      const { breakdown, ...exampleWithoutBreakdown } = example;
-      updatedExamples[index] = exampleWithoutBreakdown;
-    } else {
-      // If breakdown doesn't exist, add an empty one
-      updatedExamples[index] = {
-        ...example,
-        breakdown: {
-          sentence: [],
-          clause: [],
-          phrase: [],
-          word: []
-        }
-      };
+    // Initialize element based on type
+    switch (type) {
+      case 'text':
+        newElement.content = '## New Text Content\n\nAdd your content here.';
+        break;
+      case 'explanation':
+        newElement.content = 'Add explanation content here.';
+        newElement.title = '';
+        break;
+      case 'note':
+        newElement.content = 'Add a note here.';
+        break;
+      case 'example':
+        newElement = {
+          ...newElement,
+          maori: 'Enter an example sentence in te reo Māori.',
+          english: 'Enter the English translation.',
+          explanation: 'Explain how this example demonstrates the concept.'
+        };
+        break;
+      default:
+        break;
     }
     
+    // Add to elements array
     onTermChange({
       ...term,
-      examples: updatedExamples
+      elements: [...(term.elements || []), newElement]
     });
   };
   
-  // Update an example's breakdown
-  const handleUpdateBreakdown = (index, breakdownData) => {
-    const updatedExamples = [...(term.examples || [])];
-    updatedExamples[index] = {
-      ...updatedExamples[index],
-      breakdown: breakdownData
-    };
+  // Update an element
+  const handleUpdateElement = (index, updatedElement) => {
+    const updatedElements = [...(term.elements || [])];
+    updatedElements[index] = updatedElement;
     
     onTermChange({
       ...term,
-      examples: updatedExamples
+      elements: updatedElements
     });
   };
   
-  // Update an example
-  const handleUpdateExample = (index, field, value) => {
-    const updatedExamples = [...(term.examples || [])];
-    updatedExamples[index] = {
-      ...updatedExamples[index],
-      [field]: value
-    };
+  // Remove an element
+  const handleRemoveElement = (index) => {
+    const updatedElements = [...(term.elements || [])];
+    updatedElements.splice(index, 1);
     
     onTermChange({
       ...term,
-      examples: updatedExamples
+      elements: updatedElements
     });
   };
   
-  // Remove an example
-  const handleRemoveExample = (index) => {
-    const updatedExamples = [...(term.examples || [])];
-    updatedExamples.splice(index, 1);
+  // Move an element up or down in the list
+  const handleMoveElement = (index, direction) => {
+    if (direction !== 'up' && direction !== 'down') return;
+    
+    const newIndex = direction === 'up' ? index - 1 : index + 1;
+    if (newIndex < 0 || newIndex >= term.elements.length) return;
+    
+    const updatedElements = [...(term.elements || [])];
+    const element = updatedElements[index];
+    
+    // Remove from old position and insert at new position
+    updatedElements.splice(index, 1);
+    updatedElements.splice(newIndex, 0, element);
     
     onTermChange({
       ...term,
-      examples: updatedExamples
+      elements: updatedElements
     });
   };
   
@@ -116,8 +116,6 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
     });
   };
   
-  // These handler functions for hierarchy have been removed as they're now derived from the central hierarchy structure
-  
   // Get available terms for selection (excluding self)
   const getAvailableTerms = (excludeIds = []) => {
     return allTerms
@@ -125,7 +123,7 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
       .sort((a, b) => a.term.localeCompare(b.term));
   };
   
-  // Render the basic information tab
+  // Render the basic information tab (which now includes related terms)
   const renderBasicTab = () => {
     return (
       <div className="editor-tab basic-tab">
@@ -173,18 +171,21 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
           />
         </div>
         
-        <div className="form-group">
-          <label>Long Definition (Markdown supported)</label>
-          <RichTextEditor
-            value={term.longDefinition || ''}
-            onChange={(value) => handleFieldChange('longDefinition', value)}
-            placeholder="Detailed explanation with formatting support"
-            minHeight={250}
-          />
-          <div className="field-help">
-            Use the toolbar to format text. You can also paste formatted content from other sources.
+        {/* Only show longDefinition field for legacy format terms */}
+        {!isNewFormat && (
+          <div className="form-group">
+            <label>Long Definition (Markdown supported)</label>
+            <RichTextEditor
+              value={term.longDefinition || ''}
+              onChange={(value) => handleFieldChange('longDefinition', value)}
+              placeholder="Detailed explanation with formatting support"
+              minHeight={250}
+            />
+            <div className="field-help">
+              Use the toolbar to format text. You can also paste formatted content from other sources.
+            </div>
           </div>
-        </div>
+        )}
         
         <div className="form-group checkbox-group">
           <label>
@@ -200,146 +201,8 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
             Unvalidated content will be marked as placeholder in the application.
           </div>
         </div>
-      </div>
-    );
-  };
-  
-  // Render the hierarchy tab - this is now a view-only information panel
-  const renderHierarchyTab = () => {
-    return (
-      <div className="editor-tab hierarchy-tab">
-        <div className="hierarchy-info">
-          <h3>Hierarchy Information</h3>
-          <div className="info-box">
-            <p>
-              <strong>The hierarchy structure has been changed.</strong> 
-            </p>
-            <p>
-              The term nesting (parent/child relationships) and breadcrumb paths are now centrally defined in 
-              <code>/src/data/glossary/index.js</code> rather than in individual term files.
-            </p>
-            <p>
-              To modify the hierarchy, please edit the <code>termsHierarchy</code> object in that file.
-            </p>
-            <div className="hierarchy-status">
-              <h4>Current Term ID: <code>{term.id}</code></h4>
-              <p>This information is now derived from the central hierarchy structure.</p>
-            </div>
-          </div>
-          <div className="hierarcy-fields-info">
-            <p>
-              The following fields are now automatically derived from the central hierarchy and will be removed from the exported code:
-            </p>
-            <ul>
-              <li><code>isParent</code> - Whether this term has child terms</li>
-              <li><code>childTerms</code> - Array of child term IDs</li>
-              <li><code>parentTerm</code> - ID of the parent term</li>
-              <li><code>breadcrumbPath</code> - Array of ancestor term IDs for navigation</li>
-              <li><code>hierarchyLevel</code> - Level in the term hierarchy (0 = top level)</li>
-              <li><code>categoryTitle</code> - Title used for displaying child terms groups</li>
-            </ul>
-            <p className="export-note">
-              <strong>Note:</strong> These properties will be automatically removed when you export the term code, so you don't need to manually delete them from existing terms.
-            </p>
-          </div>
-        </div>
-      </div>
-    );
-  };
-  
-  // Render the examples tab
-  const renderExamplesTab = () => {
-    return (
-      <div className="editor-tab examples-tab">
-        <div className="examples-section">
-          <div className="examples-header">
-            <h4>Examples ({(term.examples || []).length})</h4>
-            <button 
-              onClick={handleAddExample}
-              className="add-btn"
-            >
-              Add Example
-            </button>
-          </div>
-          
-          {(term.examples || []).length === 0 ? (
-            <div className="no-examples">
-              <p>No examples yet. Add an example to help explain this term.</p>
-            </div>
-          ) : (
-            <div className="examples-list">
-              {(term.examples || []).map((example, index) => (
-                <div key={index} className="example-item">
-                  <div className="example-header">
-                    <h5>Example {index + 1}</h5>
-                    <button 
-                      onClick={() => handleRemoveExample(index)}
-                      className="delete-btn"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                  
-                  <div className="form-group">
-                    <label>Māori</label>
-                    <input 
-                      type="text" 
-                      value={example.maori || ''} 
-                      onChange={(e) => handleUpdateExample(index, 'maori', e.target.value)}
-                      placeholder="Example in te reo Māori"
-                    />
-                  </div>
-                  
-                  <div className="form-group">
-                    <label>English</label>
-                    <input 
-                      type="text" 
-                      value={example.english || ''} 
-                      onChange={(e) => handleUpdateExample(index, 'english', e.target.value)}
-                      placeholder="English translation"
-                    />
-                  </div>
-                  
-                  <div className="form-group">
-                    <label>Explanation</label>
-                    <textarea 
-                      value={example.explanation || ''} 
-                      onChange={(e) => handleUpdateExample(index, 'explanation', e.target.value)}
-                      placeholder="Explanation of why this example is relevant"
-                      rows={3}
-                    />
-                  </div>
-                  
-                  <div className="breakdown-toggle">
-                    <label>
-                      <input
-                        type="checkbox"
-                        checked={!!example.breakdown}
-                        onChange={() => handleToggleBreakdown(index)}
-                      />
-                      Enable sentence analyzer for this example
-                    </label>
-                  </div>
-                  
-                  {example.breakdown && (
-                    <GrammarExampleBreakdownEditor
-                      breakdown={example.breakdown}
-                      onBreakdownChange={(breakdownData) => handleUpdateBreakdown(index, breakdownData)}
-                    />
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-    );
-  };
-  
-  // Render the related terms tab
-  const renderRelatedTab = () => {
-    return (
-      <div className="editor-tab related-tab">
+        
+        {/* Related Terms section moved from separate tab to basic info */}
         <div className="related-terms-section">
           <h4>Related Terms</h4>
           
@@ -411,39 +274,67 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
     );
   };
   
+  // Render the content elements tab (new format)
+  const renderElementsTab = () => {
+    return (
+      <div className="editor-tab elements-tab">
+        <div className="elements-header">
+          <h4>Elements ({term.elements?.length || 0})</h4>
+          <div className="add-element-buttons">
+            <button onClick={() => handleAddElement('text')} className="add-btn">Add Text</button>
+            <button onClick={() => handleAddElement('explanation')} className="add-btn">Add Explanation</button>
+            <button onClick={() => handleAddElement('example')} className="add-btn">Add Example</button>
+            <button onClick={() => handleAddElement('note')} className="add-btn">Add Note</button>
+          </div>
+        </div>
+        
+        {(term.elements || []).length === 0 ? (
+          <div className="elements-empty">
+            <p>No content elements yet. Use the buttons above to add content elements.</p>
+          </div>
+        ) : (
+          <div className="elements-list">
+            {(term.elements || []).map((element, index) => (
+              <ElementEditor 
+                key={index}
+                element={element}
+                index={index}
+                onUpdate={handleUpdateElement}
+                onRemove={handleRemoveElement}
+                onMoveUp={index > 0 ? () => handleMoveElement(index, 'up') : null}
+                onMoveDown={index < (term.elements || []).length - 1 ? () => handleMoveElement(index, 'down') : null}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  };
+  
+  // Determine which tabs to show based on format
+  // Remove the "Hierarchy & Relationships" tab as it's deprecated
+  const tabs = [
+    { id: 'basic', label: 'Basic Information' },
+    // Show elements tab only for new format terms
+    ...(isNewFormat ? [{ id: 'elements', label: 'Content Elements' }] : [])
+  ];
+  
   return (
     <div className="grammar-term-editor">
       <div className="editor-tabs">
-        <button 
-          className={`tab-btn ${activeTab === 'basic' ? 'active' : ''}`}
-          onClick={() => setActiveTab('basic')}
-        >
-          Basic Information
-        </button>
-        <button 
-          className={`tab-btn ${activeTab === 'hierarchy' ? 'active' : ''}`}
-          onClick={() => setActiveTab('hierarchy')}
-        >
-          Hierarchy & Relationships
-        </button>
-        <button 
-          className={`tab-btn ${activeTab === 'examples' ? 'active' : ''}`}
-          onClick={() => setActiveTab('examples')}
-        >
-          Examples
-        </button>
-        <button 
-          className={`tab-btn ${activeTab === 'related' ? 'active' : ''}`}
-          onClick={() => setActiveTab('related')}
-        >
-          Related Terms
-        </button>
+        {tabs.map(tab => (
+          <button 
+            key={tab.id}
+            className={`tab-btn ${activeTab === tab.id ? 'active' : ''}`}
+            onClick={() => setActiveTab(tab.id)}
+          >
+            {tab.label}
+          </button>
+        ))}
       </div>
       
       {activeTab === 'basic' && renderBasicTab()}
-      {activeTab === 'hierarchy' && renderHierarchyTab()}
-      {activeTab === 'examples' && renderExamplesTab()}
-      {activeTab === 'related' && renderRelatedTab()}
+      {activeTab === 'elements' && isNewFormat && renderElementsTab()}
     </div>
   );
 };

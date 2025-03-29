@@ -4,7 +4,11 @@ export default {
   term: 'A/O Categories',
   maoriTerm: 'Karangatanga a/o',
   shortDefinition: 'A system for classifying relationships between possessor and possessed in te reo Māori.',
-  longDefinition: `The A/O categories (karangatanga a/o) represent a fundamental concept in te reo Māori that determines which possessive particles and possessive pronouns to use when describing relationships between things. This system is based on the nature of the relationship rather than the inherent properties of the objects themselves.
+  validated: true,
+  elements: [
+    {
+      type: 'text',
+      content: `The A/O categories (karangatanga a/o) represent a fundamental concept in te reo Māori that determines which possessive particles and possessive pronouns to use when describing relationships between things. This system is based on the nature of the relationship rather than the inherent properties of the objects themselves.
 
 When expressing possession in te reo Māori, we must choose between:
 
@@ -43,29 +47,34 @@ It's crucial to understand that the A/O distinction describes the relationship b
 * Actions, activities, jobs, and work
 * Tools, equipment, and human-made items
 
-Context is key in determining the appropriate category. For example, a house might be in the O-category when describing it as shelter for yourself, but in the A-category when referring to it as something you built for someone else.`,
-  examples: [
+Context is key in determining the appropriate category. For example, a house might be in the O-category when describing it as shelter for yourself, but in the A-category when referring to it as something you built for someone else.`
+    },
     {
+      type: 'example',
       maori: 'Tōku whare',
       english: 'My house',
       explanation: 'Houses are typically in the O-category as they shelter and protect us (tō/ō pattern).'
     },
     {
+      type: 'example',
       maori: 'Tāku kurī',
       english: 'My dog',
       explanation: 'Animals are typically in the A-category (tā/ā pattern).'
     },
     {
+      type: 'example',
       maori: 'Ō mātou mātua',
       english: 'Our parents',
       explanation: 'Parents are in the O-category as they care for, shelter, and guide children (tō/ō pattern).'
     },
     {
+      type: 'example',
       maori: 'Ā rātou tamariki',
       english: 'Their children',
       explanation: 'Children are in the A-category in relation to their parents, who have authority over them (tā/ā pattern).'
     },
     {
+      type: 'example',
       maori: 'Te tuhinga a Hēmi i tana reta',
       english: "James's writing of his letter",
       explanation: 'Actions from transitive verbs in active voice use the A-category.'
@@ -75,6 +84,5 @@ Context is key in determining the appropriate category. For example, a house mig
     'tukapi-riro',
     'puriro',
     'kianga-tuingoa'
-  ],
-  validated: true
+  ]
 };

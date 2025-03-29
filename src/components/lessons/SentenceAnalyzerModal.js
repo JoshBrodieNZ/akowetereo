@@ -1,24 +1,9 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import Modal from '../common/Modal';
 import SentenceHighlighter from './SentenceHighlighter';
 import './SentenceAnalyzerModal.css';
 
 const SentenceAnalyzerModal = ({ isOpen, onClose, sentence, translation, breakdown }) => {
-  const analyzerRef = useRef(null);
-  
-  // Use effect to auto-expand the analyzer when the modal opens
-  useEffect(() => {
-    if (isOpen && analyzerRef.current) {
-      // Find and click the expand button after a short delay to ensure DOM is ready
-      setTimeout(() => {
-        const expandBtn = analyzerRef.current.querySelector('.expand-btn');
-        if (expandBtn) {
-          expandBtn.click();
-        }
-      }, 100);
-    }
-  }, [isOpen]);
-  
   if (!breakdown) return null;
 
   // Ensure Modal component exists before rendering
@@ -38,13 +23,14 @@ const SentenceAnalyzerModal = ({ isOpen, onClose, sentence, translation, breakdo
           <p className="maori-sentence">{sentence}</p>
           <p className="english-translation">{translation}</p>
         </div>
-        <div className="analyzer-container" ref={analyzerRef}>
-          {/* Use a wrapper div to apply styling and forced expansion */}
+        <div className="analyzer-container">
+          {/* Use a wrapper div to apply styling and set alwaysExpanded flag */}
           <div className="force-expanded-highlighter">
             <SentenceHighlighter 
               sentence={sentence} 
               translation={translation}
               breakdown={breakdown}
+              alwaysExpanded={true}
             />
           </div>
         </div>

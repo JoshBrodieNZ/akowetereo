@@ -39,7 +39,7 @@
 }
 
 .stream-item.selected {
-  background-color: var(--primary-color-light);
+  background-color: var(--primary-light);
   border-left: 4px solid var(--primary-color);
 }
 

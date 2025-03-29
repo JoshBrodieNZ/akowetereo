@@ -1,17 +1,25 @@
-// Lesson 2: Basic Sentence Structure - Level 1-2 Curriculum
+// Lesson: Basic Sentence Structure in Te Reo Māori
 export default {
   id: 'lesson-2',
   title: 'Basic Sentence Structure in Te Reo Māori',
   description: 'Learn about the fundamental VSO word order and how it differs from English.',
   exercise: 'exercise-2',
-  tags: ['grammar', 'verb-forms', 'beginner'],
+  tags: [
+    'grammar',
+    'verb-forms',
+    'beginner'
+  ],
   level: 1,
   content: [
     {
       title: 'Word Order in Te Reo Māori',
-      text: 'Te reo Māori sentences typically follow a different pattern than English. The basic word order is Verb-Subject-Object (VSO), compared to English which uses Subject-Verb-Object (SVO).',
-      examples: [
+      elements: [
         {
+          type: 'text',
+          content: 'Te reo Māori sentences typically follow a different pattern than English. The basic word order is Verb-Subject-Object (VSO), compared to English which uses Subject-Verb-Object (SVO).'
+        },
+        {
+          type: 'example',
           sentence: 'Kei te kai a Mere i te āporo.',
           translation: 'Mary is eating the apple.',
           breakdown: {
@@ -69,7 +77,7 @@ export default {
               },
               {
                 text: 'Mere',
-                explanation: 'A person\'s name.',
+                explanation: "A person's name.",
                 translation: 'Mary'
               },
               {
@@ -94,9 +102,13 @@ export default {
     },
     {
       title: 'The Components of a Basic Sentence',
-      text: 'Every basic verbal sentence in te reo Māori has these components: 1) Verb phrase (what\'s happening), 2) Subject (who/what is doing it), and 3) Object (who/what is affected by the action).',
-      examples: [
+      elements: [
         {
+          type: 'text',
+          content: "Every basic verbal sentence in te reo Māori has these components: 1) Verb phrase (what's happening), 2) Subject (who/what is doing it), and 3) Object (who/what is affected by the action)."
+        },
+        {
+          type: 'example',
           sentence: 'Kei te kōrero a Hemi ki a Wiremu.',
           translation: 'James is talking to William.',
           breakdown: {
@@ -154,7 +166,7 @@ export default {
               },
               {
                 text: 'Hemi',
-                explanation: 'A person\'s name.',
+                explanation: "A person's name.",
                 translation: 'James'
               },
               {
@@ -169,7 +181,7 @@ export default {
               },
               {
                 text: 'Wiremu',
-                explanation: 'A person\'s name.',
+                explanation: "A person's name.",
                 translation: 'William'
               }
             ]
@@ -179,9 +191,13 @@ export default {
     },
     {
       title: 'Practice Recognition',
-      text: 'Can you identify the verb, subject, and object in these sentences?',
-      examples: [
+      elements: [
         {
+          type: 'text',
+          content: 'Can you identify the verb, subject, and object in these sentences?'
+        },
+        {
+          type: 'example',
           sentence: 'Kei te pānui a Rangi i te pukapuka.',
           translation: 'Rangi is reading the book.',
           breakdown: {
@@ -239,7 +255,7 @@ export default {
               },
               {
                 text: 'Rangi',
-                explanation: 'A person\'s name.',
+                explanation: "A person's name.",
                 translation: 'Rangi'
               },
               {

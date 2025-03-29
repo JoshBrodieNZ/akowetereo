@@ -270,7 +270,7 @@
 }
 
 .top-level-header h3 {
-  color: var(--primary-color-dark);
+  color: var(--primary-dark);
   margin-top: 0;
   margin-bottom: 4px; /* Reduced from 5px */
 }
@@ -326,7 +326,7 @@
 }
 
 .top-level-header .view-term-btn:hover {
-  background-color: var(--primary-color-dark);
+  background-color: var(--primary-dark);
 }
 
 .mid-level-header .view-term-btn:hover {

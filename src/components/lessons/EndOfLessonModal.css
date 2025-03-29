@@ -100,7 +100,7 @@
 }
 
 .continue-option:hover {
-  background-color: var(--primary-color-dark);
+  background-color: var(--primary-dark);
   transform: translateY(-2px);
 }
 

@@ -65,7 +65,7 @@
 }
 
 .create-stream-btn:hover {
-  background-color: var(--primary-color-dark);
+  background-color: var(--primary-dark);
 }
 
 .stream-actions {
@@ -95,7 +95,7 @@
 }
 
 .export-btn:hover {
-  background-color: var(--primary-color-dark);
+  background-color: var(--primary-dark);
 }
 
 .hidden-export-content {

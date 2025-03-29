@@ -213,7 +213,7 @@ const GlossarySidebar = () => {
             className="close-btn" 
             onClick={closeGlossary}
             aria-label="Close grammar reference"
-          >×</button>
+          >Close Sidebar</button>
         </div>
       </div>
       

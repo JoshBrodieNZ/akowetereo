@@ -25,7 +25,7 @@
 .tag-item {
   display: flex;
   align-items: center;
-  background-color: var(--primary-color-light, #e9f7ef);
+  background-color: var(--primary-light, #e9f7ef);
   border: 1px solid var(--primary-color, #2ecc71);
   border-radius: 16px;
   padding: 4px 10px;

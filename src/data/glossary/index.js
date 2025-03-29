@@ -1,5 +1,8 @@
 // This file dynamically imports all glossary term modules and exports them as an array
 
+// Import our example term with the new format structure
+import exampleNewFormat from './terms/example-new-format';
+
 // Import existing glossary terms with Māori filenames
 import nounPhrase from './terms/kianga-tuingoa';
 import verbPhrase from './terms/kianga-tumahi';
@@ -156,6 +159,9 @@ const termIdMapping = {
  * 3. Import it here and add it to the glossaryData array
  */
 export const glossaryData = [
+  // Example term with new format structure
+  exampleNewFormat,
+  
   // Existing terms with Māori filenames
   nounPhrase,
   verbPhrase,
@@ -447,16 +453,37 @@ function isContentMatch(term, query) {
   // Check short definition
   if (term.shortDefinition && term.shortDefinition.toLowerCase().includes(query)) return true;
   
-  // Check long definition
+  // Check both formats: traditional longDefinition + examples or new flexible elements
+  
+  // Check old format fields
   if (term.longDefinition && term.longDefinition.toLowerCase().includes(query)) return true;
   
-  // Check examples
+  // Check old format examples
   if (term.examples && term.examples.length > 0) {
     for (const example of term.examples) {
       if ((example.maori && example.maori.toLowerCase().includes(query)) ||
           (example.english && example.english.toLowerCase().includes(query)) ||
           (example.explanation && example.explanation.toLowerCase().includes(query))) {
         return true;
+      }
+    }
+  }
+  
+  // Check new format elements array
+  if (term.elements && term.elements.length > 0) {
+    for (const element of term.elements) {
+      // Check content in text, explanation, and note elements
+      if (element.content && element.content.toLowerCase().includes(query)) {
+        return true;
+      }
+      
+      // Check fields in example elements
+      if (element.type === 'example') {
+        if ((element.maori && element.maori.toLowerCase().includes(query)) ||
+            (element.english && element.english.toLowerCase().includes(query)) ||
+            (element.explanation && element.explanation.toLowerCase().includes(query))) {
+          return true;
+        }
       }
     }
   }

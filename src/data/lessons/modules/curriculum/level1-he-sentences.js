@@ -1,47 +1,89 @@
-// Level 1: Classification Sentences with He - PLACEHOLDER
+// Lesson: Identification Sentences with Ko
 export default {
-  id: 'level1-he-sentences',
-  title: 'Classification Sentences with He',
-  description: 'Learn how to form basic classification sentences using the particle he to describe what something or someone is.',
+  id: 'level1-ko-sentences',
+  title: 'Identification Sentences with Ko',
+  description: 'Learn how to form basic identification sentences using the particle ko to indicate identity and focus.',
   level: 1,
-  tags: ['level 1', 'sentence structure', 'he', 'foundations', 'phrases'],
+  tags: [
+    'level 1',
+    'sentence structure',
+    'ko',
+    'foundations',
+    'phrases'
+  ],
   validated: false,
-  exercise: 'exercise-level1-he-sentences',
+  exercise: 'exercise-level1-ko-sentences',
   content: [
     {
-      title: 'The He Particle',
-      text: `## Introduction to the He Particle
-
-This section will introduce the he particle and its role in classification sentences.`,
-      examples: [
+      title: 'The Ko Particle',
+      elements: [
         {
-          sentence: 'He nui tēnei whare',
-          translation: 'This house is big',
+          type: 'text',
+          content: `## Introduction to the Ko Particle
+
+This section will introduce the ko particle and its role in identification sentences.`
+        },
+        {
+          type: 'example',
+          sentence: 'Ko Āwhina tēnei',
+          translation: 'This is Āwhina',
           breakdown: {
             word: [
-              { text: 'He', explanation: 'Classification particle', translation: '' },
-              { text: 'nui', explanation: 'Big', translation: 'big' },
-              { text: 'tēnei', explanation: 'This', translation: 'this' },
-              { text: 'whare', explanation: 'House', translation: 'house' }
+              {
+                text: 'Ko',
+                explanation: 'Identification particle',
+                translation: ''
+              },
+              {
+                text: 'Āwhina',
+                explanation: 'Name',
+                translation: 'Āwhina'
+              },
+              {
+                text: 'tēnei',
+                explanation: 'This',
+                translation: 'this'
+              }
             ]
           }
         }
       ]
     },
     {
-      title: 'He vs. Ko',
-      text: `## Understanding the Difference: He vs. Ko
-
-This section will explain the difference between he and ko sentences.`,
-      examples: [
+      title: 'Ko with Names and Objects',
+      elements: [
         {
-          sentence: 'He waiata tēnei',
-          translation: 'This is a song',
+          type: 'text',
+          content: `## Using Ko with Different Subjects
+
+This section will show how ko is used with names and objects.`
+        },
+        {
+          type: 'example',
+          sentence: 'Ko te whare tērā',
+          translation: 'That is the house',
           breakdown: {
             word: [
-              { text: 'He', explanation: 'Classification particle', translation: '' },
-              { text: 'waiata', explanation: 'Song', translation: 'song' },
-              { text: 'tēnei', explanation: 'This', translation: 'this' }
+              {
+                text: 'Ko',
+                explanation: 'Identification particle',
+                translation: ''
+              },
+              {
+                text: 'te',
+                explanation: 'The',
+                translation: 'the'
+              },
+              {
+                text: 'whare',
+                explanation: 'House',
+                translation: 'house'
+              },
+              {
+                text: 'tērā',
+                explanation: 'That',
+                translation: 'that'
+              }
             ]
           }
         }

@@ -117,11 +117,64 @@ Renders individual lesson content with:
 - Example rendering
 - Progress tracking
 
-Key functionality:
+The component supports both legacy and flexible slide formats:
+
 ```jsx
-// The component now uses MarkdownWithGlossary for rendering text content
-// This handles the [[ref|term|termId]] and [[vocab|name|listId]] syntax
-<MarkdownWithGlossary text={currentSlide.text} />
+// Rendering different slide formats
+{currentContent.elements && currentContent.elements.length > 0 ? (
+  // New flexible format with elements array
+  <div className="slide-elements">
+    {currentContent.elements.map((element, index) => (
+      <SlideElement key={index} element={element} />
+    ))}
+  </div>
+) : (
+  // Legacy format with fixed properties
+  <>
+    {currentContent.text && (
+      <div className="lesson-text">
+        <MarkdownWithGlossary text={currentContent.text} />
+      </div>
+    )}
+    {/* Other fixed elements... */}
+  </>
+)}
+```
+
+#### Element Components
+
+The new flexible slide structure uses a set of specialized components:
+
+- **SlideElement**: Router component that renders the appropriate element based on type
+- **TextElement**: Renders markdown text with glossary support
+- **ExplanationElement**: Renders explanation boxes with titles and content
+- **ExampleElement**: Renders examples with the SentenceHighlighter
+- **NoteElement**: Renders note content with special styling
+
+```jsx
+// SlideElement.js - Core component for rendering different element types
+const SlideElement = ({ element }) => {
+  if (!element || !element.type) return null;
+
+  switch (element.type) {
+    case 'text':
+      return <TextElement content={element.content} />;
+    case 'explanation':
+      return <ExplanationElement content={element.content} />;
+    case 'example':
+      return <ExampleElement 
+        sentence={element.sentence}
+        translation={element.translation}
+        breakdown={element.breakdown}
+        note={element.note}
+      />;
+    case 'note':
+      return <NoteElement content={element.content} />;
+    default:
+      console.warn(`Unknown element type: ${element.type}`);
+      return null;
+  }
+};
 ```
 
 #### SentenceHighlighter.js
@@ -241,7 +294,9 @@ const MarkdownWithGlossary = ({ text }) => {
 
 ### Lesson Data
 
-Lessons are now modular with each lesson in its own file:
+Lessons are modular with each lesson in its own file. There are two supported formats:
+
+#### Legacy Format
 
 ```javascript
 // src/data/lessons/modules/lesson-1.js
@@ -271,13 +326,57 @@ In te reo Māori, [[ref|sentences|rerenga]] typically follow a different pattern
     }
   ]
 };
+```
 
-// The lessons are imported and combined in src/data/lessons/index.js
+#### Flexible Elements Format
+
+```javascript
+// src/data/lessons/modules/lesson-new-format.js
+export default {
+  id: 'lesson-new-format',
+  title: 'Flexible Content Example',
+  description: 'This lesson demonstrates the new flexible content structure.',
+  exercise: 'exercise-id',
+  content: [
+    {
+      title: 'Slide Title',
+      elements: [
+        {
+          type: 'text',
+          content: '## Markdown content with [[ref|glossary links|term-id]]'
+        },
+        {
+          type: 'note',
+          content: 'This note can appear anywhere in the slide!'
+        },
+        {
+          type: 'explanation',
+          content: 'Explanation content with *markdown* support'
+        },
+        {
+          type: 'example',
+          sentence: 'Kei te ako au i te reo Māori.',
+          translation: 'I am learning te reo Māori.',
+          breakdown: { /* breakdown object */ },
+          note: 'Optional note about this example'
+        },
+        // More elements in any order...
+      ]
+    }
+  ]
+};
+```
+
+The lessons are imported and combined in src/data/lessons/index.js:
+
+```javascript
 import lesson1 from './modules/lesson-1';
+import lessonNewFormat from './modules/lesson-new-format';
 // ... other imports
 
 export const lessonsData = [
   lesson1,
+  lessonNewFormat,
   // ... other lessons
 ];
 ```

@@ -14,7 +14,6 @@ import lesson9 from './modules/lesson-9';
 import lesson10 from './modules/lesson-10';
 import lesson11 from './modules/lesson-11';
 import lesson12 from './modules/lesson-12';
-import lessonTest from './modules/lesson-test';
 
 // Curriculum Lessons - Level 1
 import level1Pronunciation from './modules/curriculum/level1-pronunciation';
@@ -54,7 +53,6 @@ export const lessonsData = [
   lesson10,
   lesson11,
   lesson12,
-  lessonTest,
   
   // Curriculum Lessons - Level 1
   level1Pronunciation,

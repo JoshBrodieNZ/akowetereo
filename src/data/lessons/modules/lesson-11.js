@@ -1,4 +1,4 @@
-// Lesson 11: A/O Categories - Level 3-4 Curriculum
+// Lesson: A/O Categories of Possession
 export default {
   id: 'lesson-11',
   title: 'A/O Categories of Possession',
@@ -7,25 +7,44 @@ export default {
   content: [
     {
       title: 'Introduction to A/O Categories',
-      text: 'Te reo Māori divides possession into two categories, known as the A category and the O category. This affects which possessive forms to use (taku/tōku, aku/ōku, etc.).'
+      elements: [
+        {
+          type: 'text',
+          content: 'Te reo Māori divides possession into two categories, known as the A category and the O category. This affects which possessive forms to use (taku/tōku, aku/ōku, etc.).'
+        }
+      ]
     },
     {
       title: 'The O Category',
-      text: 'The O category generally includes things that:',
-      explanation: '- Are your superiors, elders, or ancestors\n- Shelter, protect, or transport you\n- Are parts of your body or mind\n- Are your home, land, or heritage'
+      elements: [
+        {
+          type: 'text',
+          content: 'The O category generally includes things that:'
+        },
+        {
+          type: 'explanation',
+          content: `* Are your superiors, elders, or ancestors
+* Shelter, protect, or transport you
+* Are parts of your body or mind
+* Are your home, land, or heritage`
+        }
+      ]
     },
     {
       title: 'Examples of O Category',
-      examples: [
+      elements: [
         {
+          type: 'example',
           sentence: 'tōku whare (my house)',
           translation: 'O category - the house shelters you'
         },
         {
+          type: 'example',
           sentence: 'tō mātou kaumātua (our elder)',
           translation: 'O category - elders are superior/respected'
         },
         {
+          type: 'example',
           sentence: 'ōku waewae (my feet)',
           translation: 'O category - body parts'
         }
@@ -33,21 +52,35 @@ export default {
     },
     {
       title: 'The A Category',
-      text: 'The A category generally includes things that:',
-      explanation: '- Are your subordinates or younger relations\n- Are controlled by you\n- Are food or drink\n- Are created, acquired, or owned by you'
+      elements: [
+        {
+          type: 'text',
+          content: 'The A category generally includes things that:'
+        },
+        {
+          type: 'explanation',
+          content: `* Are your subordinates or younger relations
+* Are controlled by you
+* Are food or drink
+* Are created, acquired, or owned by you`
+        }
+      ]
     },
     {
       title: 'Examples of A Category',
-      examples: [
+      elements: [
         {
+          type: 'example',
           sentence: 'tāku mahi (my work)',
           translation: 'A category - work is controlled/done by you'
         },
         {
+          type: 'example',
           sentence: 'ā mātou tamariki (our children)',
           translation: 'A category - children are younger relations'
         },
         {
+          type: 'example',
           sentence: 'āku kai (my food)',
           translation: 'A category - food and drink'
         }
@@ -55,7 +88,12 @@ export default {
     },
     {
       title: 'Context Matters',
-      text: 'Some items can change category depending on the relationship or context. It\'s not about the object itself but the relationship between possessor and possessed.'
+      elements: [
+        {
+          type: 'text',
+          content: "Some items can change category depending on the relationship or context. It's not about the object itself but the relationship between possessor and possessed."
+        }
+      ]
     }
   ]
 };

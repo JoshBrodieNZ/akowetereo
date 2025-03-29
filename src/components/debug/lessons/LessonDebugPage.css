@@ -56,7 +56,7 @@
 }
 
 .create-lesson-btn:hover {
-  background-color: var(--primary-color-dark);
+  background-color: var(--primary-dark);
 }
 
 .lesson-actions {

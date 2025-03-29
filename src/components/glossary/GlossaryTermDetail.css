@@ -162,6 +162,12 @@
   outline-offset: 2px;
 }
 
+/* Analyzer container styling */
+.analyzer-container {
+  margin-top: 0.75rem;
+  margin-bottom: 1rem;
+}
+
 /* Modal overlay styling */
 .modal-overlay {
   position: fixed;
@@ -277,8 +283,8 @@
 
 .child-term-btn {
   background-color: rgba(76, 175, 80, 0.1);
-  color: var(--primary-color-dark);
-  border: 1px solid var(--primary-color-light);
+  color: var(--primary-dark);
+  border: 1px solid var(--primary-light);
   padding: 6px 12px;
   border-radius: 15px;
   font-size: 0.9em;

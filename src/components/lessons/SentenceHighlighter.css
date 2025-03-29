@@ -60,8 +60,38 @@
   color: white;
 }
 
-.level-selector {
+.modal-expand-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background-color: var(--secondary-color);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.modal-expand-btn:hover {
+  background-color: var(--secondary-dark);
+}
+
+.expand-icon {
+  font-size: 1.2rem;
+}
+
+.analyzer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
   margin-bottom: 15px;
+}
+
+.level-selector {
+  flex: 1;
 }
 
 .level-selector p {
@@ -281,7 +311,7 @@
 }
 
 .nucleus .part-label {
-  color: var(--primary-color-dark);
+  color: var(--primary-dark);
 }
 
 .postposed-periphery {

@@ -5,6 +5,7 @@ import GrammarSelector from './GrammarSelector';
 import GrammarTermEditor from './GrammarTermEditor';
 import Toast from '../../ui/Toast';
 import { formatGrammarTermToJsCode } from '../../../utils/debug/codeFormatter';
+import { isOldFormatTerm, migrateGlossaryTerm } from '../../../utils/migration/glossaryMigration';
 import './GrammarDebugPage.css';
 
 const GrammarDebugPage = () => {
@@ -13,16 +14,34 @@ const GrammarDebugPage = () => {
   const [editedTerm, setEditedTerm] = useState(null);
   const [termExport, setTermExport] = useState('');
   const [showExport, setShowExport] = useState(false);
+  const [showMigrationPrompt, setShowMigrationPrompt] = useState(false);
   const [toast, setToast] = useState({ show: false, message: '', type: 'info' });
   
   // Handle term selection
   const handleTermSelect = (termId) => {
     setSelectedTermId(termId);
     
-    // Find the selected term and create a deep copy to edit
+    // Find the selected term and create a deep copy
     const term = glossaryData.find(term => term.id === termId);
     if (term) {
-      setEditedTerm(JSON.parse(JSON.stringify(term)));
+      const termCopy = JSON.parse(JSON.stringify(term));
+      
+      // Check if this is an old format term
+      if (isOldFormatTerm(termCopy)) {
+        // Automatically migrate to new format
+        const migratedTerm = migrateGlossaryTerm(termCopy);
+        setEditedTerm(migratedTerm);
+        
+        setToast({
+          show: true,
+          message: 'Term automatically migrated to the new flexible elements structure.',
+          type: 'info'
+        });
+      } else {
+        // New format or already migrated
+        setEditedTerm(termCopy);
+      }
+      setShowMigrationPrompt(false);
       setShowExport(false);
     }
   };
@@ -34,19 +53,47 @@ const GrammarDebugPage = () => {
       term: 'New Term',
       maoriTerm: 'Kupu Hou',
       shortDefinition: 'Short definition for the new term',
-      hierarchyLevel: 0,
       validated: false,
-      examples: []};
+      // Use the new format with elements array
+      elements: [
+        {
+          type: 'text',
+          content: 'Enter the main definition and explanation here.'
+        }
+      ]
+    };
     
     setSelectedTermId(newTerm.id);
     setEditedTerm(newTerm);
     setShowExport(false);
+    setShowMigrationPrompt(false);
     
     setToast({
       show: true,
       message: 'New term created. Make sure to change the ID before exporting.',
       type: 'info'
     });
+  };
+  
+  // Handle migration of term to new format
+  const handleMigration = () => {
+    const term = glossaryData.find(term => term.id === selectedTermId);
+    if (!term) return;
+    
+    // Create a deep copy to edit
+    const termCopy = JSON.parse(JSON.stringify(term));
+    
+    // Always migrate to the new format
+    const migratedTerm = migrateGlossaryTerm(termCopy);
+    setEditedTerm(migratedTerm);
+    
+    setToast({
+      show: true,
+      message: 'Term migrated to new format with flexible elements structure.',
+      type: 'success'
+    });
+    
+    setShowMigrationPrompt(false);
   };
   
   // Handle changes to the edited term
@@ -123,6 +170,8 @@ const GrammarDebugPage = () => {
         the appropriate files in the codebase.</p>
       </div>
       
+      {/* Removed migration prompt as we now automatically migrate */}
+      
       <div className="grammar-debug-container">
         <div className="grammar-selector-container">
           <div className="selector-header">
@@ -147,21 +196,29 @@ const GrammarDebugPage = () => {
           {editedTerm ? (
             <>
               <div className="term-actions">
-                <h3>Editing: {editedTerm.term} ({editedTerm.maoriTerm})</h3>
-                <button 
-                  onClick={() => {
-                    // For the first click, just generate the export if needed
-                    if (!showExport) {
-                      generateTermExport(true);
-                    } else {
-                      // For subsequent clicks when export is already visible, copy it
-                      copyToClipboard(termExport, 'Grammar term code copied to clipboard!');
-                    }
-                  }}
-                  className="export-btn"
-                >
-                  {showExport ? 'Copy Code' : 'Generate Code'}
-                </button>
+                <h3>
+                  Editing: {editedTerm.term} ({editedTerm.maoriTerm})
+                  {isOldFormatTerm(editedTerm) && (
+                    <span className="legacy-format-badge">Legacy Format</span>
+                  )}
+                </h3>
+                <div className="action-buttons">
+                  {/* Removed manual migration button as we now automatically migrate */}
+                  <button 
+                    onClick={() => {
+                      // For the first click, just generate the export if needed
+                      if (!showExport) {
+                        generateTermExport(true);
+                      } else {
+                        // For subsequent clicks when export is already visible, copy it
+                        copyToClipboard(termExport, 'Grammar term code copied to clipboard!');
+                      }
+                    }}
+                    className="export-btn"
+                  >
+                    {showExport ? 'Copy Code' : 'Generate Code'}
+                  </button>
+                </div>
               </div>
               
               <GrammarTermEditor 
@@ -171,14 +228,20 @@ const GrammarDebugPage = () => {
                 allTerms={glossaryData}
               />
               
-              {/* Hidden textarea for copy operation */}
-              <div className="hidden-export-content" style={{ display: 'none' }}>
-                <textarea 
-                  id="termExportArea"
-                  value={termExport}
-                  readOnly
-                />
-              </div>
+              {showExport && (
+                <div className="export-container">
+                  <h3>Generated Code</h3>
+                  <pre className="code-preview">
+                    {termExport}
+                  </pre>
+                  <button 
+                    onClick={() => copyToClipboard(termExport, 'Grammar term code copied to clipboard!')}
+                    className="copy-code-btn"
+                  >
+                    Copy Code
+                  </button>
+                </div>
+              )}
             </>
           ) : (
             <div className="no-term-selected">

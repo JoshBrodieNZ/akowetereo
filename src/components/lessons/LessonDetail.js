@@ -6,6 +6,7 @@ import SentenceHighlighter from './SentenceHighlighter';
 import GlossaryLink from '../glossary/GlossaryLink';
 import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
 import EndOfLessonModal from './EndOfLessonModal';
+import SlideElement from './elements/SlideElement';
 import './LessonDetail.css';
 
 
@@ -154,62 +155,13 @@ const LessonDetail = () => {
       
       <div className="lesson-content card">
         <h3>{currentContent.title}</h3>
-        {currentContent.text && (
-          <div className="lesson-text">
-            <MarkdownWithGlossary text={currentContent.text} />
-          </div>
-        )}
         
-        {currentContent.explanation && (
-          <div className="explanation-box">
-            <h4>Explanation</h4>
-            <div className="explanation-content">
-              <MarkdownWithGlossary text={currentContent.explanation} />
-            </div>
-          </div>
-        )}
-        
-        {currentContent.examples && currentContent.examples.map((example, index) => {
-          const hasBreakdown = example.breakdown && 
-            Object.values(example.breakdown).some(level => level && level.length > 0);
-          
-          return (
-            <div key={index} className="example-box">
-              <h4>{example.sentence}</h4>
-              
-              {/* Translation is always displayed the same way */}
-              <div className="simple-example">
-                <p className="sentence-translation">
-                  <strong>Translation:</strong> {example.translation}
-                </p>
-              </div>
-              
-              {/* Display the sentence analyzer only if breakdown exists */}
-              {hasBreakdown && (
-                <SentenceHighlighter 
-                  sentence={example.sentence}
-                  translation={example.translation}
-                  breakdown={example.breakdown}
-                />
-              )}
-              
-              {example.note && (
-                <div className="example-note">
-                <MarkdownWithGlossary text={example.note} />
-              </div>
-              )}
-            </div>
-          );
-        })}
-        
-        {currentContent.note && (
-          <div className="note-box">
-            <div className="note-text">
-              <span className="note-label">Note:</span>
-              <MarkdownWithGlossary text={currentContent.note} />
-            </div>
-          </div>
-        )}
+        {/* Render slide elements */}
+        <div className="slide-elements">
+          {currentContent.elements.map((element, index) => (
+            <SlideElement key={index} element={element} />
+          ))}
+        </div>
       </div>
       
       <div className="lesson-navigation">

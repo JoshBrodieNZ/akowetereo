@@ -61,7 +61,7 @@
 }
 
 .create-list-btn:hover {
-  background-color: var(--primary-color-dark);
+  background-color: var(--primary-dark);
 }
 
 .new-list-form {

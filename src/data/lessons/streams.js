@@ -26,7 +26,12 @@ export const lessonStreams = [
     title: 'Level 1: Foundations - Introducing the Phrase',
     description: 'Foundational concepts including basic phrases, pronunciation, and simple sentence structures using ko and he.',
     level: 1,
-    lessons: ['level1-pronunciation', 'level1-introductions', 'level1-phrases','level1-ko-sentences', 'level1-he-sentences'],
+    lessons: [
+      'level1-pronunciation', 
+      'level1-introductions', 
+      'level1-phrases',
+      'level1-ko-sentences', 
+      'level1-he-sentences'],
     wrapUpContent: {
       title: 'Level 1: Foundations Complete!',
       summary: 'You have completed the foundational level of te reo Māori grammar focusing on basic phrases and simple sentence structures.',
@@ -45,7 +50,16 @@ export const lessonStreams = [
     title: 'Level 2: Expanding Phrase Structures',
     description: 'Build on foundational knowledge with possessive phrases, locative phrases, and basic verbal sentences.',
     level: 2,
-    lessons: ['level2-possessives', 'level2-locatives', 'level2-digraphs', 'level2-macrons', 'level2-present-tense', 'level2-past-tense', 'level2-future-tense', 'level2-possessive-pronouns'],
+    lessons: [
+      'level2-possessives', 
+      //'level2-locatives', 
+      //'level2-digraphs', 
+      //'level2-macrons', 
+      //'level2-present-tense', 
+      //'level2-past-tense', 
+      //'level2-future-tense', 
+      // 'level2-possessive-pronouns'
+    ],
     wrapUpContent: {
       title: 'Level 2: Expanding Phrase Structures Complete!',
       summary: 'You have expanded your knowledge of te reo Māori phrase structures and basic verbal sentences.',
@@ -64,7 +78,12 @@ export const lessonStreams = [
     title: 'Level 3-4: Intermediate Structures (Part 1)',
     description: 'Intermediate grammatical concepts focusing on A and O possessives and transitive verbs.',
     level: 3,
-    lessons: ['level3-a-category', 'level3-o-category', 'level3-transitive-verbs', 'level3-verbal-particles1'],
+    lessons: [
+      'level3-a-category', 
+      //'level3-o-category', 
+      //'level3-transitive-verbs', 
+      //'level3-verbal-particles1'
+    ],
     wrapUpContent: {
       title: 'Level 3-4: Intermediate Structures (Part 1) Complete!',
       summary: 'You have completed the first part of intermediate level te reo Māori grammar.',
@@ -82,7 +101,12 @@ export const lessonStreams = [
     title: 'Level 3-4: Intermediate Structures (Part 2)',
     description: 'Continuing intermediate concepts with experience/stative verbs and object markers.',
     level: 4,
-    lessons: ['level4-experience-verbs', 'level4-stative-verbs', 'level4-verbal-particles2', 'level4-object-marker'],
+    lessons: [
+      'level4-experience-verbs', 
+      //'level4-stative-verbs', 
+      //'level4-verbal-particles2', 
+      //'level4-object-marker'
+    ],
     wrapUpContent: {
       title: 'Level 3-4: Intermediate Structures (Part 2) Complete!',
       summary: 'You now understand different verb types and more complex verbal structures.',
@@ -100,7 +124,11 @@ export const lessonStreams = [
     title: 'Level 5-6: Complex Structures (Part 1)',
     description: 'Complex grammatical structures focusing on relative clauses and expressing opinions.',
     level: 5,
-    lessons: ['level5-relative-clauses1', 'level5-relative-clauses2', 'level5-opinions'],
+    lessons: [
+      'level5-relative-clauses1', 
+      //'level5-relative-clauses2', 
+      //'level5-opinions'
+    ],
     wrapUpContent: {
       title: 'Level 5-6: Complex Structures (Part 1) Complete!',
       summary: 'You now have a solid understanding of relative clauses and expressing opinions.',
@@ -118,7 +146,11 @@ export const lessonStreams = [
     title: 'Level 5-6: Complex Structures (Part 2)',
     description: 'Advanced complex structures for giving reasons and discussing future plans.',
     level: 6,
-    lessons: ['level6-complex-sentences', 'level6-giving-reasons', 'level6-future-plans'],
+    lessons: [
+      'level6-complex-sentences', 
+      //'level6-giving-reasons', 
+      //'level6-future-plans'
+    ],
     wrapUpContent: {
       title: 'Level 5-6: Complex Structures (Part 2) Complete!',
       summary: 'You can now construct sophisticated sentences, give reasons, and discuss future plans.',
@@ -136,7 +168,11 @@ export const lessonStreams = [
     title: 'Level 7-8: Advanced Grammar (Part 1)',
     description: 'Advanced grammatical concepts focusing on abstract topics and complex sentence structures.',
     level: 7,
-    lessons: ['level7-abstract-topics', 'level7-complex-structures', 'level7-advanced-constructions'],
+    lessons: [
+      'level7-abstract-topics', 
+      //'level7-complex-structures', 
+      //'level7-advanced-constructions'
+    ],
     wrapUpContent: {
       title: 'Level 7-8: Advanced Grammar (Part 1) Complete!',
       summary: 'You can now discuss abstract topics and use sophisticated sentence structures.',
@@ -154,7 +190,10 @@ export const lessonStreams = [
     title: 'Level 7-8: Advanced Grammar (Part 2)',
     description: 'Mastering advanced grammar for formal writing and presenting arguments.',
     level: 8,
-    lessons: ['level8-formal-writing', 'level8-presenting-arguments', 'level8-advanced-concepts'],
+    lessons: ['level8-formal-writing', 
+      //'level8-presenting-arguments', 
+      //'level8-advanced-concepts'
+    ],
     wrapUpContent: {
       title: 'Level 7-8: Advanced Grammar (Part 2) Complete!',
       summary: 'You now have a comprehensive understanding of advanced te reo Māori grammar.',
@@ -172,7 +211,7 @@ export const lessonStreams = [
     title: 'Specialized Topics',
     description: 'Specialized grammatical topics and extended concepts for fluent speakers.',
     level: 4,
-    lessons: ['lessonTest'],
+    lessons: ['lessonTest',],
     wrapUpContent: {
       title: 'Specialized Topics Complete!',
       summary: 'You\'ve now covered specialized topics in te reo Māori grammar that go beyond the fundamentals and into the nuances of the language.',
