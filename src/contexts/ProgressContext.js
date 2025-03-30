@@ -1,5 +1,4 @@
 import React, { createContext, useState, useEffect } from 'react';
-import { migrateVocabularyProgress } from '../utils/vocabularyMigration';
 
 /**
  * ProgressContext
@@ -66,12 +65,9 @@ export const ProgressProvider = ({ children }) => {
     if (savedProgress) {
       try {
         // Parse the saved progress
-        let parsedProgress = JSON.parse(savedProgress);
+        const parsedProgress = JSON.parse(savedProgress);
         
-        // Migrate vocabulary progress data to new word ID structure
-        parsedProgress = migrateVocabularyProgress(parsedProgress);
-        
-        // Set the migrated progress
+        // Set the parsed progress
         setProgress(parsedProgress);
       } catch (error) {
         console.error('Failed to parse saved progress:', error);

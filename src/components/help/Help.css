@@ -1,0 +1,258 @@
+.help-page {
+  padding: 2rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.help-container {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+}
+
+.help-title {
+  color: #1a5d1a;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e0e0e0;
+  font-size: 2rem;
+}
+
+.help-content {
+  line-height: 1.6;
+}
+
+.help-section {
+  margin-bottom: 2.5rem;
+}
+
+.help-section h2 {
+  color: #1a5d1a;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.feature-block, .storage-info-block, .faq-item {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.feature-block h3, .storage-info-block h3, .faq-item h3 {
+  color: #2e8b57;
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.feature-link, .contact-link {
+  display: inline-block;
+  color: #1a73e8;
+  margin-top: 0.5rem;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.feature-link:hover, .contact-link:hover {
+  color: #0d47a1;
+  text-decoration: underline;
+}
+
+.storage-info-block ul, .faq-item ul {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.storage-info-block li, .faq-item li {
+  margin-bottom: 0.5rem;
+}
+
+.faq-item h3 {
+  color: #333;
+  font-weight: 600;
+}
+
+/* Sentence Highlighter Example Styling */
+.sentence-highlighter-example {
+  margin-top: 1.5rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 1.5rem;
+  background-color: #f9f9f9;
+}
+
+.sentence-highlighter-example h4 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #1a5d1a;
+  font-size: 1.1rem;
+}
+
+.highlighter-step {
+  display: flex;
+  margin-bottom: 1.5rem;
+  align-items: flex-start;
+}
+
+.step-number {
+  background-color: #1a5d1a;
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  flex-shrink: 0;
+  margin-right: 1rem;
+  margin-top: 0.2rem;
+}
+
+.step-content {
+  flex: 1;
+}
+
+.example-image {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 1rem;
+  margin-top: 0.5rem;
+}
+
+.button-example {
+  display: inline-block;
+  background-color: #2e8b57;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.level-buttons-example {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.level-btn-example {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  background-color: #f5f5f5;
+}
+
+.level-btn-example.active {
+  background-color: #2e8b57;
+  color: white;
+  border-color: #2e8b57;
+}
+
+.sentence-example {
+  padding: 1rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.element-example {
+  padding: 0.25rem 0.5rem;
+  border-radius: 3px;
+  background-color: #f0f0f0;
+  cursor: pointer;
+}
+
+.element-example.selected {
+  background-color: #1a5d1a;
+  color: white;
+}
+
+.explanation-example {
+  background-color: #f5f5f5;
+  border-left: 3px solid #2e8b57;
+  padding: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.level-change-example {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 1rem;
+  margin-top: 0.5rem;
+}
+
+.level-change-example p {
+  margin: 0.5rem 0;
+}
+
+.structure-parts {
+  display: flex;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.structure-part {
+  padding: 0.5rem;
+  flex: 1;
+  font-size: 0.9rem;
+}
+
+.structure-part.preposed {
+  background-color: #ffd79a;
+}
+
+.structure-part.nucleus {
+  background-color: #a9e8c7;
+  font-weight: bold;
+}
+
+.structure-part.postposed {
+  background-color: #d4e6ff;
+}
+
+.highlighter-tip {
+  background-color: #fffddd;
+  border-left: 3px solid #f0ad4e;
+  padding: 0.75rem;
+  margin-top: 1rem;
+}
+
+.expand-icon-example {
+  display: inline-block;
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 0 0.2rem;
+}
+
+@media (max-width: 768px) {
+  .help-container {
+    padding: 1.5rem;
+  }
+  
+  .help-title {
+    font-size: 1.75rem;
+  }
+  
+  .help-section h2 {
+    font-size: 1.3rem;
+  }
+  
+  .feature-block h3, .storage-info-block h3, .faq-item h3 {
+    font-size: 1.1rem;
+  }
+  
+  .sentence-highlighter-example {
+    padding: 1rem;
+  }
+  
+  .level-buttons-example {
+    flex-wrap: wrap;
+  }
+  
+  .structure-parts {
+    flex-direction: column;
+  }
+}

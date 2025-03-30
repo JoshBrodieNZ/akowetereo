@@ -40,6 +40,7 @@ import FlashcardSession from './components/vocabulary/FlashcardSession';
 import AIPolicy from './components/policies/AIPolicy';
 import TermsOfUse from './components/policies/TermsOfUse';
 import PrivacyPolicy from './components/policies/PrivacyPolicy';
+import Help from './components/help/Help';
 import VocabDebugPage from './components/debug/VocabDebugPage';
 import DebugDashboard from './components/debug/dashboard/DebugDashboard';
 import LessonDebugPage from './components/debug/lessons/LessonDebugPage';
@@ -79,6 +80,7 @@ const AppContent = () => {
             <Route path="/policies/ai" element={<AIPolicy />} />
             <Route path="/policies/terms" element={<TermsOfUse />} />
             <Route path="/policies/privacy" element={<PrivacyPolicy />} />
+            <Route path="/help" element={<Help />} />
             {process.env.REACT_APP_DEBUG_MODE === 'true' && (
               <>
                 <Route path="/debug" element={<DebugDashboard />} />

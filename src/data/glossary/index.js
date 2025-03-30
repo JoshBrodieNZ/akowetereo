@@ -202,15 +202,12 @@ const termIdMapping = {
  * 3. Import it here and add it to the glossaryData array
  */
 export const glossaryData = [
-  // Existing terms with Māori filenames
   nounPhrase,
   verbPhrase,
   prepositionalPhrase,
   verbalSentence,
   nominalSentence,
   sentenceConstituents,
-  
-  // New grammatical terms
   tumu,
   punga,
   tuingoa,
@@ -240,8 +237,6 @@ export const glossaryData = [
   kianga,
   rerenga,
   demonstrativeDeterminers,
-  
-  // Sentence structure hierarchy terms
   aho,
   ahoMotuhake,
   ahoWhakawhirinaki,
