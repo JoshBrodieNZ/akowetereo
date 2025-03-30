@@ -25,3 +25,5 @@ yarn-error.log*
 # Task documentation
 /docs/tasks/
 /docs/tasks.md
+/docs/current_project_state.md
+/docs/ai_development_guide.md

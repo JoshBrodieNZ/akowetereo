@@ -1,9 +1,9 @@
-// Lesson: Simple Sentences Without Verbs
+// Lesson: Non-Verbal Sentence Types
 export default {
-  id: 'lesson-3',
-  title: 'Simple Sentences Without Verbs',
-  description: 'Learn about he and ko sentences in te reo Māori - two important non-verbal sentence types.',
-  exercise: 'exercise-3',
+  id: 'lesson-4',
+  title: 'Non-Verbal Sentence Types',
+  description: 'Explore the different types of non-verbal sentences in te reo Māori and their uses.',
+  exercise: 'exercise-4',
   tags: [
     'grammar',
     'sentence-structure',

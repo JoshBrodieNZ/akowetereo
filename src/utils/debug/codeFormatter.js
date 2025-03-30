@@ -23,8 +23,9 @@ export const formatObjectToJsCode = (obj, options = {}) => {
   // First convert to JSON with proper spacing
   const jsonStr = JSON.stringify(obj, null, indent);
   
-  // Convert JSON to JS object syntax (remove quotes from property names)
-  let jsCode = jsonStr.replace(/"([^"]+)":/g, '$1:');
+  // Convert JSON to JS object syntax (remove quotes from valid JS identifier property names)
+  // Only remove quotes from property names that are valid JavaScript identifiers
+  let jsCode = jsonStr.replace(/"([a-zA-Z_$][a-zA-Z0-9_$]*)":/g, '$1:');
   
   // Properly format string values with appropriate quote style and escaping
   jsCode = formatStringValues(jsCode);

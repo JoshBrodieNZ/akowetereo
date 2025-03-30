@@ -1,9 +1,9 @@
 // Pūmahi TAM + ai (TAM Particles with ai) glossary term
 export default {
-  id: 'pumahi-tamAi',
-  term: 'TAM Particles with ai',
-  maoriTerm: 'Pūmahi TAM me ai',
-  shortDefinition: 'Verbal particles that mark tense, aspect, and mood, often working together with the particle "ai".',
+  id: 'ai',
+  term: 'ai',
+  maoriTerm: 'ai',
+  shortDefinition: 'The verbal particle "ai" has a range of uses.',
   // This is a child term of pumahi
   parentTerm: 'pumahi',
   hierarchyLevel: 3,

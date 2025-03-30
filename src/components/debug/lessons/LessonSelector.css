@@ -98,6 +98,20 @@
   border-color: var(--primary-color);
 }
 
+/* Specific styling for text elements within selected items */
+.lesson-title-selected,
+.lesson-text-selected,
+.exercise-tag-selected {
+  color: white !important;
+  opacity: 0.9;
+}
+
+/* Ensure all text in selected items has proper contrast */
+.lesson-item.selected h4,
+.lesson-item.selected p {
+  color: white;
+}
+
 .lesson-item h4 {
   margin: 0 0 0.5rem;
 }

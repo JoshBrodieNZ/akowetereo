@@ -27,7 +27,7 @@ export default {
     maori: 'āe',
     english: 'yes',
     example: 'Āe, kei te pai.',
-    exampleTranslation: `Yes, it's good.`,
+    exampleTranslation: "Yes, it's good.",
     note: 'The standard affirmative response.',
     validated: true
   },
@@ -52,7 +52,7 @@ export default {
     english: 'although, what happened to',
     example: 'Kia ahatia?',
     exampleTranslation: 'What can be done? So what? (An idiom to express a lack of interest in a topic).',
-    note: `Passive form of 'aha' (what).`,
+    note: "Passive form of 'aha' (what).",
     validated: true
   },
   'w-ahau': {
@@ -60,7 +60,7 @@ export default {
     english: 'I, me',
     example: 'Ko ahau te kaiwhakahaere.',
     exampleTranslation: 'I am the manager.',
-    note: `Another first person singular [[ref|pronoun|tukapi]], similar to 'au'.`,
+    note: "Another first person singular [[ref|pronoun|tukapi]], similar to 'au'.",
     validated: true
   },
   'w-ahei': {
@@ -125,11 +125,11 @@ export default {
   },
   'w-ai': {
     maori: 'ai',
-    english: 'verbal particle',
+    english: 'verbal particle with a range of uses',
     example: 'Āwhea koe haere ai?',
     exampleTranslation: 'When are you going?',
-    note: 'Used in various subordinate structures like relative clauses.',
-    validated: false
+    note: 'The verbal particle [[ref|"ai"|ai]] has a range of different uses.',
+    validated: true
   },
   'w-aihikirimi': {
     maori: 'aihikirīmi',
@@ -152,8 +152,8 @@ export default {
   'w-akau': {
     maori: 'ākau',
     english: 'shore, coast',
-    example: 'Kei te ākau mātou e noho ana.',
-    exampleTranslation: 'We are staying at the coast.',
+    example: 'Ka ruha te kupenga, ka pae kei te ākau.',
+    exampleTranslation: 'When the old net is worn out, it is thrown away on the shore.',
     note: '',
     validated: true
   },
@@ -191,60 +191,69 @@ export default {
   },
   'w-aku': {
     maori: 'aku',
-    english: 'my, mine (plural)',
+    english: 'my, mine (plural, neutral)',
     example: 'Kei hea aku pukapuka?',
     exampleTranslation: 'Where are my books?',
-    note: `Plural form of 'taku', used for multiple possessions.`,
-    validated: false
+    note: "Plural form of 'taku', used for multiple possessions. Neutral for [[ref|a/o possession|a-o-categories]].",
+    validated: true
   },
   'w-aku-a': {
     maori: 'āku',
     english: 'my, mine (plural, ā category)',
     example: 'Kei hea āku pukapuka?',
     exampleTranslation: 'Where are my books?',
-    note: `Possessive for 'ā' category items, plural form.`
+    note: "Possessive for [[ref|'ā' category items|a-o-categories]], plural form.",
+    validated: true
   },
   'w-akuanei': {
     maori: 'ākuanei',
-    english: 'soon, presently',
+    english: 'soon, presently, shortly',
     example: 'Ka haere mai ia ākuanei.',
     exampleTranslation: 'He/she will come soon.',
-    note: 'Indicates near future time.'
+    note: 'Indicates near future time.',
+    validated: true
   },
   'w-ana': {
     maori: 'ana',
-    english: 'ongoing action marker, his/her (plural), cave',
-    example: 'Kei te haere ana ahau.',
+    english: `1) ongoing action marker
+2) his/her (plural, neutral)
+3) cave`,
+    example: 'E haere ana ahau.',
     exampleTranslation: 'I am going.',
-    note: 'Has multiple meanings depending on context, including marking ongoing actions.'
+    note: "Multiple uses. A verbal particle which marks continuing action. Plural form of 'tana', used for multiple possessions. Neutral for [[ref|a/o possession|a-o-categories]].",
+    validated: true
+  },
+  'w-ana-there': {
+    maori: 'anā',
+    english: 'there, by you',
+    example: 'Anā, kei a koe.',
+    exampleTranslation: "There, it's with you.",
+    note: '',
+    validated: true
   },
   'w-ana-his': {
     maori: 'āna',
     english: 'his/her (plural, ā category)',
     example: 'Kei hea āna taonga?',
     exampleTranslation: 'Where are his/her treasures?',
-    note: `Third person singular possessive for plural items in the 'ā' category.`
-  },
-  'w-ana-there': {
-    maori: 'anā',
-    english: 'there, by you',
-    example: 'Anā, kei a koe.',
-    exampleTranslation: `There, it's with you.`,
-    note: 'Locative indicating something near the addressee.'
+    note: "Third person singular possessive for [[ref|'ā' category items|a-o-categories]], plural form.",
+    validated: true
   },
   'w-anake': {
     maori: 'anake',
     english: 'only, just',
     example: 'Ko au anake kei konei.',
     exampleTranslation: 'Only I am here.',
-    note: 'Used to indicate exclusivity or limitation.'
+    note: 'Used to indicate exclusivity or limitation.',
+    validated: true
   },
   'w-anei': {
     maori: 'anei',
     english: 'here (by me)',
     example: 'Anei tō pukapuka.',
     exampleTranslation: 'Here is your book.',
-    note: 'Used to present or indicate something near the speaker.'
+    note: 'Used to present or indicate something near the speaker.',
+    validated: true
   },
   'w-ano': {
     maori: 'anō',
@@ -258,7 +267,7 @@ export default {
     english: 'world, dawn, cloud',
     example: 'Kei te puta te ao.',
     exampleTranslation: 'Dawn is breaking.',
-    note: `Has multiple meanings, including 'world' (te ao) and 'daylight/dawn'.`
+    note: "Has multiple meanings, including 'world' (te ao) and 'daylight/dawn'."
   },
   'w-aorangi': {
     maori: 'aorangi',
@@ -440,7 +449,7 @@ export default {
     english: 'to hug, embrace',
     example: 'Ka awhi ia i tana tamaiti.',
     exampleTranslation: 'He/she hugs his/her child.',
-    note: `The action of holding someone closely in one's arms.`
+    note: "The action of holding someone closely in one's arms."
   },
   'w-awhina': {
     maori: 'āwhina',
@@ -495,14 +504,14 @@ export default {
     maori: 'hāora',
     english: 'hour, oxygen',
     example: 'Ka hoki mai au i te rua hāora.',
-    exampleTranslation: `I will return at two o'clock.`,
+    exampleTranslation: "I will return at two o'clock.",
     note: 'Has two distinct meanings depending on context.'
   },
   'w-haparangi': {
     maori: 'hāparangi',
     english: 'to shout, bawl',
     example: 'Kaua e hāparangi.',
-    exampleTranslation: `Don'sshout.`,
+    exampleTranslation: "Don'sshout.",
     note: 'Refers to loud vocalization or yelling.'
   },
   'w-hapu': {
@@ -531,7 +540,7 @@ export default {
     english: 'come',
     example: 'Haramai ki konei.',
     exampleTranslation: 'Come here.',
-    note: `A variant of 'haere mai' (come here).`
+    note: "A variant of 'haere mai' (come here)."
   },
   'w-hararei': {
     maori: 'hararei',
@@ -552,7 +561,7 @@ export default {
     english: 'be carried',
     example: 'Kua haria e ia.',
     exampleTranslation: 'It has been carried by him/her.',
-    note: `Passive form of 'hari' (to carry).`
+    note: "Passive form of 'hari' (to carry)."
   },
   'w-harikoa': {
     maori: 'harikoa',
@@ -685,7 +694,7 @@ export default {
     english: 'be tied',
     example: 'Kua herea te taura.',
     exampleTranslation: 'The rope has been tied.',
-    note: `Passive form of 'here' (to tie).`
+    note: "Passive form of 'here' (to tie)."
   },
   'w-hi': {
     maori: 'hī',
@@ -720,7 +729,7 @@ export default {
     english: 'to lift up, raise, to carry in arms',
     example: 'Hikina te pēpi.',
     exampleTranslation: 'Lift up the baby.',
-    note: `Refers to raising something or carrying in one's arms.`
+    note: "Refers to raising something or carrying in one's arms."
   },
   'w-hiko': {
     maori: 'hiko',
@@ -790,7 +799,7 @@ export default {
     english: 'to give (away from speaker)',
     example: 'Hoatu te pukapuka ki a ia.',
     exampleTranslation: 'Give the book to him/her.',
-    note: `Directional verb indicating giving away from the speaker (compare with 'hōmai').`
+    note: "Directional verb indicating giving away from the speaker (compare with 'hōmai')."
   },
   'w-hoe': {
     maori: 'hoe',
@@ -832,7 +841,7 @@ export default {
     english: 'also, too, to return',
     example: 'Ka hoki mai ahau āpōpō.',
     exampleTranslation: 'I will return tomorrow.',
-    note: `Has two main meanings: as a verb 'to return' and as a particle meaning 'also/too'.`
+    note: "Has two main meanings: as a verb 'to return' and as a particle meaning 'also/too'."
   },
   'w-hokinga': {
     maori: 'hokinga',
@@ -860,7 +869,7 @@ export default {
     english: 'be bought or sold',
     example: 'Ka hokona e au.',
     exampleTranslation: 'It will be bought by me.',
-    note: `Passive form of 'hoko' (to buy/sell).`
+    note: "Passive form of 'hoko' (to buy/sell)."
   },
   'w-homai': {
     maori: 'hōmai',
@@ -1056,35 +1065,35 @@ export default {
     english: 'teacher',
     example: 'Ko wai tō kaiako?',
     exampleTranslation: 'Who is your teacher?',
-    note: `A person who teaches, from 'kai-' (agent prefix) + 'ako' (to teach/learn).`
+    note: "A person who teaches, from 'kai-' (agent prefix) + 'ako' (to teach/learn)."
   },
   'w-kaikorero': {
     maori: 'kaikōrero',
     english: 'speaker, orator',
     example: 'He kaikōrero rongonui ia.',
     exampleTranslation: 'He/she is a famous speaker.',
-    note: `Someone skilled in formal speech, from 'kai-' + 'kōrero' (to speak).`
+    note: "Someone skilled in formal speech, from 'kai-' + 'kōrero' (to speak)."
   },
   'w-kaimahi': {
     maori: 'kaimahi',
     english: 'worker',
     example: 'He kaimahi pai ia.',
     exampleTranslation: 'He/she is a good worker.',
-    note: `Someone who works, from 'kai-' + 'mahi' (to work).`
+    note: "Someone who works, from 'kai-' + 'mahi' (to work)."
   },
   'w-kaimoana': {
     maori: 'kaimoana',
     english: 'seafood',
     example: 'He pai ki a au te kaimoana.',
     exampleTranslation: 'I like seafood.',
-    note: `Food from the sea, from 'kai' (food) + 'moana' (sea).`
+    note: "Food from the sea, from 'kai' (food) + 'moana' (sea)."
   },
   'w-kainga': {
     maori: 'kāinga',
     english: 'home',
     example: 'Kei te haere au ki te kāinga.',
     exampleTranslation: 'I am going home.',
-    note: `Refers to one's home or residence.`
+    note: "Refers to one's home or residence."
   },
   'w-kaipuke': {
     maori: 'kaipuke',
@@ -1098,7 +1107,7 @@ export default {
     english: 'scientist',
     example: 'He kaipūtaiao ia.',
     exampleTranslation: 'He/she is a scientist.',
-    note: `A person who studies science, from 'kai-' + 'pūtaiao' (science).`
+    note: "A person who studies science, from 'kai-' + 'pūtaiao' (science)."
   },
   'w-kaita': {
     maori: 'kaitā',
@@ -1112,28 +1121,28 @@ export default {
     english: 'player, sportsperson',
     example: 'He kaitākaro whutupōro ia.',
     exampleTranslation: 'He/she is a rugby player.',
-    note: `Someone who plays sports, from 'kai-' + 'tākaro' (to play).`
+    note: "Someone who plays sports, from 'kai-' + 'tākaro' (to play)."
   },
   'w-kaitiaki': {
     maori: 'kaitiaki',
     english: 'caretaker, caregiver',
     example: 'Ko wai te kaitiaki o te whenua?',
     exampleTranslation: 'Who is the caretaker of the land?',
-    note: `Someone who looks after something, from 'kai-' + 'tiaki' (to care for).`
+    note: "Someone who looks after something, from 'kai-' + 'tiaki' (to care for)."
   },
   'w-kaituhi': {
     maori: 'kaituhi',
     english: 'writer, author',
     example: 'He kaituhi pukapuka ia.',
     exampleTranslation: 'He/she is a book author.',
-    note: `A person who writes, from 'kai-' + 'tuhi' (to write).`
+    note: "A person who writes, from 'kai-' + 'tuhi' (to write)."
   },
   'w-kaiwhakahaere': {
     maori: 'kaiwhakahaere',
     english: 'manager, organizer',
     example: 'Ko ia te kaiwhakahaere.',
     exampleTranslation: 'He/she is the manager.',
-    note: `Someone who manages or organizes, from 'kai-' + 'whakahaere' (to manage).`
+    note: "Someone who manages or organizes, from 'kai-' + 'whakahaere' (to manage)."
   },
   'w-kakahu': {
     maori: 'kākahu',
@@ -1217,7 +1226,7 @@ export default {
     english: 'face',
     example: 'Kei te ngaro tōna kanohi.',
     exampleTranslation: 'His/her face is hidden.',
-    note: `Refers to the human face, also used in the phrase 'kanohi ki te kanohi' (face to face).`
+    note: "Refers to the human face, also used in the phrase 'kanohi ki te kanohi' (face to face)."
   },
   'w-kao': {
     maori: 'kāo',
@@ -1273,7 +1282,7 @@ export default {
     english: 'color',
     example: 'He aha te kara o tō kākahu?',
     exampleTranslation: 'What is the color of your clothes?',
-    note: `Variation of 'kano' - the property of objects that produces different sensations on the eye.`
+    note: "Variation of 'kano' - the property of objects that produces different sensations on the eye."
   },
   'w-karahe': {
     maori: 'karāhe',
@@ -1287,7 +1296,7 @@ export default {
     english: 'by, for, white, clean',
     example: 'Mā wai e āwhina?',
     exampleTranslation: 'Who will help?',
-    note: `Has multiple meanings including the color white and a preposition meaning 'by/for'.`
+    note: "Has multiple meanings including the color white and a preposition meaning 'by/for'."
   },
   'w-maha': {
     maori: 'maha',
@@ -1392,7 +1401,7 @@ export default {
     english: 'mother, easy',
     example: 'Kei hea tō māmā?',
     exampleTranslation: 'Where is your mother?',
-    note: `Has two distinct meanings: a term for mother and an adjective meaning 'easy'.`
+    note: "Has two distinct meanings: a term for mother and an adjective meaning 'easy'."
   },
   'w-mamae': {
     maori: 'mamae',
@@ -1450,19 +1459,19 @@ export default {
     exampleTranslation: 'The guests arrived in the morning.',
     note: 'Visitors or people being hosted.'
   },
-  'w-maori': {
-    maori: 'Māori',
-    english: 'Māori (people, language, culture)',
-    example: 'Ko te reo Māori te reo tuatahi o Aotearoa.',
-    exampleTranslation: 'The Māori language is the first language of New Zealand.',
-    note: 'Refers to the indigenous people of Aotearoa/New Zealand and their language and culture.'
-  },
   'w-maori-adj': {
     maori: 'māori',
     english: 'normal, ordinary, fresh (of water)',
     example: 'He wai māori tēnei.',
     exampleTranslation: 'This is fresh water.',
     note: 'As an adjective, refers to things that are common, ordinary, or fresh (especially water).'
+  },
+  'w-maori': {
+    maori: 'Māori',
+    english: 'Māori (people, language, culture)',
+    example: 'Ko te reo Māori te reo tuatahi o Aotearoa.',
+    exampleTranslation: 'The Māori language is the first language of New Zealand.',
+    note: 'Refers to the indigenous people of Aotearoa/New Zealand and their language and culture.'
   },
   'w-marae': {
     maori: 'marae',
@@ -1471,19 +1480,19 @@ export default {
     exampleTranslation: 'We are meeting at the marae.',
     note: 'The traditional communal meeting place, a focal point for Māori communities.'
   },
-  'w-marama-clear': {
-    maori: 'mārama',
-    english: 'clear, understand',
-    example: 'Kei te mārama koe?',
-    exampleTranslation: 'Do you understand?',
-    note: 'Refers to clarity of understanding or vision.'
-  },
   'w-marama-moon': {
     maori: 'marama',
     english: 'month, moon',
     example: 'Kua tae mai te marama hou.',
     exampleTranslation: 'The new moon has arrived.',
     note: 'Refers to both the moon and a month (lunar cycle).'
+  },
+  'w-marama-clear': {
+    maori: 'mārama',
+    english: 'clear, understand',
+    example: 'Kei te mārama koe?',
+    exampleTranslation: 'Do you understand?',
+    note: 'Refers to clarity of understanding or vision.'
   },
   'w-marama-understand': {
     maori: 'mārama',
@@ -1602,7 +1611,7 @@ export default {
     english: 'hungry',
     example: 'Kei te matekai au.',
     exampleTranslation: 'I am hungry.',
-    note: `The feeling of needing food, from 'mate' (want) + 'kai' (food).`
+    note: "The feeling of needing food, from 'mate' (want) + 'kai' (food)."
   },
   'w-matimati': {
     maori: 'matimati',
@@ -1686,7 +1695,7 @@ export default {
     english: 'be carried, be worn',
     example: 'Mauria tō pōtae.',
     exampleTranslation: 'Wear your hat.',
-    note: `Passive form of 'mau' (to carry/wear).`
+    note: "Passive form of 'mau' (to carry/wear)."
   },
   'w-me': {
     maori: 'me',
@@ -1706,7 +1715,7 @@ export default {
     maori: 'mehemea',
     english: 'if',
     example: 'Mehemea ka ua, kāore au e haere.',
-    exampleTranslation: `If it rains, I won'sgo.`,
+    exampleTranslation: "If it rains, I won'sgo.",
     note: 'Used to express conditional statements.'
   },
   'w-mena': {
@@ -1714,7 +1723,7 @@ export default {
     english: 'if',
     example: 'Mēnā kei te hiahia koe, haere mai.',
     exampleTranslation: 'If you want, come here.',
-    note: `Similar to 'mehemea', used to introduce conditional clauses.`
+    note: "Similar to 'mehemea', used to introduce conditional clauses."
   },
   'w-miharo': {
     maori: 'mīharo',
@@ -1769,7 +1778,7 @@ export default {
     maori: 'moni',
     english: 'money',
     example: 'Kāore he moni āku.',
-    exampleTranslation: `I don'shave any money.`,
+    exampleTranslation: "I don'shave any money.",
     note: 'Refers to currency or financial resources.'
   },
   'w-motoka': {
@@ -1833,14 +1842,14 @@ export default {
     english: 'mine (by me)',
     example: 'Nāku tēnei pukapuka.',
     exampleTranslation: 'This book is mine.',
-    note: `Indicates ownership or agency in the 'ā' category.`
+    note: "Indicates ownership or agency in the 'ā' category."
   },
   'w-nana': {
     maori: 'nāna',
     english: 'his/hers (by him/her)',
     example: 'Nāna tēnei mahi.',
     exampleTranslation: 'This work is his/hers.',
-    note: `Indicates ownership or agency by a third person in the 'ā' category.`
+    note: "Indicates ownership or agency by a third person in the 'ā' category."
   },
   'w-nau': {
     maori: 'nau',
@@ -1853,14 +1862,14 @@ export default {
     maori: 'nē',
     english: 'tag question (eh?)',
     example: 'He pai tēnei, nē?',
-    exampleTranslation: `This is good, isn'sit?`,
-    note: `Used at the end of sentences to seek confirmation, similar to 'eh?' or 'right?"`
+    exampleTranslation: "This is good, isn'sit?",
+    note: 'Used at the end of sentences to seek confirmation, similar to \'eh?\' or \'right?"'
   },
   'w-ne-tag': {
     maori: 'nē',
     english: 'tag question',
     example: 'He pai tēnei, nē?',
-    exampleTranslation: `This is good, isn'sit?`,
+    exampleTranslation: "This is good, isn'sit?",
     note: 'Used at the end of sentences to seek confirmation.'
   },
   'w-nei': {
@@ -1889,7 +1898,7 @@ export default {
     english: 'the (plural)',
     example: 'Kei hea ngā pukapuka?',
     exampleTranslation: 'Where are the books?',
-    note: `The plural form of 'te' - used before plural nouns.`
+    note: "The plural form of 'te' - used before plural nouns."
   },
   'w-nga-article': {
     maori: 'ngā',
@@ -1931,7 +1940,7 @@ export default {
     english: 'from, of, belonging to',
     example: 'Nō hea koe?',
     exampleTranslation: 'Where are you from?',
-    note: `Used for origin or possession in the 'o' category.`
+    note: "Used for origin or possession in the 'o' category."
   },
   'w-noa': {
     maori: 'noa',
@@ -1952,14 +1961,14 @@ export default {
     english: 'mine',
     example: 'Nōku tēnei whare.',
     exampleTranslation: 'This house is mine.',
-    note: `Indicates ownership in the 'o' category.`
+    note: "Indicates ownership in the 'o' category."
   },
   'w-nona': {
     maori: 'nōna',
     english: 'his/hers',
     example: 'Nōna tēnei whare.',
     exampleTranslation: 'This house is his/hers.',
-    note: `Indicates third person ownership in the 'o' category.`
+    note: "Indicates third person ownership in the 'o' category."
   },
   'w-nui': {
     maori: 'nui',
@@ -1968,33 +1977,33 @@ export default {
     exampleTranslation: 'That is a big house.',
     note: 'A common adjective describing size, quantity, or importance.'
   },
+  'w-o-possessive': {
+    maori: 'o/ō',
+    english: 'of, belonging to',
+    example: 'Ko te pukapuka o Mere.',
+    exampleTranslation: "Mere'sbook.",
+    note: "Possessive particle for the 'o' category, generally for inalienable possession."
+  },
   'w-o': {
     maori: 'ō/o',
     english: 'of, belonging to',
     example: 'Te mahi o te tamaiti.',
     exampleTranslation: 'The work of the child.',
-    note: `Possessive preposition for the 'o' category (generally inalienable possession).`
-  },
-  'w-o-possessive': {
-    maori: 'o/ō',
-    english: 'of, belonging to',
-    example: 'Ko te pukapuka o Mere.',
-    exampleTranslation: `Mere'sbook.`,
-    note: `Possessive particle for the 'o' category, generally for inalienable possession.`
+    note: "Possessive preposition for the 'o' category (generally inalienable possession)."
   },
   'w-oku': {
     maori: 'ōku',
     english: 'my (plural)',
     example: 'Kei hea ōku hū?',
     exampleTranslation: 'Where are my shoes?',
-    note: `First person singular possessive for plural items in the 'o' category.`
+    note: "First person singular possessive for plural items in the 'o' category."
   },
   'w-ona': {
     maori: 'ōna',
     english: 'his/her (plural)',
     example: 'Kei hea ōna hoa?',
     exampleTranslation: 'Where are his/her friends?',
-    note: `Third person singular possessive for plural items in the 'o' category.`
+    note: "Third person singular possessive for plural items in the 'o' category."
   },
   'w-ono': {
     maori: 'ono',
@@ -2154,7 +2163,7 @@ export default {
     maori: 'raro',
     english: 'under, beneath',
     example: 'Kei raro i te tēpu.',
-    exampleTranslation: `It'sunder the table.`,
+    exampleTranslation: "It'sunder the table.",
     note: 'Indicates position below something else.'
   },
   'w-ratou': {
@@ -2182,7 +2191,7 @@ export default {
     maori: 'rawa',
     english: 'quite, very',
     example: 'He pai rawa atu.',
-    exampleTranslation: `It'svery good.`,
+    exampleTranslation: "It'svery good.",
     note: 'Intensifier that emphasizes the quality of something.'
   },
   'w-reo': {
@@ -2190,7 +2199,7 @@ export default {
     english: 'language, voice',
     example: 'He rawe tō reo Māori.',
     exampleTranslation: 'Your Māori language is excellent.',
-    note: `Refers both to spoken languages and to one'svoice.`
+    note: "Refers both to spoken languages and to one'svoice."
   },
   'w-rere': {
     maori: 'rere',
@@ -2232,7 +2241,7 @@ export default {
     english: 'in (short form of roto)',
     example: 'Kei rō whare.',
     exampleTranslation: 'Inside the house.',
-    note: `Shortened version of 'roto' (inside).`
+    note: "Shortened version of 'roto' (inside)."
   },
   'w-roa': {
     maori: 'roa',
@@ -2302,14 +2311,14 @@ export default {
     english: 'to be able, to be achieved',
     example: 'Ka taea e au.',
     exampleTranslation: 'I can do it.',
-    note: `Passive form of 'tae', used to express ability or possibility.`
+    note: "Passive form of 'tae', used to express ability or possibility."
   },
   'w-tahi': {
     maori: 'tahi',
     english: 'one',
     example: 'Kotahi te pukapuka.',
     exampleTranslation: 'There is one book.',
-    note: `The number one, often with prefix 'ko-' as 'kotahi'.`
+    note: "The number one, often with prefix 'ko-' as 'kotahi'."
   },
   'w-takaro': {
     maori: 'tākaro',
@@ -2344,21 +2353,21 @@ export default {
     english: 'child',
     example: 'He tamaiti pai ia.',
     exampleTranslation: 'He/she is a good child.',
-    note: `Singular form of 'children' (tamariki).`
+    note: "Singular form of 'children' (tamariki)."
   },
   'w-tamariki': {
     maori: 'tamariki',
     english: 'children',
     example: 'Kei te tākaro ngā tamariki.',
     exampleTranslation: 'The children are playing.',
-    note: `Plural form of 'child' (tamaiti).`
+    note: "Plural form of 'child' (tamaiti)."
   },
   'w-tana': {
     maori: 'tana',
     english: 'his/her (neutral possession, singular)',
     example: 'Kei hea tana kāri?',
     exampleTranslation: 'Where is his/her card?',
-    note: `Possessive determiner for another person'ssingle item in the neutral possession category.`
+    note: "Possessive determiner for another person'ssingle item in the neutral possession category."
   },
   'w-tane': {
     maori: 'tāne',
@@ -2372,14 +2381,14 @@ export default {
     english: 'person',
     example: 'Ko wai tērā tangata?',
     exampleTranslation: 'Who is that person?',
-    note: `Singular form of 'people' (tāngata).`
+    note: "Singular form of 'people' (tāngata)."
   },
   'w-tangata-pl': {
     maori: 'tāngata',
     english: 'people',
     example: 'He maha ngā tāngata i te hui.',
     exampleTranslation: 'There were many people at the meeting.',
-    note: `Plural form of 'person' (tangata).`
+    note: "Plural form of 'person' (tangata)."
   },
   'w-tangi': {
     maori: 'tangi',
@@ -2484,7 +2493,7 @@ export default {
     english: 'a, one, some',
     example: 'Homai tētahi pukapuka.',
     exampleTranslation: 'Give me a book.',
-    note: `Indefinite article similar to 'a' or 'an' in English.`
+    note: "Indefinite article similar to 'a' or 'an' in English."
   },
   'w-tika': {
     maori: 'tika',
@@ -2547,7 +2556,7 @@ export default {
     english: 'to look at',
     example: 'Titiro mai.',
     exampleTranslation: 'Look here.',
-    note: `More emphatic form of 'tiro' (to look).`
+    note: "More emphatic form of 'tiro' (to look)."
   },
   'w-to': {
     maori: 'tō',
@@ -2568,14 +2577,14 @@ export default {
     english: 'my (singular)',
     example: 'Kei hea tōku pōtae?',
     exampleTranslation: 'Where is my hat?',
-    note: `First person singular possessive determiner for the 'o' category.`
+    note: "First person singular possessive determiner for the 'o' category."
   },
   'w-tona': {
     maori: 'tōna',
     english: 'his/her (singular)',
     example: 'Kei hea tōna whare?',
     exampleTranslation: 'Where is his/her house?',
-    note: `Third person singular possessive determiner for the 'o' category.`
+    note: "Third person singular possessive determiner for the 'o' category."
   },
   'w-tonu': {
     maori: 'tonu',
@@ -2694,7 +2703,7 @@ export default {
     english: 'water, who?',
     example: 'He wai māori tēnei.',
     exampleTranslation: 'This is fresh water.',
-    note: `Has multiple meanings including liquid and the interrogative 'who?"`
+    note: 'Has multiple meanings including liquid and the interrogative \'who?"'
   },
   'w-waiata': {
     maori: 'waiata',

@@ -47,19 +47,24 @@ const LessonSelector = ({ lessons, selectedLessonId, onLessonSelect }) => {
   }, [lessons]);
   
   // Render a single lesson item
-  const renderLessonItem = (lesson) => (
-    <div 
-      key={lesson.id} 
-      className={`lesson-item ${selectedLessonId === lesson.id ? 'selected' : ''}`}
-      onClick={() => onLessonSelect(lesson.id)}
-    >
-      <h4>{lesson.title}</h4>
-      <p>{lesson.content.length} slides</p>
-      {lesson.exercise && (
-        <span className="exercise-tag">Exercise: {lesson.exercise}</span>
-      )}
-    </div>
-  );
+  const renderLessonItem = (lesson) => {
+    const isSelected = selectedLessonId === lesson.id;
+    return (
+      <div 
+        key={lesson.id} 
+        className={`lesson-item ${isSelected ? 'selected' : ''}`}
+        onClick={() => onLessonSelect(lesson.id)}
+      >
+        <h4 className={isSelected ? 'lesson-title-selected' : ''}>{lesson.title}</h4>
+        <p className={isSelected ? 'lesson-text-selected' : ''}>{lesson.content.length} slides</p>
+        {lesson.exercise && (
+          <span className={`exercise-tag ${isSelected ? 'exercise-tag-selected' : ''}`}>
+            Exercise: {lesson.exercise}
+          </span>
+        )}
+      </div>
+    );
+  };
   
   return (
     <div className="lesson-selector">

@@ -9,15 +9,18 @@ const LessonEditor = ({ lesson, onLessonChange }) => {
   const [expandedSlides, setExpandedSlides] = useState({});
   const [streamInfo, setStreamInfo] = useState(null);
   
-  // Find which stream this lesson belongs to
+  // Find which stream this lesson belongs to and reset expanded slides when lesson changes
   useEffect(() => {
     if (lesson && lesson.id) {
       const stream = findStreamByLessonId(lesson.id);
       setStreamInfo(stream);
+      
+      // Reset expanded slides state when lesson ID changes
+      setExpandedSlides({});
     } else {
       setStreamInfo(null);
     }
-  }, [lesson]);
+  }, [lesson.id]); // Only run when lesson.id changes, not on every lesson change
   
   // Handle changes to lesson properties
   const handleLessonChange = (field, value) => {

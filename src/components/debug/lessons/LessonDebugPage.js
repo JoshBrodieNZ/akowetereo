@@ -13,6 +13,7 @@ const LessonDebugPage = () => {
   const [editedLesson, setEditedLesson] = useState(null);
   const [lessonExport, setLessonExport] = useState('');
   const [showExport, setShowExport] = useState(false);
+  const [showLessonSelector, setShowLessonSelector] = useState(true);
   const [toast, setToast] = useState({ show: false, message: '', type: 'info' });
   
   // Handle lesson selection
@@ -24,6 +25,9 @@ const LessonDebugPage = () => {
     if (lesson) {
       setEditedLesson(JSON.parse(JSON.stringify(lesson)));
       setShowExport(false);
+      
+      // Collapse the lesson selector to focus on editing
+      setShowLessonSelector(false);
     }
   };
   
@@ -137,7 +141,16 @@ const LessonDebugPage = () => {
       
       <div className="lesson-selector-container">
         <div className="selector-header">
-          <h3>Lessons</h3>
+          <h3>
+            {selectedLessonId && !showLessonSelector ? (
+              <button 
+                className="toggle-selector-btn"
+                onClick={() => setShowLessonSelector(true)}
+              >
+                Show Lesson List
+              </button>
+            ) : "Lessons"}
+          </h3>
           <button 
             className="create-lesson-btn"
             onClick={handleCreateNewLesson}
@@ -146,11 +159,26 @@ const LessonDebugPage = () => {
           </button>
         </div>
         
-        <LessonSelector 
-          lessons={lessonsData}
-          selectedLessonId={selectedLessonId}
-          onLessonSelect={handleLessonSelect}
-        />
+        {/* Only render lesson selector if showLessonSelector is true or no lesson is selected */}
+        {(showLessonSelector || !selectedLessonId) && (
+          <div className="selector-wrapper">
+            <LessonSelector 
+              lessons={lessonsData}
+              selectedLessonId={selectedLessonId}
+              onLessonSelect={handleLessonSelect}
+            />
+            {showLessonSelector && selectedLessonId && (
+              <div className="selector-actions">
+                <button 
+                  className="collapse-selector-btn"
+                  onClick={() => setShowLessonSelector(false)}
+                >
+                  Hide Lesson List
+                </button>
+              </div>
+            )}
+          </div>
+        )}
       </div>
       
       {editedLesson && (

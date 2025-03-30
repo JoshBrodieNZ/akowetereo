@@ -1,8 +1,5 @@
 // This file dynamically imports all glossary term modules and exports them as an array
 
-// Import our example term with the new format structure
-import exampleNewFormat from './terms/example-new-format';
-
 // Import existing glossary terms with Māori filenames
 import nounPhrase from './terms/kianga-tuingoa';
 import verbPhrase from './terms/kianga-tumahi';
@@ -23,7 +20,7 @@ import tumahiPoro from './terms/tumahi-poro';
 import tumahiOti from './terms/tumahi-oti';
 import verbClassification from './terms/verb-classification';
 import pumahi from './terms/pumahi';
-import pumahiTamAi from './terms/pumahi-tamAi';
+import pumahiTamAi from './terms/ai';
 import tumahiWhiti from './terms/tumahi-whiti';
 import tuahua from './terms/tuahua';
 import tupatai from './terms/tupatai';
@@ -54,7 +51,7 @@ import rerehaoho from './terms/rerehaoho';
 import rerehanga from './terms/rerehanga';
 import rerepātai from './terms/rerepātai';
 import rerewhakahau from './terms/rerewhakahau';
-import demonstratives from './terms/demonstratives';
+import demonstrativeDeterminers from './terms/demonstrative-determiners';
 /**
  * Glossary terms hierarchy structure
  * 
@@ -93,7 +90,7 @@ export const termsHierarchy = {
   
   // Children of punga (particles) - Level 1
   'puingoa': ['pumau'],
-  'pumahi': ['pumahi-tamAi'],
+  'pumahi': ['ai'],
   'puwahi': [], 
   'puanga': [], 
   'puhea': [], 
@@ -107,7 +104,7 @@ export const termsHierarchy = {
   'aho-whakawhirinaki': ['aho-tuingoa', 'aho-tuke', 'aho-whakamahuki'],
   
   // Children of puingoa (level 1 under punga)
-  'pumau': ['demonstratives', 'putohu'],
+  'pumau': ['demonstrative-determiners', 'putohu'],
   
   // Additional relationships based on term files
   'verbal-sentence': [], // rerenga-mahi
@@ -135,7 +132,7 @@ const termIdMapping = {
   tumahiOti: 'tumahi-oti',
   verbClassification: 'verb-classification',
   tumahiWhiti: 'tumahi-whiti',
-  pumahiTamAi: 'pumahi-tamAi',
+  ai: 'ai',
   aOCategories: 'a-o-categories',
   ahoMotuhake: 'aho-motuhake',
   ahoWhakawhirinaki: 'aho-whakawhirinaki',
@@ -159,9 +156,6 @@ const termIdMapping = {
  * 3. Import it here and add it to the glossaryData array
  */
 export const glossaryData = [
-  // Example term with new format structure
-  exampleNewFormat,
-  
   // Existing terms with Māori filenames
   nounPhrase,
   verbPhrase,
@@ -198,7 +192,7 @@ export const glossaryData = [
   aOCategories,
   kianga,
   rerenga,
-  demonstratives,
+  demonstrativeDeterminers,
   
   // Sentence structure hierarchy terms
   aho,

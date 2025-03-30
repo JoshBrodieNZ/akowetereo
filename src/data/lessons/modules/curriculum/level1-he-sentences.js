@@ -1,48 +1,54 @@
-// Lesson: Identification Sentences with Ko
+// Lesson: Classification Sentences with He
 export default {
-  id: 'level1-ko-sentences',
-  title: 'Identification Sentences with Ko',
-  description: 'Learn how to form basic identification sentences using the particle ko to indicate identity and focus.',
+  id: 'level1-he-sentences',
+  title: 'Classification Sentences with He',
+  description: 'Learn how to form basic classification sentences using the particle he to describe what something is.',
   level: 1,
   tags: [
     'level 1',
     'sentence structure',
-    'ko',
+    'he',
     'foundations',
-    'phrases'
+    'phrases',
+    'classification'
   ],
   validated: false,
-  exercise: 'exercise-level1-ko-sentences',
+  exercise: 'exercise-level1-he-sentences',
   content: [
     {
-      title: 'The Ko Particle',
+      title: 'The He Particle',
       elements: [
         {
           type: 'text',
-          content: `## Introduction to the Ko Particle
+          content: `## Introduction to the He Particle
 
-This section will introduce the ko particle and its role in identification sentences.`
+This section will introduce the he particle and its role in classification sentences. The he particle is used to state what something or someone is in terms of its class or category.`
         },
         {
           type: 'example',
-          sentence: 'Ko Āwhina tēnei',
-          translation: 'This is Āwhina',
+          sentence: 'He kaiako a Wiremu',
+          translation: 'William is a teacher',
           breakdown: {
             word: [
               {
-                text: 'Ko',
-                explanation: 'Identification particle',
+                text: 'He',
+                explanation: 'Classification particle',
+                translation: 'a/an'
+              },
+              {
+                text: 'kaiako',
+                explanation: 'Teacher',
+                translation: 'teacher'
+              },
+              {
+                text: 'a',
+                explanation: 'Personal article used before proper nouns',
                 translation: ''
               },
               {
-                text: 'Āwhina',
+                text: 'Wiremu',
                 explanation: 'Name',
-                translation: 'Āwhina'
-              },
-              {
-                text: 'tēnei',
-                explanation: 'This',
-                translation: 'this'
+                translation: 'William'
               }
             ]
           }
@@ -50,24 +56,69 @@ This section will introduce the ko particle and its role in identification sente
       ]
     },
     {
-      title: 'Ko with Names and Objects',
+      title: 'He for Classification',
       elements: [
         {
           type: 'text',
-          content: `## Using Ko with Different Subjects
+          content: `## Using He to Classify Objects and People
 
-This section will show how ko is used with names and objects.`
+This section will show how he is used to describe the class or category of objects and people.`
         },
         {
           type: 'example',
-          sentence: 'Ko te whare tērā',
-          translation: 'That is the house',
+          sentence: 'He nui tēnei whare',
+          translation: 'This house is big',
           breakdown: {
             word: [
               {
-                text: 'Ko',
-                explanation: 'Identification particle',
-                translation: ''
+                text: 'He',
+                explanation: 'Classification particle',
+                translation: 'a/an'
+              },
+              {
+                text: 'nui',
+                explanation: 'Big/large',
+                translation: 'big'
+              },
+              {
+                text: 'tēnei',
+                explanation: 'This',
+                translation: 'this'
+              },
+              {
+                text: 'whare',
+                explanation: 'House',
+                translation: 'house'
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      title: 'He for Description',
+      elements: [
+        {
+          type: 'text',
+          content: `## Using He to Describe Qualities
+
+This section will cover how he is used to describe qualities or characteristics.`
+        },
+        {
+          type: 'example',
+          sentence: 'He pai te kai',
+          translation: 'The food is good',
+          breakdown: {
+            word: [
+              {
+                text: 'He',
+                explanation: 'Classification particle',
+                translation: 'a/an'
+              },
+              {
+                text: 'pai',
+                explanation: 'Good/nice',
+                translation: 'good'
               },
               {
                 text: 'te',
@@ -75,14 +126,9 @@ This section will show how ko is used with names and objects.`
                 translation: 'the'
               },
               {
-                text: 'whare',
-                explanation: 'House',
-                translation: 'house'
-              },
-              {
-                text: 'tērā',
-                explanation: 'That',
-                translation: 'that'
+                text: 'kai',
+                explanation: 'Food',
+                translation: 'food'
               }
             ]
           }
