@@ -520,6 +520,27 @@ export const vocabularyLists = [
       'w-harikoa',
       'w-pouri'
     ]
+  },
+  {
+    id: 'tukapi',
+    title: 'Tūkapi - Pronouns',
+    description: 'Words that substitute for nouns or noun phrases, conveying person, number, and inclusivity/exclusivity.',
+    category: 'core',
+    wordIds: [
+      'w-au',
+      'w-ahau',
+      'w-koe',
+      'w-ia',
+      'w-korua',
+      'w-taua-we',
+      'w-maua',
+      'w-korua',
+      'w-raua',
+      'w-koutou',
+      'w-tatou',
+      'w-matou',
+      'w-ratou',
+    ]
   }
 ];
 

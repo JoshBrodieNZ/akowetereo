@@ -593,7 +593,7 @@ const GrammarDebugPage = () => {
             <>
               <div className="term-actions">
                 <h3>
-                  Editing: {editedTerm.term} ({editedTerm.maoriTerm})
+                  Editing: {editedTerm.term}{editedTerm.maoriTerm ? ` (${editedTerm.maoriTerm})` : ''}
                   {isOldFormatTerm(editedTerm) && (
                     <span className="legacy-format-badge">Legacy Format</span>
                   )}

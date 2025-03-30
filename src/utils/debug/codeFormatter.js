@@ -182,7 +182,7 @@ export const formatGrammarTermToJsCode = (term) => {
   }
   
   return formatObjectToJsCode(processedTerm, {
-    comment: `${term.term} (${term.maoriTerm}) glossary term`,
+    comment: `${term.term}${term.maoriTerm ? ` (${term.maoriTerm})` : ''} glossary term`,
     exportDefault: true
   });
 };

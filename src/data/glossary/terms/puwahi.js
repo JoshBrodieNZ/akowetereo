@@ -34,7 +34,7 @@ export default {
     }
   ],
   relatedTerms: [
-    'puanga',
+    'adverbial-directional',
     'kupu-wahi'
   ],
   validated: true

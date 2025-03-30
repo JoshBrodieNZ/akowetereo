@@ -251,7 +251,7 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
                   !(term.relatedTerms || []).includes(t.id)
                 ).map(t => (
                   <option key={t.id} value={t.id}>
-                    {t.term} ({t.maoriTerm})
+                    {t.term}{t.maoriTerm ? ` (${t.maoriTerm})` : ''}
                   </option>
                 ))}
               </select>

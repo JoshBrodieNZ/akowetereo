@@ -9,7 +9,7 @@ export default {
   childTerms: [
     'pumahi',
     'puwahi',
-    'puanga',
+    'adverbial-directional',
     'puhea',
     'puingoa',
     'puriro',
@@ -31,7 +31,7 @@ The main types of particles include:
     
   1. [[ref|Pūmahi|pumahi]] (verbal particles) - Words like "ka," "kua," "i," "e...ana," and "kei te" that indicate when an action occurs and how it unfolds
   2. [[ref|Pūwahi|puwahi]] (locative particles) - Words like "i," "hei," and "kei" used with locations
-  3. [[ref|Pūanga|puanga]] (directional particles) - Words like "mai," "atu," "ake," and "iho" that show direction
+  3. [[ref|Pūanga|adverbial-directional]] (directional particles) - Words like "mai," "atu," "ake," and "iho" that show direction
   4. [[ref|Pūhea|puhea]] (positional particles) - Words like "nei," "nā," and "rā" that show proximity
   5. [[ref|Pūingoa|puingoa]] (nominal particles) - Words like "te," "ngā," "he," "a," and "o" that introduce nouns
   6. [[ref|Pūriro|puriro]] (possessive particles) - Words like "tā," "tō," "ā," and "ō" that indicate possession

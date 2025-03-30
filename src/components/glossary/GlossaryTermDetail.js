@@ -207,7 +207,7 @@ const GlossaryTermDetail = ({ term }) => {
                 className="child-term-btn"
                 onClick={() => handleTermClick(childTerm.id)}
               >
-                {childTerm.term} ({childTerm.maoriTerm})
+                {childTerm.term}{childTerm.maoriTerm ? ` (${childTerm.maoriTerm})` : ''}
               </button>
             ))}
           </div>

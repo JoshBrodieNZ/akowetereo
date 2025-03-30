@@ -162,7 +162,9 @@ export default {
     english: '[[ref|directional particle|puanga]] meaning upwards',
     example: 'Piki ake ki runga.',
     exampleTranslation: 'Climb upwards.',
-    note: 'Has multiple meanings including direction (upwards), comparison, and future time.',
+    note: `Has multiple meanings including direction (upwards), comparison, and future time.
+
+See [[ref|ake|ake]].`,
     validated: true
   },
   'w-ako': {
@@ -260,8 +262,8 @@ export default {
     english: 'again, also, too, self',
     example: 'Haere mai anō.',
     exampleTranslation: 'Come again.',
-    note: 'Has various meanings including repetition or addition.',
-    validated: false
+    note: 'Has various meanings including repetition or addition. See [[ref|anō|ano]].',
+    validated: true
   },
   'w-ao': {
     maori: 'ao',
@@ -404,8 +406,10 @@ export default {
     english: 'away, beyond, further',
     example: 'Haere atu!',
     exampleTranslation: 'Go away!',
-    note: 'Directional particle indicating movement away from the speaker.',
-    validated: false
+    note: `Directional particle indicating movement away from the speaker.
+
+See [[ref|atu|atu]].`,
+    validated: true
   },
   'w-atua': {
     maori: 'atua',

@@ -55,6 +55,24 @@ import demonstrativeDeterminers from './terms/demonstrative-determiners';
 import demonstrativePronouns from './terms/demonstrative-pronouns';
 import aneiAnaAra from './terms/anei-ana-ara';
 import koneiKonaKora from './terms/konei-kona-kora';
+import adverbialParticles from './terms/adverbial-particles';
+import adverbialManner from './terms/adverbial-manner';
+import adverbialMannerKe from './terms/ke';
+import adverbialMannerKau from './terms/kau';
+import adverbialMannerNoa from './terms/noa';
+import adverbialMannerRawa from './terms/rawa';
+import adverbialMannerTonu from './terms/tonu';
+import adverbialDirectional from './terms/adverbial-directional';
+import adverbialDirectionalMai from './terms/mai';
+import adverbialDirectionalAtu from './terms/atu';
+import adverbialDirectionalAke from './terms/ake';
+import adverbialDirectionalIho from './terms/iho';
+import adverbialEmphatic from './terms/adverbial-emphatic';
+import adverbialEmphaticAno from './terms/ano';
+import adverbialEmphaticHoki from './terms/hoki';
+import adverbialEmphaticKoia from './terms/koia';
+import adverbialEmphaticKoa from './terms/koa';
+import adverbialEmphaticRapea from './terms/rapea';
 /**
  * Glossary terms hierarchy structure
  * 
@@ -74,7 +92,7 @@ export const termsHierarchy = {
   // Root level categories (Level 0 - top of hierarchy) 
   'tumu': ['tuingoa', 'tumahi', 'tuahua', 'tupatai'],
   'sentence-constituents': ['aho', 'kianga', 'rerenga'],
-  'punga': ['puingoa', 'pumahi', 'puhono', 'puwahi', 'puanga', 'puhea', 'puriro'],
+  'punga': ['puingoa', 'pumahi', 'puhono', 'puwahi', 'adverbial-particles', 'puhea', 'puriro'],
   
   // Level 1 categories (children of root terms)
   'tuingoa': ['tuwahi','tukapi'],
@@ -95,7 +113,11 @@ export const termsHierarchy = {
   'puingoa': ['pumau'],
   'pumahi': ['ai'],
   'puwahi': [], 
-  'puanga': [], 
+  'puanga': [], // No longer used - replaced by adverbial-directional
+  'adverbial-particles': ['adverbial-manner', 'adverbial-directional', 'adverbial-emphatic'],
+  'adverbial-manner': ['ke', 'kau', 'noa', 'rawa', 'tonu'],
+  'adverbial-directional': ['mai', 'atu', 'ake', 'iho'],
+  'adverbial-emphatic': ['ano', 'hoki', 'koia', 'koa', 'rapea'],
   'puhea': [], 
   'puhono': ['puriro'],
   'puriro': [],
@@ -152,6 +174,24 @@ const termIdMapping = {
   demonstrativePronouns: 'demonstrative-pronouns',
   aneiAnaAra: 'anei-ana-ara',
   koneiKonaKora: 'konei-kona,kora',
+  adverbialParticles: 'adverbial-particles',
+  adverbialManner: 'adverbial-manner',
+  adverbialMannerKe: 'ke',
+  adverbialMannerKau: 'kau',
+  adverbialMannerNoa: 'noa',
+  adverbialMannerRawa: 'rawa',
+  adverbialMannerTonu: 'tonu',
+  adverbialDirectional: 'adverbial-directional',
+  adverbialDirectionalMai: 'mai',
+  adverbialDirectionalAtu: 'atu',
+  adverbialDirectionalAke: 'ake',
+  adverbialDirectionalIho: 'iho',
+  adverbialEmphatic: 'adverbial-emphatic',
+  adverbialEmphaticAno: 'ano',
+  adverbialEmphaticHoki: 'hoki',
+  adverbialEmphaticKoia: 'koia',
+  adverbialEmphaticKoa: 'koa',
+  adverbialEmphaticRapea: 'rapea',
 };
 
 /**
@@ -216,7 +256,26 @@ export const glossaryData = [
   rerepātai,
   rerewhakahau,
   aneiAnaAra,
-  koneiKonaKora];
+  koneiKonaKora,
+  adverbialParticles,
+  adverbialManner,
+  adverbialMannerKe,
+  adverbialMannerKau,
+  adverbialMannerNoa,
+  adverbialMannerRawa,
+  adverbialMannerTonu,
+  adverbialDirectional,
+  adverbialDirectionalMai,
+  adverbialDirectionalAtu,
+  adverbialDirectionalAke,
+  adverbialDirectionalIho,
+  adverbialEmphatic,
+  adverbialEmphaticAno,
+  adverbialEmphaticHoki,
+  adverbialEmphaticKoia,
+  adverbialEmphaticKoa,
+  adverbialEmphaticRapea,
+];
 /**
  * Find a term by ID
  * @param {string} id - The term ID to find

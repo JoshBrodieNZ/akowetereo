@@ -227,7 +227,7 @@ const GrammarReference = () => {
                   <div className="unvalidated-label">Placeholder</div>
                 )}
                 <h4>{term.term}</h4>
-                <p className="maori-term">{term.maoriTerm}</p>
+                {term.maoriTerm && <p className="maori-term">{term.maoriTerm}</p>}
                 {/* Show parent term if available in the hierarchy */}
                 {(() => {
                   // Use null-safe access with fallback to empty object
@@ -262,7 +262,7 @@ const GrammarReference = () => {
                 onClick={() => toggleSection(topLevelTerm.id)}
               >
                 <div className="header-content">
-                  <h3>{topLevelTerm.term} ({topLevelTerm.maoriTerm})</h3>
+                  <h3>{topLevelTerm.term}{topLevelTerm.maoriTerm ? ` (${topLevelTerm.maoriTerm})` : ''}</h3>
                   <p>{topLevelTerm.shortDefinition}</p>
                   {topLevelTerm.validated !== true && <div className="unvalidated-label">Placeholder</div>}
                 </div>
@@ -297,7 +297,7 @@ const GrammarReference = () => {
                         <span className="breadcrumb-parent">{topLevelTerm.term}</span>
                         <span className="breadcrumb-separator">›</span>
                       </div>
-                      <h4>{midLevelTerm.term} ({midLevelTerm.maoriTerm})</h4>
+                      <h4>{midLevelTerm.term}{midLevelTerm.maoriTerm ? ` (${midLevelTerm.maoriTerm})` : ''}</h4>
                       <p>{midLevelTerm.shortDefinition}</p>
                       {midLevelTerm.validated !== true && <div className="unvalidated-label">Placeholder</div>}
                     </div>
@@ -341,7 +341,7 @@ const GrammarReference = () => {
                             <span className="breadcrumb-separator">›</span>
                           </div>
                           <h5>{leafTerm.term}</h5>
-                          <p className="maori-term">{leafTerm.maoriTerm}</p>
+                          {leafTerm.maoriTerm && <p className="maori-term">{leafTerm.maoriTerm}</p>}
                           <p className="term-definition">{leafTerm.shortDefinition}</p>
                           
                           {/* Render level 4 children if there are any */}
@@ -393,7 +393,7 @@ const GrammarReference = () => {
                       <div className="unvalidated-label">Placeholder</div>
                     )}
                     <h3>{term.term}</h3>
-                    <p className="maori-term">{term.maoriTerm}</p>
+                    {term.maoriTerm && <p className="maori-term">{term.maoriTerm}</p>}
                     <p className="term-definition">{term.shortDefinition}</p>
                     <button className="read-more-btn">Read More</button>
                   </div>

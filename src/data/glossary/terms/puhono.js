@@ -92,5 +92,5 @@ export default {
       explanation: 'The preposition "mā" indicates the beneficiary of the gift.'
     }
   ],
-  relatedTerms: ['pumau', 'puanga', 'kianga-tuingoa']
+  relatedTerms: ['pumau', 'adverbial-directional', 'kianga-tuingoa']
 };
