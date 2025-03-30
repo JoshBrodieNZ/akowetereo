@@ -11,6 +11,7 @@ import TableHeader from '@tiptap/extension-table-header';
 import { Markdown } from 'tiptap-markdown';
 import Toolbar from './Toolbar';
 import './RichTextEditor.css';
+import InsertReferenceModal from './InsertReferenceModal';
 
 /**
  * Converts HTML from TipTap editor to Markdown
@@ -97,6 +98,9 @@ const RichTextEditor = ({
     };
     textareaRef.current = element;
   };
+  
+  // State for managing the insert reference modal
+  const [isReferenceModalOpen, setIsReferenceModalOpen] = useState(false);
   
   // Handle manual markdown edits
   const handleMarkdownChange = (e) => {
@@ -326,6 +330,7 @@ const RichTextEditor = ({
   }
 
   // Toggle between rich text and markdown mode
+  // Toggle between rich text and markdown modes
   const toggleMarkdownMode = () => {
     if (markdownMode && editor) {
       // When switching from markdown to rich text mode, use the current content
@@ -343,24 +348,74 @@ const RichTextEditor = ({
     
     setMarkdownMode(!markdownMode);
   };
+  
+  // Open the insert reference modal
+  const handleOpenReferenceModal = () => {
+    setIsReferenceModalOpen(true);
+  };
+  
+  // Insert a reference at the current cursor position
+  const handleInsertReference = (referenceText) => {
+    if (markdownMode) {
+      // Insert into the markdown textarea
+      if (textareaRef.current) {
+        const textarea = textareaRef.current;
+        const cursorPos = textarea.selectionStart;
+        
+        // Insert the reference text at cursor position
+        const newValue = textarea.value.substring(0, cursorPos) + 
+                         referenceText + 
+                         textarea.value.substring(textarea.selectionEnd);
+        
+        // Update the textarea content
+        setInternalContent(newValue);
+        onChange(newValue);
+        
+        // Set new cursor position after the inserted reference
+        const newCursorPos = cursorPos + referenceText.length;
+        setTimeout(() => {
+          textarea.focus();
+          textarea.selectionStart = newCursorPos;
+          textarea.selectionEnd = newCursorPos;
+        }, 0);
+      }
+    } else if (editor) {
+      // Insert into the rich text editor
+      editor.commands.insertContent(referenceText);
+      editor.commands.focus();
+    }
+  };
 
   return (
     <div className={`rich-text-editor ${readOnly ? 'read-only' : ''} ${markdownMode ? 'markdown-mode' : ''}`}>
       {!readOnly && (
         <div className="editor-header">
           {!markdownMode ? (
-            <Toolbar editor={editor} toggleMarkdownMode={toggleMarkdownMode} markdownMode={markdownMode} />
+            <Toolbar 
+              editor={editor} 
+              toggleMarkdownMode={toggleMarkdownMode} 
+              markdownMode={markdownMode} 
+              onInsertReference={handleOpenReferenceModal}
+            />
           ) : (
             <div className="editor-toolbar markdown-toolbar">
               <div className="toolbar-group mode-toggle-group">
                 <button 
-                  type="button"
-                  onClick={toggleMarkdownMode} 
-                  className={`mode-toggle-btn ${markdownMode ? 'active' : ''}`}
-                  title={markdownMode ? 'Switch to rich text editor' : 'Switch to markdown editor'}
-                >
-                  View as {markdownMode ? 'Rich Text' : 'Markdown'}
-                </button>
+                type="button"
+                onClick={toggleMarkdownMode} 
+                className={`mode-toggle-btn ${markdownMode ? 'active' : ''}`}
+                title={markdownMode ? 'Switch to rich text editor' : 'Switch to markdown editor'}
+              >
+                View as {markdownMode ? 'Rich Text' : 'Markdown'}
+              </button>
+              <button
+                type="button"
+                onClick={handleOpenReferenceModal}
+                className="menu-button"
+                title="Insert Reference"
+              >
+                📚 Insert Reference
+              </button>
               </div>
             </div>
           )}
@@ -368,20 +423,28 @@ const RichTextEditor = ({
       )}
       
       {markdownMode ? (
-        <textarea
-          ref={textareaRef}
-          className="markdown-editor"
-          value={internalContent} // Switch back to controlled component
-          onChange={handleMarkdownChange}
-          onKeyDown={handleMarkdownKeyDown}
-          placeholder={placeholder}
-          style={{ minHeight: `${minHeight}px` }}
-          readOnly={readOnly}
-          spellCheck="true"
-        />
+        <div className="markdown-editor-container">
+          <textarea
+            ref={textareaRef}
+            className="markdown-editor"
+            value={internalContent} // Switch back to controlled component
+            onChange={handleMarkdownChange}
+            onKeyDown={handleMarkdownKeyDown}
+            placeholder={placeholder}
+            style={{ minHeight: `${minHeight}px` }}
+            readOnly={readOnly}
+            spellCheck="true"
+          />
+        </div>
       ) : (
         <EditorContent editor={editor} className="editor-content" />
       )}
+      
+      <InsertReferenceModal
+        isOpen={isReferenceModalOpen}
+        onClose={() => setIsReferenceModalOpen(false)}
+        onInsert={handleInsertReference}
+      />
     </div>
   );
 };

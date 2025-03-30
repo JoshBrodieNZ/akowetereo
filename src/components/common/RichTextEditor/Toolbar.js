@@ -7,9 +7,10 @@ import React from 'react';
  * @param {Object} props.editor - TipTap editor instance
  * @param {Function} props.toggleMarkdownMode - Function to toggle markdown mode
  * @param {boolean} props.markdownMode - Current markdown mode state
+ * @param {Function} props.onInsertReference - Function to open the insert reference modal
  * @returns {JSX.Element} Toolbar component with formatting buttons
  */
-const Toolbar = ({ editor, toggleMarkdownMode, markdownMode }) => {
+const Toolbar = ({ editor, toggleMarkdownMode, markdownMode, onInsertReference }) => {
   if (!editor) {
     return null;
   }
@@ -126,6 +127,14 @@ const Toolbar = ({ editor, toggleMarkdownMode, markdownMode }) => {
             // Simple 3x3 table
             editor.chain().focus().insertTable({ rows: 3, cols: 3 }).run();
           }}
+        />
+      </div>
+
+      <div className="toolbar-group">
+        <MenuButton
+          icon="📚"
+          label="Insert Reference"
+          action={onInsertReference}
         />
       </div>
       

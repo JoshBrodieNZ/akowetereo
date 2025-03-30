@@ -1,0 +1,158 @@
+.insert-reference-modal {
+  width: 90%;
+  max-width: 560px;
+}
+
+.reference-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-row label {
+  font-weight: 500;
+}
+
+.form-row input[type="text"] {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.radio-group {
+  display: flex;
+  gap: 16px;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.reference-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.list-label {
+  font-weight: 500;
+}
+
+.reference-list {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.reference-item {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.reference-item:last-child {
+  border-bottom: none;
+}
+
+.reference-item:hover {
+  background-color: #f5f8ff;
+}
+
+.reference-item.selected {
+  background-color: #e6f0ff;
+}
+
+.reference-item-title {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.reference-item-subtitle {
+  font-style: italic;
+  font-size: 0.9em;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.reference-item-description {
+  font-size: 0.85em;
+  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-row {
+  margin-bottom: 4px;
+}
+
+.no-items-message {
+  padding: 16px;
+  text-align: center;
+  color: #666;
+  font-style: italic;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.primary-button {
+  background-color: var(--primary-color, #4CAF50);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.primary-button:hover {
+  background-color: var(--primary-dark, #388E3C);
+}
+
+.primary-button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.secondary-button {
+  background-color: #f8f8f8;
+  color: #333;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.secondary-button:hover {
+  background-color: #eee;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .modal-content {
+    padding: 16px;
+  }
+  
+  .radio-group {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
