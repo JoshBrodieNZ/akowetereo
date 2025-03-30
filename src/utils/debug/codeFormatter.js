@@ -126,8 +126,12 @@ export const formatLessonToJsCode = (lesson) => {
 export const formatGrammarTermToJsCode = (term) => {
   if (!term) return '';
   
-  // Make a copy of the term to avoid modifying the original
+  // Ensure maoriTerm and shortDefinition are properly set to prevent confusion
   const processedTerm = {...term};
+  processedTerm.maoriTerm = processedTerm.maoriTerm || '';
+  processedTerm.shortDefinition = processedTerm.shortDefinition || '';
+  
+  // We already made a copy above with maoriTerm and shortDefinition fixes
   
   // Remove hierarchy-related properties that are now derived from the central hierarchy
   delete processedTerm.isParent;

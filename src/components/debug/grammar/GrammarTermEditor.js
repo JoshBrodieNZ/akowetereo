@@ -12,10 +12,20 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
   
   // Handle changes to basic fields
   const handleFieldChange = (field, value) => {
-    onTermChange({
+    const updatedTerm = {
       ...term,
       [field]: value
-    });
+    };
+    
+    // Always ensure maoriTerm and shortDefinition are properly set
+    // This prevents issues where one field might accidentally be used for the other
+    if (field === 'maoriTerm' || field === 'shortDefinition') {
+      // Keep the fields explicitly defined, even if empty
+      updatedTerm.maoriTerm = updatedTerm.maoriTerm || '';
+      updatedTerm.shortDefinition = updatedTerm.shortDefinition || '';
+    }
+    
+    onTermChange(updatedTerm);
   };
   
   // Create and add a new element

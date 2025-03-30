@@ -52,6 +52,9 @@ import rerehanga from './terms/rerehanga';
 import rerepātai from './terms/rerepātai';
 import rerewhakahau from './terms/rerewhakahau';
 import demonstrativeDeterminers from './terms/demonstrative-determiners';
+import demonstrativePronouns from './terms/demonstrative-pronouns';
+import aneiAnaAra from './terms/anei-ana-ara';
+import koneiKonaKora from './terms/konei-kona-kora';
 /**
  * Glossary terms hierarchy structure
  * 
@@ -69,7 +72,7 @@ import demonstrativeDeterminers from './terms/demonstrative-determiners';
  */
 export const termsHierarchy = {
   // Root level categories (Level 0 - top of hierarchy) 
-  'tumu': ['tuingoa', 'tumahi', 'tuahua', 'tupatai', 'tukapi', 'tuwahi'],
+  'tumu': ['tuingoa', 'tumahi', 'tuahua', 'tupatai'],
   'sentence-constituents': ['aho', 'kianga', 'rerenga'],
   'punga': ['puingoa', 'pumahi', 'puhono', 'puwahi', 'puanga', 'puhea', 'puriro'],
   
@@ -78,7 +81,7 @@ export const termsHierarchy = {
   'tumahi': ['tumahi-whiti', 'tumahi-poro', 'tumahi-ahua', 'tumahi-oti', 'verb-classification'],
   'tuahua': [], // Has no child terms currently
   'tupatai': [], // Has no child terms currently
-  'tukapi': ['tukapi-riro'], // Has tukapi-riro as a child term
+  'tukapi': ['tukapi-riro', 'demonstrative-pronouns'], // Has tukapi-riro as a child term
   
   'kianga': ['kianga-tuingoa', 'kianga-tumahi', 'kianga-puhono', 'kianga-tuke', 'kianga-tuahua'],
   'rerenga': [
@@ -145,7 +148,10 @@ const termIdMapping = {
   rerehaoho: 'rerehaoho',
   rerehanga: 'rerehanga',
   rerepātai: 'rerepātai',
-  rerewhakahau: 'rerewhakahau'
+  rerewhakahau: 'rerewhakahau',
+  demonstrativePronouns: 'demonstrative-pronouns',
+  aneiAnaAra: 'anei-ana-ara',
+  koneiKonaKora: 'konei-kona,kora',
 };
 
 /**
@@ -171,6 +177,7 @@ export const glossaryData = [
   tuwahi,
   tukapi,
   tukapiRiro,
+  demonstrativePronouns,
   tumahi,
   tumahiAhua,
   tumahiPoro,
@@ -207,9 +214,9 @@ export const glossaryData = [
   rerehaoho,
   rerehanga,
   rerepātai,
-  rerewhakahau
-];
-
+  rerewhakahau,
+  aneiAnaAra,
+  koneiKonaKora];
 /**
  * Find a term by ID
  * @param {string} id - The term ID to find

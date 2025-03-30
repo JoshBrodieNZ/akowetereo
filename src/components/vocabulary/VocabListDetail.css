@@ -211,6 +211,8 @@
 .words-container {
   display: grid;
   gap: 15px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .words-container.grid {
@@ -219,6 +221,8 @@
 
 .words-container.list {
   grid-template-columns: 1fr;
+  width: 100%;
+  max-width: 100%;
 }
 
 .word-card {
@@ -229,6 +233,19 @@
   position: relative;
 }
 
+/* Ensure cards in grid view can overflow properly */
+/* Grid view needs overflow auto for scrolling within cards */
+.words-container.grid .word-card {
+  overflow: auto;
+  max-height: 200px; /* Set a reasonable max height for grid cards */
+}
+
+/* Ensure cards in list view don't have individual scrollbars but contain content */
+.words-container.list .word-card {
+  overflow: visible;
+  height: auto; /* Allow height to adjust to content */
+}
+
 .words-container.grid .word-card {
   padding: 15px;
   text-align: center;
@@ -236,6 +253,19 @@
 
 .words-container.list .word-card {
   padding: 15px 20px;
+  box-sizing: border-box; /* Ensure padding is included in width */
+  width: 100%;
+  max-width: 100%;
+  overflow: visible; /* Allow content to flow naturally without scrollbars */
+}
+
+.words-container.list .word-content {
+  width: 100%;
+  max-width: 100%; /* Ensure content doesn't overflow horizontally */
+  word-break: break-word; /* Break long words */
+  word-wrap: break-word; /* Legacy support */
+  overflow-wrap: break-word; /* Modern standard */
+  hyphens: auto; /* Add hyphens where possible */
 }
 
 .word-card:hover {
@@ -274,17 +304,74 @@
   padding-top: 10px;
   border-top: 1px dashed var(--border-color);
   font-size: 0.9rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
 }
 
-.example-text, .example-translation {
+/* Specific fix for list view examples */
+.words-container.list .word-example {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: visible; /* Allow content to flow naturally without scrollbars */
+}
+
+.example-text, .example-translation, .word-notes {
   margin: 5px 0;
   line-height: 1.5;
+  width: 100%;
+  max-width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  box-sizing: border-box;
+}
+
+.word-notes {
+  margin-top: 8px;
+  color: var(--text-secondary);
 }
 
 .example-text .markdown-content p,
-.example-translation .markdown-content p {
+.example-translation .markdown-content p,
+.word-notes .markdown-content p {
   margin: 0;
   padding: 0;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+/* Ensure markdown content doesn't overflow horizontally but can expand vertically */
+.word-card .markdown-content {
+  width: 100%;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Additional styles for list view markdown content */
+.words-container.list .word-card .markdown-content {
+  display: block;
+  width: 100%;
+  overflow: visible; /* Allow content to flow naturally without scrollbars */
+}
+
+/* Handle code blocks and pre elements within markdown */
+.word-card .markdown-content pre,
+.word-card .markdown-content code {
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-width: 100%;
+}
+
+/* Handle tables in markdown content */
+.word-card .markdown-content table {
+  max-width: 100%;
+  display: block;
+  overflow-x: auto;
 }
 
 /* Glossary link styling */

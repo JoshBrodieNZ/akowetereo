@@ -38,8 +38,8 @@ const Flashcard = ({ word, isRevealed, onReveal }) => {
               </div>
             )}
             
-            {/* Support for both notes (old) and note (new) fields */}
-            {(word.notes || word.note) && (
+            {/* Support for both notes (old) and note (new) fields, but only if not empty */}
+            {((word.notes && word.notes.trim()) || (word.note && word.note.trim())) && (
               <div className="word-notes"><MarkdownWithGlossary text={word.notes || word.note} /></div>
             )}
             

@@ -59,6 +59,15 @@ const VocabDebugPage = () => {
 
   // Handle list selection
   const handleListSelect = (listId) => {
+    console.log('Selecting list:', listId); // Debug logging
+    
+    // Always reset showJsonExport when changing lists
+    setShowJsonExport(false);
+    
+    // Reset the export contents when changing lists
+    setWordsFileExport('');
+    setListEntryExport('');
+    
     setSelectedListId(listId);
     const list = vocabularyLists.find(list => list.id === listId);
     setSelectedList(list);
@@ -66,22 +75,22 @@ const VocabDebugPage = () => {
     
     // Load words for the selected list and sort alphabetically
     if (list) {
+      console.log('Found list:', list); // Debug logging
+      
       const words = getWordsForList(listId);
+      console.log('Original words from getWordsForList:', words); // Debug logging
+      
       // Sort words alphabetically by Māori term
       const sortedWords = [...(words || [])].sort((a, b) => {
         return a.maori.localeCompare(b.maori);
       });
-      setWordsData(sortedWords);
-      setShowJsonExport(false);
       
-      // Auto-generate export data if there are words in the list
-      if (sortedWords && sortedWords.length > 0) {
-        // Use a timeout to ensure state is updated before generating export
-        setTimeout(() => {
-          // Generate the export without showing warnings for empty lists
-          generateJsonExport(false);
-        }, 100);
-      }
+      console.log('Sorted words about to be set in state:', sortedWords); // Debug logging
+      
+      setWordsData(sortedWords);
+      
+      // Do NOT auto-generate export - force the user to click the button
+      // This ensures they always get the right data and know what they're copying
     }
   };
   
@@ -150,7 +159,18 @@ const VocabDebugPage = () => {
 
   // Generate code export for the current list and words
   const generateJsonExport = (showWarnings = true) => {
-    if (!selectedList || !wordsData.length) {
+    console.log('Generating export, current selectedList:', selectedList?.id); // Debug logging
+    console.log('Generating export, current wordsData:', wordsData); // Debug logging
+    
+    // First, reset the export state to ensure we don't have stale data
+    setWordsFileExport('');
+    setListEntryExport('');
+    
+    // Clone the current state to ensure we're working with the latest data
+    const currentWordsData = [...wordsData]; 
+    console.log('Using cloned wordsData for export:', currentWordsData);
+    
+    if (!selectedList || !currentWordsData.length) {
       if (showWarnings) {
         setToast({
           show: true,
@@ -158,6 +178,8 @@ const VocabDebugPage = () => {
           type: 'warning'
         });
       }
+      // Make sure we're not showing exports if there's nothing to export
+      setShowJsonExport(false);
       return;
     }
 
@@ -167,7 +189,7 @@ const VocabDebugPage = () => {
     
     // Keep only the last definition of each word ID
     // This way, if the user edits a duplicate, we export the edited version
-    wordsData.forEach(word => {
+    currentWordsData.forEach(word => {
       wordMap[word.id] = word;
     });
     
@@ -178,6 +200,8 @@ const VocabDebugPage = () => {
     const sortedWords = [...uniqueWords].sort((a, b) => {
       return a.maori.localeCompare(b.maori);
     });
+    
+    console.log('Sorted words for export:', sortedWords);
 
     // Format list data
     const listData = {
@@ -189,12 +213,25 @@ const VocabDebugPage = () => {
     };
 
     // Format words data (excluding the id from the nested structure as it's handled separately)
+    console.log('Starting words data export for sortedWords:', sortedWords); // Debug logging
+    
     const wordsDataForExport = sortedWords.reduce((acc, word) => {
-      // Preserve the validated property in the export
+      // Extract the id but ensure all other properties are preserved
       const { id, ...wordWithoutId } = word;
       
-      // Create a clean copy without any quote processing flags
-      const cleanWordData = { ...wordWithoutId };
+      console.log(`Processing word ID: ${id}, with note: ${wordWithoutId.note}`); // Debug logging
+      
+      // Create a clean copy with all fields explicitly included to prevent missing fields
+      const cleanWordData = {
+        maori: wordWithoutId.maori || '',
+        english: wordWithoutId.english || '',
+        example: wordWithoutId.example || '',
+        exampleTranslation: wordWithoutId.exampleTranslation || '',
+        note: wordWithoutId.note || '',
+        validated: wordWithoutId.validated || false
+      };
+      
+      console.log(`Exported word data for ${id}:`, cleanWordData); // Debug logging
       
       acc[id] = cleanWordData;
       return acc;
@@ -273,14 +310,20 @@ export default ${formatObjectToJsCode(wordsDataForExport)};`;
     
     setWordsData(updatedWords);
     
-    // Auto-generate export after adding a new word (without showing warnings)
-    setTimeout(() => {
-      generateJsonExport(false);
-    }, 100);
+    // Set showJsonExport to false to force user to regenerate the export
+    setShowJsonExport(false);
+    
+    setToast({
+      show: true,
+      message: 'Word added. Click "Generate Code" to update the export.',
+      type: 'success'
+    });
   };
 
   // Update an existing word
   const handleUpdateWord = (updatedWord) => {
+    console.log('Updating word:', updatedWord); // Debug logging
+    
     const updatedWords = wordsData.map(word => 
       word.id === updatedWord.id ? updatedWord : word
     );
@@ -288,12 +331,22 @@ export default ${formatObjectToJsCode(wordsDataForExport)};`;
     const sortedWords = [...updatedWords].sort((a, b) => 
       a.maori.localeCompare(b.maori)
     );
+    
+    // Debug logging to check if the note is still present before setting state
+    const updatedWordInSorted = sortedWords.find(w => w.id === updatedWord.id);
+    console.log('Word after sorting:', updatedWordInSorted);
+    
     setWordsData(sortedWords);
     
-    // Auto-generate export after updating a word (without showing warnings)
-    setTimeout(() => {
-      generateJsonExport(false);
-    }, 100);
+    // Set showJsonExport to false to force user to regenerate the export
+    // This ensures they always get the latest data
+    setShowJsonExport(false);
+    
+    setToast({
+      show: true,
+      message: 'Word updated. Click "Generate Code" to update the export.',
+      type: 'info'
+    });
   };
 
   // Delete a word
@@ -305,10 +358,14 @@ export default ${formatObjectToJsCode(wordsDataForExport)};`;
     );
     setWordsData(sortedWords);
     
-    // Auto-generate export after deleting a word (without showing warnings)
-    setTimeout(() => {
-      generateJsonExport(false);
-    }, 100);
+    // Set showJsonExport to false to force user to regenerate the export
+    setShowJsonExport(false);
+    
+    setToast({
+      show: true,
+      message: 'Word deleted. Click "Generate Code" to update the export.',
+      type: 'info'
+    });
   };
 
   return (
@@ -421,31 +478,35 @@ export default ${formatObjectToJsCode(wordsDataForExport)};`;
             <div className="export-buttons-container">
               <button 
                 onClick={() => {
-                  if (!showJsonExport) {
-                    // Generate the export if not already visible
-                    generateJsonExport(true);
-                  } else {
-                    // Copy if export is already generated
-                    copyToClipboard(wordsFileExport, 'Words file code copied to clipboard!');
+                  // Always generate a fresh export
+                  generateJsonExport(true);
+                  
+                  // After export is generated, copy if button was in copy mode
+                  if (showJsonExport && wordsFileExport) {
+                    setTimeout(() => {
+                      copyToClipboard(wordsFileExport, 'Words file code copied to clipboard!');
+                    }, 50);
                   }
                 }}
                 className="export-btn"
               >
-                {showJsonExport ? 'Copy Words File' : 'Generate Code'}
+                {showJsonExport && wordsFileExport ? 'Copy Words File' : 'Generate Code'}
               </button>
               <button 
                 onClick={() => {
-                  if (!showJsonExport) {
-                    // Generate the export if not already visible
-                    generateJsonExport(true);
-                  } else {
-                    // Copy if export is already generated
-                    copyToClipboard(listEntryExport, 'List entry code copied to clipboard!');
+                  // Always generate a fresh export
+                  generateJsonExport(true);
+                  
+                  // After export is generated, copy if button was in copy mode
+                  if (showJsonExport && listEntryExport) {
+                    setTimeout(() => {
+                      copyToClipboard(listEntryExport, 'List entry code copied to clipboard!');
+                    }, 50);
                   }
                 }}
                 className="export-btn"
               >
-                {showJsonExport ? 'Copy List Entry' : 'Generate Code'}
+                {showJsonExport && listEntryExport ? 'Copy List Entry' : 'Generate Code'}
               </button>
             </div>
           </div>

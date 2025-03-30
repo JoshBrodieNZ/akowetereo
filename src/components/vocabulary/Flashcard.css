@@ -85,12 +85,20 @@
   transform: translateY(0);
 }
 
-.word-content {
+/* Flashcard specific styling - we need scrolling here */
+.flashcard .word-content {
   width: 100%;
   text-align: left;
   overflow-y: auto;
   max-height: 250px;
   padding-right: 10px;
+  transition: opacity 0.3s, filter 0.3s;
+}
+
+/* Global word-content class that shouldn't have scrollbars by default */
+.word-content {
+  width: 100%;
+  text-align: left;
   transition: opacity 0.3s, filter 0.3s;
 }
 
@@ -244,22 +252,22 @@
   background-color: var(--primary-dark);
 }
 
-/* Custom scrollbar for word content */
-.word-content::-webkit-scrollbar {
+/* Custom scrollbar for flashcard word content only */
+.flashcard .word-content::-webkit-scrollbar {
   width: 6px;
 }
 
-.word-content::-webkit-scrollbar-track {
+.flashcard .word-content::-webkit-scrollbar-track {
   background: rgba(0, 0, 0, 0.05);
   border-radius: 3px;
 }
 
-.word-content::-webkit-scrollbar-thumb {
+.flashcard .word-content::-webkit-scrollbar-thumb {
   background: rgba(0, 0, 0, 0.2);
   border-radius: 3px;
 }
 
-.word-content::-webkit-scrollbar-thumb:hover {
+.flashcard .word-content::-webkit-scrollbar-thumb:hover {
   background: rgba(0, 0, 0, 0.3);
 }
 

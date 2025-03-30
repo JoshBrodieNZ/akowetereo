@@ -201,6 +201,14 @@ const GrammarDebugPage = () => {
       return;
     }
     
+    // Make sure maoriTerm and shortDefinition are properly initialized
+    // This prevents issues where shortDefinition might accidentally become maoriTerm
+    const termToCreate = {
+      ...newTerm,
+      maoriTerm: newTerm.maoriTerm || '',
+      shortDefinition: newTerm.shortDefinition || ''
+    };
+    
     // Check for duplicate ID
     const existingTerm = glossaryData.find(term => term.id === newTerm.id);
     if (existingTerm) {
@@ -212,10 +220,8 @@ const GrammarDebugPage = () => {
       return;
     }
     
-    // Use the form data to create the new term
-    const createdTerm = {
-      ...newTerm
-    };
+    // Use the prepared term data with properly initialized fields
+    const createdTerm = termToCreate;
     
     // Hide the form
     setShowNewTermForm(false);
