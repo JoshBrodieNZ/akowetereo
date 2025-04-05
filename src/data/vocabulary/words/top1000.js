@@ -60,7 +60,7 @@ export default {
     english: 'I, me',
     example: 'Ko ahau te kaiwhakahaere.',
     exampleTranslation: 'I am the manager.',
-    note: "This is one form of the tūkapi kaupare kiritūnei takitini (first person exclusive [[ref|pronoun|tukapi]]) in te reo Māori.",
+    note: 'This is one form of the tūkapi kaupare kiritūnei takitini (first person exclusive [[ref|pronoun|tukapi]]) in te reo Māori.',
     validated: true
   },
   'w-ahei': {
@@ -1099,16 +1099,16 @@ See [[ref|atu|atu]].`,
     english: 'downwards',
     example: 'Heke iho i te rākau.',
     exampleTranslation: 'Come down from the tree.',
-    note: 'Directional particle indicating downward movement.',
-    validated: false
+    note: 'Directional particle indicating downward movement. See [[ref|iho|iho]]',
+    validated: true
   },
   'w-ika': {
     maori: 'ika',
     english: 'fish',
     example: 'Kei te haere au ki te hī ika.',
     exampleTranslation: 'I am going fishing.',
-    note: 'General term for fish as food or animal.',
-    validated: false
+    note: '',
+    validated: true
   },
   'w-ingoa': {
     maori: 'ingoa',
@@ -1116,47 +1116,47 @@ See [[ref|atu|atu]].`,
     example: 'Ko wai tō ingoa?',
     exampleTranslation: 'What is your name?',
     note: 'Used for personal names, place names, and names of things.',
-    validated: false
+    validated: true
   },
   'w-iti': {
     maori: 'iti',
     english: 'small, little',
     example: 'He pēpi iti.',
     exampleTranslation: 'A small baby.',
-    note: 'Common adjective for describing small size.',
-    validated: false
+    note: '',
+    validated: true
   },
   'w-iwi': {
     maori: 'iwi',
     english: 'tribe',
     example: 'Nō tēhea iwi koe?',
     exampleTranslation: 'Which tribe are you from?',
-    note: 'An important cultural concept referring to tribal groups.',
-    validated: false
+    note: '',
+    validated: true
   },
   'w-ka': {
     maori: 'ka',
     english: 'verbal particle',
     example: 'Ka haere au āpōpō.',
     exampleTranslation: 'I will go tomorrow.',
-    note: 'Marks the beginning of a verb phrase, often indicating future or habitual action.',
-    validated: false
+    note: '',
+    validated: true
   },
   'w-ka-burn': {
     maori: 'kā',
     english: 'to burn, be alight',
     example: 'Kei te kā te ahi.',
     exampleTranslation: 'The fire is burning.',
-    note: 'The state of combustion or burning.',
-    validated: false
+    note: '',
+    validated: true
   },
   'w-kaha': {
     maori: 'kaha',
-    english: 'strong, able',
+    english: 'strong, able, courageous',
     example: 'He tangata kaha ia.',
-    exampleTranslation: 'He/she is a strong person.',
-    note: 'Describes physical strength, ability, or intensity.',
-    validated: false
+    exampleTranslation: 'She is a strong person.',
+    note: '',
+    validated: true
   },
   'w-kahore': {
     maori: 'kāhore/kāore',
@@ -1164,47 +1164,49 @@ See [[ref|atu|atu]].`,
     example: 'Kāore au i te haere.',
     exampleTranslation: 'I am not going.',
     note: 'The main negative marker for verbal sentences.',
-    validated: false
+    validated: true
   },
   'w-kahu': {
     maori: 'kahu',
     english: 'cloak, cape, covering',
     example: 'He ātaahua tōna kahu.',
-    exampleTranslation: 'His/her cloak is beautiful.',
-    note: 'A garment worn over clothes, often of cultural significance.',
-    validated: false
+    exampleTranslation: 'His cloak is beautiful.',
+    note: '',
+    validated: true
   },
   'w-kahurangi': {
     maori: 'kahurangi',
-    english: 'blue, woman of high status',
+    english: `1) blue
+2) person (usually a woman) of high status or rank`,
     example: 'He kahurangi te rangi.',
     exampleTranslation: 'The sky is blue.',
-    note: 'Has dual meanings as a color and a term of respect.',
-    validated: false
+    note: '',
+    validated: true
   },
   'w-kai': {
     maori: 'kai',
-    english: 'food',
+    english: `1) food
+2) eat`,
     example: 'He reka te kai.',
     exampleTranslation: 'The food is delicious.',
-    note: 'A fundamental word referring to food and eating.',
-    validated: false
+    note: '',
+    validated: true
   },
   'w-kaiako': {
     maori: 'kaiako',
     english: 'teacher',
     example: 'Ko wai tō kaiako?',
     exampleTranslation: 'Who is your teacher?',
-    note: "A person who teaches, from 'kai-' (agent prefix) + 'ako' (to teach/learn).",
-    validated: false
+    note: "From 'kai-' (agent prefix) + 'ako' (to teach/learn).",
+    validated: true
   },
   'w-kaikorero': {
     maori: 'kaikōrero',
     english: 'speaker, orator',
     example: 'He kaikōrero rongonui ia.',
     exampleTranslation: 'He/she is a famous speaker.',
-    note: "Someone skilled in formal speech, from 'kai-' + 'kōrero' (to speak).",
-    validated: false
+    note: "From 'kai-' + 'kōrero' (to speak).",
+    validated: true
   },
   'w-kaimahi': {
     maori: 'kaimahi',
