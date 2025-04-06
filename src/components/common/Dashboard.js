@@ -18,6 +18,7 @@ const Dashboard = () => {
       <div className="welcome-card card">
         <h2>Kia ora!</h2>
         <p>Welcome to my language and grammar notes for studying te reo Māori.</p>
+        <p>This site is currently under construction, so excuse the mess and keep in mind that much of the content will be placeholder material designed to test the site's features.</p>
         <p>The objective for this site is to fill a gap for learners who prefer an analytical and grammar-focused method of approaching language learning. The website is structured a bit like a language learning platform, but keep in mind that this isn't an authoritative source of information. These are just the personal study notes and tools of another student of te reo Māori (admittedly disguised as a language learning platform).</p>
         <p>All of your progress is saved in your browser, so if you want to retain it in between sessions/devices you should export your progress in Settings.</p>
         

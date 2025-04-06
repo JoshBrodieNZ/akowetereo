@@ -29,14 +29,6 @@ export default {
     note: 'Named after the kōwhai tree with its bright yellow flowers',
     validated: false
   },
-  'w-ma': {
-    maori: 'mā',
-    english: 'by, for, white, clean',
-    example: 'Mā wai e āwhina?',
-    exampleTranslation: 'Who will help?',
-    note: "Has multiple meanings including the color white and a preposition meaning 'by/for'.",
-    validated: false
-  },
   'w-pango': {
     maori: 'pango',
     english: 'black',

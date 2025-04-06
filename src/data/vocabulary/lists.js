@@ -226,7 +226,6 @@ export const vocabularyLists = [
       'w-marae',
       'w-marama-moon',
       'w-marama-clear',
-      'w-marama-understand',
       'w-maramara',
       'w-marangai',
       'w-marika',

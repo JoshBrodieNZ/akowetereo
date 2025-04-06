@@ -1,33 +1,35 @@
-// Sentence Constituents (Wāhanga Rerenga) glossary term
+// Sentence Constituents glossary term
 export default {
   id: 'sentence-constituents',
   term: 'Sentence Constituents',
-  maoriTerm: 'Wāhanga Rerenga',
+  maoriTerm: '',
   shortDefinition: 'The hierarchical structure of language units that make up sentences in te reo Māori.',
-  longDefinition: `In te reo Māori, sentences are constructed from hierarchical components, each building upon\
-the smaller units to create complete thoughts. From smallest to largest, these components are:
+  validated: true,
+  elements: [
+    {
+      type: 'text',
+      content: `In te reo Māori, sentences are constructed from hierarchical components, each building uponthe smaller units to create complete thoughts. From smallest to largest, these components are:
 
 ## Hierarchy of Sentence Components
 
 1. **Kupu (Words)** - The smallest independent units of meaning - Includes tumu (base words) and punga (particles) - Examples: kai (eat), te (the), moana (ocean)
 
-2. **\[\[ref|Kīanga|kianga\]\] (Phrases)** - Groups of related words that function as a unit but don't contain both a subject and predicate - Examples: "te whare" (the house), "kei te kai" (is eating)
+2. **[[ref|Kīanga|kianga]] (Phrases)** - Groups of related words that function as a unit but don't contain both a subject and predicate - Examples: "te whare" (the house), "kei te kai" (is eating)
 
-3. **\[\[ref|Aho|aho\]\] (Clauses)** - Units containing a predicate and typically a subject - Can be aho motuhake (main clauses) or aho whakawhirinaki (subordinate clauses) - Example: "Kei te kai a Mere" (Mary is eating)
+3. **[[ref|Aho|aho]] (Clauses)** - Units containing a predicate and typically a subject - Can be aho motuhake (main clauses) or aho whakawhirinaki (subordinate clauses) - Example: "Kei te kai a Mere" (Mary is eating)
 
-4. **\[\[ref|Rerenga|rerenga\]\] (Sentences)** - Complete thoughts expressed through one or more clauses - Example: "Kei te kai a Mere i te āporo" (Mary is eating the apple)
+4. **[[ref|Rerenga|rerenga]] (Sentences)** - Complete thoughts expressed through one or more clauses - Example: "Kei te kai a Mere i te āporo" (Mary is eating the apple)
 
 ## Understanding with an Example
 
-Consider the sentence: "Ka tae ake ki te moana, ka kuhu tonu atu rātou ki te wai."\
-(When they arrived at the ocean, they immediately went into the water.)
+Consider the sentence: "Ka tae ake ki te moana, ka kuhu tonu atu rātou ki te wai."(When they arrived at the ocean, they immediately went into the water.)
 
 This sentence is included as an example below with a detailed breakdown you can explore using the sentence analyzer.
 
-Understanding this hierarchical structure is essential for analyzing and constructing\
-grammatically correct sentences in te reo Māori.`,
-  examples: [
+Understanding this hierarchical structure is essential for analyzing and constructinggrammatically correct sentences in te reo Māori.`
+    },
     {
+      type: 'example',
       maori: 'Ka tae ake ki te moana, ka kuhu tonu atu rātou ki te wai.',
       english: 'When they arrived at the ocean, they immediately went into the water.',
       explanation: 'A complex sentence with two clauses showing hierarchical constituent structure.',
@@ -182,6 +184,5 @@ grammatically correct sentences in te reo Māori.`,
     'kianga',
     'aho',
     'rerenga'
-  ],
-  validated: true
+  ]
 };
