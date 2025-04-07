@@ -53,12 +53,4 @@ export default {
     note: '',
     validated: false
   },
-  'w-whero': {
-    maori: 'whero',
-    english: 'red',
-    example: 'He whero te kākahu.',
-    exampleTranslation: 'The garment is red.',
-    note: 'The color red.',
-    validated: false
-  }
 };
