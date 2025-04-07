@@ -29,14 +29,6 @@ export default {
     note: 'Named after the kōwhai tree with its bright yellow flowers',
     validated: false
   },
-  'w-pango': {
-    maori: 'pango',
-    english: 'black',
-    example: 'He pango tōna makawe.',
-    exampleTranslation: 'His/her hair is black.',
-    note: 'The color black.',
-    validated: false
-  },
   'w-parauri': {
     maori: 'parauri',
     english: 'brown',
