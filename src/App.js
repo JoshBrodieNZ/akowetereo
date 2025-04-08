@@ -16,6 +16,7 @@ import './styles/App.css';
 import { ProgressProvider } from './contexts/ProgressContext';
 import { GlossaryProvider } from './contexts/GlossaryContext';
 import { SettingsProvider } from './contexts/settings/SettingsContext';
+import { ResourcesProvider } from './contexts/ResourcesContext';
 import useGlossary from './hooks/useGlossary';
 
 // Scroll management
@@ -48,6 +49,9 @@ import StreamDebugPage from './components/debug/streams/StreamDebugPage';
 import GrammarDebugPage from './components/debug/grammar/GrammarDebugPage';
 import ExerciseDebugPage from './components/debug/exercises/ExerciseDebugPage';
 import MarkdownWithGlossaryTest from './components/common/MarkdownWithGlossaryTest';
+import ResourcesPage from './components/resources/ResourcesPage';
+import ResourceDetail from './components/resources/ResourceDetail';
+import ResourceEditor from './components/debug/ResourceEditor';
 
 /**
  * Main application content component with routing configuration
@@ -81,6 +85,8 @@ const AppContent = () => {
             <Route path="/policies/terms" element={<TermsOfUse />} />
             <Route path="/policies/privacy" element={<PrivacyPolicy />} />
             <Route path="/help" element={<Help />} />
+            <Route path="/resources" element={<ResourcesPage />} />
+            <Route path="/resources/:resourceId" element={<ResourceDetail />} />
             {process.env.REACT_APP_DEBUG_MODE === 'true' && (
               <>
                 <Route path="/debug" element={<DebugDashboard />} />
@@ -90,6 +96,7 @@ const AppContent = () => {
                 <Route path="/debug/grammar" element={<GrammarDebugPage />} />
                 <Route path="/debug/exercises" element={<ExerciseDebugPage />} />
                 <Route path="/debug/markdown-test" element={<MarkdownWithGlossaryTest />} />
+                <Route path="/debug/resource-editor" element={<ResourceEditor />} />
               </>
             )}
           </Routes>
@@ -113,7 +120,9 @@ function App() {
     <SettingsProvider>
       <ProgressProvider>
         <GlossaryProvider>
-          <AppContent />
+          <ResourcesProvider>
+            <AppContent />
+          </ResourcesProvider>
         </GlossaryProvider>
       </ProgressProvider>
     </SettingsProvider>

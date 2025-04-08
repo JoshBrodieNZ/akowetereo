@@ -1,0 +1,162 @@
+.resource-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background-color: white;
+  height: 100%;
+}
+
+.resource-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.temporary-resource {
+  position: relative;
+  border: 1px solid #ffc107;
+}
+
+.temporary-resource::after {
+  content: 'Temporary';
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #ffc107;
+  color: #000;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-bottom-left-radius: 4px;
+}
+
+.resource-image {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.resource-image-placeholder {
+  width: 100%;
+  height: 160px;
+  background-color: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  font-size: 16px;
+}
+
+.resource-content {
+  padding: 16px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.resource-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.resource-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+  flex: 1;
+}
+
+.favorite-badge {
+  background-color: #ffdc00;
+  color: #755d00;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+.resource-description {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px; /* Add more space between description and buttons */
+  flex-grow: 1;
+}
+
+.missing-blurb {
+  font-style: italic;
+  color: #999;
+}
+
+.resource-buttons {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  height: 86px; /* Fixed height for button area (accommodates 2 buttons) */
+  padding-top: 6px; /* Additional padding at the top of buttons container */
+}
+
+.resource-link {
+  display: block;
+  background-color: #4a7ba7;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+  text-align: center;
+  transition: background-color 0.2s ease;
+  margin-bottom: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.button-spacer {
+  height: 38px; /* Match the height of the external link button */
+}
+
+.resource-link:hover {
+  background-color: #3a6a96;
+}
+
+.resource-external-link {
+  display: inline-block;
+  background-color: transparent;
+  color: #4a7ba7;
+  border: 1px solid #4a7ba7;
+  padding: 6px 12px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.2s ease;
+  font-size: 0.9em;
+  width: 100%;
+}
+
+.resource-external-link:hover {
+  background-color: #f0f7ff;
+}
+
+.resource-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  gap: 4px;
+}
+
+.resource-tag {
+  background-color: #f0f0f0;
+  color: #666;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 4px;
+}

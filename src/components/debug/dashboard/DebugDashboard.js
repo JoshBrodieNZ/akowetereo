@@ -99,6 +99,20 @@ const DebugDashboard = () => {
             <li>Compare with original component</li>
           </ul>
         </div>
+        
+        <div 
+          className="debug-tool-card" 
+          onClick={() => navigate('/debug/resource-editor')}
+        >
+          <h3>Resource Editor</h3>
+          <p>Edit further reading materials</p>
+          <ul>
+            <li>Manage external learning resources</li>
+            <li>Add books and online references</li>
+            <li>Categorize resources by type</li>
+            <li>Generate exportable code</li>
+          </ul>
+        </div>
       </div>
     </div>
   );

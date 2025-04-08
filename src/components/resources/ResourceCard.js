@@ -1,0 +1,84 @@
+import React, { useRef, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import './ResourceCard.css';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+
+const ResourceCard = ({ resource, isTemporary }) => {
+  const { id, title, url, imageSrc, blurb, tags, favorite } = resource;
+  const cardRef = useRef(null);
+  
+  // Debugging logs
+  console.log(`Resource ${id}: ${title} has blurb:`, blurb);
+  console.log(`Resource ${id}: ${title} favorite status:`, favorite);
+
+  return (
+    <div ref={cardRef} className={`resource-card ${isTemporary ? 'temporary-resource' : ''}`}>
+      {imageSrc ? (
+        <img 
+          src={imageSrc} 
+          alt={title} 
+          className="resource-image"
+          onError={(e) => {
+            e.target.onerror = null;
+            e.target.style.display = 'none';
+            e.target.nextSibling.style.display = 'flex';
+          }}
+        />
+      ) : (
+        <div className="resource-image-placeholder">
+          No Image Available
+        </div>
+      )}
+      
+      <div className="resource-content">
+        <div className="resource-title-row">
+          <h3 className="resource-title">{title}</h3>
+          {favorite && <span className="favorite-badge">★ Favorite</span>}
+        </div>
+        <div className="resource-description">
+          {blurb ? (
+            <p>{blurb}</p>
+          ) : (
+            <div className="missing-blurb">Click to view more details about this resource.</div>
+          )}
+        </div>
+        
+        <div className="resource-buttons">
+          <Link 
+            to={`/resources/${id}`} 
+            className="resource-link"
+          >
+            View Resource
+          </Link>
+          
+          {url ? (
+            <a 
+              href={url} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="resource-external-link"
+              onClick={(e) => e.stopPropagation()}
+            >
+              Visit Website
+            </a>
+          ) : (
+            <div className="button-spacer"></div>
+          )}
+        </div>
+        
+        {tags && tags.length > 0 && (
+          <div className="resource-tags">
+            {tags.map(tag => (
+              <span key={tag} className="resource-tag">
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default ResourceCard;
