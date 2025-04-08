@@ -20,7 +20,7 @@ const LessonEditor = ({ lesson, onLessonChange }) => {
     } else {
       setStreamInfo(null);
     }
-  }, [lesson, lesson.id]); // Run when lesson object or ID changes
+  }, [lesson.id]); // Only run when lesson.id changes, not on every lesson change
   
   // Handle changes to lesson properties
   const handleLessonChange = (field, value) => {
@@ -124,15 +124,35 @@ const LessonEditor = ({ lesson, onLessonChange }) => {
     });
   };
   
+  // Store slide expanded states in ref to preserve during re-renders
+  const expandedSlidesRef = React.useRef(expandedSlides);
+  
+  // Update ref when state changes
+  useEffect(() => {
+    expandedSlidesRef.current = expandedSlides;
+  }, [expandedSlides]);
+  
   // Handle changes to a specific slide
   const handleSlideChange = (index, updatedSlide) => {
     const updatedContent = [...lesson.content];
     updatedContent[index] = updatedSlide;
     
-    onLessonChange({
+    // Create updated lesson object
+    const updatedLesson = {
       ...lesson,
       content: updatedContent
-    });
+    };
+    
+    // Save current expanded state before update
+    const currentExpandedState = {...expandedSlidesRef.current};
+    
+    // Call the parent handler with the updated lesson
+    onLessonChange(updatedLesson);
+    
+    // Restore expanded state after next render
+    setTimeout(() => {
+      setExpandedSlides(currentExpandedState);
+    }, 0);
   };
   
   return (

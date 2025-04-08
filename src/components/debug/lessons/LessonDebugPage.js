@@ -67,9 +67,18 @@ const LessonDebugPage = () => {
   
   // Handle changes to the edited lesson
   const handleLessonChange = (updatedLesson) => {
-    setEditedLesson(updatedLesson);
+    // Use a callback version of setState to ensure we're working with the latest state
+    setEditedLesson(prevLesson => {
+      // If we're updating the same lesson ID, merge the changes
+      if (prevLesson && prevLesson.id === updatedLesson.id) {
+        return updatedLesson;
+      }
+      // Otherwise, it's a new lesson selection
+      return updatedLesson;
+    });
     setShowExport(false);
   };
+  
   
   // Generate code export
   const generateLessonExport = (showWarnings = true) => {

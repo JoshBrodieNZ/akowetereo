@@ -1,10 +1,16 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import ElementEditor from './ElementEditor';
 import RichTextEditor from '../../common/RichTextEditor/RichTextEditor';
 import './SlideEditor.css';
 
 const SlideEditor = ({ slide, onSlideChange }) => {
   const [currentSlide, setCurrentSlide] = useState(slide);
+  
+  // Keep current slide state in sync with prop changes
+  // but only when the slide reference changes
+  useEffect(() => {
+    setCurrentSlide(slide);
+  }, [slide]);
   
   // Handle adding a new element
   const handleAddElement = (type) => {
@@ -82,6 +88,7 @@ const SlideEditor = ({ slide, onSlideChange }) => {
     setCurrentSlide(updatedSlide);
     onSlideChange(updatedSlide);
   };
+  
   
   // Handle deleting an element
   const handleDeleteElement = (index) => {

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import RichTextEditor from '../../common/RichTextEditor/RichTextEditor';
 import ExampleEditor from './ExampleEditor';
 import './ElementEditor.css';
@@ -24,23 +24,36 @@ const ElementEditor = ({
   canMoveUp, 
   canMoveDown 
 }) => {
+  // Local state to prevent unnecessary re-renders
+  const [currentElement, setCurrentElement] = useState(element);
+  
+  // Keep local state in sync with props
+  useEffect(() => {
+    setCurrentElement(element);
+  }, [element]);
   // Handle changes to element fields
   const handleFieldChange = (field, value) => {
-    onElementChange({
-      ...element,
+    const updatedElement = {
+      ...currentElement,
       [field]: value
-    });
+    };
+    
+    // Update local state
+    setCurrentElement(updatedElement);
+    
+    // Inform parent component
+    onElementChange(updatedElement);
   };
 
   // Render different editor based on element type
   const renderElementEditor = () => {
-    switch (element.type) {
+    switch (currentElement.type) {
       case 'text':
         return (
           <div className="form-group">
             <label>Text Content (Markdown supported)</label>
             <RichTextEditor 
-              value={element.content || ''} 
+              value={currentElement.content || ''} 
               onChange={(value) => handleFieldChange('content', value)}
               minHeight={200}
               placeholder="## Markdown Heading\n\nAdd your content here. You can use [[ref|term name|term-id]] syntax to link to glossary terms."
@@ -53,7 +66,7 @@ const ElementEditor = ({
           <div className="form-group">
             <label>Explanation Content (Markdown supported)</label>
             <RichTextEditor 
-              value={element.content || ''} 
+              value={currentElement.content || ''} 
               onChange={(value) => handleFieldChange('content', value)}
               minHeight={150}
               placeholder="Add detailed explanation with markdown support."
@@ -66,7 +79,7 @@ const ElementEditor = ({
           <div className="form-group">
             <label>Note Content (Markdown supported)</label>
             <RichTextEditor 
-              value={element.content || ''} 
+              value={currentElement.content || ''} 
               onChange={(value) => handleFieldChange('content', value)}
               minHeight={100}
               placeholder="Add a note with markdown support."
@@ -77,7 +90,7 @@ const ElementEditor = ({
       case 'example':
         return (
           <ExampleEditor 
-            example={element} 
+            example={currentElement} 
             onExampleChange={onElementChange}
           />
         );
@@ -89,7 +102,7 @@ const ElementEditor = ({
               <label>Exercise ID</label>
               <input 
                 type="text" 
-                value={element.exerciseId || ''} 
+                value={currentElement.exerciseId || ''} 
                 onChange={(e) => handleFieldChange('exerciseId', e.target.value)}
                 placeholder="exercise-id"
               />
@@ -102,7 +115,7 @@ const ElementEditor = ({
               <label>Title</label>
               <input 
                 type="text" 
-                value={element.title || ''} 
+                value={currentElement.title || ''} 
                 onChange={(e) => handleFieldChange('title', e.target.value)}
                 placeholder="Practice Exercise"
               />
@@ -114,7 +127,7 @@ const ElementEditor = ({
             <div className="form-group">
               <label>Instruction</label>
               <textarea
-                value={element.instruction || ''}
+                value={currentElement.instruction || ''}
                 onChange={(e) => handleFieldChange('instruction', e.target.value)}
                 rows={3}
                 placeholder="Instructions for this practice exercise"
@@ -129,7 +142,7 @@ const ElementEditor = ({
       default:
         return (
           <div className="error-message">
-            Unknown element type: {element.type}
+            Unknown element type: {currentElement.type}
           </div>
         );
     }
@@ -141,7 +154,7 @@ const ElementEditor = ({
         <div className="element-type">
           <label>Element Type:</label>
           <select 
-            value={element.type} 
+            value={currentElement.type} 
             onChange={(e) => handleFieldChange('type', e.target.value)}
           >
             <option value="text">Text</option>
