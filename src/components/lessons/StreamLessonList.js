@@ -22,17 +22,28 @@ const StreamLessonList = () => {
   const [streams, setStreams] = useState([]);
   const navigate = useNavigate();
   
+  // Check if all lessons in a stream are unimplemented (coming soon)
+  const streamOnlyHasComingSoonLessons = (stream) => {
+    // If there are no lessons, it's not a coming soon stream
+    if (!stream.lessons || stream.lessons.length === 0) return false;
+    
+    // Check if all lessons in the stream don't exist in lessonsData
+    return stream.lessons.every(lessonId => !findLessonById(lessonId));
+  };
+  
   // Initialize streams data
   useEffect(() => {
     const allStreams = getAllStreams();
     setStreams(allStreams);
     
-    // Initialize expanded state - collapse completed streams, expand others
+    // Initialize expanded state - collapse completed streams and coming-soon-only streams
     const initialExpandedState = {};
     allStreams.forEach(stream => {
       const completed = isStreamCompleted(stream.id, progress.completedLessons);
-      // Only auto-collapse if the stream is completed
-      initialExpandedState[stream.id] = !completed;
+      const onlyComingSoon = streamOnlyHasComingSoonLessons(stream);
+      
+      // Auto-collapse if the stream is completed OR only has coming soon lessons
+      initialExpandedState[stream.id] = !(completed || onlyComingSoon);
     });
     setExpandedStreams(initialExpandedState);
   }, [progress.completedLessons]);
@@ -130,6 +141,9 @@ const StreamLessonList = () => {
               isStreamCompleted(streams[streamIndex - 1].id, progress.completedLessons) || 
               progress.completedStreams?.includes(streams[streamIndex - 1].id)
             ));
+          
+          // Check if this stream only has coming soon lessons
+          const onlyComingSoon = streamOnlyHasComingSoonLessons(stream);
           
           return (
             <div 
