@@ -31,7 +31,8 @@ export const lessonStreams = [
       'level1-introductions', 
       'level1-phrases',
       'level1-ko-sentences', 
-      'level1-he-sentences'],
+      'level1-he-sentences',
+      'lesson-with-exercises'],
     wrapUpContent: {
       title: 'Level 1: Foundations Complete!',
       summary: 'You have completed the foundational level of te reo Māori grammar focusing on basic phrases and simple sentence structures.',

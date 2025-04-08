@@ -1,6 +1,6 @@
-import React, { useState, useContext, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { ProgressContext } from '../../contexts/ProgressContext';
+import { useProgress } from '../../hooks/useProgress';
 import { lessonsData, findLessonById } from '../../data/lessons'; // Updated import
 import SentenceHighlighter from './SentenceHighlighter';
 import GlossaryLink from '../glossary/GlossaryLink';
@@ -13,9 +13,11 @@ import './LessonDetail.css';
 const LessonDetail = () => {
   const { lessonId } = useParams();
   const navigate = useNavigate();
-  const { progress, completeLesson, setCurrentLesson } = useContext(ProgressContext);
+  const { progress, completeLesson, setCurrentLesson, setCurrentSlide: updateProgressSlide, completeExerciseInLesson } = useProgress();
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [exerciseInProgress, setExerciseInProgress] = useState(false);
   const [showCompletionModal, setShowCompletionModal] = useState(false);
+  const [lessonExerciseScores, setLessonExerciseScores] = useState([]);
   
   // We now use the dedicated MarkdownWithGlossary component
   // for rendering markdown content with glossary links
@@ -48,10 +50,50 @@ const LessonDetail = () => {
   // This only happens on initial render or when lesson changes
   useEffect(() => {
     if (lesson) {
-      setCurrentSlide(0);
-      console.log('Resetting to first slide on lesson change or initial load');
+      // Check if there's a saved position for this lesson
+      if (progress.currentLesson === lessonId && progress.currentSlide !== undefined) {
+        setCurrentSlide(progress.currentSlide);
+        console.log('Restoring saved slide position:', progress.currentSlide);
+        
+        // Check if current slide contains an exercise
+        // If it does, don't immediately set exerciseInProgress to false
+        const slideIndex = progress.currentSlide;
+        const slidesWithExercises = lesson.content.map((slide, index) => {
+          const hasExercise = slide.elements.some(el => el.type === 'exercise-ref');
+          return { index, hasExercise };
+        });
+        
+        const currentSlideHasExercise = slideIndex < slidesWithExercises.length && 
+          slidesWithExercises[slideIndex].hasExercise;
+        
+        console.log('Current slide has exercise:', currentSlideHasExercise);
+        
+        // Initialize exercise in progress state based on current slide
+        if (!currentSlideHasExercise) {
+          setExerciseInProgress(false);
+        }
+      } else {
+        setCurrentSlide(0);
+        // New lesson load always starts with navigation unblocked
+        setExerciseInProgress(false);
+        console.log('Resetting to first slide on lesson change or initial load');
+      }
     }
-  }, [lesson?.id]);
+  }, [lesson?.id, progress.currentLesson, progress.currentSlide, lessonId]);
+  
+  // Check for exercises in the current slide whenever the slide changes
+  useEffect(() => {
+    if (lesson && lesson.content && currentSlide < lesson.content.length) {
+      const currentContent = lesson.content[currentSlide];
+      const hasExercise = currentContent.elements.some(el => el.type === 'exercise-ref');
+      
+      // If there's no exercise in this slide, make sure navigation is enabled
+      if (!hasExercise) {
+        setExerciseInProgress(false);
+      }
+      console.log('Slide changed, has exercise:', hasExercise);
+    }
+  }, [lesson, currentSlide]);
   
   // Scroll to top when changing lessons or slides
   useEffect(() => {
@@ -74,9 +116,64 @@ const LessonDetail = () => {
     );
   }
   
-  const handleNextSlide = () => {
+  // Handle completion of an exercise within the lesson
+  const handleExerciseComplete = (lessonId, exerciseId, score) => {
+    // Handle null or undefined scores
+    const scoreInput = score === null || score === undefined ? 0 : score;
+    
+    // Force score to be a valid number using Number constructor
+    const numericScore = isNaN(Number(scoreInput)) ? 0 : Number(scoreInput);
+    
+    console.log('Exercise completed in lesson:', { 
+      lessonId, 
+      exerciseId, 
+      originalScore: score, 
+      numericScore, 
+      scoreType: typeof score,
+      scoreIsNull: score === null,
+      scoreIsNaN: isNaN(Number(score))
+    });
+    
+    // Save the completion to progress context with the validated numeric score
+    completeExerciseInLesson(lessonId, exerciseId, numericScore);
+    
+    // Store the exercise score for end-of-lesson summary
+    console.log('Storing exercise score (validated numeric):', numericScore, 'type:', typeof numericScore);
+    
+    setLessonExerciseScores(prev => [
+      ...prev, 
+      { exerciseId, score: numericScore }
+    ]);
+    
+    // Immediately unblock navigation to improve transition speed
+    setExerciseInProgress(false);
+  };
+  
+  // Continue after an exercise
+  const handleExerciseContinue = () => {
+    console.log('Exercise continue handled in LessonDetail');
+    
+    // Unblock navigation immediately
+    setExerciseInProgress(false);
+    
+    // Advance to the next slide immediately
     if (currentSlide < lesson.content.length - 1) {
-      setCurrentSlide(currentSlide + 1);
+      const newSlide = currentSlide + 1;
+      console.log(`Moving from slide ${currentSlide} to slide ${newSlide}`);
+      setCurrentSlide(newSlide);
+      updateProgressSlide(newSlide);
+    } else {
+      console.log('Already at the last slide, not advancing');
+    }
+  };
+  
+  const handleNextSlide = () => {
+    // Don't allow navigation when an exercise is in progress
+    if (exerciseInProgress) return;
+    if (currentSlide < lesson.content.length - 1) {
+      const newSlide = currentSlide + 1;
+      setCurrentSlide(newSlide);
+      updateProgressSlide(newSlide);
       // Scroll managed by the useEffect above
     } else {
       // Last slide, mark lesson as complete
@@ -104,9 +201,15 @@ const LessonDetail = () => {
   };
   
   const handlePrevSlide = () => {
+    // Always allow Previous button to work, even during exercises
     if (currentSlide > 0) {
-      setCurrentSlide(currentSlide - 1);
+      const newSlide = currentSlide - 1;
+      setCurrentSlide(newSlide);
+      updateProgressSlide(newSlide);
       // Scroll managed by the useEffect above
+      
+      // Reset exercise in progress if navigating away from an exercise slide
+      setExerciseInProgress(false);
     }
   };
   
@@ -135,6 +238,7 @@ const LessonDetail = () => {
         <EndOfLessonModal 
           lesson={lesson} 
           onClose={handleCloseModal}
+          exerciseScores={lessonExerciseScores}
         />
       )}
       
@@ -158,9 +262,30 @@ const LessonDetail = () => {
         
         {/* Render slide elements */}
         <div className="slide-elements">
-          {currentContent.elements.map((element, index) => (
-            <SlideElement key={index} element={element} />
-          ))}
+          {currentContent.elements.map((element, index) => {
+            // For exercise elements, add lessonId and handlers
+            if (element.type === 'exercise-ref') {
+              // Set exercise in progress state directly
+              // This will be reset when the exercise is completed
+              if (!exerciseInProgress) {
+                console.log('Setting exercise in progress for:', element.exerciseId);
+                setExerciseInProgress(true);
+              }
+              
+              return (
+                <SlideElement 
+                  key={index} 
+                  element={{
+                    ...element,
+                    lessonId: lessonId,
+                    onComplete: handleExerciseComplete
+                  }}
+                  onContinue={handleExerciseContinue}
+                />
+              );
+            }
+            return <SlideElement key={index} element={element} />;
+          })}
         </div>
       </div>
       
@@ -173,7 +298,11 @@ const LessonDetail = () => {
           Previous
         </button>
         
-        <button onClick={handleNextSlide} className="nav-btn primary-btn">
+        <button 
+          onClick={handleNextSlide} 
+          className="nav-btn primary-btn"
+          disabled={exerciseInProgress}
+        >
           {currentSlide < lesson.content.length - 1 ? 'Next' : 'Complete Lesson'}
         </button>
       </div>

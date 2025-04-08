@@ -12,13 +12,19 @@ import './SlideElements.css';
  * @param {string} element.type - The type of element to render
  * @returns {JSX.Element|null} - The rendered element or null if invalid
  */
-const SlideElement = ({ element }) => {
+const SlideElement = ({ element, onContinue }) => {
   if (!element || !element.type) {
     console.warn('SlideElement received invalid element:', element);
     return null;
   }
 
-  return <ElementContainer element={element} contextClass="lesson-element" />;
+  return <ElementContainer 
+    element={element} 
+    contextClass="lesson-element" 
+    lessonId={element.lessonId} 
+    onComplete={element.onComplete}
+    onContinue={onContinue}
+  />;
 };
 
 export default SlideElement;

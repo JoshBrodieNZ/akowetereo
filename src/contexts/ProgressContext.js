@@ -33,8 +33,10 @@ export const ProgressProvider = ({ children }) => {
     completedLessons: [],
     completedExercises: [],
     completedStreams: [], // Track completed streams
+    lessonExercises: {}, // Track embedded exercises completed within lessons
     currentLesson: null,
-    score: 0,
+    currentSlide: 0, // Track current slide in current lesson
+    score: 0, // Initialize score as 0 (number) not null
     lastAccessed: Date.now(),
     unlockAllLessons: false, // Add default value for unlockAllLessons
     vocabularyProgress: {
@@ -55,6 +57,27 @@ export const ProgressProvider = ({ children }) => {
   if (!progress.completedLessons) progress.completedLessons = [];
   if (!progress.completedExercises) progress.completedExercises = [];
   if (!progress.completedStreams) progress.completedStreams = [];
+  if (!progress.lessonExercises) progress.lessonExercises = {};
+  if (!progress.currentSlide) progress.currentSlide = 0;
+  
+  // Ensure score is always a valid number (fix for null, undefined, NaN or string scores)
+  if (progress.score === null || progress.score === undefined || 
+      typeof progress.score !== 'number' || isNaN(progress.score)) {
+    console.log('Fixing invalid score:', progress.score);
+    progress.score = 0;
+  }
+  
+  // Fix any null/undefined scores in lessonExercises
+  if (progress.lessonExercises) {
+    Object.keys(progress.lessonExercises).forEach(key => {
+      const exercise = progress.lessonExercises[key];
+      if (exercise && (exercise.score === null || exercise.score === undefined || 
+                      isNaN(Number(exercise.score)))) {
+        console.log(`Fixing invalid score for ${key}:`, exercise.score);
+        exercise.score = 0;
+      }
+    });
+  }
 
   /**
    * Load saved progress from localStorage when the component mounts
@@ -118,32 +141,52 @@ export const ProgressProvider = ({ children }) => {
    */
   const completeExercise = (exerciseId, score) => {
     setProgress(prev => {
+      // Ensure score is treated as a number
+      const numericScore = typeof score === 'number' ? score : parseInt(score, 10) || 0;
+      
       return {
         ...prev,
         completedExercises: [...prev.completedExercises, exerciseId],
-        score: prev.score + score,
+        score: (typeof prev.score === 'number' ? prev.score : 0) + numericScore,
         lastAccessed: Date.now(),
       };
     });
   };
 
   /**
-   * Sets the current lesson the user is viewing
+   * Sets the current lesson and slide the user is viewing
    * This helps track where the user left off
    * 
    * @param {string} lessonId - ID of the current lesson
+   * @param {number} slideIndex - Optional index of the current slide
    */
-  const setCurrentLesson = (lessonId) => {
+  const setCurrentLesson = (lessonId, slideIndex = 0) => {
     setProgress(prev => {
-      // Only update if the current lesson has changed
-      if (prev.currentLesson !== lessonId) {
+      // Update both lesson and slide if they have changed
+      if (prev.currentLesson !== lessonId || (slideIndex !== undefined && prev.currentSlide !== slideIndex)) {
         return {
           ...prev,
           currentLesson: lessonId,
+          currentSlide: slideIndex,
           lastAccessed: Date.now(),
         };
       }
       return prev;
+    });
+  };
+  
+  /**
+   * Updates the current slide for the current lesson
+   * 
+   * @param {number} slideIndex - Index of the current slide
+   */
+  const setCurrentSlide = (slideIndex) => {
+    setProgress(prev => {
+      return {
+        ...prev,
+        currentSlide: slideIndex,
+        lastAccessed: Date.now(),
+      };
     });
   };
 
@@ -350,13 +393,80 @@ export const ProgressProvider = ({ children }) => {
     });
   };
 
+  /**
+   * Marks an exercise as completed within a lesson and updates the user's score
+   * 
+   * @param {string} lessonId - ID of the lesson containing the exercise
+   * @param {string} exerciseId - ID of the exercise to mark as completed
+   * @param {number} score - Points to add to the user's total score
+   */
+  const completeExerciseInLesson = (lessonId, exerciseId, score) => {
+    // Ensure we have valid parameters
+    if (!lessonId || !exerciseId) {
+      console.error('Missing required parameters for completeExerciseInLesson:', { lessonId, exerciseId });
+      return;
+    }
+    
+    // Always convert score to a number - very important
+    const numericScore = typeof score === 'number' ? score : Number(score) || 0;
+    
+    console.log('ProgressContext: Recording exercise completion:', { 
+      lessonId, 
+      exerciseId, 
+      score: numericScore,
+      scoreType: typeof numericScore
+    });
+    
+    // Only proceed if score is a valid number
+    if (isNaN(numericScore)) {
+      console.error('Invalid score (NaN) for exercise:', exerciseId);
+      return;
+    }
+    
+    setProgress(prev => {
+      // Get previous total score - ensure it's a valid number
+      const prevTotalScore = typeof prev.score === 'number' ? prev.score : 0;
+      const newTotalScore = prevTotalScore + numericScore;
+      
+      console.log(`ProgressContext: Updating total score: ${prevTotalScore} + ${numericScore} = ${newTotalScore}`);
+      
+      return {
+        ...prev,
+        lessonExercises: {
+          ...prev.lessonExercises,
+          [`${lessonId}_${exerciseId}`]: {
+            completed: true,
+            score: numericScore,
+            timestamp: Date.now()
+          }
+        },
+        score: newTotalScore,
+        lastAccessed: Date.now(),
+      };
+    });
+  };
+
+  /**
+   * Checks if an exercise within a lesson has been completed
+   * 
+   * @param {string} lessonId - ID of the lesson
+   * @param {string} exerciseId - ID of the exercise
+   * @returns {Object|null} Exercise completion status or null if not completed
+   */
+  const getExerciseInLessonStatus = (lessonId, exerciseId) => {
+    return progress.lessonExercises?.[`${lessonId}_${exerciseId}`] || null;
+  };
+
   return (
     <ProgressContext.Provider value={{
       progress,
       completeLesson,
       completeExercise,
+      completeExerciseInLesson,
+      getExerciseInLessonStatus,
       completeStream,
       setCurrentLesson,
+      setCurrentSlide,
       toggleUnlockAllLessons,
       resetProgress,
       exportProgress,

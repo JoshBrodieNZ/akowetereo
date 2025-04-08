@@ -81,6 +81,19 @@
   color: var(--color-text);
 }
 
+/* Exercise Element */
+.exercise-element {
+  margin-bottom: 1.5rem;
+}
+
+.exercise-element.error {
+  background-color: var(--error-bg, #ffecec);
+  color: var(--error-color, #e74c3c);
+  padding: 0.75rem;
+  border-radius: 4px;
+  border: 1px solid var(--error-color, #e74c3c);
+}
+
 /* Glossary specific modifications */
 .glossary-element .explanation-box {
   background-color: var(--color-background-alternate);

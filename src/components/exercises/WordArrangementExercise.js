@@ -1,7 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import './WordArrangementExercise.css';
 
-const WordArrangementExercise = ({ question, onAnswer, disabled }) => {
+const WordArrangementExercise = ({ 
+  question, 
+  onAnswer, 
+  disabled,
+  // New props for feedback
+  showFeedback,
+  isCorrect,
+  feedback,
+  explanation,
+  onNextClick,
+  isLastQuestion
+}) => {
   const [wordBank, setWordBank] = useState([]);
   const [arrangement, setArrangement] = useState([]);
   const [draggedItem, setDraggedItem] = useState(null);
@@ -426,13 +437,27 @@ const WordArrangementExercise = ({ question, onAnswer, disabled }) => {
         </div>
       </div>
       
-      <button 
-        className="submit-btn primary-btn"
-        onClick={handleSubmit}
-        disabled={arrangement.length !== question.words.length || disabled}
-      >
-        Check Answer
-      </button>
+      {/* Single button structure with conditional styling and behavior */}
+      <div className={`button-wrapper ${showFeedback ? (isCorrect ? 'correct-feedback' : 'incorrect-feedback') : ''}`}>
+        {/* Feedback text - only visible when showFeedback is true */}
+        {showFeedback && (
+          <div className="feedback-text-wrapper">
+            <p className="feedback-text">{feedback}</p>
+            {explanation && <p className="feedback-explanation">{explanation}</p>}
+          </div>
+        )}
+        
+        {/* The button - same position, different function based on state */}
+        <button 
+          className="submit-btn primary-btn"
+          onClick={showFeedback ? onNextClick : handleSubmit}
+          disabled={!showFeedback && (arrangement.length !== question.words.length || disabled)}
+        >
+          {showFeedback 
+            ? (isLastQuestion ? 'Finish Exercise' : 'Next Question') 
+            : 'Check Answer'}
+        </button>
+      </div>
     </div>
   );
 };

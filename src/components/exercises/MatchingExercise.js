@@ -1,7 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import './MatchingExercise.css';
 
-const MatchingExercise = ({ question, onAnswer, disabled }) => {
+const MatchingExercise = ({ 
+  question, 
+  onAnswer, 
+  disabled,
+  // New props for feedback
+  showFeedback,
+  isCorrect,
+  feedback,
+  explanation,
+  onNextClick,
+  isLastQuestion
+}) => {
   const [leftItems, setLeftItems] = useState([]);
   const [rightItems, setRightItems] = useState([]);
   const [matches, setMatches] = useState({});
@@ -133,13 +144,27 @@ const MatchingExercise = ({ question, onAnswer, disabled }) => {
         </div>
       </div>
       
-      <button 
-        className="submit-btn primary-btn"
-        onClick={handleSubmit}
-        disabled={Object.keys(matches).length !== question.pairs.length || disabled}
-      >
-        Check Answers
-      </button>
+      {/* Single button structure with conditional styling and behavior */}
+      <div className={`button-wrapper ${showFeedback ? (isCorrect ? 'correct-feedback' : 'incorrect-feedback') : ''}`}>
+        {/* Feedback text - only visible when showFeedback is true */}
+        {showFeedback && (
+          <div className="feedback-text-wrapper">
+            <p className="feedback-text">{feedback}</p>
+            {explanation && <p className="feedback-explanation">{explanation}</p>}
+          </div>
+        )}
+        
+        {/* The button - same position, different function based on state */}
+        <button 
+          className="submit-btn primary-btn"
+          onClick={showFeedback ? onNextClick : handleSubmit}
+          disabled={!showFeedback && (Object.keys(matches).length !== question.pairs.length || disabled)}
+        >
+          {showFeedback 
+            ? (isLastQuestion ? 'Finish Exercise' : 'Next Question') 
+            : 'Check Answers'}
+        </button>
+      </div>
     </div>
   );
 };

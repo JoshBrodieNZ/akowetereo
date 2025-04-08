@@ -3,6 +3,7 @@ import TextElement from './TextElement';
 import ExampleElement from './ExampleElement';
 import NoteElement from './NoteElement';
 import ExplanationElement from './ExplanationElement';
+import ExerciseElement from './ExerciseElement';
 import './ElementStyles.css';
 
 /**
@@ -14,9 +15,12 @@ import './ElementStyles.css';
  * @param {string} props.element.type - The type of element to render
  * @param {string} [props.contextClass=''] - Optional CSS class for context-specific styling
  * @param {Function} [props.onOpenModal] - Optional callback for opening sentence analyzer in modal
+ * @param {string} [props.lessonId] - ID of the current lesson (for exercise elements)
+ * @param {Function} [props.onComplete] - Callback when exercise is completed
+ * @param {Function} [props.onContinue] - Callback when continue is clicked after exercise
  * @returns {JSX.Element|null} - The rendered element or null if invalid
  */
-const ElementContainer = ({ element, contextClass = '', onOpenModal }) => {
+const ElementContainer = ({ element, contextClass = '', onOpenModal, lessonId, onComplete, onContinue }) => {
   if (!element || !element.type) {
     console.warn('ElementContainer received invalid element:', element);
     return null;
@@ -61,6 +65,17 @@ const ElementContainer = ({ element, contextClass = '', onOpenModal }) => {
       
     case 'note':
       return <NoteElement content={element.content} className={contextClass} />;
+      
+    case 'exercise-ref':
+      return <ExerciseElement 
+        exerciseId={element.exerciseId}
+        context={element.context}
+        instructionOverride={element.instructionOverride}
+        className={contextClass}
+        lessonId={lessonId} // This will be passed from LessonDetail
+        onComplete={onComplete} // This will be passed from LessonDetail
+        onContinue={onContinue} // This will be passed from LessonDetail
+      />;
       
     // Add cases for other element types here as they are implemented
     default:

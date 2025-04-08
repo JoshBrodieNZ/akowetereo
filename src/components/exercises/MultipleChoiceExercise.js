@@ -1,7 +1,18 @@
 import React, { useState } from 'react';
 import './MultipleChoiceExercise.css';
 
-const MultipleChoiceExercise = ({ question, onAnswer, disabled }) => {
+const MultipleChoiceExercise = ({ 
+  question, 
+  onAnswer, 
+  disabled, 
+  // New props for feedback
+  showFeedback, 
+  isCorrect, 
+  feedback, 
+  explanation,
+  onNextClick,
+  isLastQuestion 
+}) => {
   const [selectedOption, setSelectedOption] = useState(null);
   
   const handleOptionSelect = (option) => {
@@ -40,13 +51,27 @@ const MultipleChoiceExercise = ({ question, onAnswer, disabled }) => {
         ))}
       </div>
       
-      <button 
-        className="submit-btn primary-btn"
-        onClick={handleSubmit}
-        disabled={selectedOption === null || disabled}
-      >
-        Check Answer
-      </button>
+      {/* Single button structure with conditional styling and behavior */}
+      <div className={`button-wrapper ${showFeedback ? (isCorrect ? 'correct-feedback' : 'incorrect-feedback') : ''}`}>
+        {/* Feedback text - only visible when showFeedback is true */}
+        {showFeedback && (
+          <div className="feedback-text-wrapper">
+            <p className="feedback-text">{feedback}</p>
+            {explanation && <p className="feedback-explanation">{explanation}</p>}
+          </div>
+        )}
+        
+        {/* The button - same position, different function based on state */}
+        <button 
+          className="submit-btn primary-btn"
+          onClick={showFeedback ? onNextClick : handleSubmit}
+          disabled={!showFeedback && (selectedOption === null || disabled)}
+        >
+          {showFeedback 
+            ? (isLastQuestion ? 'Finish Exercise' : 'Next Question') 
+            : 'Check Answer'}
+        </button>
+      </div>
     </div>
   );
 };

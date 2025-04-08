@@ -177,9 +177,34 @@
   margin: 10px auto 25px;
   text-align: center;
   padding: 15px;
-  background-color: var(--light-gray);
+  background-color: var(--light-gray, #f0f0f0);
   border-radius: 8px;
-  max-width: 300px;
+  max-width: 400px;
+}
+
+.exercise-score-summary h3 {
+  margin-top: 0;
+  color: var(--primary-color, #4CAF50);
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.exercises-completed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.exercises-completed p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.total-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .score-display {

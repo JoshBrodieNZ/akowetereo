@@ -48,7 +48,7 @@ const Dashboard = () => {
         <div className="stat-card card">
           <h3>Score</h3>
           <div className="score-circle">
-            <span className="score-number">{progress.score}</span>
+            <span className="score-number">{typeof progress.score === 'number' ? progress.score : 0}</span>
           </div>
           <p>Keep practicing to increase your score!</p>
         </div>

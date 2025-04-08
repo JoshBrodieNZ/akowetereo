@@ -1,3 +1,7 @@
+import exerciseSample1 from './modules/exercise-sample-1';
+import exerciseSample2 from './modules/exercise-sample-2';
+import exerciseSampleCombined from './modules/exercise-sample-combined';
+
 // Sample exercise data
 export const exercisesData = [
   {
@@ -122,5 +126,8 @@ export const exercisesData = [
         incorrectFeedback: 'Not quite. The verb in this sentence is "kōrero", which means "to speak" or "to talk".',
       }
     ]
-  }
+  },
+  exerciseSample1,
+  exerciseSample2,
+  exerciseSampleCombined
 ];

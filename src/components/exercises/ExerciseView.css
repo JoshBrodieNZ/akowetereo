@@ -3,6 +3,13 @@
   margin: 0 auto;
 }
 
+.exercise-view.embedded {
+  max-width: 100%;
+  margin: 0;
+  /* Removed border and background for seamless integration */
+  overflow: hidden;
+}
+
 .exercise-header {
   margin-bottom: 20px;
 }
@@ -14,6 +21,10 @@
 
 .exercise-progress {
   margin-bottom: 20px;
+}
+
+.exercise-progress-only {
+  margin-bottom: 15px;
 }
 
 .progress-text {
@@ -42,45 +53,126 @@
   margin-bottom: 20px;
 }
 
-.feedback {
-  margin-top: 20px;
-  padding: 15px;
-  border-radius: var(--border-radius);
-  text-align: center;
+.exercise-view.embedded .exercise-content {
+  padding: 0;
+  margin-bottom: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: transparent;
 }
 
-.feedback.correct {
+.exercise-view.embedded .exercise-header {
+  padding: 0 0 15px 0;
+  margin-bottom: 15px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.custom-instructions {
+  margin-bottom: 20px;
+  padding: 10px 15px;
+  background-color: var(--bg-highlight);
+  border-left: 4px solid var(--primary-color);
+  border-radius: 4px;
+}
+
+.instructions {
+  margin-bottom: 20px;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+/* Button wrapper - container for feedback and button */
+.button-wrapper {
+  margin: 20px auto;
+  text-align: center;
+  padding: 5px;
+  border-radius: var(--border-radius);
+  transition: all 0.3s ease;
+  width: 100% !important; /* Force consistent full width */
+  box-sizing: border-box;
+  display: block;
+  max-width: none !important;
+}
+
+/* When showing feedback, style the wrapper */
+.button-wrapper.correct-feedback {
   background-color: rgba(76, 175, 80, 0.1);
   border: 1px solid var(--success-color);
+  padding: 15px 5px;
+  width: 100%;
+  box-sizing: border-box;
+  max-width: none;
 }
 
-.feedback.incorrect {
+.button-wrapper.incorrect-feedback {
   background-color: rgba(244, 67, 54, 0.1);
   border: 1px solid var(--error-color);
+  padding: 15px 5px;
+  width: 100%;
+  box-sizing: border-box;
+  max-width: none;
 }
 
-.feedback p {
+/* Feedback text container */
+.feedback-text-wrapper {
   margin-bottom: 15px;
-  font-weight: 600;
 }
 
-.feedback.correct p {
+/* Feedback text styling */
+.feedback-text {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.correct-feedback .feedback-text {
   color: var(--success-color);
 }
 
-.feedback.incorrect p {
+.incorrect-feedback .feedback-text {
   color: var(--error-color);
 }
 
 .feedback-explanation {
-  color: var(--text-color) !important;
-  font-weight: normal !important;
+  color: var(--text-color);
   font-style: italic;
+  margin-bottom: 5px;
+  font-weight: normal;
 }
 
-.feedback-btn {
-  display: inline-block;
+/* Ensure the button is consistently positioned */
+.button-wrapper .submit-btn {
+  margin: 0 auto;
+  display: block;
 }
+
+/* Standard button styling */
+.submit-btn {
+  display: block;
+  margin: 20px auto 10px;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--primary-color);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.submit-btn:hover:not([disabled]) {
+  background-color: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.submit-btn:disabled {
+  background-color: var(--disabled-color);
+  cursor: not-allowed;
+}
+
+/* Standard submit button styles are defined above */
+
+/* The feedback styles are now handled by the feedback-container class above */
 
 .exercise-completed {
   text-align: center;

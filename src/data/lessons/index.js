@@ -28,6 +28,9 @@ import level2Possessives from './modules/curriculum/level2-possessives';
 // Curriculum Lessons - Level 3 (placeholder)
 import level3ACategory from './modules/curriculum/level3-a-category';
 
+// Demo lessons with embedded exercises
+import lessonWithExercises from './modules/lesson-with-exercises';
+
 // Import stream-related utilities
 import { findStreamByLessonId, findStreamById, findNextStream, getAllStreams, calculateStreamCompletion, isStreamCompleted } from './streams';
 
@@ -65,7 +68,10 @@ export const lessonsData = [
   level2Possessives,
   
   // Curriculum Lessons - Level 3
-  level3ACategory
+  level3ACategory,
+  
+  // Demo lessons
+  lessonWithExercises
 ];
 
 /**

@@ -1,0 +1,83 @@
+.exercise-in-lesson {
+  margin: 1rem 0;
+  /* Removed padding, background and box-shadow for seamless integration */
+}
+
+.exercise-context {
+  margin-bottom: 1.5rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--bg-highlight, #f5f5f5);
+  border-radius: 6px;
+  border-left: 4px solid var(--accent-color, #4CAF50);
+  font-style: italic;
+}
+
+.exercise-context p {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.exercise-completion {
+  text-align: center;
+  padding: 1.5rem;
+  margin: 1rem 0;
+  background-color: var(--bg-primary, #ffffff);
+  border-radius: 8px;
+  border: 1px solid var(--success-color, #4CAF50);
+  background-color: rgba(76, 175, 80, 0.05);
+}
+
+.exercise-completion h3 {
+  color: var(--success-color);
+  margin-bottom: 1rem;
+}
+
+.continue-lesson-btn {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  margin-top: 1rem;
+}
+
+.continue-lesson-btn:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.continue-lesson-btn:active {
+  transform: translateY(0);
+}
+
+.error-message {
+  padding: 1rem;
+  color: var(--error-color);
+  border: 1px solid var(--error-color);
+  border-radius: 4px;
+  background-color: var(--error-bg);
+  margin: 1rem 0;
+}
+
+/* Adjust embedded exercise appearance */
+.exercise-in-lesson .exercise-view {
+  /* Removed border and padding for seamless integration */
+  background-color: transparent;
+}
+
+/* Additional styling for embedded exercises */
+.exercise-in-lesson .exercise-content {
+  padding: 0 !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+  border: none !important;
+}
+
+/* Hide instructions in embedded view if there's context */
+.exercise-in-lesson .exercise-context + .exercise-view .instructions {
+  display: none;
+}

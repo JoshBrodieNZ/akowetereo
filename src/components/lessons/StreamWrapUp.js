@@ -34,7 +34,13 @@ const StreamWrapUp = () => {
       );
       
       if (allLessonsCompleted) {
+        console.log(`Marking stream ${stream.id} as completed - all lessons are done`);
         completeStream(stream.id);
+      } else {
+        console.log(`Stream ${stream.id} not fully completed:`, {
+          totalLessons: stream.lessons.length,
+          completedLessons: stream.lessons.filter(id => progress.completedLessons.includes(id)).length
+        });
       }
     }
   }, [stream, progress.completedLessons, completeStream]);

@@ -2,16 +2,14 @@ import { useContext } from 'react';
 import { ProgressContext } from '../contexts/ProgressContext';
 
 /**
- * Custom hook that provides access to progress functions and state
+ * Custom hook to access the ProgressContext
+ * This provides a simpler way to use the progress context functionality
+ * without having to import useContext and ProgressContext separately
+ * 
+ * @returns {Object} Progress context object with all methods and state
  */
-const useProgress = () => {
-  const context = useContext(ProgressContext);
-  
-  if (!context) {
-    throw new Error('useProgress must be used within a ProgressProvider');
-  }
-  
-  return context;
+export const useProgress = () => {
+  return useContext(ProgressContext);
 };
 
 export default useProgress;

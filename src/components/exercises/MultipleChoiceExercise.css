@@ -36,6 +36,12 @@
   transition: all var(--transition-speed) ease;
 }
 
+/* Keep the disabled state visible but not interactive */
+.multiple-choice[disabled] .option,
+.question-with-feedback .option {
+  pointer-events: none;
+}
+
 .option:hover {
   background-color: var(--light-gray);
   transform: translateX(5px);
@@ -70,10 +76,8 @@
   align-items: center;
 }
 
-.submit-btn {
-  align-self: center;
-  padding: 12px 30px;
-}
+/* Remove this now that we use button-container */
+/* .submit-btn defined in ExerciseView.css now */
 
 .submit-btn:disabled {
   background-color: var(--medium-gray);
