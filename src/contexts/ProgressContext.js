@@ -36,13 +36,11 @@ export const ProgressProvider = ({ children }) => {
     lessonExercises: {}, // Track embedded exercises completed within lessons
     currentLesson: null,
     currentSlide: 0, // Track current slide in current lesson
-    score: 0, // Initialize score as 0 (number) not null
     lastAccessed: Date.now(),
     unlockAllLessons: false, // Add default value for unlockAllLessons
     vocabularyProgress: {
       knownWords: [], // Array of word IDs that are "known"
       learningWords: [], // Array of word IDs currently being learned
-      wordHistory: {}, // Object mapping wordId to {lastSeen, correctCount, incorrectCount}
       lastWordList: null // Last vocabulary list the user was working on
     }
   };
@@ -59,25 +57,6 @@ export const ProgressProvider = ({ children }) => {
   if (!progress.completedStreams) progress.completedStreams = [];
   if (!progress.lessonExercises) progress.lessonExercises = {};
   if (!progress.currentSlide) progress.currentSlide = 0;
-  
-  // Ensure score is always a valid number (fix for null, undefined, NaN or string scores)
-  if (progress.score === null || progress.score === undefined || 
-      typeof progress.score !== 'number' || isNaN(progress.score)) {
-    console.log('Fixing invalid score:', progress.score);
-    progress.score = 0;
-  }
-  
-  // Fix any null/undefined scores in lessonExercises
-  if (progress.lessonExercises) {
-    Object.keys(progress.lessonExercises).forEach(key => {
-      const exercise = progress.lessonExercises[key];
-      if (exercise && (exercise.score === null || exercise.score === undefined || 
-                      isNaN(Number(exercise.score)))) {
-        console.log(`Fixing invalid score for ${key}:`, exercise.score);
-        exercise.score = 0;
-      }
-    });
-  }
 
   /**
    * Load saved progress from localStorage when the component mounts
@@ -134,22 +113,21 @@ export const ProgressProvider = ({ children }) => {
   };
 
   /**
-   * Marks an exercise as completed and updates the user's score
+   * Marks an exercise as completed
    * 
    * @param {string} exerciseId - ID of the exercise to mark as completed
-   * @param {number} score - Points to add to the user's total score
    */
-  const completeExercise = (exerciseId, score) => {
+  const completeExercise = (exerciseId) => {
     setProgress(prev => {
-      // Ensure score is treated as a number
-      const numericScore = typeof score === 'number' ? score : parseInt(score, 10) || 0;
-      
-      return {
-        ...prev,
-        completedExercises: [...prev.completedExercises, exerciseId],
-        score: (typeof prev.score === 'number' ? prev.score : 0) + numericScore,
-        lastAccessed: Date.now(),
-      };
+      // Only add if not already in the array
+      if (!prev.completedExercises.includes(exerciseId)) {
+        return {
+          ...prev,
+          completedExercises: [...prev.completedExercises, exerciseId],
+          lastAccessed: Date.now(),
+        };
+      }
+      return prev;
     });
   };
 
@@ -251,22 +229,7 @@ export const ProgressProvider = ({ children }) => {
       const vocabularyProgress = prev.vocabularyProgress || {
         knownWords: [],
         learningWords: [],
-        wordHistory: {},
         lastWordList: null
-      };
-      
-      // Get the existing word history or create a new one
-      const wordHistory = vocabularyProgress.wordHistory?.[wordId] || {
-        lastSeen: 0,
-        correctCount: 0,
-        incorrectCount: 0
-      };
-      
-      // Update the word history
-      const updatedWordHistory = {
-        ...wordHistory,
-        lastSeen: Date.now(),
-        correctCount: wordHistory.correctCount + 1
       };
       
       // Add to known words if not already included
@@ -283,11 +246,7 @@ export const ProgressProvider = ({ children }) => {
         vocabularyProgress: {
           ...vocabularyProgress,
           knownWords,
-          learningWords,
-          wordHistory: {
-            ...(vocabularyProgress.wordHistory || {}),
-            [wordId]: updatedWordHistory
-          }
+          learningWords
         }
       };
     });
@@ -305,22 +264,7 @@ export const ProgressProvider = ({ children }) => {
       const vocabularyProgress = prev.vocabularyProgress || {
         knownWords: [],
         learningWords: [],
-        wordHistory: {},
         lastWordList: null
-      };
-      
-      // Get the existing word history or create a new one
-      const wordHistory = vocabularyProgress.wordHistory?.[wordId] || {
-        lastSeen: 0,
-        correctCount: 0,
-        incorrectCount: 0
-      };
-      
-      // Update the word history
-      const updatedWordHistory = {
-        ...wordHistory,
-        lastSeen: Date.now(),
-        incorrectCount: wordHistory.incorrectCount + 1
       };
       
       // Remove from known words if present
@@ -337,11 +281,7 @@ export const ProgressProvider = ({ children }) => {
         vocabularyProgress: {
           ...vocabularyProgress,
           knownWords,
-          learningWords,
-          wordHistory: {
-            ...(vocabularyProgress.wordHistory || {}),
-            [wordId]: updatedWordHistory
-          }
+          learningWords
         }
       };
     });
@@ -359,7 +299,6 @@ export const ProgressProvider = ({ children }) => {
       const vocabularyProgress = prev.vocabularyProgress || {
         knownWords: [],
         learningWords: [],
-        wordHistory: {},
         lastWordList: null
       };
       
@@ -394,53 +333,33 @@ export const ProgressProvider = ({ children }) => {
   };
 
   /**
-   * Marks an exercise as completed within a lesson and updates the user's score
+   * Marks an exercise as completed within a lesson
    * 
    * @param {string} lessonId - ID of the lesson containing the exercise
    * @param {string} exerciseId - ID of the exercise to mark as completed
-   * @param {number} score - Points to add to the user's total score
    */
-  const completeExerciseInLesson = (lessonId, exerciseId, score) => {
+  const completeExerciseInLesson = (lessonId, exerciseId) => {
     // Ensure we have valid parameters
     if (!lessonId || !exerciseId) {
       console.error('Missing required parameters for completeExerciseInLesson:', { lessonId, exerciseId });
       return;
     }
     
-    // Always convert score to a number - very important
-    const numericScore = typeof score === 'number' ? score : Number(score) || 0;
-    
     console.log('ProgressContext: Recording exercise completion:', { 
       lessonId, 
-      exerciseId, 
-      score: numericScore,
-      scoreType: typeof numericScore
+      exerciseId
     });
     
-    // Only proceed if score is a valid number
-    if (isNaN(numericScore)) {
-      console.error('Invalid score (NaN) for exercise:', exerciseId);
-      return;
-    }
-    
     setProgress(prev => {
-      // Get previous total score - ensure it's a valid number
-      const prevTotalScore = typeof prev.score === 'number' ? prev.score : 0;
-      const newTotalScore = prevTotalScore + numericScore;
-      
-      console.log(`ProgressContext: Updating total score: ${prevTotalScore} + ${numericScore} = ${newTotalScore}`);
-      
       return {
         ...prev,
         lessonExercises: {
           ...prev.lessonExercises,
           [`${lessonId}_${exerciseId}`]: {
             completed: true,
-            score: numericScore,
             timestamp: Date.now()
           }
         },
-        score: newTotalScore,
         lastAccessed: Date.now(),
       };
     });

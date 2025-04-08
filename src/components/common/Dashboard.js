@@ -44,14 +44,6 @@ const Dashboard = () => {
           </div>
           <p>{progress.completedLessons.length} of {totalLessons} lessons completed</p>
         </div>
-        
-        <div className="stat-card card">
-          <h3>Score</h3>
-          <div className="score-circle">
-            <span className="score-number">{typeof progress.score === 'number' ? progress.score : 0}</span>
-          </div>
-          <p>Keep practicing to increase your score!</p>
-        </div>
       </div>
       
       <div className="quick-actions card">

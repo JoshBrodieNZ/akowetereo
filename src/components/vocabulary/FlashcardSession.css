@@ -138,6 +138,28 @@
   color: var(--text-color);
 }
 
+/* Styling for notes outside the card */
+.word-notes-container {
+  width: 100%;
+  max-width: 500px;
+  margin: 15px 0;
+}
+
+.word-notes-container .word-notes {
+  background-color: rgba(var(--primary-rgb), 0.05);
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 3px solid var(--primary-color);
+  font-size: 0.95rem;
+  color: var(--text-color);
+  line-height: 1.5;
+}
+
+.word-notes-container .word-notes .markdown-content p {
+  margin: 0;
+  padding: 0;
+}
+
 @media (max-width: 768px) {
   .response-buttons {
     flex-direction: column;

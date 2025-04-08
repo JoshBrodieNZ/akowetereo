@@ -81,6 +81,50 @@ const ElementEditor = ({
             onExampleChange={onElementChange}
           />
         );
+
+      case 'exercise-ref':
+        return (
+          <div className="exercise-ref-editor">
+            <div className="form-group">
+              <label>Exercise ID</label>
+              <input 
+                type="text" 
+                value={element.exerciseId || ''} 
+                onChange={(e) => handleFieldChange('exerciseId', e.target.value)}
+                placeholder="exercise-id"
+              />
+              <div className="field-help">
+                ID of the exercise to embed in this slide
+              </div>
+            </div>
+
+            <div className="form-group">
+              <label>Title</label>
+              <input 
+                type="text" 
+                value={element.title || ''} 
+                onChange={(e) => handleFieldChange('title', e.target.value)}
+                placeholder="Practice Exercise"
+              />
+              <div className="field-help">
+                Title shown above the exercise
+              </div>
+            </div>
+
+            <div className="form-group">
+              <label>Instruction</label>
+              <textarea
+                value={element.instruction || ''}
+                onChange={(e) => handleFieldChange('instruction', e.target.value)}
+                rows={3}
+                placeholder="Instructions for this practice exercise"
+              />
+              <div className="field-help">
+                Instructions shown before the exercise
+              </div>
+            </div>
+          </div>
+        );
         
       default:
         return (
@@ -104,6 +148,7 @@ const ElementEditor = ({
             <option value="explanation">Explanation</option>
             <option value="example">Example</option>
             <option value="note">Note</option>
+            <option value="exercise-ref">Exercise Reference</option>
           </select>
         </div>
         

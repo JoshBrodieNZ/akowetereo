@@ -126,6 +126,16 @@ const ExerciseEditor = ({ exercise, onUpdate }) => {
           incorrectFeedback: 'That\'s not the right section. Try again.'
         };
         break;
+
+      case 'true-false':
+        newQuestion = {
+          type: 'true-false',
+          statement: 'Enter a statement to evaluate as true or false',
+          correctAnswer: true,  // Boolean true/false
+          correctFeedback: 'Correct! That\'s right.',
+          incorrectFeedback: 'That\'s not correct. Try again.'
+        };
+        break;
         
       default:
         newQuestion = {
@@ -305,6 +315,9 @@ const ExerciseEditor = ({ exercise, onUpdate }) => {
               </button>
               <button onClick={() => handleAddQuestion('section-selection')}>
                 Section Selection
+              </button>
+              <button onClick={() => handleAddQuestion('true-false')}>
+                True/False
               </button>
             </div>
           </div>

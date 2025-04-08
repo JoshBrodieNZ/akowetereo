@@ -33,16 +33,11 @@ const Flashcard = ({ word, isRevealed, onReveal }) => {
             
             {word.example && (
               <div className="word-example">
+                <div className="example-banner">EXAMPLE</div>
                 <div className="example-text"><MarkdownWithGlossary text={word.example} /></div>
                 <div className="example-translation"><MarkdownWithGlossary text={word.exampleTranslation} /></div>
               </div>
             )}
-            
-            {/* Support for both notes (old) and note (new) fields, but only if not empty */}
-            {((word.notes && word.notes.trim()) || (word.note && word.note.trim())) && (
-              <div className="word-notes"><MarkdownWithGlossary text={word.notes || word.note} /></div>
-            )}
-            
             
             {word.relatedGlossaryTerms && word.relatedGlossaryTerms.length > 0 && (
               <div className="related-terms">

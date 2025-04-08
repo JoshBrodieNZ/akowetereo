@@ -419,11 +419,73 @@ const QuestionEditor = ({ question, onUpdate }) => {
             </div>
           </div>
         );
+
+      case 'true-false':
+        return (
+          <div className="true-false-editor">
+            <div className="form-group">
+              <label htmlFor="tf-statement">Statement:</label>
+              <textarea
+                id="tf-statement"
+                value={currentQuestion.statement || ''}
+                onChange={(e) => handleInputChange('statement', e.target.value)}
+                rows={3}
+                placeholder="Enter a statement that is either true or false"
+              />
+            </div>
+
+            <div className="form-group">
+              <label>Correct Answer:</label>
+              <div className="radio-options">
+                <label>
+                  <input
+                    type="radio"
+                    checked={currentQuestion.correctAnswer === true}
+                    onChange={() => handleInputChange('correctAnswer', true)}
+                    name="correctAnswer"
+                  />
+                  True
+                </label>
+                <label>
+                  <input
+                    type="radio"
+                    checked={currentQuestion.correctAnswer === false}
+                    onChange={() => handleInputChange('correctAnswer', false)}
+                    name="correctAnswer"
+                  />
+                  False
+                </label>
+              </div>
+            </div>
+            
+            <div className="form-group">
+              <label htmlFor="tf-correct-feedback">Correct Feedback:</label>
+              <textarea
+                id="tf-correct-feedback"
+                value={currentQuestion.correctFeedback || ''}
+                onChange={(e) => handleInputChange('correctFeedback', e.target.value)}
+                rows={2}
+              />
+            </div>
+            
+            <div className="form-group">
+              <label htmlFor="tf-incorrect-feedback">Incorrect Feedback:</label>
+              <textarea
+                id="tf-incorrect-feedback"
+                value={currentQuestion.incorrectFeedback || ''}
+                onChange={(e) => handleInputChange('incorrectFeedback', e.target.value)}
+                rows={2}
+              />
+            </div>
+          </div>
+        );
         
       default:
         return <div>Unsupported question type: {currentQuestion.type}</div>;
     }
   };
+
+
   
   return (
     <div className="question-editor">
@@ -440,6 +502,7 @@ const QuestionEditor = ({ question, onUpdate }) => {
           <option value="matching">Matching</option>
           <option value="word-arrangement">Word Arrangement</option>
           <option value="section-selection">Section Selection</option>
+          <option value="true-false">True/False</option>
         </select>
       </div>
       
@@ -447,10 +510,20 @@ const QuestionEditor = ({ question, onUpdate }) => {
         <label htmlFor="question-text">Question Text:</label>
         <textarea
           id="question-text"
-          value={currentQuestion.questionText}
-          onChange={(e) => handleInputChange('questionText', e.target.value)}
+          value={currentQuestion.type === 'true-false' ? 'Is this statement true or false?' : currentQuestion.questionText}
+          onChange={(e) => {
+            if (currentQuestion.type !== 'true-false') {
+              handleInputChange('questionText', e.target.value);
+            }
+          }}
           rows={3}
+          disabled={currentQuestion.type === 'true-false'}
         />
+        {currentQuestion.type === 'true-false' && (
+          <div className="field-help">
+            For true/false questions, this text is fixed. Edit the statement below instead.
+          </div>
+        )}
       </div>
       
       {renderQuestionTypeEditor()}

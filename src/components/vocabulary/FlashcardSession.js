@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useContext } from 'react';
+import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { ProgressContext } from '../../contexts/ProgressContext';
 import { findVocabListById, getWordsForPractice } from '../../data/vocabulary';
@@ -163,6 +164,12 @@ const FlashcardSession = () => {
         onReveal={handleReveal}
         key={currentWord.id} /* This ensures a fresh component for each word */
       />
+      
+      {isRevealed && ((currentWord.notes && currentWord.notes.trim()) || (currentWord.note && currentWord.note.trim())) && (
+        <div className="word-notes-container">
+          <div className="word-notes"><MarkdownWithGlossary text={currentWord.notes || currentWord.note} /></div>
+        </div>
+      )}
       
       {isRevealed && (
         <div className="response-buttons">

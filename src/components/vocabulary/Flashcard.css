@@ -85,13 +85,11 @@
   transform: translateY(0);
 }
 
-/* Flashcard specific styling - we need scrolling here */
+/* Flashcard specific styling - no scrolling to ensure all content is visible */
 .flashcard .word-content {
   width: 100%;
   text-align: left;
-  overflow-y: auto;
-  max-height: 250px;
-  padding-right: 10px;
+  overflow-y: visible;
   transition: opacity 0.3s, filter 0.3s;
 }
 
@@ -115,7 +113,7 @@
 }
 
 .word-english {
-  font-size: 1.4rem;
+  font-size: 1.2rem;
   margin: 0 0 15px 0;
   color: var(--text-color);
   font-weight: 500;
@@ -194,6 +192,24 @@
   padding: 15px;
   border-radius: 6px;
   margin-bottom: 15px;
+  position: relative;
+  margin-top: 12px;
+}
+
+.example-banner {
+  position: absolute;
+  top: -10px;
+  right: 15px;
+  background-color: #f0f0f0;
+  color: #777;
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  border: 1px solid #e0e0e0;
 }
 
 .example-text {
@@ -252,24 +268,7 @@
   background-color: var(--primary-dark);
 }
 
-/* Custom scrollbar for flashcard word content only */
-.flashcard .word-content::-webkit-scrollbar {
-  width: 6px;
-}
-
-.flashcard .word-content::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.05);
-  border-radius: 3px;
-}
-
-.flashcard .word-content::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.2);
-  border-radius: 3px;
-}
-
-.flashcard .word-content::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.3);
-}
+/* No scrollbar needed anymore */
 
 @media (max-width: 768px) {
   .flashcard {

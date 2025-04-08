@@ -42,6 +42,14 @@ const SlideEditor = ({ slide, onSlideChange }) => {
           }
         };
         break;
+      case 'exercise-ref':
+        newElement = {
+          type: 'exercise-ref',
+          exerciseId: 'exercise-id',
+          title: 'Practice Question',
+          instruction: 'Try this practice question to test your understanding.'
+        };
+        break;
       default:
         return;
     }
@@ -142,6 +150,7 @@ const SlideEditor = ({ slide, onSlideChange }) => {
             <button onClick={() => handleAddElement('explanation')} className="add-btn">Add Explanation</button>
             <button onClick={() => handleAddElement('example')} className="add-btn">Add Example</button>
             <button onClick={() => handleAddElement('note')} className="add-btn">Add Note</button>
+            <button onClick={() => handleAddElement('exercise-ref')} className="add-btn">Add Exercise</button>
           </div>
         </div>
         

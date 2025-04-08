@@ -509,7 +509,7 @@
 }
 
 .with-expanded-sidebar .grammar-reference-card {
-  width: calc(50% - 5px); /* 2 columns with gap considered */
+  /*width: calc(50% - 5px); /* 2 columns with gap considered */
   box-sizing: border-box;
   margin: 0;
 }

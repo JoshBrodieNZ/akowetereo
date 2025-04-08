@@ -24,15 +24,18 @@ const StreamLessonList = () => {
   
   // Initialize streams data
   useEffect(() => {
-    setStreams(getAllStreams());
+    const allStreams = getAllStreams();
+    setStreams(allStreams);
     
-    // Initialize all streams as expanded by default
+    // Initialize expanded state - collapse completed streams, expand others
     const initialExpandedState = {};
-    getAllStreams().forEach(stream => {
-      initialExpandedState[stream.id] = true;
+    allStreams.forEach(stream => {
+      const completed = isStreamCompleted(stream.id, progress.completedLessons);
+      // Only auto-collapse if the stream is completed
+      initialExpandedState[stream.id] = !completed;
     });
     setExpandedStreams(initialExpandedState);
-  }, []);
+  }, [progress.completedLessons]);
   
   // Toggle a stream's expanded state
   const toggleStream = (streamId, event) => {

@@ -314,9 +314,13 @@ const RichTextEditor = ({
       
       // For TipTap, only update if editor exists and is initialized
       if (editor && isInitialized) {
-        // Only update editor content if editor is empty
-        // This avoids resetting cursor position during active editing
-        if (editor.isEmpty) {
+        // Update editor content whenever value changes from external source
+        // This ensures that when we switch lessons, the content updates properly
+        try {
+          // We're using storage.markdown to preserve markdown formatting
+          editor.storage.markdown.setMarkdown(value || '');
+        } catch (error) {
+          // Fallback to regular setContent if the markdown extension fails
           editor.commands.setContent(value || '');
         }
       }

@@ -9,7 +9,7 @@
 export const vocabularyLists = [
   {
     id: 'vocab-top1000',
-    title: 'Top 1000 Māori Words',
+    title: 'Most Common Māori Words',
     description: 'The most frequently used words in te reo Māori',
     category: 'comprehensive',
     wordIds: [
