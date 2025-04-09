@@ -212,6 +212,7 @@
   gap: 16px;
   margin-bottom: 16px;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .export-category-selector {
@@ -219,6 +220,45 @@
   border: 1px solid #ddd;
   border-radius: 4px;
   flex-grow: 1;
+  min-width: 200px;
+}
+
+.file-path-display {
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.file-path {
+  font-family: monospace;
+  background-color: #333;
+  color: #fff;
+  padding: 3px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.export-instructions {
+  margin-top: 15px;
+  padding: 15px;
+  background-color: #e8f4f8;
+  border-radius: 4px;
+  border-left: 4px solid #4a7ba7;
+}
+
+.export-instructions p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.export-instructions code {
+  background-color: #f0f0f0;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: monospace;
+  font-size: 0.9em;
 }
 
 .export-code-textarea {

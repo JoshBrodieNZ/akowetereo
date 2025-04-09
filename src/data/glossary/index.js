@@ -113,7 +113,6 @@ export const termsHierarchy = {
   'puingoa': ['pumau'],
   'pumahi': ['ai'],
   'puwahi': [], 
-  'puanga': [], // No longer used - replaced by adverbial-directional
   'adverbial-particles': ['adverbial-manner', 'adverbial-directional', 'adverbial-emphatic'],
   'adverbial-manner': ['ke', 'kau', 'noa', 'rawa', 'tonu'],
   'adverbial-directional': ['mai', 'atu', 'ake', 'iho'],
@@ -225,7 +224,6 @@ export const glossaryData = [
   tuahua,
   tupatai,
   puwahi,
-  puanga,
   puhea,
   puingoa,
   pumau,

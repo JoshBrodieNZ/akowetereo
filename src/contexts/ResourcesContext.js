@@ -43,72 +43,129 @@ export const ResourcesProvider = ({ children }) => {
     setHasTemporaryChanges(false);
   };
 
-  // Function to generate code export for resources
-  const generateResourcesCode = (selectedCategoryId = null) => {
-    // Filter resources by category if specified
-    const filteredResources = selectedCategoryId 
-      ? resources.filter(r => {
-          const category = categories.find(c => 
-            c.resources.some(cr => cr.id === r.id)
-          );
-          return category && category.id === selectedCategoryId;
-        })
-      : resources;
+  // Function to generate code export for a specific category
+  const generateResourcesCodeForCategory = (categoryId) => {
+    // Find the category
+    const category = categories.find(c => c.id === categoryId);
+    if (!category) return '';
     
-    // Group resources by category
-    const resourcesByCategory = {};
+    // Find resources for this category
+    const resourcesInCategory = resources.filter(r => r.category === categoryId);
+    if (resourcesInCategory.length === 0) return '';
     
-    filteredResources.forEach(resource => {
-      const category = categories.find(c => 
-        c.resources.some(cr => cr.id === resource.id)
-      );
-      
-      if (category) {
-        if (!resourcesByCategory[category.id]) {
-          resourcesByCategory[category.id] = [];
-        }
-        resourcesByCategory[category.id].push(resource);
-      }
-    });
-    
-    // Generate code for each category
+    // Generate code for the category
     let code = '';
     
-    Object.keys(resourcesByCategory).forEach(categoryId => {
-      const category = categories.find(c => c.id === categoryId);
-      const resourcesInCategory = resourcesByCategory[categoryId];
+    code += `// ${category.title}
+`;
+    code += `export default {
+`;
+    code += `  id: '${category.id}',
+`;
+    code += `  title: '${category.title}',
+`;
+    code += `  description: '${category.description || ''}',
+`;
+    code += `  resources: [
+`;
+    
+    resourcesInCategory.forEach((resource, index) => {
+      code += `    {
+`;
+      code += `      id: '${resource.id}',
+`;
+      code += `      title: '${resource.title}',
+`;
+      code += `      url: '${resource.url || ''}',
+`;
+      code += `      imageSrc: '${resource.imageSrc || ''}',
+`;
+      code += `      blurb: ${JSON.stringify(resource.blurb || '')},
+`;
       
-      code += `// ${category.title}\n`;
-      code += `export default {\n`;
-      code += `  id: '${category.id}',\n`;
-      code += `  title: '${category.title}',\n`;
-      code += `  description: '${category.description}',\n`;
-      code += `  resources: [\n`;
-      
-      resourcesInCategory.forEach((resource, index) => {
-        code += `    {\n`;
-        code += `      id: '${resource.id}',\n`;
-        code += `      title: '${resource.title}',\n`;
-        code += `      url: '${resource.url || ''}',\n`;
-        code += `      imageSrc: '${resource.imageSrc || ''}',\n`;
-        code += `      blurb: ${JSON.stringify(resource.blurb || '')},\n`;
-        
-        // Format the description to preserve markdown formatting
-        const descriptionLines = resource.description.split('\n');
-        if (descriptionLines.length === 1) {
-          code += `      description: ${JSON.stringify(resource.description)},\n`;
-        } else {
-          code += `      description: \`${resource.description.replace(/\`/g, '\\`')}\`,\n`;
-        }
-        code += `      category: '${resource.category}',\n`;
-        code += `      tags: ${JSON.stringify(resource.tags)},\n`;
-        code += `      favorite: ${resource.favorite ? 'true' : 'false'}\n`;
-        code += `    }${index < resourcesInCategory.length - 1 ? ',' : ''}\n`;
-      });
-      
-      code += `  ]\n`;
-      code += `};\n\n`;
+      // Format the description to preserve markdown formatting
+      const descriptionLines = resource.description.split('\n');
+      if (descriptionLines.length === 1) {
+        code += `      description: ${JSON.stringify(resource.description)},
+`;
+      } else {
+        code += `      description: \`${resource.description.replace(/\`/g, '\\`')}\`,
+`;
+      }
+      code += `      category: '${resource.category}',
+`;
+      code += `      tags: ${JSON.stringify(resource.tags)},
+`;
+      code += `      favorite: ${resource.favorite ? 'true' : 'false'}
+`;
+      code += `    }${index < resourcesInCategory.length - 1 ? ',' : ''}
+`;
     });
+    
+    code += `  ]
+`;
+    code += `};`;
+    
+    return code;
+  };
+  
+  // Function to generate code export for all resources
+  const generateResourcesCode = () => {
+    // Get all unique category IDs
+    const categoryIds = [...new Set(resources.map(r => r.category))];
+    
+    // Generate code for each category
+    return categoryIds.reduce((codeMap, categoryId) => {
+      codeMap[categoryId] = generateResourcesCodeForCategory(categoryId);
+      return codeMap;
+    }, {});
+  };
+  
+  // Function to generate the index file that imports all categories
+  const generateResourceIndexCode = () => {
+    // Get all unique category IDs with resources
+    const categoryIds = [...new Set(resources.map(r => r.category))];
+    
+    let code = '// Import all resource categories\n';
+    
+    // Generate imports
+    categoryIds.forEach(categoryId => {
+      const category = categories.find(c => c.id === categoryId) || { title: categoryId };
+      code += `import ${categoryId.replace(/-/g, '_')} from './lists/${categoryId}';
+`;
+    });
+    
+    code += '\n// Export individual category objects\n';
+    code += 'export const resourceCategories = [';
+    code += '\n';
+    
+    // Generate category objects
+    categoryIds.forEach((categoryId, index) => {
+      const category = categories.find(c => c.id === categoryId) || { 
+        id: categoryId, 
+        title: categoryId.charAt(0).toUpperCase() + categoryId.slice(1), 
+        description: '',
+        resources: []
+      };
+      
+      code += `  {
+`;
+      code += `    id: '${category.id}',
+`;
+      code += `    title: '${category.title}',
+`;
+      code += `    description: '${category.description || ''}',
+`;
+      code += `    resources: ${categoryId.replace(/-/g, '_')}.resources
+`;
+      code += `  }${index < categoryIds.length - 1 ? ',' : ''}
+`;
+    });
+    
+    code += ']';
+    code += ';\n\n';
+    code += '// Export flattened resource list\n';
+    code += 'export default resourceCategories.flatMap(category => category.resources);';
     
     return code;
   };
@@ -121,7 +178,9 @@ export const ResourcesProvider = ({ children }) => {
     deleteResource,
     resetResources,
     hasTemporaryChanges,
-    generateResourcesCode
+    generateResourcesCode,
+    generateResourcesCodeForCategory,
+    generateResourceIndexCode
   };
 
   return (

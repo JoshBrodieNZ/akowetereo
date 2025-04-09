@@ -1,10 +1,23 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useResources } from '../../contexts/ResourcesContext';
 import RichTextEditor from '../common/RichTextEditor/RichTextEditor';
+import Toast from '../ui/Toast';
 import './ResourceEditor.css';
 
 const ResourceEditor = () => {
-  const { resources, categories, addResource, updateResource, deleteResource, resetResources, hasTemporaryChanges, generateResourcesCode } = useResources();
+  const { 
+    resources, 
+    categories, 
+    addResource, 
+    updateResource, 
+    deleteResource, 
+    resetResources, 
+    hasTemporaryChanges, 
+    generateResourcesCode,
+    generateResourcesCodeForCategory,
+    generateResourceIndexCode
+  } = useResources();
+  
   const [editMode, setEditMode] = useState(false);
   const [selectedResourceId, setSelectedResourceId] = useState(null);
   const [formData, setFormData] = useState({
@@ -20,9 +33,10 @@ const ResourceEditor = () => {
   });
   
   // Code export state
-  const [exportedCode, setExportedCode] = useState('');
-  const [selectedExportCategory, setSelectedExportCategory] = useState('all');
-  const [copySuccess, setCopySuccess] = useState(false);
+  const [exportedCodeMap, setExportedCodeMap] = useState({});
+  const [indexFileCode, setIndexFileCode] = useState('');
+  const [selectedExportCategory, setSelectedExportCategory] = useState('index');
+  const [toast, setToast] = useState({ show: false, message: '', type: 'info' });
   const textAreaRef = useRef(null);
   
   // Reset form when switching resources
@@ -51,12 +65,16 @@ const ResourceEditor = () => {
     }
   }, [selectedResourceId, resources]);
 
-  // Generate code on category change
+  // Generate code for all categories
   useEffect(() => {
-    const categoryId = selectedExportCategory === 'all' ? null : selectedExportCategory;
-    const code = generateResourcesCode(categoryId);
-    setExportedCode(code);
-  }, [selectedExportCategory, resources, generateResourcesCode]);
+    // Generate code for all categories
+    const codeMap = generateResourcesCode();
+    setExportedCodeMap(codeMap);
+    
+    // Generate index file code
+    const indexCode = generateResourceIndexCode();
+    setIndexFileCode(indexCode);
+  }, [resources, generateResourcesCode, generateResourceIndexCode]);
 
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -110,15 +128,25 @@ const ResourceEditor = () => {
     if (textAreaRef.current) {
       textAreaRef.current.select();
       document.execCommand('copy');
-      setCopySuccess(true);
-      setTimeout(() => {
-        setCopySuccess(false);
-      }, 2000);
+      setToast({
+        show: true,
+        message: 'Code copied to clipboard!',
+        type: 'success'
+      });
     }
   };
 
   // Get unique categories from resources
   const uniqueCategories = [...new Set(resources.map(r => r.category))];
+  
+  // Get current code based on selected category
+  const getCurrentCode = () => {
+    if (selectedExportCategory === 'index') {
+      return indexFileCode;
+    } else {
+      return exportedCodeMap[selectedExportCategory] || '';
+    }
+  };
 
   return (
     <div className="resource-editor">
@@ -340,13 +368,17 @@ const ResourceEditor = () => {
             onChange={(e) => setSelectedExportCategory(e.target.value)}
             className="export-category-selector"
           >
-            <option value="all">All Categories</option>
+            <option value="index">index.js (Main file)</option>
             {uniqueCategories.map(category => (
               <option key={category} value={category}>
-                {category.charAt(0).toUpperCase() + category.slice(1)}
+                {category}.js ({category.charAt(0).toUpperCase() + category.slice(1)})
               </option>
             ))}
           </select>
+          
+          <div className="file-path-display">
+            Path: <span className="file-path">/src/data/resources/{selectedExportCategory === 'index' ? 'index.js' : `lists/${selectedExportCategory}.js`}</span>
+          </div>
           
           <button 
             onClick={handleCopyCode}
@@ -354,20 +386,32 @@ const ResourceEditor = () => {
           >
             Copy Code
           </button>
-          
-          {copySuccess && (
-            <span className="copy-success">Copied!</span>
-          )}
         </div>
         
         <textarea
           ref={textAreaRef}
-          value={exportedCode}
+          value={getCurrentCode()}
           onChange={() => {}} // Read-only
           className="export-code-textarea"
           readOnly
         />
+        
+        <div className="export-instructions">
+          <p>
+            <strong>Instructions:</strong> Copy the code above and save it to the appropriate file. 
+            Each category should be saved as its own file in the <code>/src/data/resources/lists/</code> directory, 
+            with the index.js file saved directly in the <code>/src/data/resources/</code> directory.
+          </p>
+        </div>
       </div>
+      
+      {toast.show && (
+        <Toast 
+          message={toast.message} 
+          type={toast.type} 
+          onClose={() => setToast({ ...toast, show: false })}
+        />
+      )}
     </div>
   );
 };
