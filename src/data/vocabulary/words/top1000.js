@@ -1,8 +1,8 @@
 /**
- * Top 1000 Māori Words vocabulary words
+ * Vocabulary words
  * 
- * Each word has a unique ID prefixed with 'w-' to distinguish
- * from the older ID format and to avoid collisions.
+ * Each word has a unique ID and properties for Māori term, English translation,
+ * example sentences, and validation status.
  */
 export default {
   'w-a': {
@@ -2465,11 +2465,13 @@ See [[ref|mai|mai]].`,
   },
   'w-rau': {
     maori: 'rau',
-    english: 'leaf, hundred',
+    english: `1) leaf
+2) hundred
+3) to put into, gather into`,
     example: 'He rau tāngata i te hui.',
     exampleTranslation: 'There were a hundred people at the meeting.',
-    note: 'Has dual meaning as a counting term (hundred) and plant part (leaf).',
-    validated: false
+    note: '',
+    validated: true
   },
   'w-raua': {
     maori: 'rāua',
