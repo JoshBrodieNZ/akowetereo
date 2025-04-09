@@ -2,10 +2,12 @@ import React, { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { ProgressContext } from '../../contexts/ProgressContext';
 import { vocabularyLists, getVocabListStats } from '../../data/vocabulary';
+import { useVocab } from '../../contexts/VocabContext';
 import './VocabularyDashboard.css';
 
 const VocabularyDashboard = () => {
   const { progress } = useContext(ProgressContext);
+  const { lists, hasTemporaryChanges } = useVocab();
   // Safely handle potential missing vocabularyProgress for existing users
   const vocabularyProgress = progress?.vocabularyProgress || {};
   const lastWordList = vocabularyProgress?.lastWordList || null;
@@ -19,10 +21,19 @@ const VocabularyDashboard = () => {
           Expand your te reo Māori vocabulary with these flashcard sets. 
           Practice regularly to build your knowledge and reinforce your learning.
         </p>
+        
+        {hasTemporaryChanges && (
+          <div className="temporary-data-notice">
+            <p>
+              <strong>Note:</strong> You are viewing temporary vocabulary data that will be lost on page refresh. 
+              These changes were made in the debug editor and are not saved to the source files.
+            </p>
+          </div>
+        )}
       </div>
       
       <div className="vocab-lists-grid">
-        {vocabularyLists.map(list => {
+        {lists.map(list => {
           const stats = getVocabListStats(list.id, vocabularyProgress);
           
           return (

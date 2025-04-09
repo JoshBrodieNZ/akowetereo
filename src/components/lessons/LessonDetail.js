@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useProgress } from '../../hooks/useProgress';
-import { lessonsData, findLessonById } from '../../data/lessons'; // Updated import
+import { lessonsData } from '../../data/lessons'; // Keep for direct access if needed
+import { useLessons } from '../../contexts/LessonContext'; // Import LessonContext hook
 import SentenceHighlighter from './SentenceHighlighter';
 import GlossaryLink from '../glossary/GlossaryLink';
 import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
@@ -22,17 +23,14 @@ const LessonDetail = () => {
   // We now use the dedicated MarkdownWithGlossary component
   // for rendering markdown content with glossary links
   
-  // Find the current lesson
+  // Use the LessonContext
+  const { lessons, findLessonById, findNextLesson, hasTemporaryChanges } = useLessons();
+  
+  // Find the current lesson using the context
   const lesson = findLessonById(lessonId);
   
-  // Find the next lesson directly from the lessons array
-  const getNextLesson = (currentId) => {
-    const currentIndex = lessonsData.findIndex(lesson => lesson.id === currentId);
-    return (currentIndex >= 0 && currentIndex < lessonsData.length - 1) ? lessonsData[currentIndex + 1] : null;
-  };
-  
-  // Get the next lesson
-  const nextLesson = getNextLesson(lessonId);
+  // Get the next lesson using the context
+  const nextLesson = findNextLesson(lessonId);
   
   // Set current lesson in progress when lesson ID changes
   // Using a ref to track if we've already set this lesson id to avoid multiple calls
@@ -255,6 +253,15 @@ const LessonDetail = () => {
             ></div>
           </div>
         </div>
+        
+        {hasTemporaryChanges && (
+          <div className="temporary-data-notice">
+            <p>
+              <strong>Note:</strong> You are viewing temporary lesson data that will be lost on page refresh. 
+              These changes were made in the debug editor and are not saved to the source files.
+            </p>
+          </div>
+        )}
       </div>
       
       <div className="lesson-content card">

@@ -1,9 +1,8 @@
 import React, { useState, useContext, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ProgressContext } from '../../contexts/ProgressContext';
+import { useLessons } from '../../contexts/LessonContext';
 import { 
-  lessonsData, 
-  findLessonById,
   getAllStreams,
   calculateStreamCompletion,
   isStreamCompleted
@@ -18,6 +17,7 @@ import './StreamLessonList.css';
  */
 const StreamLessonList = () => {
   const { progress } = useContext(ProgressContext);
+  const { findLessonById, hasTemporaryChanges } = useLessons();
   const [expandedStreams, setExpandedStreams] = useState({});
   const [streams, setStreams] = useState([]);
   const navigate = useNavigate();
@@ -117,6 +117,15 @@ const StreamLessonList = () => {
         Lessons are organized into streams by level. Complete all lessons in a stream to proceed to the wrap-up and unlock the next level.
         {progress.unlockAllLessons && " All lessons are currently unlocked for your convenience."}
       </p>
+      
+      {hasTemporaryChanges && (
+        <div className="temporary-data-notice">
+          <p>
+            <strong>Note:</strong> You are viewing temporary lesson data that will be lost on page refresh. 
+            These changes were made in the debug editor and are not saved to the source files.
+          </p>
+        </div>
+      )}
       
       <div className="stream-controls">
         <button 

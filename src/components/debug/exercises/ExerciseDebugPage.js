@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { exercisesData } from '../../../data/exercises/exercisesData';
+import { useExercises } from '../../../contexts/ExerciseContext';
 import Toast from '../../ui/Toast';
 import { formatExerciseToJsCode } from '../../../utils/debug/codeFormatter';
 import './ExerciseDebugPage.css';
@@ -8,6 +9,7 @@ import ExerciseEditor from './ExerciseEditor';
 
 const ExerciseDebugPage = () => {
   const navigate = useNavigate();
+  const { exercises, addExercise, updateExercise, resetExercises, hasTemporaryChanges, generateExerciseCode } = useExercises();
   const [selectedExerciseId, setSelectedExerciseId] = useState(null);
   const [selectedExercise, setSelectedExercise] = useState(null);
   const [isCreatingNew, setIsCreatingNew] = useState(false);
@@ -19,7 +21,7 @@ const ExerciseDebugPage = () => {
   const handleExerciseSelect = (exerciseId) => {
     setIsCreatingNew(false);
     setSelectedExerciseId(exerciseId);
-    const exercise = exercisesData.find(ex => ex.id === exerciseId);
+    const exercise = exercises.find(ex => ex.id === exerciseId);
     setSelectedExercise(JSON.parse(JSON.stringify(exercise))); // Deep copy
     setShowExport(false);
   };
@@ -31,10 +33,13 @@ const ExerciseDebugPage = () => {
     
     // Create a blank exercise template
     const newExercise = {
-      id: `exercise-${exercisesData.length + 1}`,
+      id: `exercise-${exercises.length + 1}`,
       title: 'New Exercise',
       questions: []
     };
+    
+    // Add the exercise to the context
+    addExercise(newExercise);
     
     setSelectedExercise(newExercise);
     setShowExport(false);
@@ -55,10 +60,13 @@ const ExerciseDebugPage = () => {
     try {
       if (JSON.stringify(updatedExercise) !== JSON.stringify(selectedExercise)) {
         setSelectedExercise(updatedExercise);
+        // Update the exercise in the context
+        updateExercise(updatedExercise);
       }
     } catch (e) {
       // If JSON stringify fails (e.g., circular references), just update
       setSelectedExercise(updatedExercise);
+      updateExercise(updatedExercise);
     }
   };
   
@@ -118,11 +126,20 @@ const ExerciseDebugPage = () => {
         the exercisesData.js file in the codebase.</p>
       </div>
       
+      {hasTemporaryChanges && (
+        <div className="temporary-changes-warning">
+          <p>
+            <strong>Note:</strong> Changes made here are temporary and will be lost on page refresh. 
+            To make permanent changes, export the code and update the source files.
+          </p>
+        </div>
+      )}
+      
       <div className="exercise-debug-content">
         <div className="exercise-selector">
           <h3>Select an Exercise</h3>
           <div className="exercise-list">
-            {exercisesData.map(exercise => (
+            {exercises.map(exercise => (
               <div 
                 key={exercise.id}
                 className={`exercise-item ${selectedExerciseId === exercise.id ? 'selected' : ''}`}

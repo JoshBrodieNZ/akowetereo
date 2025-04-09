@@ -1,6 +1,7 @@
 import React, { createContext, useState, useCallback, useEffect, useContext } from 'react';
 import { glossaryData, findTermById as findTerm, searchTerms as search } from '../data/glossary';
 import { useSettings } from './settings/SettingsContext';
+import { useGrammarTerms } from './GrammarTermsContext';
 
 /**
  * GlossaryContext
@@ -29,6 +30,7 @@ export const GlossaryContext = createContext();
  */
 export const GlossaryProvider = ({ children }) => {
   const { settings } = useSettings();
+  const { terms, findTermById: findContextTerm, searchTerms: searchContextTerms, hasTemporaryChanges } = useGrammarTerms();
   
   // Controls whether the glossary sidebar is visible
   const [isOpen, setIsOpen] = useState(false);
@@ -44,14 +46,19 @@ export const GlossaryProvider = ({ children }) => {
   
   /**
    * Find a grammar term by its unique identifier
-   * Uses memoization for performance optimization
+   * Uses the context when available, or falls back to the original data
    * 
    * @param {string} id - The unique identifier of the term to find
    * @returns {Object|null} The found term object or null if not found
    */
   const findTermById = useCallback((id) => {
+    // Try to find the term in the context first (this will include any temporary changes)
+    const contextTerm = findContextTerm(id);
+    if (contextTerm) return contextTerm;
+    
+    // Fall back to the original data if not found in the context
     return findTerm(id);
-  }, []);
+  }, [findContextTerm]);
   
   /**
    * Opens the glossary sidebar and displays a specific term
@@ -92,21 +99,22 @@ export const GlossaryProvider = ({ children }) => {
   
   /**
    * Searches glossary terms by a query string
-   * This enables the search functionality in the glossary sidebar
+   * Uses the context when available, or falls back to the original search
    * 
    * @param {string} query - The search term to look for
    * @returns {Array} Array of matching term objects, sorted by relevance
    */
   const searchTerms = useCallback((query) => {
-    return search(query);
-  }, []);
+    // Use the context's search function to include temporary changes
+    return searchContextTerms(query);
+  }, [searchContextTerms]);
   
   return (
     <GlossaryContext.Provider value={{
       isOpen,
       isExpanded,
       activeTerm,
-      glossaryData,
+      glossaryData: terms, // Use terms from the context
       sidebarView,
       setSidebarView,
       openGlossary,
@@ -114,7 +122,8 @@ export const GlossaryProvider = ({ children }) => {
       toggleExpanded,
       setActiveTerm,
       findTermById,
-      searchTerms
+      searchTerms,
+      hasTemporaryChanges // Add the temporary changes flag
     }}>
       {children}
     </GlossaryContext.Provider>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { glossaryData, getTermsByHierarchyLevel } from '../../../data/glossary';
+import { useGrammarTerms } from '../../../contexts/GrammarTermsContext';
 import GrammarSelector from './GrammarSelector';
 import GrammarTermEditor from './GrammarTermEditor';
 import Toast from '../../ui/Toast';
@@ -10,6 +11,7 @@ import './GrammarDebugPage.css';
 
 const GrammarDebugPage = () => {
   const navigate = useNavigate();
+  const { terms, addTerm, updateTerm, resetTerms, hasTemporaryChanges, generateTermCode } = useGrammarTerms();
   const [selectedTermId, setSelectedTermId] = useState(null);
   const [editedTerm, setEditedTerm] = useState(null);
   const [termExport, setTermExport] = useState('');
@@ -37,7 +39,7 @@ const GrammarDebugPage = () => {
     setSelectedTermId(termId);
     
     // Find the selected term and create a deep copy
-    const term = glossaryData.find(term => term.id === termId);
+    const term = terms.find(term => term.id === termId);
     if (term) {
       const termCopy = JSON.parse(JSON.stringify(term));
       
@@ -210,7 +212,7 @@ const GrammarDebugPage = () => {
     };
     
     // Check for duplicate ID
-    const existingTerm = glossaryData.find(term => term.id === newTerm.id);
+    const existingTerm = terms.find(term => term.id === newTerm.id);
     if (existingTerm) {
       setToast({
         show: true,
@@ -222,6 +224,9 @@ const GrammarDebugPage = () => {
     
     // Use the prepared term data with properly initialized fields
     const createdTerm = termToCreate;
+    
+    // Add the term to the context
+    addTerm(createdTerm);
     
     // Hide the form
     setShowNewTermForm(false);
@@ -247,7 +252,7 @@ const GrammarDebugPage = () => {
   
   // Handle migration of term to new format
   const handleMigration = () => {
-    const term = glossaryData.find(term => term.id === selectedTermId);
+    const term = terms.find(term => term.id === selectedTermId);
     if (!term) return;
     
     // Create a deep copy to edit
@@ -269,6 +274,8 @@ const GrammarDebugPage = () => {
   // Handle changes to the edited term
   const handleTermChange = (updatedTerm) => {
     setEditedTerm(updatedTerm);
+    // Update term in the context
+    updateTerm(updatedTerm);
     setShowExport(false);
   };
   
@@ -340,6 +347,15 @@ const GrammarDebugPage = () => {
         the appropriate files in the codebase.</p>
       </div>
       
+      {hasTemporaryChanges && (
+        <div className="temporary-changes-warning">
+          <p>
+            <strong>Note:</strong> Changes made here are temporary and will be lost on page refresh. 
+            To make permanent changes, export the code and update the source files.
+          </p>
+        </div>
+      )}
+      
       {/* Removed migration prompt as we now automatically migrate */}
       
       <div className="grammar-debug-container">
@@ -355,7 +371,7 @@ const GrammarDebugPage = () => {
           </div>
           
           <GrammarSelector 
-            terms={glossaryData}
+            terms={terms}
             selectedTermId={selectedTermId}
             onSelectTerm={handleTermSelect}
             termsByLevel={getTermsByHierarchyLevel()}

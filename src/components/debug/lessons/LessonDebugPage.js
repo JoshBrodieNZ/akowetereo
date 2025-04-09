@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { lessonsData } from '../../../data/lessons';
+import { useLessons } from '../../../contexts/LessonContext';
 import LessonSelector from './LessonSelector';
 import LessonEditor from './LessonEditor';
 import Toast from '../../ui/Toast';
@@ -9,6 +10,7 @@ import './LessonDebugPage.css';
 
 const LessonDebugPage = () => {
   const navigate = useNavigate();
+  const { lessons, addLesson, updateLesson, resetLessons, hasTemporaryChanges, generateLessonCode } = useLessons();
   const [selectedLessonId, setSelectedLessonId] = useState(null);
   const [editedLesson, setEditedLesson] = useState(null);
   const [lessonExport, setLessonExport] = useState('');
@@ -21,7 +23,7 @@ const LessonDebugPage = () => {
     setSelectedLessonId(lessonId);
     
     // Find the selected lesson and create a deep copy to edit
-    const lesson = lessonsData.find(lesson => lesson.id === lessonId);
+    const lesson = lessons.find(lesson => lesson.id === lessonId);
     if (lesson) {
       setEditedLesson(JSON.parse(JSON.stringify(lesson)));
       setShowExport(false);
@@ -52,6 +54,9 @@ const LessonDebugPage = () => {
       ]
     };
     
+    // Add the new lesson to the context
+    addLesson(newLesson);
+    
     // Set the new lesson as the current edited lesson
     setSelectedLessonId(newLessonId);
     setEditedLesson(newLesson);
@@ -71,6 +76,8 @@ const LessonDebugPage = () => {
     setEditedLesson(prevLesson => {
       // If we're updating the same lesson ID, merge the changes
       if (prevLesson && prevLesson.id === updatedLesson.id) {
+        // Update the lesson in the context
+        updateLesson(updatedLesson);
         return updatedLesson;
       }
       // Otherwise, it's a new lesson selection
@@ -148,6 +155,15 @@ const LessonDebugPage = () => {
         the appropriate files in the codebase.</p>
       </div>
       
+      {hasTemporaryChanges && (
+        <div className="temporary-changes-warning">
+          <p>
+            <strong>Note:</strong> Changes made here are temporary and will be lost on page refresh. 
+            To make permanent changes, export the code and update the source files.
+          </p>
+        </div>
+      )}
+      
       <div className="lesson-selector-container">
         <div className="selector-header">
           <h3>
@@ -172,7 +188,7 @@ const LessonDebugPage = () => {
         {(showLessonSelector || !selectedLessonId) && (
           <div className="selector-wrapper">
             <LessonSelector 
-              lessons={lessonsData}
+              lessons={lessons}
               selectedLessonId={selectedLessonId}
               onLessonSelect={handleLessonSelect}
             />

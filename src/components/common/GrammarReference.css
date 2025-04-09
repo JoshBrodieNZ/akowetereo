@@ -52,6 +52,16 @@
   margin-bottom: 25px;
 }
 
+.temporary-data-notice {
+  background-color: #fff3cd;
+  border: 1px solid #ffeeba;
+  color: #856404;
+  padding: 10px 15px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+  text-align: left;
+}
+
 /* Hide intro text when sidebar is expanded */
 .with-expanded-sidebar .grammar-reference-intro {
   display: none;

@@ -1,16 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { glossaryData, getChildTerms, getTermsByHierarchyLevel, getAllDescendants, findTermById, getHierarchyLevel, isParentTerm, getChildIds, findParentId, termsHierarchy } from '../../data/glossary'; // Added missing imports
+import { getChildTerms, getTermsByHierarchyLevel, getAllDescendants, findTermById, getHierarchyLevel, isParentTerm, getChildIds, findParentId, termsHierarchy } from '../../data/glossary'; // Added missing imports
 import useGlossary from '../../hooks/useGlossary';
 import './GrammarReference.css';
 
 const GrammarReference = () => {
-  const { openGlossary, isOpen, isExpanded } = useGlossary();
+  const { openGlossary, isOpen, isExpanded, glossaryData, searchTerms, hasTemporaryChanges } = useGlossary();
   const [searchQuery, setSearchQuery] = useState('');
   const [collapsedSections, setCollapsedSections] = useState({});
   const [allExpanded, setAllExpanded] = useState(true);
-  
-  // Import the searchTerms function from glossary context
-  const { searchTerms } = useGlossary();
   
   // Use the improved search function that handles nested terms properly
   const filteredTerms = searchQuery
@@ -188,6 +185,15 @@ const GrammarReference = () => {
         Browse the grammar reference to learn more about te reo Māori grammar concepts. 
         Click on any term to open a detailed explanation.
       </p>
+      
+      {hasTemporaryChanges && (
+        <div className="temporary-data-notice">
+          <p>
+            <strong>Note:</strong> You are viewing temporary grammar data that will be lost on page refresh. 
+            These changes were made in the debug editor and are not saved to the source files.
+          </p>
+        </div>
+      )}
       
       {/* Only show toggle button when not in search mode */}
       {!isSearching && (

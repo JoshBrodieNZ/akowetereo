@@ -15,7 +15,8 @@ const GlossarySidebar = () => {
     searchTerms,
     sidebarView,
     setSidebarView,
-    findTermById // Add this to get the function from the context
+    findTermById,
+    hasTemporaryChanges // Add this to access temporary changes flag
   } = useGlossary();
   
   const [searchQuery, setSearchQuery] = useState('');
@@ -227,6 +228,15 @@ const GlossarySidebar = () => {
         <button className="browse-btn" onClick={() => setSidebarView('list')}>
           Browse All
         </button>
+        
+        {hasTemporaryChanges && (
+          <div className="temporary-data-notice">
+            <p>
+              <strong>Note:</strong> You are viewing temporary grammar data that will be lost on page refresh. 
+              These changes were made in the debug editor and are not saved to the source files.
+            </p>
+          </div>
+        )}
       </div>
       
       <div className="glossary-content">

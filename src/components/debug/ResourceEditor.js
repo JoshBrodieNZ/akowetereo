@@ -130,13 +130,6 @@ const ResourceEditor = () => {
             <strong>Note:</strong> Changes made here are temporary and will be lost on page refresh. 
             To make permanent changes, export the code and update the source files.
           </p>
-          <button 
-            type="button" 
-            className="btn-reset" 
-            onClick={resetResources}
-          >
-            Reset to Original Data
-          </button>
         </div>
       )}
       

@@ -1,14 +1,31 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { vocabularyLists, getWordsForList, getWordById, getAllWords } from '../../data/vocabulary';
+import { useVocab } from '../../contexts/VocabContext';
 import { wordCollections } from '../../data/vocabulary/words';
 import VocabListEditor from './VocabListEditor';
 import Toast from '../ui/Toast';
-import { formatVocabListToJsCode, formatObjectToJsCode } from '../../utils/debug/codeFormatter';
 import './VocabDebugPage.css';
 
 const VocabDebugPage = () => {
   const navigate = useNavigate();
+  // Use the VocabContext instead of direct imports
+  const { 
+    lists, 
+    words, 
+    hasTemporaryChanges, 
+    getWordsForList, 
+    getWordById,
+    addList,
+    updateList,
+    deleteList,
+    addWord,
+    updateWord,
+    deleteWord,
+    resetVocab,
+    generateWordsCode,
+    generateListCode
+  } = useVocab();
+  
   const [selectedListId, setSelectedListId] = useState(null);
   const [selectedList, setSelectedList] = useState(null);
   const [wordsData, setWordsData] = useState([]);
@@ -69,7 +86,7 @@ const VocabDebugPage = () => {
     setListEntryExport('');
     
     setSelectedListId(listId);
-    const list = vocabularyLists.find(list => list.id === listId);
+    const list = lists.find(list => list.id === listId);
     setSelectedList(list);
     setShowNewListForm(false);
     
@@ -77,11 +94,11 @@ const VocabDebugPage = () => {
     if (list) {
       console.log('Found list:', list); // Debug logging
       
-      const words = getWordsForList(listId);
-      console.log('Original words from getWordsForList:', words); // Debug logging
+      const listWords = getWordsForList(listId);
+      console.log('Original words from getWordsForList:', listWords); // Debug logging
       
       // Sort words alphabetically by Māori term
-      const sortedWords = [...(words || [])].sort((a, b) => {
+      const sortedWords = [...(listWords || [])].sort((a, b) => {
         return a.maori.localeCompare(b.maori);
       });
       
@@ -138,6 +155,9 @@ const VocabDebugPage = () => {
       ...newList,
       wordIds: [] // Start with empty word list
     };
+    
+    // Add the new list to the context
+    addList(createdList);
     
     // Set the new list as selected
     setSelectedListId(createdList.id);
@@ -212,53 +232,17 @@ const VocabDebugPage = () => {
       wordIds: sortedWords.map(word => word.id)
     };
 
-    // Format words data (excluding the id from the nested structure as it's handled separately)
-    console.log('Starting words data export for sortedWords:', sortedWords); // Debug logging
-    
-    const wordsDataForExport = sortedWords.reduce((acc, word) => {
-      // Extract the id but ensure all other properties are preserved
-      const { id, ...wordWithoutId } = word;
-      
-      console.log(`Processing word ID: ${id}, with note: ${wordWithoutId.note}`); // Debug logging
-      
-      // Create a clean copy with all fields explicitly included to prevent missing fields
-      const cleanWordData = {
-        maori: wordWithoutId.maori || '',
-        english: wordWithoutId.english || '',
-        example: wordWithoutId.example || '',
-        exampleTranslation: wordWithoutId.exampleTranslation || '',
-        note: wordWithoutId.note || '',
-        validated: wordWithoutId.validated || false
-      };
-      
-      console.log(`Exported word data for ${id}:`, cleanWordData); // Debug logging
-      
-      acc[id] = cleanWordData;
-      return acc;
-    }, {});
-
-    // Use the centralized formatter for the words export
-    const wordsOutput = `/**
- * ${selectedList.title} vocabulary words
- * 
- * Each word has a unique ID prefixed with 'w-' to distinguish
- * from the older ID format and to avoid collisions.
- */
-export default ${formatObjectToJsCode(wordsDataForExport)};`;
-
-    // Set the words file export
+    // Use the context's code generation utilities
+    const wordsOutput = generateWordsCode(sortedWords);
     setWordsFileExport(wordsOutput);
 
-    // Use the centralized formatter for the list entry export
-    const listOutput = formatVocabListToJsCode(listData);
-
-    // Remove the export default and comment from the list output for clean integration into vocabularyLists array
+    const listOutput = generateListCode(listData);
+    // Remove the export default and comment for clean integration into vocabularyLists array
     const cleanListOutput = listOutput
       .replace(/\/\/ Vocabulary List: .*\n/, '')
       .replace(/export default /, '')
       .replace(/;$/, '');
-
-    // Set the list entry export
+    
     setListEntryExport(cleanListOutput);
     
     // Show the export section
@@ -297,11 +281,24 @@ export default ${formatObjectToJsCode(wordsDataForExport)};`;
       counter++;
     }
     
-    // Add the new word with its ID (don't add a special note about the ID)
+    // Add the new word with its ID
     const wordWithId = { 
       id: newId, 
       ...newWord
     };
+    
+    // Add the word to the context
+    addWord(wordWithId);
+    
+    // Update the selected list to include this word ID
+    if (selectedList) {
+      const updatedList = {
+        ...selectedList,
+        wordIds: [...selectedList.wordIds, newId]
+      };
+      updateList(updatedList);
+      setSelectedList(updatedList);
+    }
     
     // Add the word and sort the list alphabetically
     const updatedWords = [...wordsData, wordWithId].sort((a, b) => 
@@ -324,6 +321,10 @@ export default ${formatObjectToJsCode(wordsDataForExport)};`;
   const handleUpdateWord = (updatedWord) => {
     console.log('Updating word:', updatedWord); // Debug logging
     
+    // Update the word in the context
+    updateWord(updatedWord);
+    
+    // Update the local state for the editor
     const updatedWords = wordsData.map(word => 
       word.id === updatedWord.id ? updatedWord : word
     );
@@ -351,6 +352,20 @@ export default ${formatObjectToJsCode(wordsDataForExport)};`;
 
   // Delete a word
   const handleDeleteWord = (wordId) => {
+    // Delete the word from the context
+    deleteWord(wordId);
+    
+    // Update the selected list to remove this word ID
+    if (selectedList) {
+      const updatedList = {
+        ...selectedList,
+        wordIds: selectedList.wordIds.filter(id => id !== wordId)
+      };
+      updateList(updatedList);
+      setSelectedList(updatedList);
+    }
+    
+    // Update the local state
     const updatedWords = wordsData.filter(word => word.id !== wordId);
     // Keep the list sorted
     const sortedWords = [...updatedWords].sort((a, b) => 
@@ -392,6 +407,15 @@ export default ${formatObjectToJsCode(wordsDataForExport)};`;
         will not be saved to the application. You must copy the exported code and manually update 
         the appropriate files in the codebase.</p>
       </div>
+      
+      {hasTemporaryChanges && (
+        <div className="temporary-changes-warning">
+          <p>
+            <strong>Note:</strong> Changes made here are temporary and will be lost on page refresh. 
+            To make permanent changes, export the code and update the source files.
+          </p>
+        </div>
+      )}
       
       <div className="vocab-lists-selector">
         <div className="selector-header">
@@ -456,7 +480,7 @@ export default ${formatObjectToJsCode(wordsDataForExport)};`;
           </div>
         ) : (
           <div className="lists-grid">
-            {vocabularyLists.map(list => (
+            {lists.map(list => (
               <div 
                 key={list.id} 
                 className={`list-item ${selectedListId === list.id ? 'selected' : ''}`}

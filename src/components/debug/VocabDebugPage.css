@@ -39,6 +39,49 @@
   color: #856404;
 }
 
+.temporary-changes-warning {
+  background-color: #fff3cd;
+  border: 1px solid #ffeeba;
+  color: #856404;
+  padding: 10px 15px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-reset {
+  background-color: #f8f9fa;
+  border: 1px solid #ddd;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8em;
+  white-space: nowrap;
+}
+
+.btn-reset:hover {
+  background-color: #e2e6ea;
+}
+
+.temporary-resource {
+  position: relative;
+  border: 1px solid #ffc107;
+}
+
+.temporary-resource::after {
+  content: 'Temporary';
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #ffc107;
+  color: #000;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-bottom-left-radius: 4px;
+}
+
 .vocab-lists-selector {
   margin-bottom: 2rem;
 }

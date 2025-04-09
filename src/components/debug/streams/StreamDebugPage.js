@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { lessonStreams } from '../../../data/lessons/streams';
 import { lessonsData } from '../../../data/lessons';
+import { useStreams } from '../../../contexts/StreamContext';
 import StreamEditor from './StreamEditor';
 import StreamSelector from './StreamSelector';
 import Toast from '../../ui/Toast';
@@ -10,6 +11,7 @@ import './StreamDebugPage.css';
 
 const StreamDebugPage = () => {
   const navigate = useNavigate();
+  const { streams, addStream, updateStream, resetStreams, hasTemporaryChanges, generateStreamsCode } = useStreams();
   const [selectedStreamId, setSelectedStreamId] = useState(null);
   const [editedStream, setEditedStream] = useState(null);
   const [streamExport, setStreamExport] = useState('');
@@ -21,7 +23,7 @@ const StreamDebugPage = () => {
     setSelectedStreamId(streamId);
     
     // Find the selected stream and create a deep copy to edit
-    const stream = lessonStreams.find(stream => stream.id === streamId);
+    const stream = streams.find(stream => stream.id === streamId);
     if (stream) {
       setEditedStream(JSON.parse(JSON.stringify(stream)));
       setShowExport(false);
@@ -53,6 +55,9 @@ const StreamDebugPage = () => {
       }
     };
     
+    // Add the stream to the context
+    addStream(newStream);
+    
     // Set the new stream as the current edited stream
     setSelectedStreamId(newStreamId);
     setEditedStream(newStream);
@@ -69,6 +74,8 @@ const StreamDebugPage = () => {
   // Handle changes to the edited stream
   const handleStreamChange = (updatedStream) => {
     setEditedStream(updatedStream);
+    // Update the stream in the context
+    updateStream(updatedStream);
     setShowExport(false);
   };
   
@@ -85,114 +92,8 @@ const StreamDebugPage = () => {
       return;
     }
     
-    // Create a deep copy of the stream to modify for export
-    const streamForExport = JSON.parse(JSON.stringify(editedStream));
-    
-    // Create a representation of the updated streams array
-    const updatedStreams = lessonStreams.map(stream => 
-      stream.id === editedStream.id ? streamForExport : stream
-    );
-    
-    // If this is a new stream that doesn't exist in the original array, add it
-    if (!lessonStreams.find(stream => stream.id === editedStream.id)) {
-      updatedStreams.push(streamForExport);
-    }
-    
-    // Use the centralized formatting utility for the streams array
-    const streamsArrayString = formatObjectToJsCode(updatedStreams);
-    
-    // Create the export text - this will be the full file content
-    const exportText = `/**
- * Lesson Streams
- * 
- * This file defines the lesson streams that group lessons into logical progression paths.
- * Each stream has its own set of lessons and a wrap-up content.
- */
-
-/**
- * Lesson stream structure
- * @typedef {Object} LessonStream
- * @property {string} id - Unique identifier for the stream
- * @property {string} title - Display title of the stream
- * @property {string} description - Short description of the stream's content
- * @property {number} level - Level indicator (1=beginner, 2=intermediate, etc.)
- * @property {string[]} lessons - Array of lesson IDs included in this stream
- * @property {Object} wrapUpContent - Content for the stream's wrap-up page
- * @property {string} wrapUpContent.title - Title of the wrap-up page
- * @property {string} wrapUpContent.summary - Summary text of what was learned
- * @property {string[]} wrapUpContent.keyPoints - Key points or concepts from the stream
- * @property {string} wrapUpContent.nextSteps - Guidance on what to do next
- */
-
-export const lessonStreams = ${streamsArrayString};
-
-/**
- * Find a stream by its ID
- * @param {string} streamId - ID of the stream to find
- * @returns {LessonStream|null} The stream object or null if not found
- */
-export const findStreamById = (streamId) => {
-  return lessonStreams.find(stream => stream.id === streamId) || null;
-};
-
-/**
- * Find the stream that contains a specific lesson
- * @param {string} lessonId - ID of the lesson to find
- * @returns {LessonStream|null} The stream containing the lesson or null if not found
- */
-export const findStreamByLessonId = (lessonId) => {
-  return lessonStreams.find(stream => stream.lessons.includes(lessonId)) || null;
-};
-
-/**
- * Find the next stream after the specified stream
- * @param {string} currentStreamId - ID of the current stream
- * @returns {LessonStream|null} The next stream or null if there is none
- */
-export const findNextStream = (currentStreamId) => {
-  const currentIndex = lessonStreams.findIndex(stream => stream.id === currentStreamId);
-  if (currentIndex === -1 || currentIndex === lessonStreams.length - 1) return null;
-  
-  return lessonStreams[currentIndex + 1];
-};
-
-/**
- * Get all available streams
- * @returns {LessonStream[]} Array of all stream objects
- */
-export const getAllStreams = () => {
-  return [...lessonStreams];
-};
-
-/**
- * Calculate the completion percentage for a stream
- * @param {string} streamId - ID of the stream
- * @param {string[]} completedLessons - Array of completed lesson IDs
- * @returns {number} Percentage of completion (0-100)
- */
-export const calculateStreamCompletion = (streamId, completedLessons) => {
-  const stream = findStreamById(streamId);
-  if (!stream || !stream.lessons.length) return 0;
-  
-  const completedInStream = stream.lessons.filter(lessonId => 
-    completedLessons.includes(lessonId)
-  ).length;
-  
-  return Math.round((completedInStream / stream.lessons.length) * 100);
-};
-
-/**
- * Check if a stream is fully completed
- * @param {string} streamId - ID of the stream
- * @param {string[]} completedLessons - Array of completed lesson IDs
- * @returns {boolean} True if all lessons in the stream are completed
- */
-export const isStreamCompleted = (streamId, completedLessons) => {
-  const stream = findStreamById(streamId);
-  if (!stream || !stream.lessons.length) return false;
-  
-  return stream.lessons.every(lessonId => completedLessons.includes(lessonId));
-};`;
+    // Use the context's code generation utility
+    const exportText = generateStreamsCode();
     
     setStreamExport(exportText);
     setShowExport(true);
@@ -243,6 +144,15 @@ export const isStreamCompleted = (streamId, completedLessons) => {
         the streams.js file in the codebase.</p>
       </div>
       
+      {hasTemporaryChanges && (
+        <div className="temporary-changes-warning">
+          <p>
+            <strong>Note:</strong> Changes made here are temporary and will be lost on page refresh. 
+            To make permanent changes, export the code and update the source files.
+          </p>
+        </div>
+      )}
+      
       <div className="stream-selector-container">
         <div className="selector-header">
           <h3>Streams</h3>
@@ -255,7 +165,7 @@ export const isStreamCompleted = (streamId, completedLessons) => {
         </div>
         
         <StreamSelector 
-          streams={lessonStreams}
+          streams={streams}
           selectedStreamId={selectedStreamId}
           onStreamSelect={handleStreamSelect}
         />

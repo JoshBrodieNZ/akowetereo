@@ -16,6 +16,16 @@
   margin-bottom: 25px;
 }
 
+.temporary-data-notice {
+  background-color: #fff3cd;
+  border: 1px solid #ffeeba;
+  color: #856404;
+  padding: 10px 15px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+  text-align: left;
+}
+
 .stream-controls {
   display: flex;
   justify-content: flex-end;

@@ -3,12 +3,15 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
 import { findVocabListById, getVocabListStats, getWordsForList } from '../../data/vocabulary';
 import { ProgressContext } from '../../contexts/ProgressContext';
+import { useVocab } from '../../contexts/VocabContext';
 import './VocabListDetail.css';
 
 const VocabListDetail = () => {
   const { listId } = useParams();
   const navigate = useNavigate();
   const { progress, setLastWordList } = useContext(ProgressContext);
+  const { lists, words, getWordsForList, hasTemporaryChanges } = useVocab();
+  
   // Safely handle potential missing vocabularyProgress for existing users
   const vocabularyProgress = progress?.vocabularyProgress || {};
   const knownWords = vocabularyProgress?.knownWords || [];
@@ -18,7 +21,8 @@ const VocabListDetail = () => {
   const [includeKnown, setIncludeKnown] = useState(false);
   const [viewMode, setViewMode] = useState('grid'); // 'grid' or 'list'
   
-  const vocabList = findVocabListById(listId);
+  // Use the context's list rather than imported function
+  const vocabList = lists.find(list => list.id === listId);
   const stats = vocabList ? getVocabListStats(vocabList.id, vocabularyProgress) : null;
   
   if (!vocabList) {
@@ -33,13 +37,13 @@ const VocabListDetail = () => {
     );
   }
   
-  // Get all words for this list
-  const words = getWordsForList(listId) || [];
+  // Get all words for this list using the context's function
+  const listWords = vocabList ? getWordsForList(listId) || [] : [];
   
   // Get filtered words based on known status
   const filteredWords = includeKnown 
-    ? words 
-    : words.filter(word => !knownWords.includes(word.id));
+    ? listWords 
+    : listWords.filter(word => !knownWords.includes(word.id));
   
   // Start practice session with selected settings
   const startPractice = () => {
@@ -62,6 +66,15 @@ const VocabListDetail = () => {
         <h2 className="list-title">{vocabList.title}</h2>
         <p className="list-description">{vocabList.description}</p>
       </div>
+      
+      {hasTemporaryChanges && (
+        <div className="temporary-data-notice">
+          <p>
+            <strong>Note:</strong> You are viewing temporary vocabulary data that will be lost on page refresh. 
+            These changes were made in the debug editor and are not saved to the source files.
+          </p>
+        </div>
+      )}
       
       {stats && (
         <div className="stats-container">
@@ -153,7 +166,7 @@ const VocabListDetail = () => {
         </div>
         
         <div className={`words-container ${viewMode}`}>
-          {words.map(word => {
+          {listWords.map(word => {
             const isKnown = knownWords.includes(word.id);
             const isLearning = learningWords.includes(word.id);
             

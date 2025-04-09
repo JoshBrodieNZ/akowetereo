@@ -17,6 +17,11 @@ import { ProgressProvider } from './contexts/ProgressContext';
 import { GlossaryProvider } from './contexts/GlossaryContext';
 import { SettingsProvider } from './contexts/settings/SettingsContext';
 import { ResourcesProvider } from './contexts/ResourcesContext';
+import { VocabProvider } from './contexts/VocabContext';
+import { LessonProvider } from './contexts/LessonContext';
+import { GrammarTermsProvider } from './contexts/GrammarTermsContext';
+import { ExerciseProvider } from './contexts/ExerciseContext';
+import { StreamProvider } from './contexts/StreamContext';
 import useGlossary from './hooks/useGlossary';
 
 // Scroll management
@@ -87,7 +92,7 @@ const AppContent = () => {
             <Route path="/help" element={<Help />} />
             <Route path="/resources" element={<ResourcesPage />} />
             <Route path="/resources/:resourceId" element={<ResourceDetail />} />
-            {process.env.REACT_APP_DEBUG_MODE === 'true' && (
+            {(process.env.REACT_APP_DEBUG_MODE === 'true' || localStorage.getItem('APP_DEBUG_MODE_ENABLED') === 'true') && (
               <>
                 <Route path="/debug" element={<DebugDashboard />} />
                 <Route path="/debug/vocabulary" element={<VocabDebugPage />} />
@@ -119,11 +124,21 @@ function App() {
   return (
     <SettingsProvider>
       <ProgressProvider>
-        <GlossaryProvider>
-          <ResourcesProvider>
-            <AppContent />
-          </ResourcesProvider>
-        </GlossaryProvider>
+        <GrammarTermsProvider>
+          <GlossaryProvider>
+            <ResourcesProvider>
+              <VocabProvider>
+                <LessonProvider>
+                  <StreamProvider>
+                    <ExerciseProvider>
+                      <AppContent />
+                    </ExerciseProvider>
+                  </StreamProvider>
+                </LessonProvider>
+              </VocabProvider>
+            </ResourcesProvider>
+          </GlossaryProvider>
+        </GrammarTermsProvider>
       </ProgressProvider>
     </SettingsProvider>
   );

@@ -100,7 +100,19 @@
   padding: 15px 20px;
   border-bottom: 1px solid var(--medium-gray);
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
+}
+
+.temporary-data-notice {
+  flex-basis: 100%;
+  margin-top: 10px;
+  background-color: #fff3cd;
+  border: 1px solid #ffeeba;
+  color: #856404;
+  padding: 10px 15px;
+  border-radius: 4px;
+  font-size: 0.85rem;
 }
 
 .glossary-search input {
