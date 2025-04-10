@@ -44,7 +44,7 @@ const ResourcesPage = () => {
 
   return (
     <div className="resources-page">
-      <h1>Further Reading Materials</h1>
+      <h1>Further Study Materials</h1>
       <p>External resources to enhance your te reo Māori learning journey.</p>
       
       {hasTemporaryChanges && (

@@ -168,7 +168,7 @@ const DebugDashboard = () => {
           onClick={() => navigate('/debug/resource-editor')}
         >
           <h3>Resource Editor</h3>
-          <p>Edit further reading materials</p>
+          <p>Edit Further Study materials</p>
           <ul>
             <li>Manage external learning resources</li>
             <li>Add books and online references</li>

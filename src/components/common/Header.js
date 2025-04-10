@@ -62,7 +62,7 @@ const Header = () => {
                 to="/resources" 
                 className={`nav-link ${isNavActive('/resources') ? 'active' : ''}`}
               >
-                Further Reading
+                Further Study
               </Link>
             </li>
             <li className="nav-item">
