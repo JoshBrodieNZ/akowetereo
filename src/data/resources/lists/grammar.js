@@ -7,14 +7,14 @@ export default {
     {
       id: "resource-003",
       title: "A Māori Reference Grammar - Ray Harlow",
-      imageOffset: -50,
       url: "https://huia.co.nz/products/a-maori-reference-grammar",
       imageSrc: "/img/9781775502036.webp",
+      imageOffset: -50,
       blurb: "Comprehensive grammar reference for te reo Māori learners",
-      description: "A Māori Reference Grammar is an authoritative guide to the grammatical structures of te reo Māori. This book includes:\n\n* Detailed explanations of sentence structure\n* Verb types and conjugations\n* Particle usage and functions\n* Extensive examples of correct usage\n\nThis reference is valuable for intermediate and advanced learners who want to deepen their understanding of Māori grammar and improve accuracy in both written and spoken language.",
+      description: "If you're only going to read one book about te reo Māori grammar, it should be this one.\n\nBased on a university course Ray Harlow taught for a number of years, A Māori Reference Grammar is a detailed guide to the grammatical structures of te reo Māori. This book includes explanations and examples of all of the important sentence types of te reo Māori, gradually building from words and particles to phrases, clauses, sentences and complex sentences.\n\nThis reference is valuable for intermediate and advanced learners who want to deepen their understanding of Māori grammar and improve accuracy in both written and spoken language.",
       category: "grammar",
       tags: ["reference","grammar"],
-      favorite: true,
+      favourite: true,
       featured: false
     },
     {
@@ -26,20 +26,20 @@ export default {
       description: "",
       category: "grammar",
       tags: ["reference","grammar"],
-      favorite: false,
+      favourite: false,
       featured: false
     },
     {
       id: "resource-1744265313081",
       title: "He Iti Kahurangi - Hēni Jacob",
-      imageOffset: -125,
       url: "https://tetakupu.wananga.com/products/he-iti-kahurangi",
       imageSrc: "/img/9780473342081.webp",
+      imageOffset: -125,
       blurb: "",
       description: "",
       category: "grammar",
-      tags: ["reference","grammar", "i te reo Māori"],
-      favorite: false,
+      tags: ["reference","grammar","i te reo Māori"],
+      favourite: false,
       featured: false
     },
     {
@@ -51,7 +51,7 @@ export default {
       description: "",
       category: "grammar",
       tags: ["reference","grammar"],
-      favorite: false,
+      favourite: false,
       featured: false
     },
     {
@@ -63,7 +63,7 @@ export default {
       description: "",
       category: "grammar",
       tags: ["reference","grammar"],
-      favorite: false,
+      favourite: false,
       featured: false
     }
   ]

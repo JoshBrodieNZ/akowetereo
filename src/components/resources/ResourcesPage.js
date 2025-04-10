@@ -25,7 +25,7 @@ const ResourcesPage = () => {
   // Separate featured resources
   const featuredResources = resources.filter(resource => resource.featured === true);
   
-  // Filter resources based on category, search term, and favorites
+  // Filter resources based on category, search term, and favourites
   const filteredResources = resources.filter(resource => {
     const matchesCategory = selectedCategory === 'all' || 
       resource.category === selectedCategory;
@@ -34,7 +34,7 @@ const ResourcesPage = () => {
       (resource.blurb && resource.blurb.toLowerCase().includes(searchTerm.toLowerCase())) ||
       (resource.description && resource.description.toLowerCase().includes(searchTerm.toLowerCase()));
     
-    const matchesFavorite = !showFavoritesOnly || resource.favorite === true;
+    const matchesFavorite = !showFavoritesOnly || resource.favourite === true;
     
     return matchesCategory && matchesSearch && matchesFavorite;
   });
@@ -91,7 +91,7 @@ const ResourcesPage = () => {
             </select>
           </div>
           
-          <div className="favorites-filter">
+          <div className="favourites-filter">
             <label className="checkbox-label">
               <input
                 type="checkbox"

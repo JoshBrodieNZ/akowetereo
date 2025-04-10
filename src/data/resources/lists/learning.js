@@ -14,7 +14,7 @@ export default {
         description: "Mai i te Kākano is a comprehensive textbook designed for beginners learning te reo Māori. Written by Hēni Jacob, it provides a structured approach to language acquisition.",
         category: "learning",
         tags: ["textbook","i te reo Māori"],
-        favorite: true,
+        favourite: true,
         featured: true
       },
       {
@@ -27,7 +27,7 @@ export default {
         description: "",
         category: "learning",
         tags: ["textbook","i te reo Māori"],
-        favorite: false,
+        favourite: false,
         featured: false
       },
       {
@@ -40,7 +40,7 @@ export default {
         description: "",
         category: "learning",
         tags: ["textbook"],
-        favorite: false,
+        favourite: false,
         featured: false
       },
       {
@@ -53,7 +53,7 @@ export default {
         description: "",
         category: "learning",
         tags: ["textbook"],
-        favorite: false,
+        favourite: false,
         featured: false
       },
       {
@@ -66,7 +66,7 @@ export default {
         description: "",
         category: "learning",
         tags: ["textbook"],
-        favorite: false,
+        favourite: false,
         featured: false
       },
       {
@@ -79,7 +79,7 @@ export default {
         description: "",
         category: "learning",
         tags: ["textbook"],
-        favorite: false,
+        favourite: false,
         featured: false
       },
       {
@@ -92,7 +92,7 @@ export default {
         description: "",
         category: "learning",
         tags: ["textbook"],
-        favorite: false,
+        favourite: false,
         featured: false
       },
       {
@@ -105,7 +105,7 @@ export default {
         description: "",
         category: "learning",
         tags: ["textbook"],
-        favorite: false,
+        favourite: false,
         featured: false
       },
       {
@@ -118,7 +118,7 @@ export default {
         description: "",
         category: "learning",
         tags: ["textbook"],
-        favorite: false,
+        favourite: false,
         featured: false
       }
     ]

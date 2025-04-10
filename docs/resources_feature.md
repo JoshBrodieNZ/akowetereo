@@ -20,7 +20,7 @@ Resources are stored in a modular structure:
   - `description`: Full markdown content for detail view
   - `category`: Resource category
   - `tags`: Array of tags for filtering
-  - `favorite`: Boolean flag to mark favorite resources
+  - `favourite`: Boolean flag to mark favourite resources
 
 ### User Interface Components
 
@@ -105,7 +105,7 @@ Developers can add new resources using two methods:
 Potential improvements to the Further Reading feature:
 
 - Tracking which resources a user has visited
-- User bookmarking of favorite resources
+- User bookmarking of favourite resources
 - Resource reviews or user ratings
 - Integration with lesson content to suggest relevant resources
 - User-contributed resources with moderation

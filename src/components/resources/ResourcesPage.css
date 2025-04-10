@@ -78,7 +78,7 @@
   height: 42px; /* Match height of search input */
 }
 
-.favorites-filter {
+.favourites-filter {
   display: flex;
   align-items: center;
 }

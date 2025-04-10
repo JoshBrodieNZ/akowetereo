@@ -90,7 +90,7 @@ export const ResourcesProvider = ({ children }) => {
       code += '      description: ' + JSON.stringify(safeDescription) + ',\n';
       code += '      category: ' + JSON.stringify(resource.category) + ',\n';
       code += '      tags: ' + JSON.stringify(resource.tags || []) + ',\n';
-      code += '      favorite: ' + (resource.favorite ? 'true' : 'false') + ',\n';
+      code += '      favourite: ' + (resource.favourite ? 'true' : 'false') + ',\n';
       code += '      featured: ' + (resource.featured ? 'true' : 'false') + '\n';
       code += '    }' + (index < resourcesInCategory.length - 1 ? ',' : '') + '\n';
     });

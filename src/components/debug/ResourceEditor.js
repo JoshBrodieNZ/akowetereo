@@ -30,7 +30,7 @@ const ResourceEditor = () => {
     description: '',
     category: '',
     tags: '',
-    favorite: false,
+    favourite: false,
     featured: false
   });
   
@@ -64,7 +64,7 @@ const ResourceEditor = () => {
         description: '',
         category: 'learning', // Default category
         tags: '',
-        favorite: false,
+        favourite: false,
         featured: false
       });
     }
@@ -132,7 +132,7 @@ const ResourceEditor = () => {
       category: 'learning',
       tags: '',
       imageOffset: 0,
-      favorite: false,
+      favourite: false,
       featured: false
     });
   };
@@ -315,9 +315,9 @@ const ResourceEditor = () => {
             <label className="checkbox-label">
               <input
                 type="checkbox"
-                id="favorite"
-                name="favorite"
-                checked={formData.favorite}
+                id="favourite"
+                name="favourite"
+                checked={formData.favourite}
                 onChange={handleInputChange}
               />
               Mark as Favorite

@@ -5,12 +5,12 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
 const ResourceCard = ({ resource, isTemporary, hideButtons }) => {
-  const { id, title, url, imageSrc, imageOffset, blurb, tags, favorite } = resource;
+  const { id, title, url, imageSrc, imageOffset, blurb, tags, favourite } = resource;
   const cardRef = useRef(null);
   
   // Debugging logs
   console.log(`Resource ${id}: ${title} has blurb:`, blurb);
-  console.log(`Resource ${id}: ${title} favorite status:`, favorite);
+  console.log(`Resource ${id}: ${title} favourite status:`, favourite);
 
   return (
     <div ref={cardRef} className={`resource-card ${isTemporary ? 'temporary-resource' : ''}`}>
@@ -37,7 +37,7 @@ const ResourceCard = ({ resource, isTemporary, hideButtons }) => {
       <div className="resource-content">
         <div className="resource-title-row">
           <h3 className="resource-title">{title}</h3>
-          {favorite && <span className="favorite-badge">★ Favorite</span>}
+          {favourite && <span className="favourite-badge">★ Recommended</span>}
         </div>
         <div className="resource-description">
           {blurb ? (
