@@ -8,8 +8,8 @@
   margin-bottom: 1rem;
 }
 
-.search-container {
-  margin-bottom: 1rem;
+.editor-header .search-container {
+  margin-top: 1rem;
 }
 
 .search-input {
