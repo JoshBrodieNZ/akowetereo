@@ -6,7 +6,8 @@ export default {
   resources: [
     {
       id: "resource-003",
-      title: "A Māori Reference Grammar - Ray Harlow",
+      title: "A Māori Reference Grammar",
+      author: "Ray Harlow",
       url: "https://huia.co.nz/products/a-maori-reference-grammar",
       imageSrc: "/img/9781775502036.webp",
       imageOffset: -50,
@@ -19,7 +20,8 @@ export default {
     },
     {
       id: "resource-1744264390097",
-      title: "Let's Learn Māori - Bruce Biggs",
+      title: "Let's Learn Māori",
+      author: "Bruce Biggs",
       url: "https://aucklanduniversitypress.co.nz/lets-learn-maori-revised-edition/",
       imageSrc: "/img/9781869401863.jpg",
       blurb: "A detailed grammar reference for students of te reo Māori, focused on the phrase as the essential unit of speech.",
@@ -31,7 +33,8 @@ export default {
     },
     {
       id: "resource-1744265313081",
-      title: "He Iti Kahurangi - Hēni Jacob",
+      title: "He Iti Kahurangi",
+      author: "Hēni Jacob",
       url: "https://tetakupu.wananga.com/products/he-iti-kahurangi",
       imageSrc: "/img/9780473342081.webp",
       imageOffset: -125,
@@ -44,7 +47,8 @@ export default {
     },
     {
       id: "resource-1744265599519",
-      title: "Māori - Winifred Bauer",
+      title: "Māori",
+      author: "Winifred Bauer",
       url: "https://www.routledge.com/Maori/Bauer/p/book/9780415599993",
       imageSrc: "/img/9780415599993.webp",
       blurb: "An incredibly detailed grammar reference, although likely to be excessively academic for the average reader.",
@@ -56,7 +60,8 @@ export default {
     },
     {
       id: "resource-1744265645548",
-      title: "The Reed Reference Grammar of Māori - Winifred Bauer",
+      title: "The Reed Reference Grammar of Māori",
+      author: "Winifred Bauer",
       url: "",
       imageSrc: "/img/reed.jpg",
       blurb: "The authoritative reference grammar for te reo Māori.",

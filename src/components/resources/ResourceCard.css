@@ -98,6 +98,13 @@
   flex: 1;
 }
 
+.resource-author {
+  font-size: 14px;
+  color: #777;
+  margin: -4px 0 8px 0;
+  font-style: italic;
+}
+
 .favourite-badge {
   background-color: #ffdc00;
   color: #755d00;

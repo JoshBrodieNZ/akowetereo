@@ -28,7 +28,7 @@ const ResourceDetail = () => {
     );
   }
   
-  const { title, url, imageSrc, description, blurb, tags, category, favourite } = resource;
+  const { title, author, url, imageSrc, description, blurb, tags, category, favourite } = resource;
   
   return (
     <div className="resource-detail-container">
@@ -40,6 +40,7 @@ const ResourceDetail = () => {
           <h1>{title}</h1>
           {favourite && <span className="resource-detail-favourite-badge">★ Recommended</span>}
         </div>
+        {author && <div className="resource-detail-author">by {author}</div>}
         {category && (
           <div className="resource-detail-category">
             {category.charAt(0).toUpperCase() + category.slice(1)}

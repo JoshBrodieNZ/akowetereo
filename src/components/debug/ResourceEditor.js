@@ -23,6 +23,7 @@ const ResourceEditor = () => {
   const [formData, setFormData] = useState({
     id: '',
     title: '',
+    author: '',
     url: '',
     imageSrc: '',
     imageOffset: 0,
@@ -57,6 +58,7 @@ const ResourceEditor = () => {
       setFormData({
         id: `resource-${Date.now()}`,
         title: '',
+        author: '',
         url: '',
         imageSrc: '',
         imageOffset: 0,
@@ -125,6 +127,7 @@ const ResourceEditor = () => {
     setFormData({
       id: `resource-${Date.now()}`,
       title: '',
+      author: '',
       url: '',
       imageSrc: '',
       blurb: '',
@@ -240,6 +243,18 @@ const ResourceEditor = () => {
               value={formData.title}
               onChange={handleInputChange}
               required
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="author">Author: (optional)</label>
+            <input
+              type="text"
+              id="author"
+              name="author"
+              value={formData.author}
+              onChange={handleInputChange}
+              placeholder="Resource author or creator"
             />
           </div>
           

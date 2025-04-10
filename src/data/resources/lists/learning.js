@@ -6,7 +6,8 @@ export default {
     resources: [
       {
         id: "resource-1744264453860",
-        title: "Mai i te Kākano - Hēni Jacob",
+        title: "Mai i te Kākano",
+        author: "Hēni Jacob",
         imageOffset: -100,
         url: "https://tetakupu.wananga.com/products/e-mai-i-te-kakano",
         imageSrc: "/img/9780473208738.webp",
@@ -19,7 +20,8 @@ export default {
       },
       {
         id: "resource-1744264561462",
-        title: "Te Rito - Hēni Jacob",
+        title: "Te Rito",
+        author: "Hēni Jacob",
         imageOffset: -250,
         url: "https://tetakupu.wananga.com/products/te-rito",
         imageSrc: "/img/9780995101104.webp",
@@ -32,7 +34,8 @@ export default {
       },
       {
         id: "resource-1744265340939",
-        title: "Māori at Home - Scotty Morrison",
+        title: "Māori at Home",
+        author: "Scotty Morrison",
         imageOffset: -50,
         url: "https://www.penguin.co.nz/books/maori-at-home-9780143771470",
         imageSrc: "/img/9780143771470.jpg",
@@ -45,7 +48,8 @@ export default {
       },
       {
         id: "resource-1744265385523",
-        title: "He Iti te Kupu - Hona Black",
+        title: "He Iti te Kupu",
+        author: "Hona Black",
         imageOffset: -80,
         url: "https://maimoa.nz/products/he-iti-te-kupu-maori-metaphors-and-similes",
         imageSrc: "/img/9780947506919.jpg",
@@ -58,7 +62,8 @@ export default {
       },
       {
         id: "resource-1744265443154",
-        title: "The Raupō Book of Māori Proverbs - A.W. Reed",
+        title: "The Raupō Book of Māori Proverbs",
+        author: "A.W. Reed, A.E. Brougham (revised by Tīmoti Kāretu)",
         imageOffset: -100,
         url: "https://www.penguin.co.nz/books/the-raupo-book-of-maori-proverbs-9780143567912",
         imageSrc: "/img/9780143567912.jpg",
@@ -71,7 +76,8 @@ export default {
       },
       {
         id: "resource-1744265489743",
-        title: "Ngā Hapa Reo - Hona Black & Aorangi Murphy-Fell",
+        title: "Ngā Hapa Reo",
+        author: "Hona Black & Aorangi Murphy-Fell",
         imageOffset: -110,
         url: "https://maimoa.nz/products/nga-hapa-reo-common-maori-language-errors",
         imageSrc: "/img/9781990042591.webp",
@@ -84,7 +90,8 @@ export default {
       },
       {
         id: "resource-1744265526604",
-        title: "Te Reo Kapekape - Hona Black",
+        title: "Te Reo Kapekape",
+        author: "Hona Black",
         imageOffset: -30,
         url: "https://maimoa.nz/products/te-reo-kapekape-maori-wit-and-humour",
         imageSrc: "/img/9781990042379.webp",
@@ -97,7 +104,8 @@ export default {
       },
       {
         id: "resource-1744265555201",
-        title: "Māori Made Easy Series - Scotty Morrison",
+        title: "Māori Made Easy Series",
+        author: "Scotty Morrison",
         imageOffset: -100,
         url: "https://www.penguin.co.nz/books/maori-made-easy-9780143570912",
         imageSrc: "/img/9780143570912.jpg",
@@ -110,7 +118,8 @@ export default {
       },
       {
         id: "resource-1744265580561",
-        title: "A Māori Phrase a Day - Hēmi Kelly",
+        title: "A Māori Phrase a Day",
+        author: "Hēmi Kelly",
         imageOffset: -100,
         url: "https://www.penguin.co.nz/books/a-maori-phrase-a-day-9780143773412",
         imageSrc: "/img/9780143773412.jpg",
