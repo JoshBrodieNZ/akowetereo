@@ -5,6 +5,408 @@
  * example sentences, and validation status.
  */
 export default {
+  //Tūkapi Riro - Possessive Pronouns
+    'w-taku': {
+      maori: 'taku',
+      english: 'my (neutral possession, singular)',
+      example: 'Kei hea taku pukapuka?',
+      exampleTranslation: 'Where is my book?',
+      note: 'This is the neutral [[ref|tūkapi riro|tukapi-riro]] kiritūnei takitahi (singular first person possessive pronoun).',
+      validated: true
+    },
+    'w-taaku': {
+      maori: 'tāku',
+      english: "my ('a' category possession', singular)",
+      example: '',
+      exampleTranslation: '',
+      note: "This is the [[ref|'a' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] kiritūnei takitahi (singular first person possessive pronoun).",
+      validated: true
+    },
+    'w-tooku': {
+      maori: 'tōku',
+      english: "my ('o' category possession, singular)",
+      example: 'Kei hea tōku pōtae?',
+      exampleTranslation: 'Where is my hat?',
+      note: "This is the [[ref|'o' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] kiritūnei takitahi (singular first person possessive pronoun).",
+      validated: true
+    },      
+    'w-aku': {
+      maori: 'aku',
+      english: 'my, mine (plural, neutral)',
+      example: 'Kei hea aku pukapuka?',
+      exampleTranslation: 'Where are my books?',
+      note: "Plural form of 'taku', used for multiple possessions. Neutral for [[ref|a/o possession|a-o-categories]].",
+      validated: true
+    },
+    'w-aaku': {
+      maori: 'āku',
+      english: 'my, mine (plural, ā category)',
+      example: 'Kei hea āku pukapuka?',
+      exampleTranslation: 'Where are my books?',
+      note: "Possessive for [[ref|'ā' category items|a-o-categories]], plural form.",
+      validated: true
+    },
+    'w-ooku': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-too': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-taau': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-toou': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-oo': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-aau': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-oou': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-tana': {
+      maori: 'tana',
+      english: 'his/her (neutral possession, singular)',
+      example: 'Kei hea tana kāri?',
+      exampleTranslation: 'Where is his/her card?',
+      note: "Possessive determiner for another person'ssingle item in the neutral possession category.",
+      validated: true
+    },
+    'w-taana': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-toona': {
+      maori: 'tōna',
+      english: 'his/her (singular)',
+      example: 'Kei hea tōna whare?',
+      exampleTranslation: 'Where is his/her house?',
+      note: "Third person singular possessive determiner for the 'o' category.",
+      validated: true
+    },
+    'w-ana': {
+      maori: 'ana',
+      english: `his/her (plural, neutral)`,
+      example: 'E haere ana ahau.',
+      exampleTranslation: 'I am going.',
+      note: "Multiple uses. A verbal particle which marks continuing action. Plural form of 'tana', used for multiple possessions. Neutral for [[ref|a/o possession|a-o-categories]].",
+      validated: true
+    },
+    'w-aana': {
+      maori: 'āna',
+      english: 'his/her (plural, ā category)',
+      example: 'Kei hea āna taonga?',
+      exampleTranslation: 'Where are his/her treasures?',
+      note: "Third person singular possessive for [[ref|'ā' category items|a-o-categories]], plural form.",
+      validated: true
+    },
+    'w-oona': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-taa-maaua': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-too-maaua': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-aa-maaua': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-oo-maaua': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-taa-taaua': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-too-taaua': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-aa-taaua': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-oo-taaua': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-taa-koorua': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-too-koorua': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-aa-koorua': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-oo-koorua': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-taa-raaua': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-too-raaua': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-aa-raaua': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-oo-raaua': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-taa-maatou': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-too-maatou': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-aa-maatou': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: fatruelse
+    },
+    'w-oo-maatou': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-taa-taatou': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-too-taatou': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-aa-taatou': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-oo-taatou': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-taa-koutou': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-too-koutou': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-aa-koutou': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-oo-koutou': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-taa-raatou': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-too-raatou': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-aa-raatou': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    },
+    'w-oo-raatou': {
+      maori: '',
+      english: '',
+      example: '',
+      exampleTranslation: '',
+      note: "",
+      validated: true
+    }, 
+  //Other Words (Alphabetical)
   'w-a': {
     maori: 'a',
     english: 'the [[ref|nominal particle|puingoa]] used before names and pronouns',
@@ -191,22 +593,6 @@ See [[ref|ake|ake]].`,
     note: '',
     validated: true
   },
-  'w-aku': {
-    maori: 'aku',
-    english: 'my, mine (plural, neutral)',
-    example: 'Kei hea aku pukapuka?',
-    exampleTranslation: 'Where are my books?',
-    note: "Plural form of 'taku', used for multiple possessions. Neutral for [[ref|a/o possession|a-o-categories]].",
-    validated: true
-  },
-  'w-aku-a': {
-    maori: 'āku',
-    english: 'my, mine (plural, ā category)',
-    example: 'Kei hea āku pukapuka?',
-    exampleTranslation: 'Where are my books?',
-    note: "Possessive for [[ref|'ā' category items|a-o-categories]], plural form.",
-    validated: true
-  },
   'w-akuanei': {
     maori: 'ākuanei',
     english: 'soon, presently, shortly',
@@ -215,22 +601,13 @@ See [[ref|ake|ake]].`,
     note: 'Indicates near future time.',
     validated: true
   },
-  'w-ana': {
+  'w-ana2': {
     maori: 'ana',
     english: `1) ongoing action marker
-2) his/her (plural, neutral)
-3) cave`,
+2) cave`,
     example: 'E haere ana ahau.',
     exampleTranslation: 'I am going.',
-    note: "Multiple uses. A verbal particle which marks continuing action. Plural form of 'tana', used for multiple possessions. Neutral for [[ref|a/o possession|a-o-categories]].",
-    validated: true
-  },
-  'w-ana-his': {
-    maori: 'āna',
-    english: 'his/her (plural, ā category)',
-    example: 'Kei hea āna taonga?',
-    exampleTranslation: 'Where are his/her treasures?',
-    note: "Third person singular possessive for [[ref|'ā' category items|a-o-categories]], plural form.",
+    note: "Multiple uses. A verbal particle which marks continuing action.",
     validated: true
   },
   'w-ana-there': {
@@ -2656,14 +3033,6 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
-  'w-taku': {
-    maori: 'taku',
-    english: 'my (neutral possession, singular)',
-    example: 'Kei hea taku pukapuka?',
-    exampleTranslation: 'Where is my book?',
-    note: 'Possessive determiner for a single item in the neutral possession category.',
-    validated: false
-  },
   'w-tama': {
     maori: 'tama',
     english: 'son, nephew',
@@ -2687,14 +3056,6 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: 'The children are playing.',
     note: 'Plural form of "tamaiti".',
     validated: true
-  },
-  'w-tana': {
-    maori: 'tana',
-    english: 'his/her (neutral possession, singular)',
-    example: 'Kei hea tana kāri?',
-    exampleTranslation: 'Where is his/her card?',
-    note: "Possessive determiner for another person'ssingle item in the neutral possession category.",
-    validated: false
   },
   'w-tane': {
     maori: 'tāne',
@@ -2938,22 +3299,6 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: 'Go to the shop to buy food.',
     note: '',
     validated: true
-  },
-  'w-toku': {
-    maori: 'tōku',
-    english: 'my (singular)',
-    example: 'Kei hea tōku pōtae?',
-    exampleTranslation: 'Where is my hat?',
-    note: "First person singular possessive determiner for the 'o' category.",
-    validated: false
-  },
-  'w-tona': {
-    maori: 'tōna',
-    english: 'his/her (singular)',
-    example: 'Kei hea tōna whare?',
-    exampleTranslation: 'Where is his/her house?',
-    note: "Third person singular possessive determiner for the 'o' category.",
-    validated: false
   },
   'w-tonu': {
     maori: 'tonu',

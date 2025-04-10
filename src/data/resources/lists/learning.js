@@ -120,6 +120,19 @@ export default {
       tags: ["textbook"],
       favourite: false,
       featured: false
+    },
+    {
+      id: "resource-1744282287769",
+      title: "Taringa Podcast",
+      url: "https://www.taringapodcast.com/",
+      imageSrc: "/img/taringa.png",
+      imageOffset: 0,
+      blurb: "A podcast published by Te Wānanga o Aotearoa covering a range of topics in te ao Māori focused on reo and tikanga.",
+      description: "Taringa is a fun and relaxed podcast which discusses a range of topics in te ao Māori.",
+      category: "learning",
+      tags: ["podcast"],
+      favourite: false,
+      featured: false
     }
   ]
 };

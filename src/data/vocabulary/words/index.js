@@ -30,7 +30,7 @@ const allWords = {
   ...colorWords,
   ...familyWords,
   ...feelingWords,
-  ...top1000Words
+  ...top1000Words,
   // Add more word categories as they are created
 };
 
