@@ -1,408 +1,83 @@
-# Te Reo Māori Learning App - Technical Architecture
+# Architecture
 
-This document provides a comprehensive overview of the application's architecture, implementation details, and technical design.
+This document outlines the technical architecture of the Te Reo Māori Learning Platform.
 
-## Technology Stack
+## Overview
 
-- **Frontend Framework**: React 18
-- **Routing**: React Router v6
-- **State Management**: React Context API
-- **Styling**: CSS Modules with CSS Variables
-- **Storage**: Browser LocalStorage API
-- **Build Tool**: Create React App
-- **Markdown Support**: React Markdown with remark-gfm
+The application is a client-side web application built using React, TypeScript, and Vite. It follows a component-based architecture, emphasizing modularity and reusability. Data management relies heavily on React's Context API for global state and local state within specific feature domains.
 
-## Core Architecture
+## Core Technologies
 
-### Application Structure
+*   **React:** The core UI library for building components and managing the view layer.
+*   **TypeScript:** Provides static typing, improving code reliability and developer experience.
+*   **Vite:** A modern frontend build tool providing fast development server startup and optimized builds.
+*   **React Router:** Handles client-side routing and navigation within the single-page application.
+*   **SCORM API Wrapper:** Implements SCORM 1.2 communication for reporting lesson completion and scores to compatible Learning Management Systems (LMS). (Located in `src/scorm/`)
+*   **CSS Modules:** Used for styling components with locally scoped CSS class names, preventing style conflicts. Base styles and variables are defined globally.
+
+## Application Structure
 
 ```
-/repos/app_test/
-├── public/                    # Static assets
-├── src/
-│   ├── components/
-│   │   ├── common/            # Shared components (Header, Footer, etc.)
-│   │   ├── exercises/         # Exercise components
-│   │   ├── glossary/          # Grammar reference components
-│   │   ├── lessons/           # Lesson components
-│   │   └── vocabulary/        # Vocabulary and flashcard components
-│   ├── contexts/              # React Context API providers
-│   ├── data/
-│   │   ├── exercises/         # Exercise content data
-│   │   ├── glossary/          # Grammar reference data
-│   │   ├── lessons/           # Lesson content data
-│   │   └── vocabulary/        # Vocabulary data
-│   ├── hooks/                 # Custom React hooks
-│   ├── styles/                # Global CSS
-│   ├── utils/                 # Utility functions
-│   ├── App.js                 # Main application component
-│   └── index.js               # Entry point
+/public         # Static assets and index.html
+/src
+|-- assets/       # Images, fonts, etc.
+|-- components/   # Shared UI components (buttons, modals, etc.)
+|   |-- common/     # General-purpose components
+|   |-- lessons/    # Components specific to lesson display
+|   |-- exercises/  # Components specific to exercises
+|   |-- glossary/   # Components for glossary functionality
+|   |-- ...         # Other domain-specific components
+|-- contexts/     # React Context providers (e.g., AuthContext, ProgressContext)
+|-- data/         # Default data (lessons, vocab, etc.) - Often edited via debug tools
+|-- hooks/        # Custom React Hooks (e.g., useAuth, useProgress)
+|-- pages/        # Top-level route components (e.g., HomePage, LessonPage)
+|-- scorm/        # SCORM API wrapper and integration logic
+|-- styles/       # Global styles, variables, base configurations
+|-- types/        # TypeScript type definitions
+|-- utils/        # Utility functions
+|-- App.tsx       # Main application component, routing setup
+|-- main.tsx      # Application entry point
+|-- vite-env.d.ts # Vite environment variable definitions
+# ... other configuration files (tsconfig.json, vite.config.ts, etc.)
 ```
 
-### Core Components
+## State Management
 
-#### Lesson System
+*   **React Context API:** Used extensively for managing global and feature-specific state. Key contexts include:
+    *   `ProgressContext`: Manages user progress, lesson completion status, and scores. Persisted in `localStorage`.
+    *   `SettingsContext`: Manages user preferences (e.g., themes, font sizes).
+    *   `LessonContext`, `VocabContext`, `ResourceContext`, `GrammarContext`, `ExerciseContext`, `StreamContext`: Manage the data for lessons, vocabulary, resources, grammar, exercises, and streams respectively. These often load initial data from `src/data/*.js` but can be modified *temporarily* in development environments via debug tools.
+*   **Component Local State:** Used for UI-specific state management within individual components (e.g., form inputs, modal visibility).
 
-The application uses a stream-based lesson organization:
+## Data Flow & Content Editing
 
-- **StreamLessonList**: The main entry point for lessons, displaying lessons organized into streams (levels)
-- **LessonDetail**: Displays individual lesson content with interactive features
-  - Renders modular lesson content with a slide-based approach
-  - Processes special syntax for glossary and vocabulary links
-  - Integrates the sentence highlighter for grammar examples
-- **StreamWrapUp**: Provides a summary and review at the end of each stream
+1.  **Initial Load:** On application startup, contexts like `LessonContext`, `VocabContext`, etc., load their initial data primarily from the JavaScript files within the `src/data/` directory (e.g., `src/data/lessons.js`). These files export data structures (often arrays of objects).
+2.  **Runtime State:** The loaded data resides in the application's state, managed by the respective contexts. Components subscribe to these contexts to read and display data.
+3.  **Debug Editing:** Specialized debug pages (e.g., `/debug/lessons`) allow developers to modify the data *within the running application's state*. These changes are **temporary** and do **not** automatically update the source files in `src/data/`.
+4.  **Code Generation:** The debug pages provide functionality (e.g., "Generate Code" buttons) to export the current state of the data (including modifications) as formatted JavaScript or JSON code.
+5.  **Manual Update:** The developer **must manually copy** the generated code.
+6.  **Source File Update:** The developer then **pastes this copied code** into the corresponding source file (e.g., `src/data/lessons.js`), replacing the old content.
+7.  **Version Control:** The updated source file is then committed to the version control system (e.g., Git).
 
-The earlier `LessonList` component has been deprecated and replaced by `StreamLessonList` for a better hierarchical organization of content.
+This workflow allows for rapid prototyping and content editing within the browser environment while ensuring that the canonical data source (the `src/data/` files) remains the single source of truth for version control and deployment.
 
-#### Sentence Highlighter
+## Routing
 
-The core interactive feature of the application:
-- Enables interactive breakdown of example sentences
-- Provides multiple levels of analysis (sentence, clause, phrase, word)
-- Uses a collapsible interface that expands when the user wants to analyze a sentence
-- Supports custom highlighting of grammatical components
+React Router (`react-router-dom`) is used for client-side routing. Routes are defined in `App.tsx` or a dedicated routing configuration file, mapping URL paths to specific page components (e.g., `/lessons` maps to `LessonListPage`).
 
-```jsx
-// SentenceHighlighter.js - Core interaction
-const [selectedLevel, setSelectedLevel] = useState(null);
-const [selectedElement, setSelectedElement] = useState(null);
-const [showBreakdown, setShowBreakdown] = useState(false);
-const [isExpanded, setIsExpanded] = useState(false); 
+## Styling
 
-// Only show levels that have data in the breakdown
-const availableLevels = allLevels.filter(level => 
-  breakdown && breakdown[level.id] && breakdown[level.id].length > 0
-);
+Styling primarily uses **CSS Modules** (`*.module.css`). This approach ensures that styles are locally scoped to their respective components, preventing naming collisions and improving maintainability. A global stylesheet (`src/styles/index.css` or similar) defines base styles, variables (CSS Custom Properties), and resets.
 
-// In collapsed state, just render the analyze button
-if (!isExpanded) {
-  return (
-    <div className="sentence-highlighter collapsed">
-      <button 
-        className="expand-btn" 
-        onClick={() => setIsExpanded(true)}
-      >
-        Analyse this sentence
-      </button>
-    </div>
-  );
-}
-```
+## Build Process
 
-#### Grammar Reference
+Vite handles the build process. During development (`npm run dev`), it provides a fast development server with Hot Module Replacement (HMR). For production (`npm run build`), Vite performs optimizations like code splitting, minification, and tree-shaking to create an efficient build output in the `dist` directory.
 
-The grammar reference provides a taxonomy of grammatical concepts:
+## Key Component Interactions
 
-- **GrammarReference**: Displays all grammar terms in a hierarchical structure
-- **GlossarySidebar**: Provides quick reference for grammar terms while studying
-  - Slide-in panel that displays term details
-  - Supports search functionality
-  - Can be toggled between collapsed and expanded states
-
-#### Vocabulary System
-
-- **VocabularyDashboard**: Entry point for vocabulary practice
-- **VocabListDetail**: Shows detailed word lists
-- **FlashcardSession**: Interactive practice for vocabulary with spaced repetition concepts
-
-### State Management
-
-The application uses React Context for state management:
-
-#### ProgressContext
-
-Manages and persists user progress:
-
-```jsx
-// Key methods
-const completeLesson = (lessonId) => { /* ... */ };
-const completeExercise = (exerciseId, score) => { /* ... */ };
-const setCurrentLesson = (lessonId) => { /* ... */ };
-const resetProgress = () => { /* ... */ };
-const exportProgress = () => { /* Base64 encoding */ };
-const importProgress = (base64String) => { /* Base64 decoding */ };
-```
-
-#### GlossaryContext
-
-Manages the grammar reference functionality:
-
-```jsx
-// Key methods
-const openGlossary = (termId) => { /* ... */ };
-const closeGlossary = () => { /* ... */ };
-const searchTerms = (query) => { /* ... */ };
-const expandSidebar = () => { /* ... */ }; // Toggle between narrow and expanded view
-```
-
-#### SettingsContext
-
-Handles user preferences and application settings.
-
-## Data Models
-
-### Lesson Data Structure
-
-Lessons use a flexible, modular format:
-
-```javascript
-// src/data/lessons/modules/lesson-id.js
-export default {
-  id: 'lesson-id',
-  title: 'Lesson Title',
-  description: 'Brief description',
-  exercise: 'related-exercise-id',
-  tags: ['tag1', 'tag2'],
-  level: 1,
-  content: [
-    {
-      title: 'Slide Title',
-      elements: [
-        {
-          type: 'text',
-          content: `## Markdown content with [[ref|glossary links|term-id]]`
-        },
-        {
-          type: 'explanation',
-          content: 'Explanation content with *markdown* support'
-        },
-        {
-          type: 'example',
-          sentence: 'Te reo Māori example sentence',
-          translation: 'English translation',
-          breakdown: { /* breakdown object */ },
-          note: 'Optional note about this example'
-        }
-        // More elements...
-      ]
-    }
-    // More slides...
-  ]
-}
-```
-
-The application also supports a legacy lesson format for backward compatibility.
-
-### Exercise Data Structure
-
-```javascript
-// src/data/exercises/modules/exercise-id.js
-export default {
-  id: 'exercise-id',
-  title: 'Exercise Title',
-  questions: [
-    {
-      type: 'multiple-choice',
-      questionText: 'Question text',
-      options: [ /* ... */ ],
-      correctAnswer: 'Correct option',
-      correctFeedback: 'Feedback for correct answer',
-      incorrectFeedback: 'Feedback for incorrect answer'
-    },
-    {
-      type: 'matching',
-      questionText: 'Match items',
-      pairs: [
-        { left: 'Left item', right: 'Right item' }
-      ]
-    }
-  ]
-}
-```
-
-### Glossary Data Structure
-
-```javascript
-// src/data/glossary/terms/term-id.js
-export default {
-  id: 'term-id',
-  term: 'Grammar Term',
-  maoriTerm: 'Te Reo Māori equivalent',
-  shortDefinition: 'Brief definition',
-  parentTerm: 'parent-term-id',        // Hierarchical relationship
-  hierarchyLevel: 2,                   // Level in the hierarchy
-  breadcrumbPath: ['parent-term-id'],  // Path in hierarchy
-  isParent: true,                      // Has child terms
-  childTerms: ['child-term-id'],       // Child term IDs
-  longDefinition: `Detailed explanation with **Markdown** support`,
-  examples: [
-    {
-      maori: 'Example in te reo Māori',
-      english: 'English translation',
-      explanation: 'Explanation of this example'
-    }
-  ],
-  relatedTerms: ['related-term-id1', 'related-term-id2']
-}
-```
-
-### Vocabulary Data Structure
-
-```javascript
-// Vocabulary list definition
-{
-  id: 'list-id',
-  title: 'List Title',
-  description: 'List description',
-  wordIds: ['word-id-1', 'word-id-2', 'word-id-3']
-}
-
-// Word definition
-{
-  id: 'word-id',
-  maori: 'Māori word',
-  english: 'English translation',
-  example: 'Example sentence',
-  exampleTranslation: 'Example translation'
-}
-```
-
-## UI Implementation
-
-### CSS Architecture
-
-The application uses a combination of:
-
-1. **Global CSS Variables** (in `index.css`):
-   ```css
-   :root {
-     --primary-color: #4CAF50;
-     --secondary-color: #2196F3;
-     --accent-color: #FFC107;
-     /* ... */
-   }
-   ```
-
-2. **Component-specific CSS files** that import and use these variables
-
-3. **Utility classes** for common styling patterns:
-   ```css
-   .flex { display: flex; }
-   .flex-col { flex-direction: column; }
-   .items-center { align-items: center; }
-   .justify-center { justify-content: center; }
-   /* ... */
-   ```
-
-### Responsive Design
-
-The application implements responsive design through:
-- Flexible layouts using CSS Grid and Flexbox
-- Media queries for different viewport sizes
-- Relative units (rem, %, vh/vw) instead of fixed pixels
-- Mobile-first approach with progressive enhancement
-
-### Accessibility Features
-
-- Semantic HTML structure
-- ARIA attributes for interactive components
-- Keyboard navigation support
-- Focus management for modals and dialogs
-- Color contrast compliance
-
-## Storage Implementation
-
-### User Progress
-
-Progress data is persisted using localStorage:
-
-```javascript
-// Save progress
-localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-
-// Load progress
-const savedProgress = localStorage.getItem(STORAGE_KEY);
-if (savedProgress) {
-  setProgress(JSON.parse(savedProgress));
-}
-```
-
-### Import/Export Functionality
-
-Data can be exported and imported for backup or transfer:
-
-```javascript
-// Export
-const progressString = JSON.stringify(progress);
-return btoa(progressString);
-
-// Import
-const progressString = atob(base64String);
-const importedProgress = JSON.parse(progressString);
-```
-
-## Extension Points
-
-The application is designed to be extended in these ways:
-
-1. **New Exercise Types**:
-   - Create a new exercise component
-   - Add handling in ExerciseView.js
-   - Create new exercise modules in the data structure
-
-2. **Enhanced Sentence Highlighting**:
-   - Extend SentenceHighlighter.js with new visualization modes
-   - Add new breakdown levels beyond sentence/clause/phrase/word
-
-3. **Additional Progress Metrics**:
-   - Extend ProgressContext.js with new tracking methods
-   - Update Dashboard.js to display new metrics
-
-4. **User Customization**:
-   - Add theme/appearance options in Settings.js
-   - Implement difficulty levels
-
-## Common Implementation Tasks
-
-### Adding a New Route
-
-1. Import the component in App.js
-2. Add a new Route element in the Routes component
-3. Update Header.js to include a navigation link
-
-### Creating a New Component
-
-1. Create a new JS file in the appropriate directory
-2. Create a corresponding CSS file
-3. Use React hooks for state and side effects
-4. Export the component and import where needed
-
-## Repository Specifics
-
-### Local-only Repository
-
-This is a fully local repository without an upstream remote configured:
-- All development happens locally
-- There is no remote repository to push changes to 
-- Branch merging must be done manually by the user
-
-### AI Agent Tool Limitations
-
-- **No Git Merge Tool**: The AI agent environment does not have access to a `git merge` tool
-- **Remote Code Execution**: The `execute_code_via_gemini` function runs code in a remote environment, not locally
-
-## Performance Considerations
-
-- **Lazy Loading**: Components and data are loaded only when needed
-- **Memoization**: React.memo and useMemo for expensive computations
-- **Code Splitting**: Break the bundle into smaller chunks
-- **Debouncing**: For search and other frequently triggered actions
-- **Virtualization**: For long lists to minimize DOM elements
-
-## Testing Strategy
-
-The application can be tested through:
-- Unit tests for utility functions
-- Component tests for UI elements
-- Integration tests for user flows
-- End-to-end tests for critical paths
-
-## Deployment Considerations
-
-The application is designed as a static site that can be deployed to:
-- GitHub Pages
-- Netlify
-- Vercel
-- Any static file server
-
-No server-side components are required for core functionality.
+*   **`App.tsx`:** Sets up the main routing structure and context providers.
+*   **`LessonPage.tsx` / `LessonDetail.tsx`:** Renders individual lesson content. It uses `useParams` to get the lesson ID and `useLessons` context hook to fetch lesson data. It dynamically renders `SlideElement` components based on the lesson structure.
+*   **`SlideElement.tsx`:** A generic component responsible for rendering different types of content within a lesson slide (e.g., text, images, exercises). It receives element data as props and conditionally renders the appropriate UI. For `exercise-ref` types, it often includes logic to load and display the corresponding exercise component (`ExerciseViewer.tsx`).
+*   **`ExerciseViewer.tsx`:** Displays and handles interactions for a specific exercise type. It receives exercise data and potentially callbacks (`onComplete`, `onContinue`) from its parent component (usually `SlideElement`).
+*   **`GlossaryLink.tsx`:** A component that renders links within text content (`MarkdownWithGlossary`). When clicked, it likely triggers displaying the definition of the term in a modal or sidebar (`GlossaryTerm.tsx`).
+*   **`MarkdownWithGlossary.tsx`:** Renders Markdown content while automatically detecting and linking glossary terms using `GlossaryLink`.

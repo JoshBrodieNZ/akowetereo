@@ -4,8 +4,8 @@ import './ResourceCard.css';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
-const ResourceCard = ({ resource, isTemporary }) => {
-  const { id, title, url, imageSrc, blurb, tags, favorite } = resource;
+const ResourceCard = ({ resource, isTemporary, hideButtons }) => {
+  const { id, title, url, imageSrc, imageOffset, blurb, tags, favorite } = resource;
   const cardRef = useRef(null);
   
   // Debugging logs
@@ -15,16 +15,19 @@ const ResourceCard = ({ resource, isTemporary }) => {
   return (
     <div ref={cardRef} className={`resource-card ${isTemporary ? 'temporary-resource' : ''}`}>
       {imageSrc ? (
-        <img 
-          src={imageSrc} 
-          alt={title} 
-          className="resource-image"
-          onError={(e) => {
-            e.target.onerror = null;
-            e.target.style.display = 'none';
-            e.target.nextSibling.style.display = 'flex';
-          }}
-        />
+        <div className="resource-image-container">
+          <img 
+            src={imageSrc} 
+            alt={title} 
+            className="resource-image"
+            style={imageOffset ? { transform: `translateY(${imageOffset}px)` } : undefined}
+            onError={(e) => {
+              e.target.onerror = null;
+              e.target.style.display = 'none';
+              e.target.parentNode.nextSibling.style.display = 'flex';
+            }}
+          />
+        </div>
       ) : (
         <div className="resource-image-placeholder">
           No Image Available
@@ -44,28 +47,30 @@ const ResourceCard = ({ resource, isTemporary }) => {
           )}
         </div>
         
-        <div className="resource-buttons">
-          <Link 
-            to={`/resources/${id}`} 
-            className="resource-link"
-          >
-            View Resource
-          </Link>
-          
-          {url ? (
-            <a 
-              href={url} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="resource-external-link"
-              onClick={(e) => e.stopPropagation()}
+        {!hideButtons && (
+          <div className="resource-buttons">
+            <Link 
+              to={`/resources/${id}`} 
+              className="resource-link"
             >
-              Visit Website
-            </a>
-          ) : (
-            <div className="button-spacer"></div>
-          )}
-        </div>
+              View Resource
+            </Link>
+            
+            {url ? (
+              <a 
+                href={url} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="resource-external-link"
+                onClick={(e) => e.stopPropagation()}
+              >
+                Visit Website
+              </a>
+            ) : (
+              <div className="button-spacer"></div>
+            )}
+          </div>
+        )}
         
         {tags && tags.length > 0 && (
           <div className="resource-tags">

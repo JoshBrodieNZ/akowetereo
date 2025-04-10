@@ -8,6 +8,11 @@
   margin-bottom: 8px;
 }
 
+/* Add spacing between featured carousel and main grid */
+.resources-page .featured-carousel-container + .resources-controls {
+  margin-top: 2rem;
+}
+
 .temporary-data-notice {
   background-color: #fff3cd;
   border: 1px solid #ffeeba;

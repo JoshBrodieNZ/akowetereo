@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useResources } from '../../contexts/ResourcesContext';
 import allResources from '../../data/resources';
 import ResourceCard from './ResourceCard';
+import FeaturedCarousel from './FeaturedCarousel';
 import './ResourcesPage.css';
 
 const ResourcesPage = () => {
@@ -21,6 +22,9 @@ const ResourcesPage = () => {
     }
   }, [resources]);
 
+  // Separate featured resources
+  const featuredResources = resources.filter(resource => resource.featured === true);
+  
   // Filter resources based on category, search term, and favorites
   const filteredResources = resources.filter(resource => {
     const matchesCategory = selectedCategory === 'all' || 
@@ -50,6 +54,14 @@ const ResourcesPage = () => {
             These changes were made in the debug editor and are not saved to the source files.
           </p>
         </div>
+      )}
+      
+      {/* Featured Resources Carousel */}
+      {featuredResources.length > 0 && (
+        <FeaturedCarousel 
+          resources={featuredResources} 
+          showTemporary={hasTemporaryChanges} 
+        />
       )}
       
       <div className="resources-controls">

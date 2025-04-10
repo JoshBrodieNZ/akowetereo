@@ -1,22 +1,22 @@
-import onlineResources from './lists/online-resources';
-import books from './lists/books';
-import libraries from './lists/libraries';
-import standalone from './lists/standalone';
+import dictionary from './lists/dictionary.js';
+import grammar from './lists/grammar';
+import learning from './lists/learning';
+import guide from './lists/guide.js';
 // Import other resource lists as needed
 
 const allResources = [
-  ...onlineResources.resources,
-  ...books.resources,
-  ...libraries.resources,
-  ...standalone.resources,
+  ...dictionary.resources,
+  ...grammar.resources,
+  ...learning.resources,
+  ...guide.resources,
   // Spread other resource lists
 ];
 
 export const resourceCategories = [
-  onlineResources,
-  books,
-  libraries,
-  standalone,
+  dictionary,
+  grammar,
+  learning,
+  guide,
   // Other categories
 ];
 

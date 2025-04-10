@@ -25,11 +25,13 @@ const ResourceEditor = () => {
     title: '',
     url: '',
     imageSrc: '',
+    imageOffset: 0,
     blurb: '',
     description: '',
     category: '',
     tags: '',
-    favorite: false
+    favorite: false,
+    featured: false
   });
   
   // Code export state
@@ -57,23 +59,32 @@ const ResourceEditor = () => {
         title: '',
         url: '',
         imageSrc: '',
+        imageOffset: 0,
         blurb: '',
         description: '',
         category: 'learning', // Default category
-        tags: ''
+        tags: '',
+        favorite: false,
+        featured: false
       });
     }
   }, [selectedResourceId, resources]);
 
   // Generate code for all categories
   useEffect(() => {
-    // Generate code for all categories
-    const codeMap = generateResourcesCode();
-    setExportedCodeMap(codeMap);
-    
-    // Generate index file code
-    const indexCode = generateResourceIndexCode();
-    setIndexFileCode(indexCode);
+    try {
+      // Generate code for all categories
+      const codeMap = generateResourcesCode();
+      console.log('Generated code map:', Object.keys(codeMap));
+      setExportedCodeMap(codeMap);
+      
+      // Generate index file code
+      const indexCode = generateResourceIndexCode();
+      console.log('Generated index code', indexCode ? 'successfully' : 'failed');
+      setIndexFileCode(indexCode);
+    } catch (error) {
+      console.error('Error generating resource code:', error);
+    }
   }, [resources, generateResourcesCode, generateResourceIndexCode]);
 
   const handleInputChange = (e) => {
@@ -120,7 +131,9 @@ const ResourceEditor = () => {
       description: '',
       category: 'learning',
       tags: '',
-      favorite: false
+      imageOffset: 0,
+      favorite: false,
+      featured: false
     });
   };
 
@@ -138,13 +151,43 @@ const ResourceEditor = () => {
 
   // Get unique categories from resources
   const uniqueCategories = [...new Set(resources.map(r => r.category))];
+  console.log('Available categories in UI:', uniqueCategories);
   
   // Get current code based on selected category
   const getCurrentCode = () => {
+    console.log('Current selected category:', selectedExportCategory);
+    console.log('Available code map keys:', Object.keys(exportedCodeMap));
+    
     if (selectedExportCategory === 'index') {
-      return indexFileCode;
+      return indexFileCode || '// No index code available';
     } else {
-      return exportedCodeMap[selectedExportCategory] || '';
+      // Check if we have resources in this category
+      const resourcesInCategory = resources.filter(r => r.category === selectedExportCategory);
+      console.log(`Resources in ${selectedExportCategory}:`, resourcesInCategory.length);
+      
+      // Check if we have code generated for this category
+      const code = exportedCodeMap[selectedExportCategory];
+      
+      if (code) {
+        return code;
+      } else if (resourcesInCategory.length > 0) {
+        // We have resources but no code - regenerate it
+        try {
+          const newCode = generateResourcesCodeForCategory(selectedExportCategory);
+          if (newCode) {
+            // Update the code map with the new code
+            setExportedCodeMap(prev => ({
+              ...prev,
+              [selectedExportCategory]: newCode
+            }));
+            return newCode;
+          }
+        } catch (error) {
+          console.error('Error generating code for category:', error);
+        }
+      }
+      
+      return `// No code available for category: ${selectedExportCategory}\n// ${resourcesInCategory.length} resources found but code generation failed`;
     }
   };
 
@@ -224,6 +267,21 @@ const ResourceEditor = () => {
           </div>
           
           <div className="form-group">
+            <label htmlFor="imageOffset">
+              Image Vertical Offset (px):
+              <span className="field-hint"> - Negative values move image up</span>
+            </label>
+            <input
+              type="number"
+              id="imageOffset"
+              name="imageOffset"
+              value={formData.imageOffset || 0}
+              onChange={handleInputChange}
+              placeholder="0"
+            />
+          </div>
+          
+          <div className="form-group">
             <label htmlFor="category">Category:</label>
             <input
               type="text"
@@ -263,6 +321,19 @@ const ResourceEditor = () => {
                 onChange={handleInputChange}
               />
               Mark as Favorite
+            </label>
+          </div>
+          
+          <div className="form-group checkbox-group">
+            <label className="checkbox-label">
+              <input
+                type="checkbox"
+                id="featured"
+                name="featured"
+                checked={formData.featured}
+                onChange={handleInputChange}
+              />
+              Featured (Show in carousel at top of resources page)
             </label>
           </div>
           
@@ -365,7 +436,16 @@ const ResourceEditor = () => {
         <div className="code-export-controls">
           <select 
             value={selectedExportCategory} 
-            onChange={(e) => setSelectedExportCategory(e.target.value)}
+            onChange={(e) => {
+              const newValue = e.target.value;
+              console.log(`Changing export category to: ${newValue}`);
+              
+              // Log resources for this category
+              const resourcesInCategory = resources.filter(r => r.category === newValue);
+              console.log(`Resources in ${newValue}:`, resourcesInCategory);
+              
+              setSelectedExportCategory(newValue);
+            }}
             className="export-category-selector"
           >
             <option value="index">index.js (Main file)</option>

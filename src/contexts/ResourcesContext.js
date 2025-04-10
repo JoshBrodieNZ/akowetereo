@@ -46,65 +46,57 @@ export const ResourcesProvider = ({ children }) => {
   // Function to generate code export for a specific category
   const generateResourcesCodeForCategory = (categoryId) => {
     // Find the category
-    const category = categories.find(c => c.id === categoryId);
-    if (!category) return '';
+    const category = categories.find(c => c.id === categoryId) || {
+      id: categoryId,
+      title: categoryId.charAt(0).toUpperCase() + categoryId.slice(1),
+      description: ''
+    };
     
     // Find resources for this category
     const resourcesInCategory = resources.filter(r => r.category === categoryId);
-    if (resourcesInCategory.length === 0) return '';
+    console.log(`Resources for category ${categoryId}:`, resourcesInCategory.length);
+    
+    if (resourcesInCategory.length === 0) {
+      console.log(`No resources found for category: ${categoryId}`);
+      return '';
+    }
     
     // Generate code for the category
     let code = '';
     
-    code += `// ${category.title}
-`;
-    code += `export default {
-`;
-    code += `  id: '${category.id}',
-`;
-    code += `  title: '${category.title}',
-`;
-    code += `  description: '${category.description || ''}',
-`;
-    code += `  resources: [
-`;
+    // Use safe string operations
+    code += '// ' + category.title + '\n';
+    code += 'export default {\n';
+    code += '  id: ' + JSON.stringify(category.id) + ',\n';
+    code += '  title: ' + JSON.stringify(category.title) + ',\n';
+    code += '  description: ' + JSON.stringify(category.description || '') + ',\n';
+    code += '  resources: [\n';
     
     resourcesInCategory.forEach((resource, index) => {
-      code += `    {
-`;
-      code += `      id: '${resource.id}',
-`;
-      code += `      title: '${resource.title}',
-`;
-      code += `      url: '${resource.url || ''}',
-`;
-      code += `      imageSrc: '${resource.imageSrc || ''}',
-`;
-      code += `      blurb: ${JSON.stringify(resource.blurb || '')},
-`;
+      code += '    {\n';
+      code += '      id: ' + JSON.stringify(resource.id) + ',\n';
+      code += '      title: ' + JSON.stringify(resource.title) + ',\n';
+      code += '      url: ' + JSON.stringify(resource.url || '') + ',\n';
+      code += '      imageSrc: ' + JSON.stringify(resource.imageSrc || '') + ',\n';
       
-      // Format the description to preserve markdown formatting
-      const descriptionLines = resource.description.split('\n');
-      if (descriptionLines.length === 1) {
-        code += `      description: ${JSON.stringify(resource.description)},
-`;
-      } else {
-        code += `      description: \`${resource.description.replace(/\`/g, '\\`')}\`,
-`;
+      // Include imageOffset if it exists
+      if (resource.imageOffset !== undefined) {
+        code += '      imageOffset: ' + resource.imageOffset + ',\n';
       }
-      code += `      category: '${resource.category}',
-`;
-      code += `      tags: ${JSON.stringify(resource.tags)},
-`;
-      code += `      favorite: ${resource.favorite ? 'true' : 'false'}
-`;
-      code += `    }${index < resourcesInCategory.length - 1 ? ',' : ''}
-`;
+      code += '      blurb: ' + JSON.stringify(resource.blurb || '') + ',\n';
+      
+      // Handle description safely
+      const safeDescription = resource.description || '';
+      code += '      description: ' + JSON.stringify(safeDescription) + ',\n';
+      code += '      category: ' + JSON.stringify(resource.category) + ',\n';
+      code += '      tags: ' + JSON.stringify(resource.tags || []) + ',\n';
+      code += '      favorite: ' + (resource.favorite ? 'true' : 'false') + ',\n';
+      code += '      featured: ' + (resource.featured ? 'true' : 'false') + '\n';
+      code += '    }' + (index < resourcesInCategory.length - 1 ? ',' : '') + '\n';
     });
     
-    code += `  ]
-`;
-    code += `};`;
+    code += '  ]\n';
+    code += '};';
     
     return code;
   };
@@ -113,12 +105,19 @@ export const ResourcesProvider = ({ children }) => {
   const generateResourcesCode = () => {
     // Get all unique category IDs
     const categoryIds = [...new Set(resources.map(r => r.category))];
+    console.log('Context - Generating code for categories:', categoryIds);
     
     // Generate code for each category
-    return categoryIds.reduce((codeMap, categoryId) => {
-      codeMap[categoryId] = generateResourcesCodeForCategory(categoryId);
+    const codeMap = categoryIds.reduce((codeMap, categoryId) => {
+      console.log(`Generating code for category: ${categoryId}`);
+      const code = generateResourcesCodeForCategory(categoryId);
+      console.log(`Generated code for ${categoryId}: ${code ? 'Success' : 'Empty'}`);
+      codeMap[categoryId] = code;
       return codeMap;
     }, {});
+    
+    console.log('Generated code map keys:', Object.keys(codeMap));
+    return codeMap;
   };
   
   // Function to generate the index file that imports all categories
@@ -130,14 +129,12 @@ export const ResourcesProvider = ({ children }) => {
     
     // Generate imports
     categoryIds.forEach(categoryId => {
-      const category = categories.find(c => c.id === categoryId) || { title: categoryId };
-      code += `import ${categoryId.replace(/-/g, '_')} from './lists/${categoryId}';
-`;
+      const safeId = categoryId.replace(/-/g, '_');
+      code += 'import ' + safeId + ' from \'./lists/' + categoryId + '\';\n';
     });
     
     code += '\n// Export individual category objects\n';
-    code += 'export const resourceCategories = [';
-    code += '\n';
+    code += 'export const resourceCategories = [\n';
     
     // Generate category objects
     categoryIds.forEach((categoryId, index) => {
@@ -148,18 +145,12 @@ export const ResourcesProvider = ({ children }) => {
         resources: []
       };
       
-      code += `  {
-`;
-      code += `    id: '${category.id}',
-`;
-      code += `    title: '${category.title}',
-`;
-      code += `    description: '${category.description || ''}',
-`;
-      code += `    resources: ${categoryId.replace(/-/g, '_')}.resources
-`;
-      code += `  }${index < categoryIds.length - 1 ? ',' : ''}
-`;
+      code += '  {\n';
+      code += '    id: ' + JSON.stringify(category.id) + ',\n';
+      code += '    title: ' + JSON.stringify(category.title) + ',\n';
+      code += '    description: ' + JSON.stringify(category.description || '') + ',\n';
+      code += '    resources: ' + categoryId.replace(/-/g, '_') + '.resources\n';
+      code += '  }' + (index < categoryIds.length - 1 ? ',' : '') + '\n';
     });
     
     code += ']';
