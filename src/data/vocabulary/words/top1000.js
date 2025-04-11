@@ -300,7 +300,7 @@ export default {
       example: '',
       exampleTranslation: '',
       note: "",
-      validated: fatruelse
+      validated: false
     },
     'w-oo-maatou': {
       maori: '',
