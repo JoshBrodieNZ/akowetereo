@@ -28,4 +28,4 @@ jobs:
           SSHPASS: ${{ secrets.DREAMHOST_PASSWORD }}
         run: |
           sudo apt-get update && sudo apt-get install -y sshpass
-          sshpass -e rsync -avz --delete build/ ${{ vars.DREAMHOST_HOST }}@${{ vars.DREAMHOST_HOST }}:${{ vars.DREAMHOST_PATH }}
+          sshpass -e rsync -avz --delete build/ ${{ vars.DREAMHOST_USER }}@${{ vars.DREAMHOST_HOST }}:${{ vars.DREAMHOST_PATH }}
