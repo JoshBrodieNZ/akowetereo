@@ -75,7 +75,3 @@ The project is organized as follows:
 ## Contributing
 
 Please refer to `CONTRIBUTING.md` for guidelines on contributing to this project.
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
