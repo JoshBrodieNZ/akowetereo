@@ -1,10 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
 import useGlossary from '../../hooks/useGlossary';
 import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
 import './Flashcard.css';
 
 const Flashcard = ({ word, isRevealed, onReveal }) => {
   const { openGlossary } = useGlossary();
+  const [notesExpanded, setNotesExpanded] = useState(false);
+  
+  const toggleNotes = (e) => {
+    e.stopPropagation();
+    setNotesExpanded(prev => !prev);
+  };
+  
+  // Determine if this word has notes
+  const hasNotes = isRevealed && ((word.notes && word.notes.trim()) || (word.note && word.note.trim()));
   
   return (
     <div className={`flashcard ${isRevealed ? 'revealed' : ''}`}>
@@ -27,8 +36,10 @@ const Flashcard = ({ word, isRevealed, onReveal }) => {
             <h3 className="word-maori">{word.maori}</h3>
           </div>
           
-          <div className={`word-content ${isRevealed ? 'visible' : 'hidden'} ${!word.example ? 'no-example' : ''}`}>
-            <div className={`word-english ${!word.example ? 'emphasized' : ''}`}><MarkdownWithGlossary text={word.english} /></div>
+          <div className={`word-content ${isRevealed ? 'visible' : 'hidden'} ${!word.example ? 'no-example' : ''} ${hasNotes && notesExpanded ? 'content-hidden' : ''}`}>
+            <div className={`word-english ${!word.example ? 'emphasized' : ''}`}>
+              <MarkdownWithGlossary text={word.english} />
+            </div>
             
             {word.example && (
               <div className="word-example">
@@ -55,6 +66,19 @@ const Flashcard = ({ word, isRevealed, onReveal }) => {
               </div>
             )}
           </div>
+          
+          {/* Notes banner positioned in the corner when collapsed, or expanded full */}
+          {hasNotes && (
+            <div className={`word-notes-banner ${notesExpanded ? 'expanded' : 'corner-note'}`}>
+              <div className="notes-banner-header" onClick={toggleNotes}>
+                <div className="notes-banner-label">{notesExpanded ? 'CLOSE' : 'NOTE'}</div>
+                <div className="notes-expand-icon">{notesExpanded ? '−' : '+'}</div>
+              </div>
+              <div className={`notes-content ${notesExpanded ? 'visible' : 'hidden'}`}>
+                <MarkdownWithGlossary text={word.notes || word.note} />
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>

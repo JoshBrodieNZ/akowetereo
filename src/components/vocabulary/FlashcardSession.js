@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useContext } from 'react';
-import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { ProgressContext } from '../../contexts/ProgressContext';
 import { findVocabListById, getWordsForPractice } from '../../data/vocabulary';
@@ -144,49 +143,47 @@ const FlashcardSession = () => {
   return (
     <div className="flashcard-session">
       <div className="session-header">
-        <h2>{vocabList.title}</h2>
-        <div className="session-progress">
-          <div className="progress-text">
-            {currentIndex + 1} of {sessionWords.length}
-          </div>
-          <div className="progress-bar">
-            <div 
-              className="progress-fill" 
-              style={{ width: `${((currentIndex + 1) / sessionWords.length) * 100}%` }}
-            ></div>
+        <div className="session-header-content">
+          <h3 className="vocab-list-title">{vocabList.title}</h3>
+          <div className="session-progress">
+            <span className="progress-text">{currentIndex + 1}/{sessionWords.length}</span>
+            <div className="progress-bar">
+              <div 
+                className="progress-fill" 
+                style={{ width: `${((currentIndex + 1) / sessionWords.length) * 100}%` }}
+              ></div>
+            </div>
           </div>
         </div>
       </div>
       
-      <Flashcard
-        word={currentWord}
-        isRevealed={isRevealed}
-        onReveal={handleReveal}
-        key={currentWord.id} /* This ensures a fresh component for each word */
-      />
-      
-      {isRevealed && ((currentWord.notes && currentWord.notes.trim()) || (currentWord.note && currentWord.note.trim())) && (
-        <div className="word-notes-container">
-          <div className="word-notes"><MarkdownWithGlossary text={currentWord.notes || currentWord.note} /></div>
+      <div className="flashcard-container">
+        <Flashcard
+          word={currentWord}
+          isRevealed={isRevealed}
+          onReveal={handleReveal}
+          key={currentWord.id} /* This ensures a fresh component for each word */
+        />
+        
+        <div className="response-buttons-container">
+          {isRevealed && (
+            <div className="response-buttons">
+              <button 
+                className="knew-it-btn"
+                onClick={() => handleResponse(true)}
+              >
+                I knew it
+              </button>
+              <button 
+                className="learning-btn"
+                onClick={() => handleResponse(false)}
+              >
+                Still learning
+              </button>
+            </div>
+          )}
         </div>
-      )}
-      
-      {isRevealed && (
-        <div className="response-buttons">
-          <button 
-            className="knew-it-btn"
-            onClick={() => handleResponse(true)}
-          >
-            I knew it
-          </button>
-          <button 
-            className="learning-btn"
-            onClick={() => handleResponse(false)}
-          >
-            Still learning
-          </button>
-        </div>
-      )}
+      </div>
       
       <button 
         className="exit-btn"

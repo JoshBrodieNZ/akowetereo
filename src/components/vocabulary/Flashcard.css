@@ -46,6 +46,8 @@
   color: var(--text-dark);
   transform: rotateY(180deg);
   justify-content: flex-start;
+  overflow: hidden; /* Prevent scrolling */
+  position: relative; /* For absolute positioning of expanded notes */
 }
 
 .word-container {
@@ -87,11 +89,11 @@
   transform: translateY(0);
 }
 
-/* Flashcard specific styling - no scrolling to ensure all content is visible */
+/* Flashcard specific styling*/
 .flashcard .word-content {
   width: 100%;
   text-align: left;
-  overflow-y: visible;
+  overflow-y: auto;
   transition: opacity 0.3s, filter 0.3s;
 }
 
@@ -114,11 +116,22 @@
   filter: blur(0);
 }
 
+.word-content {
+  transition: opacity 0.3s ease 0.1s; /* Slight delay to allow note banner to expand first */
+}
+
+.word-content.content-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .word-english {
   font-size: 1.2rem;
   margin: 0 0 15px 0;
   color: var(--text-color);
   font-weight: 500;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .word-english.emphasized {
@@ -146,20 +159,121 @@
   padding: 0;
 }
 
-.word-notes {
-  background-color: rgba(255, 255, 255, 0.6);
-  padding: 12px;
+.word-notes-banner {
+  background-color: rgba(255, 255, 255, 0.9);
   border-radius: 6px;
-  border-left: 3px solid var(--primary-color);
-  margin-bottom: 15px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  position: absolute;
+  z-index: 5; /* Ensure it's above other content */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Default positioning for expanded notes */
+.word-notes-banner.expanded {
+  width: calc(100% - 40px); /* Account for left/right positioning */
+  bottom: 20px; /* Position at bottom of card with some padding */
+  left: 20px;
+  right: 20px;
+}
+
+/* Corner positioning for collapsed notes */
+.word-notes-banner.corner-note {
+  width: auto;
+  max-width: 80px;
+  right: 10px;
+  bottom: 10px; /* Changed from top to bottom */
+  border-radius: 4px;
+}
+
+.notes-banner-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  cursor: pointer;
+  background-color: #f0f0f0;
+  z-index: 10; /* Ensure the header stays on top */
+}
+
+/* Positioning for expanded state - header at bottom */
+.word-notes-banner.expanded .notes-banner-header {
+  border-top: 1px solid #e0e0e0;
+  border-bottom: none;
+  order: 2; /* Move to end of flex container */
+}
+
+/* Positioning for collapsed state - header at top */
+.corner-note .notes-banner-header {
+  padding: 4px 8px;
+  justify-content: center;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.corner-note .notes-banner-label {
+  font-size: 0.65rem;
+  margin-right: 4px;
+}
+
+.notes-banner-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #777;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.notes-expand-icon {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #777;
+}
+
+.notes-content {
+  padding: 12px;
   font-size: 0.95rem;
   color: var(--text-secondary);
   line-height: 1.5;
+  transition: all 0.4s ease;
+  flex-grow: 1; /* Allow it to fill available space */
+  overflow-y: auto; /* Add scrolling if content is too long */
 }
 
-.word-notes .markdown-content p {
+/* Different border styling based on expanded state */
+.corner-note .notes-content {
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.word-notes-banner.expanded .notes-content {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  order: 1; /* Place content before header in flex layout */
+}
+
+.notes-content.hidden {
+  height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.notes-content.visible {
+  opacity: 1;
+}
+
+.notes-content .markdown-content p {
   margin: 0;
   padding: 0;
+}
+
+.word-notes-banner.expanded {
+  top: 60px; /* Leave space for the word at the top */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--secondary-light); /* Match card background */
+  border: 1px solid rgba(0,0,0,0.1);
+  height: calc(100% - 100px); /* Account for top and bottom margins */
 }
 
 /* Style for glossary term buttons in the flashcard */
@@ -296,6 +410,8 @@
     margin: 8px 0 15px 0;
     padding: 8px 5px;
   }
+  
+  /* Mobile adjustments */
   
   .word-container {
     margin-bottom: 10px;

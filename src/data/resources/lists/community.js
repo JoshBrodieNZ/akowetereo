@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Community
 export default {
     id: "community",

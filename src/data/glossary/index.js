@@ -25,7 +25,6 @@ import tumahiWhiti from './terms/tumahi-whiti';
 import tuahua from './terms/tuahua';
 import tupatai from './terms/tupatai';
 import puwahi from './terms/puwahi';
-import puanga from './terms/puanga';
 import puhea from './terms/puhea';
 import puingoa from './terms/puingoa';
 import pumau from './terms/pumau';
@@ -136,61 +135,6 @@ export const termsHierarchy = {
   'kianga-tuingoa': [], // Noun phrases
   'kianga-tumahi': [], // Verb phrases
   'kianga-puhono': [] // Prepositional phrases
-};
-
-/**
- * ID mapping for terms where the variable name doesn't match the term ID
- * This helps the system understand which terms correspond to which IDs in the hierarchy
- */
-const termIdMapping = {
-  // Map imported variable names to their actual term IDs
-  nounPhrase: 'kianga-tuingoa',
-  verbPhrase: 'kianga-tumahi',
-  prepositionalPhrase: 'kianga-puhono',
-  sentenceConstituents: 'sentence-constituents',
-  verbalSentence: 'verbal-sentence',
-  nominalSentence: 'nominal-sentence',
-  tukapiRiro: 'tukapi-riro',
-  tumahiAhua: 'tumahi-ahua',
-  tumahiPoro: 'tumahi-poro',
-  tumahiOti: 'tumahi-oti',
-  verbClassification: 'verb-classification',
-  tumahiWhiti: 'tumahi-whiti',
-  ai: 'ai',
-  aOCategories: 'a-o-categories',
-  ahoMotuhake: 'aho-motuhake',
-  ahoWhakawhirinaki: 'aho-whakawhirinaki',
-  ahoTuingoa: 'aho-tuingoa',
-  ahoTuke: 'aho-tuke',
-  ahoWhakamahuki: 'aho-whakamahuki',
-  predicateSubjectComment: 'predicate-subject-comment',
-  reremama: 'reremama',
-  rerepuhui: 'rerepuhui',
-  rerehaoho: 'rerehaoho',
-  rerehanga: 'rerehanga',
-  rerepātai: 'rerepātai',
-  rerewhakahau: 'rerewhakahau',
-  demonstrativePronouns: 'demonstrative-pronouns',
-  aneiAnaAra: 'anei-ana-ara',
-  koneiKonaKora: 'konei-kona,kora',
-  adverbialParticles: 'adverbial-particles',
-  adverbialManner: 'adverbial-manner',
-  adverbialMannerKe: 'ke',
-  adverbialMannerKau: 'kau',
-  adverbialMannerNoa: 'noa',
-  adverbialMannerRawa: 'rawa',
-  adverbialMannerTonu: 'tonu',
-  adverbialDirectional: 'adverbial-directional',
-  adverbialDirectionalMai: 'mai',
-  adverbialDirectionalAtu: 'atu',
-  adverbialDirectionalAke: 'ake',
-  adverbialDirectionalIho: 'iho',
-  adverbialEmphatic: 'adverbial-emphatic',
-  adverbialEmphaticAno: 'ano',
-  adverbialEmphaticHoki: 'hoki',
-  adverbialEmphaticKoia: 'koia',
-  adverbialEmphaticKoa: 'koa',
-  adverbialEmphaticRapea: 'rapea',
 };
 
 /**
@@ -401,6 +345,15 @@ export const getAllDescendants = (parentId) => {
  * @returns {number} - The hierarchy level (0 = root level with no parents)
  */
 export const getHierarchyLevel = (termId) => {
+  // First check if this term is explicitly defined as a root term in the hierarchy
+  const isExplicitTopLevel = Object.keys(termsHierarchy).includes(termId);
+  
+  // If it's not in the hierarchy at all, we should NOT treat it as level 0
+  // Instead we'll return -1 and handle these separately as standalone terms
+  if (!isExplicitTopLevel && !Object.values(termsHierarchy).flat().includes(termId)) {
+    return -1; // Not in hierarchy at all (standalone term)
+  }
+  
   // The number of ancestors determines the level
   // Level 0: Root terms (like tumu, sentence-structure) - no ancestors
   // Level 1: Direct children of root terms - 1 ancestor

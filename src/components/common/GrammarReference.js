@@ -36,17 +36,33 @@ const GrammarReference = () => {
     
     // Otherwise, use hierarchy organization for normal browsing
     // Group terms by their hierarchy level (derived from the centralized hierarchy)
+    // Any term with level -1 is considered standalone (not in hierarchy)
     const termsByLevel = {};
+    const standaloneTermsFromLevel = [];
+    
     terms.forEach(term => {
       const level = getHierarchyLevel(term.id);
+      
+      // Handle standalone terms separately
+      if (level === -1) {
+        standaloneTermsFromLevel.push(term);
+        return;
+      }
+      
       if (!termsByLevel[level]) {
         termsByLevel[level] = [];
       }
       termsByLevel[level].push(term);
     });
     
+    console.log('Terms with level -1 (standalone):', standaloneTermsFromLevel.map(t => t.id));
+    
     // Get top-level terms (level 0 - these are the roots of our hierarchy like 'tumu', 'sentence-structure', 'punga')
-    const topLevelTerms = termsByLevel[0] || [];
+    // Ensure we're only including terms that are explicitly defined as top-level in the hierarchy
+    const topLevelTerms = (termsByLevel[0] || []).filter(term => {
+      // Only include terms that are explicitly defined as parents in the hierarchy
+      return Object.keys(termsHierarchy).includes(term.id);
+    });
     
     // Get mid-level terms (level 1 - direct children of root categories)
     const midLevelTerms = termsByLevel[1] || [];
@@ -60,22 +76,12 @@ const GrammarReference = () => {
     // Note: We previously collected other leaf terms (level 4+) here but they weren't used
     // Removing unused variable collection to resolve ESLint warning
     
-    // Define standalone terms - any terms that aren't part of our main hierarchy
-    // This includes orphaned terms and terms that don't fit in our taxonomy
-    const standaloneTerms = [];
+    // Use the standalone terms identified during level categorization
+    // These are terms that are not explicitly part of the hierarchy
+    const standaloneTerms = standaloneTermsFromLevel;
     
-    // Find terms that aren't in the hierarchy
-    const topLevelIds = Object.keys(termsHierarchy);
-    const allChildIds = Object.values(termsHierarchy).flat();
-    
-    // A term is standalone if it's not a top-level term and not a child of any term
-    glossaryData.forEach(term => {
-      const isTopLevel = topLevelIds.includes(term.id);
-      const isChildTerm = allChildIds.includes(term.id);
-      if (!isTopLevel && !isChildTerm && !topLevelTerms.includes(term)) {
-        standaloneTerms.push(term);
-      }
-    });
+    console.log('Final standalone terms:', standaloneTerms.map(t => t.id));
+    console.log('Top level terms:', topLevelTerms.map(t => t.id));
     
     // Create a map of parent IDs to their child terms using the centralized hierarchy
     const childTermsByParent = {};
@@ -384,13 +390,13 @@ const GrammarReference = () => {
           
           {/* Standalone terms */}
           {sortedStandaloneTerms.length > 0 && (
-            <div className="term-category-section">
+            <div className="term-category-section standalone-terms-section">
               <h3 className="standalone-terms-header">Other Grammar Terms</h3>
-              <div className="grammar-reference-grid">
+              <div className="grammar-reference-grid standalone-terms-grid">
                 {sortedStandaloneTerms.map((term) => (
                   <div 
                     key={term.id} 
-                    className={`grammar-reference-card card ${term.validated !== true ? 'unvalidated-term' : ''}`} 
+                    className={`grammar-reference-card standalone-term-card ${term.validated !== true ? 'unvalidated-term' : ''}`} 
                     onClick={() => handleOpenGlossary(term.id)}
                   >
                     {term.validated !== true && (

@@ -228,8 +228,6 @@
 /* Category content - collapsible */
 .category-content {
   transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out, margin 0.3s ease-in-out;
-  max-height: 2000px; /* A large value to accommodate content */
-  overflow: hidden;
   opacity: 1;
 }
 
@@ -343,11 +341,33 @@
   background-color: var(--secondary-color-dark);
 }
 
+/* Standalone terms section styling */
+.standalone-terms-section {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 2px solid var(--light-gray);
+}
+
 .standalone-terms-header {
   color: var(--secondary-color);
-  margin-bottom: 20px;
-  padding-bottom: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
   border-bottom: 1px solid var(--light-gray);
+}
+
+.standalone-terms-description {
+  color: var(--dark-gray);
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.standalone-term-card {
+  border-left: 3px solid var(--secondary-color);
+  background-color: rgba(33, 150, 243, 0.05); /* Very light blue background */
+}
+
+.standalone-terms-grid {
+  margin-top: 15px;
 }
 
 /* Apply smaller font in expanded sidebar mode */
@@ -495,7 +515,8 @@
 .grammar-reference-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 15px; /* Reduced from 20px */
+  gap: 20px; /* Increased to ensure enough space between cards */
+  margin-bottom: 20px; /* Add bottom margin to ensure space after the grid */
 }
 
 @media (max-width: 768px) {
@@ -534,6 +555,8 @@
   flex-direction: column;
   cursor: pointer;
   position: relative; /* Establish positioning context for badges */
+  height: auto; /* Allow card height to grow as needed */
+  min-height: 150px; /* Set a minimum height for consistency */
 }
 
 
@@ -565,6 +588,10 @@
 .grammar-reference-card h3 {
   color: var(--secondary-color);
   margin-bottom: 5px;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+  width: 100%;
 }
 
 /* Smaller headings when sidebar is expanded */
@@ -598,6 +625,11 @@
   margin-bottom: 12px; /* Reduced from 15px */
   color: var(--text-color);
   line-height: 1.4; /* Reduced from 1.5 */
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+  max-height: none;
+  overflow: visible;
 }
 
 @media (max-width: 768px) {
@@ -624,6 +656,7 @@
   font-size: 0.9rem;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
+  margin-top: auto; /* Push the button to the bottom of the flex container */
 }
 
 /* Smaller button when sidebar is expanded */
