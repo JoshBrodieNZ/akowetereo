@@ -11,12 +11,12 @@ import './GrammarDebugPage.css';
 
 const GrammarDebugPage = () => {
   const navigate = useNavigate();
-  const { terms, addTerm, updateTerm, resetTerms, hasTemporaryChanges, generateTermCode } = useGrammarTerms();
+  const { terms, addTerm, updateTerm, hasTemporaryChanges} = useGrammarTerms();
   const [selectedTermId, setSelectedTermId] = useState(null);
   const [editedTerm, setEditedTerm] = useState(null);
   const [termExport, setTermExport] = useState('');
   const [showExport, setShowExport] = useState(false);
-  const [showMigrationPrompt, setShowMigrationPrompt] = useState(false);
+  const [setShowMigrationPrompt] = useState(false);
   const [showNewTermForm, setShowNewTermForm] = useState(false);
   const [newTermTab, setNewTermTab] = useState('basic');
   const [newTerm, setNewTerm] = useState({
@@ -248,27 +248,6 @@ const GrammarDebugPage = () => {
         type: 'success'
       });
     }, 50);
-  };
-  
-  // Handle migration of term to new format
-  const handleMigration = () => {
-    const term = terms.find(term => term.id === selectedTermId);
-    if (!term) return;
-    
-    // Create a deep copy to edit
-    const termCopy = JSON.parse(JSON.stringify(term));
-    
-    // Always migrate to the new format
-    const migratedTerm = migrateGlossaryTerm(termCopy);
-    setEditedTerm(migratedTerm);
-    
-    setToast({
-      show: true,
-      message: 'Term migrated to new format with flexible elements structure.',
-      type: 'success'
-    });
-    
-    setShowMigrationPrompt(false);
   };
   
   // Handle changes to the edited term

@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Lesson: A/O Categories of Possession
 export default {
   id: 'lesson-11',

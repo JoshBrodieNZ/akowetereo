@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Lesson: Simple Sentences Without Verbs
 export default {
   id: 'lesson-3',

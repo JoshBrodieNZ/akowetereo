@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import ElementEditor from './ElementEditor';
-import RichTextEditor from '../../common/RichTextEditor/RichTextEditor';
 import './SlideEditor.css';
 
 const SlideEditor = ({ slide, onSlideChange }) => {

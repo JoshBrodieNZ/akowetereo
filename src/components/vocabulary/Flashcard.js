@@ -1,7 +1,6 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import useGlossary from '../../hooks/useGlossary';
 import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
-import { validateGlossaryLinks } from '../../utils/glossaryUtils';
 import './Flashcard.css';
 
 const Flashcard = ({ word, isRevealed, onReveal }) => {

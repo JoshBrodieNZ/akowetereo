@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { exercisesData } from '../../../data/exercises/exercisesData';
 import { useExercises } from '../../../contexts/ExerciseContext';
 import Toast from '../../ui/Toast';
 import { formatExerciseToJsCode } from '../../../utils/debug/codeFormatter';
@@ -9,7 +8,7 @@ import ExerciseEditor from './ExerciseEditor';
 
 const ExerciseDebugPage = () => {
   const navigate = useNavigate();
-  const { exercises, addExercise, updateExercise, resetExercises, hasTemporaryChanges, generateExerciseCode } = useExercises();
+  const { exercises, addExercise, updateExercise, hasTemporaryChanges} = useExercises();
   const [selectedExerciseId, setSelectedExerciseId] = useState(null);
   const [selectedExercise, setSelectedExercise] = useState(null);
   const [isCreatingNew, setIsCreatingNew] = useState(false);

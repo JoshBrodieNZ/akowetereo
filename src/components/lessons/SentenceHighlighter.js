@@ -37,7 +37,7 @@ const SentenceHighlighter = ({
 }) => {
   const [selectedLevel, setSelectedLevel] = useState(null);
   const [selectedElement, setSelectedElement] = useState(null);
-  const [showBreakdown, setShowBreakdown] = useState(false);
+  const [setShowBreakdown] = useState(false);
   const [isExpanded, setIsExpanded] = useState(alwaysExpanded);
   
   // Define all possible grammatical analysis levels in order of granularity
@@ -69,7 +69,7 @@ const SentenceHighlighter = ({
     setSelectedLevel(null);
     setSelectedElement(null);
     setShowBreakdown(false);
-  }, [sentence, alwaysExpanded]); // Depend on sentence and alwaysExpanded
+  }, [sentence, alwaysExpanded, setShowBreakdown]); // Depend on sentence and alwaysExpanded
   
   /**
    * Set default selections when the component is expanded
@@ -121,22 +121,7 @@ const SentenceHighlighter = ({
   const handleElementClick = (element) => {
     setSelectedElement(element);
     setShowBreakdown(true);
-  };
-  
-  /**
-   * Renders the explanation for the currently selected element
-   * @returns {JSX.Element|null} The explanation component or null if nothing selected
-   */
-  const renderBreakdown = () => {
-    if (!showBreakdown || !selectedElement) return null;
-    
-    return (
-      <div className="breakdown-explanation">
-        <p>{selectedElement.explanation}</p>
-      </div>
-    );
-  };
-  
+  };  
   // Handle opening in modal view when the expand button is clicked
   const handleOpenModal = () => {
     if (onOpenModal) {

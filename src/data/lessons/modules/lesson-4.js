@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Lesson: Non-Verbal Sentence Types
 export default {
   id: 'lesson-4',

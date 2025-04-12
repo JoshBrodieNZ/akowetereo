@@ -1,4 +1,3 @@
-import React, { useState } from 'react';
 import TextElementEditor from './TextElementEditor';
 import ExampleElementEditor from './ExampleElementEditor';
 import NoteElementEditor from './NoteElementEditor';
@@ -41,17 +40,6 @@ const ElementEditor = ({ element, index, onUpdate, onRemove, onMoveUp, onMoveDow
     // Create new element with the new type template but preserve any shared content
     const newElement = typeTemplates[newType];
     onUpdate(index, newElement);
-  };
-  
-  // Get element type label for display
-  const getElementTypeLabel = () => {
-    switch (element.type) {
-      case 'text': return 'Text';
-      case 'example': return 'Example';
-      case 'note': return 'Note';
-      case 'explanation': return 'Explanation';
-      default: return element.type.charAt(0).toUpperCase() + element.type.slice(1);
-    }
   };
   
   // Render the appropriate editor based on element type

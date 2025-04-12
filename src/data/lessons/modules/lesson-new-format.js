@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Example lesson using the new flexible element format
 export default {
   id: 'lesson-new-format',

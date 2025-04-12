@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState } from 'react';
-import { glossaryData, findTermById as findOriginalTermById } from '../data/glossary';
+import { glossaryData } from '../data/glossary';
 
 /**
  * GrammarTermsContext

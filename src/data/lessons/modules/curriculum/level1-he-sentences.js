@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Lesson: Classification Sentences with He
 export default {
   id: 'level1-he-sentences',

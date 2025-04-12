@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useProgress } from '../../hooks/useProgress';
 import { exercisesData } from '../../data/exercises/exercisesData';
-import { findLessonByExercise, findNextLesson } from '../../data/lessons';
+import { findLessonByExercise} from '../../data/lessons';
 import MultipleChoiceExercise from './MultipleChoiceExercise';
 import DragDropMatchingExercise from './DragDropMatchingExercise';
 import WordArrangementExercise from './WordArrangementExercise';
@@ -79,8 +79,6 @@ const ExerciseView = ({
       </div>
     );
   }
-  
-  const currentQuestion = exercise.questions[currentQuestionIndex];
   
   const handleAnswer = (isAnswerCorrect) => {
     setIsCorrect(isAnswerCorrect);
@@ -244,8 +242,6 @@ const ExerciseView = ({
       onNextClick: handleNext,
       isLastQuestion: currentQuestionIndex >= exercise.questions.length - 1
     });
-    
-    return questionComponent;
   };
   
   // Apply different styling for embedded exercises

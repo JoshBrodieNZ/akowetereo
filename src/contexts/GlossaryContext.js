@@ -1,5 +1,5 @@
-import React, { createContext, useState, useCallback, useEffect, useContext } from 'react';
-import { glossaryData, findTermById as findTerm, searchTerms as search } from '../data/glossary';
+import React, { createContext, useState, useCallback } from 'react';
+import { findTermById as findTerm } from '../data/glossary';
 import { useSettings } from './settings/SettingsContext';
 import { useGrammarTerms } from './GrammarTermsContext';
 

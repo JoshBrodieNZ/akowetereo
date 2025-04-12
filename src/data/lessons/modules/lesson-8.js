@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Lesson: Questions in Te Reo Māori
 export default {
   id: 'lesson-8',

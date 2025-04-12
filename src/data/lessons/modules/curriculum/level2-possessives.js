@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Lesson: Simple Possessive Phrases
 export default {
   id: 'level2-possessives',

@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Lesson: Complex Sentences
 export default {
   id: 'lesson-12',

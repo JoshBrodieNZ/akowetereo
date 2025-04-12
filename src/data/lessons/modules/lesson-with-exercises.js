@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 /**
  * Sample lesson demonstrating embedded exercises
  * This lesson uses the new structure that allows exercises to be included

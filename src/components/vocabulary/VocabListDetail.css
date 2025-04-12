@@ -43,13 +43,19 @@
   border-radius: 4px;
 }
 
+.stats-practice-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
 .stats-container {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  margin-bottom: 30px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
   background-color: var(--light-bg);
-  padding: 20px;
+  padding: 15px;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
@@ -62,8 +68,8 @@
 }
 
 .stat-item.wide {
-  grid-column: span 4;
-  margin-top: 10px;
+  grid-column: span 2;
+  margin-top: 5px;
 }
 
 .stat-label {
@@ -73,7 +79,7 @@
 }
 
 .stat-value {
-  font-size: 1.8rem;
+  font-size: 1.6rem;
   font-weight: bold;
   color: var(--primary-color);
 }
@@ -87,9 +93,9 @@
 
 .mastery-bar {
   flex-grow: 1;
-  height: 12px;
+  height: 8px;
   background-color: var(--background-color);
-  border-radius: 6px;
+  border-radius: 4px;
   overflow: hidden;
 }
 
@@ -113,7 +119,8 @@
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
 }
 
 .practice-controls h3 {
@@ -440,15 +447,22 @@
   color: white;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 992px) {
+  .stats-practice-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
   .stats-container {
-    grid-template-columns: repeat(2, 1fr);
+    margin-bottom: 0;
   }
   
-  .stat-item.wide {
-    grid-column: span 2;
+  .practice-controls {
+    margin-bottom: 0;
   }
-  
+}
+
+@media (max-width: 768px) {
   .control-group {
     flex-direction: column;
     align-items: flex-start;
