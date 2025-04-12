@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Verbal Sentence glossary term
 export default {
   id: 'verbal-sentence',

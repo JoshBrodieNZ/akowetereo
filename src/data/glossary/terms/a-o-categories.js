@@ -1,4 +1,5 @@
 // A/O Categories (Karangatanga a/o) glossary term
+// eslint-disable-next-line import/no-anonymous-default-export
 export default {
   id: 'a-o-categories',
   term: 'A/O Categories',

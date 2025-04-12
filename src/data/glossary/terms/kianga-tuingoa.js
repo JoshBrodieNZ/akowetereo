@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Kīanga Tūingoa (Noun Phrases) glossary term
 export default {
   id: 'kianga-tuingoa',

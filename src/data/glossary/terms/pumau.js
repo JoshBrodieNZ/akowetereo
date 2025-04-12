@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Determiners (Pūmau) glossary term
 export default {
   id: 'pumau',

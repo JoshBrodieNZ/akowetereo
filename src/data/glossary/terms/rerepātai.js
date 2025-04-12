@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Interrogative Sentences glossary term
 export default {
   id: 'rerepatai',

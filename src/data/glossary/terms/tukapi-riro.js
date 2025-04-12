@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Possessive Pronouns (Tūkapi Riro) glossary term
 export default {
   id: 'tukapi-riro',

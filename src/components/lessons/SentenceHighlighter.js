@@ -37,7 +37,7 @@ const SentenceHighlighter = ({
 }) => {
   const [selectedLevel, setSelectedLevel] = useState(null);
   const [selectedElement, setSelectedElement] = useState(null);
-  const [setShowBreakdown] = useState(false);
+  const [, setShowBreakdown] = useState(false);
   const [isExpanded, setIsExpanded] = useState(alwaysExpanded);
   
   // Define all possible grammatical analysis levels in order of granularity

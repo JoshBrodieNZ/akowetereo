@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Pronouns (Tūkapi) glossary term
 export default {
   id: 'tukapi',

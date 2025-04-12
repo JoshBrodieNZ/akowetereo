@@ -1,4 +1,5 @@
 // Subordinate Clauses glossary term
+// eslint-disable-next-line import/no-anonymous-default-export
 export default {
   id: 'aho-whakawhirinaki',
   term: 'Subordinate Clauses',

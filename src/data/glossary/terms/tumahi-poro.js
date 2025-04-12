@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Intransitive Verbs (Tūmahi Poro) glossary term
 export default {
   id: 'tumahi-poro',

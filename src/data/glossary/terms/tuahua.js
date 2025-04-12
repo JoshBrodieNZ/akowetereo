@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Adjectives (Tūāhua) glossary term
 export default {
   id: 'tuahua',

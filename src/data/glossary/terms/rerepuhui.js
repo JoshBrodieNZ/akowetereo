@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Compound/Complex Sentences glossary term
 export default {
   id: 'rerepuhui',

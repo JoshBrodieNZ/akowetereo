@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Kīanga Pūhono (Prepositional Phrases) glossary term
 export default {
   id: 'kianga-puhono',

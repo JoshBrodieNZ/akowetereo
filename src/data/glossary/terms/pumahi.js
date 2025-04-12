@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Verbal Particles (Pūmahi) glossary term
 export default {
   id: 'pumahi',

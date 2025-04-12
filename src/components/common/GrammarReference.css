@@ -19,11 +19,36 @@
   text-align: center;
 }
 
+/* Combined controls row */
+.grammar-controls-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 15px;
+}
+
+/* Medium-sized screens */
+@media (max-width: 992px) and (min-width: 769px) {
+  .grammar-controls-row {
+    gap: 10px;
+  }
+  
+  .toggle-all-btn {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+  
+  .grammar-reference-search input {
+    padding: 8px 15px;
+  }
+}
+
 /* Controls for expand/collapse all */
 .grammar-controls {
   display: flex;
   justify-content: flex-end;
-  margin-bottom: 20px;
+  flex-shrink: 0; /* Prevent button from shrinking */
 }
 
 .toggle-all-btn {
@@ -34,6 +59,7 @@
   cursor: pointer;
   font-size: 0.9rem;
   transition: background-color 0.2s;
+  white-space: nowrap; /* Prevent text from wrapping */
 }
 
 .toggle-all-btn:hover {
@@ -50,6 +76,16 @@
   text-align: center;
   color: var(--dark-gray);
   margin-bottom: 25px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 768px) {
+  .grammar-reference-intro {
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+  }
 }
 
 .temporary-data-notice {
@@ -68,20 +104,19 @@
 }
 
 .grammar-reference-search {
-  margin-bottom: 30px;
+  flex-grow: 1; /* Take up available space */
   display: flex;
-  justify-content: center;
+  justify-content: flex-start; /* Align to left */
 }
 
-/* Hide search when sidebar is expanded */
-.with-expanded-sidebar .grammar-reference-search {
+/* Hide controls row when sidebar is expanded */
+.with-expanded-sidebar .grammar-controls-row {
   display: none;
 }
 
 .grammar-reference-search input {
   width: 100%;
-  max-width: 500px;
-  padding: 12px 20px;
+  padding: 10px 20px;
   border: 1px solid var(--medium-gray);
   border-radius: 25px;
   font-size: 1rem;
@@ -818,12 +853,25 @@
     margin-bottom: 15px;
   }
   
-  .grammar-controls {
-    margin-bottom: 10px;
+  /* Responsive layout for controls row on mobile */
+  .grammar-controls-row {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
   }
   
   .grammar-reference-search {
-    margin-bottom: 15px;
+    width: 100%;
+  }
+  
+  .grammar-controls {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .toggle-all-btn {
+    width: 100%;
+    padding: 8px 0;
   }
   
   .standalone-terms-header {

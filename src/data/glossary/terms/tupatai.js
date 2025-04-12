@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Interrogatives (Tūpātai) glossary term
 export default {
   id: 'tupatai',

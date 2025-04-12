@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Particles (Punga) glossary term
 export default {
   id: 'punga',

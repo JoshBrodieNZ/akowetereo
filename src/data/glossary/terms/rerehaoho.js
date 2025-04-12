@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Active Sentences glossary term
 export default {
   id: 'rerehaoho',

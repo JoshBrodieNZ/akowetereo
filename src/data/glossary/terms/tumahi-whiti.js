@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Transitive Verbs (Tūmahi Whiti) glossary term
 export default {
   id: 'tumahi-whiti',

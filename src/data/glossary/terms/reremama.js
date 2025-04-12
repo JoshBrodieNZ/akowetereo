@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Simple Sentences glossary term
 export default {
   id: 'reremama',

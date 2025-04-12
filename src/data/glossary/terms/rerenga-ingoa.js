@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Nominal Sentence glossary term
 export default {
   id: 'nominal-sentence',

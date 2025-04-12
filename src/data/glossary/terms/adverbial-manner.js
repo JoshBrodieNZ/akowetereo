@@ -1,4 +1,5 @@
 // Adverbial Particles of Manner glossary term
+// eslint-disable-next-line import/no-anonymous-default-export
 export default {
   id: 'adverbial-manner',
   term: 'Adverbial Particles of Manner',

@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Clauses (Aho) glossary term
 export default {
   id: 'aho',
@@ -5,7 +6,7 @@ export default {
   maoriTerm: 'Aho',
   shortDefinition: 'Units within sentences that contain a predicate and typically a subject, forming the basic building blocks of sentences.',
   categoryInfo: 'Part of the Sentence Structure (Hanganga Rerenga) series',
-  longDefinition: `Clauses are made up of a predicate phrase, a subject phrase and any comment phrases. However, a sentence can be made up of multiple clauses. The \[\[ref|aho motuhake|aho-motuhake\]\] (main clause) contains the principal statement of the sentence. The \[\[ref|aho whakawhirinaki|aho-whakawhirinaki\]\] (subordinate clause/dependent clause) is any other clause in the sentence that supports or expands on the aho motuhake (main clause).
+  longDefinition: `Clauses are made up of a predicate phrase, a subject phrase and any comment phrases. However, a sentence can be made up of multiple clauses. The [[ref|aho motuhake|aho-motuhake]] (main clause) contains the principal statement of the sentence. The [[ref|aho whakawhirinaki|aho-whakawhirinaki]] (subordinate clause/dependent clause) is any other clause in the sentence that supports or expands on the aho motuhake (main clause).
 
 In the sentence "Kei te pirangi a Mere kia mutu te patu i ngā wēra" (Mere wants the killing of whales to stop) the main clause is "Kei te pirangi a Mere" and the subordinate clause is "kia mutu te patu i ngā wēra". The sentence is primarily about the fact that Mere wants something and the additional clause expands on what that is.`,
   examples: [

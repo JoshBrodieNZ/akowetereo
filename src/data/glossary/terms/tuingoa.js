@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Nouns (Tūingoa) glossary term
 export default {
   id: 'tuingoa',

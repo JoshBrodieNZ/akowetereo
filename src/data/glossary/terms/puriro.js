@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Possessive Particles (Pūriro) glossary term
 export default {
   id: 'puriro',

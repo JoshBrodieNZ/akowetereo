@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Sentence Constituents glossary term
 export default {
   id: 'sentence-constituents',

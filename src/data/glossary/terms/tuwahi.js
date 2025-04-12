@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Locative Nouns (Tūwāhi) glossary term
 export default {
   id: 'tuwahi',

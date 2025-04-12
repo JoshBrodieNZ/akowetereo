@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Locative Particles (Pūwahi) glossary term
 export default {
   id: 'puwahi',

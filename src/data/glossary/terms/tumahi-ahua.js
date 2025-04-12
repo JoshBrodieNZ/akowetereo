@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Stative Verbs (Tūmahi Āhua) glossary term
 export default {
   id: 'tumahi-ahua',

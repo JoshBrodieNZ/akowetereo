@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Neuter Verbs (Tūmahi Oti) glossary term
 export default {
   id: 'tumahi-oti',

@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Rerenga (Sentences) glossary term
 export default {
   id: 'rerenga',

@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Verbs (Tūmahi) glossary term
 export default {
   id: 'tumahi',

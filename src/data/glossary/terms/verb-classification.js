@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Verb Classification (Whakarōpū Tūmahi) glossary term
 export default {
   id: 'verb-classification',

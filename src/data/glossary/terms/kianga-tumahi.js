@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Kīanga Tūmahi (Verb Phrases) glossary term
 export default {
   id: 'kianga-tumahi',

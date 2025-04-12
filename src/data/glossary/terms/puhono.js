@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Pūhono (Prepositions) glossary term
 export default {
   id: 'puhono',

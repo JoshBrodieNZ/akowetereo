@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // hoki (Emphatic Particle) glossary term
 export default {
   id: 'hoki',

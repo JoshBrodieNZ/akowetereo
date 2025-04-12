@@ -1,4 +1,5 @@
 // Main Clauses glossary term
+// eslint-disable-next-line import/no-anonymous-default-export
 export default {
   id: 'aho-motuhake',
   term: 'Main Clauses',

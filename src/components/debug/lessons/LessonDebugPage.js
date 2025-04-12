@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { lessonsData } from '../../../data/lessons';
 import { useLessons } from '../../../contexts/LessonContext';
 import LessonSelector from './LessonSelector';
 import LessonEditor from './LessonEditor';
@@ -10,7 +9,7 @@ import './LessonDebugPage.css';
 
 const LessonDebugPage = () => {
   const navigate = useNavigate();
-  const { lessons, addLesson, updateLesson, resetLessons, hasTemporaryChanges, generateLessonCode } = useLessons();
+  const { lessons, addLesson, updateLesson, hasTemporaryChanges } = useLessons();
   const [selectedLessonId, setSelectedLessonId] = useState(null);
   const [editedLesson, setEditedLesson] = useState(null);
   const [lessonExport, setLessonExport] = useState('');

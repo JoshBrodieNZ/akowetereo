@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // ake (Directional Particle) glossary term
 export default {
   id: 'ake',

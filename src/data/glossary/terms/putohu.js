@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Articles (Pūtohu) glossary term
 export default {
     id: 'putohu',

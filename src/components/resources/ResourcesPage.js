@@ -6,7 +6,7 @@ import FeaturedCarousel from './FeaturedCarousel';
 import './ResourcesPage.css';
 
 const ResourcesPage = () => {
-  const { resources, categories, hasTemporaryChanges } = useResources();
+  const { resources, hasTemporaryChanges } = useResources();
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);

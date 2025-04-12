@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // rawa (Manner Particle) glossary term
 export default {
   id: 'rawa',

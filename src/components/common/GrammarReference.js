@@ -199,25 +199,28 @@ const GrammarReference = () => {
         </div>
       )}
       
-      {/* Only show toggle button when not in search mode */}
-      {!isSearching && (
-        <div className="grammar-controls">
-          <button 
-            className="toggle-all-btn"
-            onClick={toggleAllSections}
-          >
-            {allExpanded ? 'Collapse All' : 'Expand All'}
-          </button>
+      {/* Combined controls row with both search and expand/collapse */}
+      <div className="grammar-controls-row">
+        <div className="grammar-reference-search">
+          <input
+            type="text"
+            placeholder="Search grammar terms..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
         </div>
-      )}
-      
-      <div className="grammar-reference-search">
-        <input
-          type="text"
-          placeholder="Search grammar terms..."
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-        />
+        
+        {/* Only show toggle button when not in search mode */}
+        {!isSearching && (
+          <div className="grammar-controls">
+            <button 
+              className="toggle-all-btn"
+              onClick={toggleAllSections}
+            >
+              {allExpanded ? 'Collapse All' : 'Expand All'}
+            </button>
+          </div>
+        )}
       </div>
       
       {filteredTerms.length === 0 ? (

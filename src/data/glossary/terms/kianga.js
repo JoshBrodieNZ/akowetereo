@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Kīanga (Phrases) glossary term
 export default {
   id: 'kianga',

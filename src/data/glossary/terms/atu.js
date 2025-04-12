@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // atu (Directional Particle) glossary term
 export default {
   id: 'atu',

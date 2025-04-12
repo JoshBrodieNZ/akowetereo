@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Predicates, Subjects, and Comments glossary term
 export default {
   id: 'predicate-subject-comment',

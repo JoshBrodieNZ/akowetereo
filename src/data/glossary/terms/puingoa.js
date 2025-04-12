@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Nominal Particles (Pūingoa) glossary term
 export default {
   id: 'puingoa',

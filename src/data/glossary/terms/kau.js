@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // kau (Manner Particle) glossary term
 export default {
   id: 'kau',

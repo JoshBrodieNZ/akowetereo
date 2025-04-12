@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // noa (Manner Particle) glossary term
 export default {
   id: 'noa',

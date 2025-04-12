@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Pūmahi TAM + ai (TAM Particles with ai) glossary term
 export default {
   id: 'ai',

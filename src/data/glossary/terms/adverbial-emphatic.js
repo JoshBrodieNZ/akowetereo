@@ -1,4 +1,5 @@
 // Emphatic Adverbial Particles glossary term
+// eslint-disable-next-line import/no-anonymous-default-export
 export default {
   id: 'adverbial-emphatic',
   term: 'Emphatic Particles',

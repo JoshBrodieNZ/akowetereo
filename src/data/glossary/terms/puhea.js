@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Positional Particles (Pūhea) glossary term
 //Pages 195-222 must be read and understood for a full understanding of these particles.
 export default {
@@ -9,7 +10,7 @@ export default {
   elements: [
     {
       type: 'text',
-      content: `Pūhea (positional particles) are a distinctive class of \[\[ref|punga||punga\]\] (particles) in te reo Māori that indicate the position of objects in relation to the speaker and listener. They help to establish spatial relationships and often combine with other words to create demonstratives. In some grammars they are referred to as "[deictic](https://en.wikipedia.org/wiki/Deixis) particles".
+      content: `Pūhea (positional particles) are a distinctive class of [[ref|punga||punga]] (particles) in te reo Māori that indicate the position of objects in relation to the speaker and listener. They help to establish spatial relationships and often combine with other words to create demonstratives. In some grammars they are referred to as "[deictic](https://en.wikipedia.org/wiki/Deixis) particles".
 
 The three main positional particles in te reo Māori are:
 

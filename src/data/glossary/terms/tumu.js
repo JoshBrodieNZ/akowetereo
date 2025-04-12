@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Base Words (Tumu) glossary term
 export default {
   id: 'tumu',
