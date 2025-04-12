@@ -1,12 +1,11 @@
 import React, { useState, useContext } from 'react';
 import { ProgressContext } from '../../contexts/ProgressContext';
 import { useSettings } from '../../contexts/settings/SettingsContext';
-import logger from '../../utils/logging/logger';
 import './Settings.css';
 
 const Settings = () => {
   const { progress, resetProgress, exportProgress, importProgress, toggleUnlockAllLessons } = useContext(ProgressContext);
-  const { settings, updateSetting, updateNestedSetting, resetSettings } = useSettings();
+  const { settings, updateSetting } = useSettings();
   const [importCode, setImportCode] = useState('');
   const [exportCode, setExportCode] = useState('');
   const [message, setMessage] = useState({ text: '', type: '' });
@@ -68,18 +67,6 @@ const Settings = () => {
         setMessage({ text: 'Failed to copy code. Please copy manually.', type: 'error' });
         setTimeout(() => setMessage({ text: '', type: '' }), 3000);
       });
-  };
-  
-  // Removed appearance-related handlers since we removed the appearance section
-  
-  // Removed vocab list handlers since they're already features in the vocab section by default
-  
-  const handleResetAllSettings = () => {
-    if (window.confirm('Are you sure you want to reset all settings to defaults? This cannot be undone.')) {
-      resetSettings();
-      setMessage({ text: 'All settings have been reset to defaults.', type: 'success' });
-      setTimeout(() => setMessage({ text: '', type: '' }), 3000);
-    }
   };
   
   // Removed system settings handlers

@@ -28,7 +28,7 @@ const ResourceDetail = () => {
     );
   }
   
-  const { title, author, url, imageSrc, description, blurb, tags, category, favourite } = resource;
+  const { title, author, url, imageSrc, description, tags, category, favourite } = resource;
   
   return (
     <div className="resource-detail-container">

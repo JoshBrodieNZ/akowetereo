@@ -14,16 +14,6 @@ import './ExampleEditor.css';
 const ExampleEditor = ({ example, onExampleChange }) => {
   const [showBreakdownEditor, setShowBreakdownEditor] = useState(false);
   
-  // Get a default breakdown structure if needed
-  const getDefaultBreakdown = () => {
-    return {
-      sentence: [],
-      clause: [],
-      phrase: [],
-      word: []
-    };
-  };
-  
   // Handle changes to example fields
   const handleFieldChange = (field, value) => {
     onExampleChange({
@@ -32,15 +22,7 @@ const ExampleEditor = ({ example, onExampleChange }) => {
     });
   };
   
-  // Handle changes to the breakdown structure
-  const handleBreakdownChange = (updatedBreakdown) => {
-    onExampleChange({
-      ...example,
-      breakdown: updatedBreakdown
-    });
-  };
-  
-  return (
+return (
     <div className="example-editor">
       <div className="form-group">
         <label>Sentence (in te reo Māori)</label>

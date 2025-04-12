@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Lesson: A Category Possessives
 export default {
   id: 'level3-a-category',

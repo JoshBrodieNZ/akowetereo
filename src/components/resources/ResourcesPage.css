@@ -33,6 +33,7 @@
   margin: 24px 0;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
 }
 
 .search-container {
@@ -56,7 +57,7 @@
   flex-wrap: wrap;
   gap: 16px;
   align-items: center;
-  height: 42px; /* Match height of search input */
+  margin-bottom: 8px;
 }
 
 .category-filter {
@@ -116,13 +117,31 @@
   .resources-controls {
     flex-direction: column;
     align-items: stretch;
+    margin-bottom: 24px;
+  }
+  
+  .filters-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 0;
   }
   
   .category-filter {
     width: 100%;
+    margin-bottom: 12px;
   }
   
   .category-filter select {
     width: 100%;
+  }
+  
+  .favourites-filter {
+    width: auto;
+    margin-bottom: 8px;
+  }
+  
+  .resources-grid {
+    margin-top: 12px; /* Ensure grid is properly separated from controls */
   }
 }

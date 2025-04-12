@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Lesson: Identification Sentences with Ko
 export default {
   id: 'level1-ko-sentences',

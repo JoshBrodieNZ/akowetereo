@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import ResourceCard from './ResourceCard';
 import { Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
@@ -16,6 +16,19 @@ const FeaturedCarousel = ({ resources, showTemporary }) => {
   const [isAnimating, setIsAnimating] = useState(false);
   const carouselRef = useRef(null);
   
+  // Handle next slide
+  const handleNext = useCallback(() => {
+    if (isAnimating || resources.length <= 1) return;
+    
+    setIsAnimating(true);
+    setCurrentIndex(prevIndex => 
+      prevIndex === resources.length - 1 ? 0 : prevIndex + 1
+    );
+    
+    // Allow next animation after transition finishes
+    setTimeout(() => setIsAnimating(false), 500);
+  }, [isAnimating, resources.length]);
+  
   // Auto-advance the carousel every 7 seconds if not interacted with
   useEffect(() => {
     if (resources.length <= 1) return; // Don't set timer if only one item
@@ -28,23 +41,10 @@ const FeaturedCarousel = ({ resources, showTemporary }) => {
     
     // Clear timeout on component unmount
     return () => clearTimeout(timer);
-  }, [currentIndex, isAnimating, resources.length]);
-  
-  // Handle next slide
-  const handleNext = () => {
-    if (isAnimating || resources.length <= 1) return;
-    
-    setIsAnimating(true);
-    setCurrentIndex(prevIndex => 
-      prevIndex === resources.length - 1 ? 0 : prevIndex + 1
-    );
-    
-    // Allow next animation after transition finishes
-    setTimeout(() => setIsAnimating(false), 500);
-  };
+  }, [currentIndex, isAnimating, resources.length, handleNext]);
   
   // Handle previous slide
-  const handlePrev = () => {
+  const handlePrev = useCallback(() => {
     if (isAnimating || resources.length <= 1) return;
     
     setIsAnimating(true);
@@ -54,10 +54,10 @@ const FeaturedCarousel = ({ resources, showTemporary }) => {
     
     // Allow next animation after transition finishes
     setTimeout(() => setIsAnimating(false), 500);
-  };
+  }, [isAnimating, resources.length]);
   
   // Go directly to a specific slide
-  const goToSlide = (index) => {
+  const goToSlide = useCallback((index) => {
     if (isAnimating) return;
     
     setIsAnimating(true);
@@ -65,7 +65,7 @@ const FeaturedCarousel = ({ resources, showTemporary }) => {
     
     // Allow next animation after transition finishes
     setTimeout(() => setIsAnimating(false), 500);
-  };
+  }, [isAnimating]);
   
   if (resources.length === 0) {
     return null; // Don't show carousel if no featured resources
@@ -96,7 +96,7 @@ const FeaturedCarousel = ({ resources, showTemporary }) => {
                 <div className="featured-description">
                   <h3>{resource.title}</h3>
                   
-                  {/* Display description using ReactMarkdown */}
+                  {/* Display description using ReactMarkdown (hidden on mobile) */}
                   <div className="featured-full-description">
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>
                       {resource.description || 'No detailed description provided.'}

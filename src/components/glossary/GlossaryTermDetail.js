@@ -1,7 +1,7 @@
-import React, { useState, useRef } from 'react';
+import React, { useState} from 'react';
 import useGlossary from '../../hooks/useGlossary';
 import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
-import { getParentTerm, getChildTerms, getAncestorPath, isParentTerm } from '../../data/glossary';
+import {getChildTerms, getAncestorPath, isParentTerm } from '../../data/glossary';
 import SentenceAnalyzerModal from '../lessons/SentenceAnalyzerModal';
 import SentenceHighlighter from '../lessons/SentenceHighlighter';
 import ElementContainer from '../shared/elements/ElementContainer';
@@ -39,13 +39,7 @@ const GlossaryTermDetail = ({ term }) => {
   const [analyzerModalOpen, setAnalyzerModalOpen] = useState(false);
   const [selectedExample, setSelectedExample] = useState(null);
   
-  // Create a ref for the modal container
-  const modalContainerRef = useRef(null);
-  
   if (!term) return null;
-  
-  // Get parent term using the centralized hierarchy
-  const parentTerm = getParentTerm(term.id);
   
   // Get child terms using the centralized hierarchy
   const childTerms = isParentTerm(term.id) ? getChildTerms(term.id) : [];
@@ -87,21 +81,7 @@ const GlossaryTermDetail = ({ term }) => {
     
     // Restore body scrolling
     document.body.style.overflow = 'auto';
-  };
-  
-  // Find examples with breakdowns in the elements
-  const findExamplesWithBreakdowns = () => {
-    if (!displayTerm.elements) return [];
-    
-    return displayTerm.elements
-      .filter(element => element.type === 'example' && element.breakdown)
-      .map(element => ({
-        maori: element.maori,
-        english: element.english,
-        breakdown: element.breakdown
-      }));
-  };
-  
+  };  
   // Function to render legacy format content
   const renderLegacyContent = () => {
     return (
@@ -141,9 +121,7 @@ const GlossaryTermDetail = ({ term }) => {
   
   // Function to render new format content with flexible elements
   const renderFlexibleContent = () => {
-    // Get examples with breakdowns for analyzer buttons
-    const examplesWithBreakdowns = findExamplesWithBreakdowns();
-    
+    // Get examples with breakdowns for analyzer buttons    
     return (
       <div className="term-flexible-content">
         {displayTerm.elements.map((element, index) => (

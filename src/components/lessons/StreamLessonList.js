@@ -1,4 +1,4 @@
-import React, { useState, useContext, useEffect } from 'react';
+import React, { useState, useContext, useEffect, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ProgressContext } from '../../contexts/ProgressContext';
 import { useLessons } from '../../contexts/LessonContext';
@@ -23,13 +23,13 @@ const StreamLessonList = () => {
   const navigate = useNavigate();
   
   // Check if all lessons in a stream are unimplemented (coming soon)
-  const streamOnlyHasComingSoonLessons = (stream) => {
+  const streamOnlyHasComingSoonLessons = useCallback((stream) => {
     // If there are no lessons, it's not a coming soon stream
     if (!stream.lessons || stream.lessons.length === 0) return false;
     
     // Check if all lessons in the stream don't exist in lessonsData
     return stream.lessons.every(lessonId => !findLessonById(lessonId));
-  };
+  }, [findLessonById]);
   
   // Initialize streams data
   useEffect(() => {
@@ -46,7 +46,7 @@ const StreamLessonList = () => {
       initialExpandedState[stream.id] = !(completed || onlyComingSoon);
     });
     setExpandedStreams(initialExpandedState);
-  }, [progress.completedLessons]);
+  }, [progress.completedLessons, streamOnlyHasComingSoonLessons]);
   
   // Toggle a stream's expanded state
   const toggleStream = (streamId, event) => {
@@ -108,7 +108,6 @@ const StreamLessonList = () => {
   // Calculate how many streams are expanded
   const expandedCount = Object.values(expandedStreams).filter(Boolean).length;
   const allExpanded = expandedCount === streams.length;
-  const allCollapsed = expandedCount === 0;
   
   return (
     <div className="stream-lesson-list">
@@ -150,9 +149,6 @@ const StreamLessonList = () => {
               isStreamCompleted(streams[streamIndex - 1].id, progress.completedLessons) || 
               progress.completedStreams?.includes(streams[streamIndex - 1].id)
             ));
-          
-          // Check if this stream only has coming soon lessons
-          const onlyComingSoon = streamOnlyHasComingSoonLessons(stream);
           
           return (
             <div 

@@ -14,7 +14,7 @@ import './ExerciseInLesson.css';
  */
 function ExerciseInLesson({ exerciseId, context, instructionOverride, onComplete, onContinue }) {
   const { getExerciseInLessonStatus } = useProgress();
-  const [completed, setCompleted] = useState(false);
+  const [setCompleted] = useState(false);
   const [hasShownExercise, setHasShownExercise] = useState(false);
   
   // Check if this exercise was previously completed
@@ -30,7 +30,7 @@ function ExerciseInLesson({ exerciseId, context, instructionOverride, onComplete
         console.log('ExerciseInLesson: Exercise already completed:', exerciseId);
       }
     }
-  }, [exerciseId, getExerciseInLessonStatus]);
+  }, [exerciseId, getExerciseInLessonStatus, setCompleted]);
   
   // Get the exercise data
   const { exercisesData } = require('../../data/exercises/exercisesData.js');

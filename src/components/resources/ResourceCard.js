@@ -1,8 +1,6 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import './ResourceCard.css';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
 
 const ResourceCard = ({ resource, isTemporary, hideButtons }) => {
   const { id, title, author, url, imageSrc, imageOffset, blurb, tags, favourite } = resource;

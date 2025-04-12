@@ -9,7 +9,7 @@ const QuestionEditor = ({ question, onUpdate }) => {
     if (question) {
       setCurrentQuestion(JSON.parse(JSON.stringify(question)));
     }
-  }, [question && question.id, question && question.type]);
+  }, [question]);
   
   if (!currentQuestion) {
     return <div>Loading...</div>;

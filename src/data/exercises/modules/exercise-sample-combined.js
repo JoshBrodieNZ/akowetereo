@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 /**
  * Sample combined exercise for both concepts
  * Used in the embedded exercises demonstration lesson

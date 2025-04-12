@@ -11,17 +11,14 @@ const VocabDebugPage = () => {
   // Use the VocabContext instead of direct imports
   const { 
     lists, 
-    words, 
     hasTemporaryChanges, 
     getWordsForList, 
     getWordById,
     addList,
     updateList,
-    deleteList,
     addWord,
     updateWord,
     deleteWord,
-    resetVocab,
     generateWordsCode,
     generateListCode
   } = useVocab();

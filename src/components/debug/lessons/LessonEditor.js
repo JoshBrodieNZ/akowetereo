@@ -20,7 +20,7 @@ const LessonEditor = ({ lesson, onLessonChange }) => {
     } else {
       setStreamInfo(null);
     }
-  }, [lesson.id]); // Only run when lesson.id changes, not on every lesson change
+  }, [lesson]); // Run when lesson changes, which includes lesson.id changes
   
   // Handle changes to lesson properties
   const handleLessonChange = (field, value) => {

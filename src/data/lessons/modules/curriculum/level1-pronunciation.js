@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Lesson: Pronunciation
 export default {
   id: 'level1-pronunciation',

@@ -242,6 +242,32 @@
   .carousel-item {
     padding: 0.5rem;
   }
+  
+  .featured-resource-layout {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .featured-full-description {
+    display: none; /* Hide description on mobile */
+  }
+  
+  .featured-description h3 {
+    display: none; /* Hide title as it's already on the card */
+  }
+  
+  .featured-description {
+    flex: 0;
+    padding-top: 0.5rem;
+  }
+  
+  .featured-card-container {
+    margin-bottom: 0;
+  }
+  
+  .featured-buttons {
+    margin-top: 0;
+  }
 }
 
 @media (max-width: 480px) {

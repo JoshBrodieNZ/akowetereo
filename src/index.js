@@ -11,11 +11,15 @@ window.enableDebugMode = () => {
   
   // Give feedback in the console
   console.log('%c Debug Mode Enabled! ', 'background: #4CAF50; color: white; font-size: 14px; font-weight: bold; padding: 5px;');
-  console.log('Refresh the page to access debug features.');
-  console.log('To access the debug dashboard, navigate to /debug');
+  console.log('Redirecting to debug dashboard...');
   console.log('To disable debug mode, run: window.disableDebugMode()');
   
-  return 'Debug mode enabled. Please refresh the page for changes to take effect.';
+  // Navigate to the debug dashboard
+  setTimeout(() => {
+    window.location.href = '/debug';
+  }, 500);
+  
+  return 'Debug mode enabled. Redirecting to debug dashboard...';
 };
 
 // Also expose a function to disable debug mode

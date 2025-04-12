@@ -1,11 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useProgress } from '../../hooks/useProgress';
-import { lessonsData } from '../../data/lessons'; // Keep for direct access if needed
 import { useLessons } from '../../contexts/LessonContext'; // Import LessonContext hook
-import SentenceHighlighter from './SentenceHighlighter';
-import GlossaryLink from '../glossary/GlossaryLink';
-import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
 import EndOfLessonModal from './EndOfLessonModal';
 import SlideElement from './elements/SlideElement';
 import './LessonDetail.css';
@@ -24,7 +20,7 @@ const LessonDetail = () => {
   // for rendering markdown content with glossary links
   
   // Use the LessonContext
-  const { lessons, findLessonById, findNextLesson, hasTemporaryChanges } = useLessons();
+  const { findLessonById, findNextLesson, hasTemporaryChanges } = useLessons();
   
   // Find the current lesson using the context
   const lesson = findLessonById(lessonId);
@@ -77,7 +73,7 @@ const LessonDetail = () => {
         console.log('Resetting to first slide on lesson change or initial load');
       }
     }
-  }, [lesson?.id, progress.currentLesson, progress.currentSlide, lessonId]);
+  }, [lesson, progress.currentLesson, progress.currentSlide, lessonId]);
   
   // Check for exercises in the current slide whenever the slide changes
   useEffect(() => {

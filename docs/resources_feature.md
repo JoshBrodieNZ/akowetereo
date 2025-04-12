@@ -1,8 +1,8 @@
-# Further Reading Materials Feature
+# Further Study Materials Feature
 
 ## Overview
 
-The Further Reading Materials feature provides a curated list of resources to enhance the te reo Māori learning experience. These resources include books, websites, libraries, and other reference materials organized by category and tagged for easy filtering. Each resource has a brief summary on the index page and a detailed view with rich content.
+The Further Study Materials feature provides a curated list of resources to enhance the te reo Māori learning experience. These resources include books, websites, libraries, and other reference materials organized by category and tagged for easy filtering. Each resource has a brief summary on the index page and a detailed view with rich content.
 
 ## Key Components
 
@@ -31,7 +31,7 @@ Resources are stored in a modular structure:
 
 ## User Flow
 
-1. User navigates to "Further Reading" section from the main navigation
+1. User navigates to "Further Study" section from the main navigation
 2. User browses resources, optionally filtering by category or using the search function
 3. User clicks on "View Resource" to see the full resource details
 4. On the detail page, user reads the complete content with rich markdown formatting
@@ -102,7 +102,7 @@ Developers can add new resources using two methods:
 
 ## Future Enhancements
 
-Potential improvements to the Further Reading feature:
+Potential improvements to the Further Study feature:
 
 - Tracking which resources a user has visited
 - User bookmarking of favourite resources

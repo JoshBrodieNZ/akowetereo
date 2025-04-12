@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Lesson: Commands and Negation
 export default {
   id: 'lesson-7',

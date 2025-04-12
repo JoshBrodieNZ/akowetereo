@@ -7,11 +7,9 @@ import './ResourceEditor.css';
 const ResourceEditor = () => {
   const { 
     resources, 
-    categories, 
     addResource, 
     updateResource, 
-    deleteResource, 
-    resetResources, 
+    deleteResource,  
     hasTemporaryChanges, 
     generateResourcesCode,
     generateResourcesCodeForCategory,

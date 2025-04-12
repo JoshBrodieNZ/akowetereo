@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Lesson: Basic Sentence Structure in Te Reo Māori
 export default {
   id: 'lesson-2',

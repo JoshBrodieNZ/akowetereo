@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Lesson: Basic Sentence Structure
 export default {
   id: 'lesson-1',

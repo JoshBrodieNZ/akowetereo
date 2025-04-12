@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Template for a new lesson with flexible elements structure
 // To use:
 // 1. Copy this file with a new name (e.g., lesson-3.js)

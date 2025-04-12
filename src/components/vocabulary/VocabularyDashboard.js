@@ -1,7 +1,7 @@
 import React, { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { ProgressContext } from '../../contexts/ProgressContext';
-import { vocabularyLists, getVocabListStats } from '../../data/vocabulary';
+import { getVocabListStats } from '../../data/vocabulary';
 import { useVocab } from '../../contexts/VocabContext';
 import './VocabularyDashboard.css';
 

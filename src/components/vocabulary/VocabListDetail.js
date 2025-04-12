@@ -1,7 +1,7 @@
 import React, { useState, useContext } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
-import { findVocabListById, getVocabListStats, getWordsForList } from '../../data/vocabulary';
+import { getVocabListStats } from '../../data/vocabulary';
 import { ProgressContext } from '../../contexts/ProgressContext';
 import { useVocab } from '../../contexts/VocabContext';
 import './VocabListDetail.css';
@@ -10,7 +10,7 @@ const VocabListDetail = () => {
   const { listId } = useParams();
   const navigate = useNavigate();
   const { progress, setLastWordList } = useContext(ProgressContext);
-  const { lists, words, getWordsForList, hasTemporaryChanges } = useVocab();
+  const { lists, getWordsForList, hasTemporaryChanges } = useVocab();
   
   // Safely handle potential missing vocabularyProgress for existing users
   const vocabularyProgress = progress?.vocabularyProgress || {};
@@ -76,36 +76,37 @@ const VocabListDetail = () => {
         </div>
       )}
       
-      {stats && (
-        <div className="stats-container">
-          <div className="stat-item">
-            <span className="stat-label">Total Words</span>
-            <span className="stat-value">{stats.totalWords}</span>
-          </div>
-          <div className="stat-item">
-            <span className="stat-label">Known</span>
-            <span className="stat-value">{stats.knownCount}</span>
-          </div>
-          <div className="stat-item">
-            <span className="stat-label">Learning</span>
-            <span className="stat-value">{stats.learningCount}</span>
-          </div>
-          <div className="stat-item wide">
-            <span className="stat-label">Mastery</span>
-            <div className="mastery-indicator">
-              <div className="mastery-bar">
-                <div 
-                  className="mastery-fill" 
-                  style={{ width: `${stats.masteryPercentage}%` }}
-                ></div>
+      <div className="stats-practice-container">
+        {stats && (
+          <div className="stats-container">
+            <div className="stat-item">
+              <span className="stat-label">Total Words</span>
+              <span className="stat-value">{stats.totalWords}</span>
+            </div>
+            <div className="stat-item">
+              <span className="stat-label">Known</span>
+              <span className="stat-value">{stats.knownCount}</span>
+            </div>
+            <div className="stat-item">
+              <span className="stat-label">Learning</span>
+              <span className="stat-value">{stats.learningCount}</span>
+            </div>
+            <div className="stat-item wide">
+              <span className="stat-label">Mastery</span>
+              <div className="mastery-indicator">
+                <div className="mastery-bar">
+                  <div 
+                    className="mastery-fill" 
+                    style={{ width: `${stats.masteryPercentage}%` }}
+                  ></div>
+                </div>
+                <span className="mastery-percent">{stats.masteryPercentage}%</span>
               </div>
-              <span className="mastery-percent">{stats.masteryPercentage}%</span>
             </div>
           </div>
-        </div>
-      )}
-      
-      <div className="practice-controls">
+        )}
+        
+        <div className="practice-controls">
         <h3>Practice Settings</h3>
         <div className="control-group">
           <label htmlFor="wordCount">Words per session:</label>
@@ -144,6 +145,7 @@ const VocabListDetail = () => {
             No words available to practice. Try including known words.
           </p>
         )}
+      </div>
       </div>
       
       <div className="words-browser">

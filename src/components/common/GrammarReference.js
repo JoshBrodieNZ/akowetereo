@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { getChildTerms, getTermsByHierarchyLevel, getAllDescendants, findTermById, getHierarchyLevel, isParentTerm, getChildIds, findParentId, termsHierarchy } from '../../data/glossary'; // Added missing imports
+import React, { useState } from 'react';
+import { findTermById, getHierarchyLevel, isParentTerm, getChildIds, termsHierarchy } from '../../data/glossary'; // Added missing imports
 import useGlossary from '../../hooks/useGlossary';
 import './GrammarReference.css';
 
@@ -57,10 +57,8 @@ const GrammarReference = () => {
     // Get level 4 terms (level 3 in our hierarchy)
     const level4Terms = termsByLevel[3] || [];
     
-    // Get other leaf terms (level 4+)
-    const otherLeafTerms = Object.keys(termsByLevel)
-      .filter(level => level >= 4)
-      .flatMap(level => termsByLevel[level]);
+    // Note: We previously collected other leaf terms (level 4+) here but they weren't used
+    // Removing unused variable collection to resolve ESLint warning
     
     // Define standalone terms - any terms that aren't part of our main hierarchy
     // This includes orphaned terms and terms that don't fit in our taxonomy

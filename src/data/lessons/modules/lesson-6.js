@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Lesson: Word Classes in Te Reo Māori
 export default {
   id: 'lesson-6',

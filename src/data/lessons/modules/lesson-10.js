@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Lesson: Advanced Verb Forms
 export default {
   id: 'lesson-10',

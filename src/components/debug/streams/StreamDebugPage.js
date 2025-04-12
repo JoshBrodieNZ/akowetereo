@@ -1,17 +1,15 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { lessonStreams } from '../../../data/lessons/streams';
 import { lessonsData } from '../../../data/lessons';
 import { useStreams } from '../../../contexts/StreamContext';
 import StreamEditor from './StreamEditor';
 import StreamSelector from './StreamSelector';
 import Toast from '../../ui/Toast';
-import { formatObjectToJsCode } from '../../../utils/debug/codeFormatter';
 import './StreamDebugPage.css';
 
 const StreamDebugPage = () => {
   const navigate = useNavigate();
-  const { streams, addStream, updateStream, resetStreams, hasTemporaryChanges, generateStreamsCode } = useStreams();
+  const { streams, addStream, updateStream, hasTemporaryChanges, generateStreamsCode } = useStreams();
   const [selectedStreamId, setSelectedStreamId] = useState(null);
   const [editedStream, setEditedStream] = useState(null);
   const [streamExport, setStreamExport] = useState('');

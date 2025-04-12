@@ -1,7 +1,7 @@
 .grammar-reference-page {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 20px 0;
+  padding: 10px 0;
   transition: max-width 0.3s ease, margin-right 0.3s ease;
 }
 

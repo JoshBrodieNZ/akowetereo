@@ -82,10 +82,6 @@ const GlossarySidebar = () => {
     setSidebarView('detail');
   };
   
-  const handleBackToList = () => {
-    setSidebarView('list');
-  };
-  
   const handleBackToDetail = () => {
     setSidebarView('detail');
   };
@@ -122,10 +118,6 @@ const GlossarySidebar = () => {
         </div>
       );
     }
-    
-    // Group results into two categories: direct matches and context/ancestor terms
-    const nameMatches = [];
-    const otherMatches = [];
     
     // First 40 terms are likely the most relevant matches (name matches or content matches)
     // Remaining terms are likely context/ancestors

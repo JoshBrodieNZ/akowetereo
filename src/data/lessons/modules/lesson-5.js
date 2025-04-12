@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // Lesson: Verbal Particles
 export default {
   id: 'lesson-5',
