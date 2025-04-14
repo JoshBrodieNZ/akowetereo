@@ -312,99 +312,99 @@ export default {
     },
     'w-taa-taatou': {
       maori: 'tā tātou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'our [mine and two or more others\'] (singular ā category possession, includes listener)',
+      example: 'Kei hea tā tātou irāmutu?',
+      exampleTranslation: 'Where is our nephew? (The nephew of me and 2+ others, including the listener).',
+      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'tātou' which is the tūkapi kauawhi kiritūnei takitini (plural first person inclusive pronoun).",
+      validated: true
     },
     'w-too-taatou': {
       maori: 'tō tātou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'our [mine and two or more others\'] (singular ō category possession, includes listener)',
+      example: 'Kei hea tō tātou kuia?',
+      exampleTranslation: 'Where is our grandmother? (The grandmother of me and 2+ others, including the listener).',
+      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'tātou' which is the tūkapi kauawhi kiritūnei takitini (plural first person inclusive pronoun).",
+      validated: true
     },
     'w-aa-taatou': {
       maori: 'ā tātou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'our [mine and two or more others\'] (plural ā category possession, includes listener)',
+      example: 'Kei hea ā tātou irāmutu?',
+      exampleTranslation: 'Where are our nephews? (The nephews of me and 2+ others, including the listener).',
+      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'tātou' which is the tūkapi kauawhi kiritūnei takitini (plural first person inclusive pronoun).",
+      validated: true
     },
     'w-oo-taatou': {
       maori: 'ō tātou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'our [mine and two or more others\'] (plural ō category possession, includes listener)',
+      example: 'Kei hea ō tātou mātua?',
+      exampleTranslation: 'Where are our parents? (The parents of me and 2+ others, including the listener).',
+      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'tātou' which is the tūkapi kauawhi kiritūnei takitini (plural first person inclusive pronoun).",
+      validated: true
     },
     'w-taa-koutou': {
       maori: 'tā koutou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'your [speaking to three or more people] (singular ā category possession)',
+      example: 'Kei hea tā koutou kurī?',
+      exampleTranslation: 'Where is your dog? (The dog belonging to you three or more people).',
+      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'koutou' which is the tūkapi kiritūnā takitini (plural second person pronoun).",
+      validated: true
     },
     'w-too-koutou': {
       maori: 'tō koutou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'your [speaking to three or more people] (singular ō category possession)',
+      example: 'Kei hea tō koutou whare?',
+      exampleTranslation: 'Where is your house? (The house belonging to you three or more people).',
+      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'koutou' which is the tūkapi kiritūnā takitini (plural second person pronoun).",
+      validated: true
     },
     'w-aa-koutou': {
       maori: 'ā koutou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'your [speaking to three or more people] (plural ā category possession)',
+      example: 'Kei hea ā koutou kurī?',
+      exampleTranslation: 'Where are your dogs? (The dogs belonging to you three or more people).',
+      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'koutou' which is the tūkapi kiritūnā takitini (plural second person pronoun).",
+      validated: true
     },
     'w-oo-koutou': {
       maori: 'ō koutou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'your [speaking to three or more people] (plural ō category possession)',
+      example: 'Kei hea ō koutou mātua?',
+      exampleTranslation: 'Where are your parents? (The parents of you three or more people).',
+      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'koutou' which is the tūkapi kiritūnā takitini (plural second person pronoun).",
+      validated: true
     },
     'w-taa-raatou': {
       maori: 'tā rātou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'their [referring to three or more people] (singular ā category possession)',
+      example: 'Kei hea tā rātou kuri?',
+      exampleTranslation: 'Where is their dog? (The dog belonging to those three or more people).',
+      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'rātou' which is the tūkapi kiritūrā takitini (plural third person pronoun).",
+      validated: true
     },
     'w-too-raatou': {
       maori: 'tō rātou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'their [referring to three or more people] (singular ō category possession)',
+      example: 'Kei hea tō rātou motokā?',
+      exampleTranslation: 'Where is their car? (The car belonging to those three or more people).',
+      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'rātou' which is the tūkapi kiritūrā takitini (plural third person pronoun).",
+      validated: true
     },
     'w-aa-raatou': {
       maori: 'ā rātou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'their [referring to three or more people] (plural ā category possession)',
+      example: 'Kei hea ā rātou kurī?',
+      exampleTranslation: 'Where are their dogs? (The dogs belonging to those three or more people).',
+      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'rātou' which is the tūkapi kiritūrā takitini (plural third person pronoun).",
+      validated: true
     },
     'w-oo-raatou': {
       maori: 'ō rātou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'their [referring to three or more people] (plural ō category possession)',
+      example: 'Kei hea ō rātou motokā?',
+      exampleTranslation: 'Where are their cars? (The cars belonging to those three or more people).',
+      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'rātou' which is the tūkapi kiritūrā takitini (plural third person pronoun).",
+      validated: true
     }, 
   //Other Words (Alphabetical)
   'w-a': {
