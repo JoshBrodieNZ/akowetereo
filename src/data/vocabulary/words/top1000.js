@@ -132,7 +132,7 @@ export default {
       example: 'Kei hea ana kī?',
       exampleTranslation: 'Where are their keys? (Talking about one person).',
       note: "This is a neutral [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'ia' which is the tūkapi kiritūrā takitahi (singular third person pronoun).",
-      validated: false
+      validated: true
     },
     'w-aana': {
       maori: 'āna',
@@ -2985,11 +2985,13 @@ See [[ref|locative nouns|tuwahi]].`,
   },
   'w-ta': {
     maori: 'tā',
-    english: 'to draw, paint, publish, according to',
+    english: `1) Used to indicate [[ref|'a' category|a-o-categories]] possession of something singular - to form [[ref|tūkapi riro|tukapi-riro]] such as tā mātou.
+2) to draw/paint/publish/print
+3) according to, as said by`,
     example: 'Kei te tā whakaahua ia.',
-    exampleTranslation: 'He/she is drawing a picture.',
-    note: 'Has multiple meanings related to creating images or text.',
-    validated: false
+    exampleTranslation: 'He is drawing a picture.',
+    note: '',
+    validated: true
   },
   'w-tae': {
     maori: 'tae',
@@ -3171,24 +3173,24 @@ See [[ref|locative nouns|tuwahi]].`,
     english: 'that (by listener)',
     example: 'He aha tēnā?',
     exampleTranslation: 'What is that?',
-    note: 'Demonstrative pronoun for something close to the person being addressed.',
-    validated: false
+    note: '[[ref|Position definitive|demonstrative-determiners]] for something close to the person being addressed.',
+    validated: true
   },
   'w-tenei': {
     maori: 'tēnei',
     english: 'this',
     example: 'He aha tēnei?',
     exampleTranslation: 'What is this?',
-    note: 'Demonstrative pronoun for something close to the speaker.',
-    validated: false
+    note: '[[ref|Position definitive|demonstrative-determiners]] for something close to the speaker.',
+    validated: true
   },
   'w-tera': {
     maori: 'tērā',
     english: 'that (away from both)',
     example: 'He aha tērā?',
     exampleTranslation: 'What is that over there?',
-    note: 'Demonstrative pronoun for something away from both speaker and listener.',
-    validated: false
+    note: '[[ref|Position definitive|demonstrative-determiners]] for something away from both speaker and listener.',
+    validated: true
   },
   'w-tere': {
     maori: 'tere',
@@ -3204,8 +3206,8 @@ See [[ref|locative nouns|tuwahi]].`,
     english: 'a, one, some',
     example: 'Homai tētahi pukapuka.',
     exampleTranslation: 'Give me a book.',
-    note: "Indefinite article similar to 'a' or 'an' in English.",
-    validated: false
+    note: "[[ref|Indefinite article|punoa]] (pūnoa) similar to 'a' or 'an' in English.",
+    validated: true
   },
   'w-tika': {
     maori: 'tika',
@@ -3280,14 +3282,6 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: 'Look here.',
     note: '',
     validated: true
-  },
-  'w-to': {
-    maori: 'tō',
-    english: 'your (singular)',
-    example: 'Kei hea tō pukapuka?',
-    exampleTranslation: 'Where is your book?',
-    note: 'Second person singular possessive determiner.',
-    validated: false
   },
   'w-toa': {
     maori: 'toa',
