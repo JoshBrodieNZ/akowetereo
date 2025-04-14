@@ -408,7 +408,6 @@ export const vocabularyLists = [
       'w-tipu',
       'w-tiro',
       'w-titiro',
-      'w-to',
       'w-toa',
       'w-tooku',
       'w-toona',

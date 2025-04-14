@@ -132,7 +132,7 @@ export default {
       example: 'Kei hea ana kī?',
       exampleTranslation: 'Where are their keys? (Talking about one person).',
       note: "This is a neutral [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'ia' which is the tūkapi kiritūrā takitahi (singular third person pronoun).",
-      validated: false
+      validated: true
     },
     'w-aana': {
       maori: 'āna',
@@ -203,7 +203,7 @@ export default {
       english: 'our [mine and yours] (plural ā category possession, includes listener)',
       example: 'Kei hea ā tāua pukapuka?',
       exampleTranslation: 'Where are our books?',
-     note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'tāua' which is the tūkapi kauawhi kiritūnei takirua (dual first person inclusive pronoun).",
+      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'tāua' which is the tūkapi kauawhi kiritūnei takirua (dual first person inclusive pronoun).",
       validated: true
     },
     'w-oo-taaua': {
@@ -216,195 +216,195 @@ export default {
     },
     'w-taa-koorua': {
       maori: 'tā kōrua',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'your [speaking to two people] (singular ā category possession)',
+      example: 'Kei hea tā kōrua pukapuka?',
+      exampleTranslation: 'Where is your book? (The book belonging to you two.)',
+      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'kōrua' which is the tūkapi kiritūnā takirua (dual second person pronoun).",
+      validated: true
     },
     'w-too-koorua': {
       maori: 'tō kōrua',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'your [speaking to two people] (singular ō category possession)',
+      example: 'Kei hea tō kōrua mātua?',
+      exampleTranslation: 'Where are your parents? (The parents of you two.)',
+      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'kōrua' which is the tūkapi kiritūnā takirua (dual second person pronoun).",
+      validated: true
     },
     'w-aa-koorua': {
       maori: 'ā kōrua',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'your [speaking to two people] (plural ā category possession)',
+      example: 'Kei hea ā kōrua pene?',
+      exampleTranslation: 'Where are your pens? (The pens belonging to you two.)',
+      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'kōrua' which is the tūkapi kiritūnā takirua (dual second person pronoun).",
+      validated: true
     },
     'w-oo-koorua': {
       maori: 'ō kōrua',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'your [speaking to two people] (plural ō category possession)',
+      example: 'Kei hea ō kōrua whare?',
+      exampleTranslation: 'Where are your houses? (The houses belonging to you two.)',
+      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'kōrua' which is the tūkapi kiritūnā takirua (dual second person pronoun).",
+      validated: true
     },
     'w-taa-raaua': {
       maori: 'tā rāua',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'their [referring to two people] (singular ā category possession)',
+      example: 'Kei hea tā rāua kurī?',
+      exampleTranslation: 'Where is their dog? (The dog belonging to those two.)',
+      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'rāua' which is the tūkapi kiritūrā takirua (dual third person pronoun).",
+      validated: true
     },
     'w-too-raaua': {
       maori: 'tō rāua',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'their [referring to two people] (singular ō category possession)',
+      example: 'Kei hea tō rāua whare?',
+      exampleTranslation: 'Where is their house? (The house belonging to those two.)',
+      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'rāua' which is the tūkapi kiritūrā takirua (dual third person pronoun).",
+      validated: true
     },
     'w-aa-raaua': {
       maori: 'ā rāua',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'their [referring to two people] (plural ā category possession)',
+      example: 'Kei hea ā rāua kurī?',
+      exampleTranslation: 'Where are their dogs? (The dogs belonging to those two.)',
+      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'rāua' which is the tūkapi kiritūrā takirua (dual third person pronoun).",
+      validated: true
     },
     'w-oo-raaua': {
       maori: 'ō rāua',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'their [referring to two people] (plural ō category possession)',
+      example: 'Kei hea ō rāua whare?',
+      exampleTranslation: 'Where are their houses? (The houses belonging to those two.)',
+      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'rāua' which is the tūkapi kiritūrā takirua (dual third person pronoun).",
+      validated: true
     },
     'w-taa-maatou': {
       maori: 'tā mātou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'our [mine and two or more others\'] (singular ā category possession, excludes listener)',
+      example: 'Kei hea tā mātou rorohiko?',
+      exampleTranslation: 'Where is our computer? (The computer belonging to me and 2+ others, not including the listener).',
+      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'mātou' which is the tūkapi kaupare kiritūnei takitini (plural first person exclusive pronoun).",
+      validated: true
     },
     'w-too-maatou': {
       maori: 'tō mātou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'our [mine and two or more others\'] (singular ō category possession, excludes listener)',
+      example: 'Kei hea tō mātou whare?',
+      exampleTranslation: 'Where is our house? (The house belonging to me and 2+ others, not including the listener).',
+      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'mātou' which is the tūkapi kaupare kiritūnei takitini (plural first person exclusive pronoun).",
+      validated: true
     },
     'w-aa-maatou': {
       maori: 'ā mātou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'our [mine and two or more others\'] (plural ā category possession, excludes listener)',
+      example: 'Kei hea ā mātou kai?',
+      exampleTranslation: 'Where is our food? (The food belonging to me and 2+ others, not including the listener).',
+      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'mātou' which is the tūkapi kaupare kiritūnei takitini (plural first person exclusive pronoun).",
+      validated: true
     },
     'w-oo-maatou': {
       maori: 'ō mātou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'our [mine and two or more others\'] (plural ō category possession, excludes listener)',
+      example: 'Kei hea ō mātou rūma?',
+      exampleTranslation: 'Where are our rooms? (The rooms belonging to me and 2+ others, not including the listener).',
+      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'mātou' which is the tūkapi kaupare kiritūnei takitini (plural first person exclusive pronoun).",
+      validated: true
     },
     'w-taa-taatou': {
       maori: 'tā tātou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'our [mine and two or more others\'] (singular ā category possession, includes listener)',
+      example: 'Kei hea tā tātou irāmutu?',
+      exampleTranslation: 'Where is our nephew? (The nephew of me and 2+ others, including the listener).',
+      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'tātou' which is the tūkapi kauawhi kiritūnei takitini (plural first person inclusive pronoun).",
+      validated: true
     },
     'w-too-taatou': {
       maori: 'tō tātou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'our [mine and two or more others\'] (singular ō category possession, includes listener)',
+      example: 'Kei hea tō tātou kuia?',
+      exampleTranslation: 'Where is our grandmother? (The grandmother of me and 2+ others, including the listener).',
+      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'tātou' which is the tūkapi kauawhi kiritūnei takitini (plural first person inclusive pronoun).",
+      validated: true
     },
     'w-aa-taatou': {
       maori: 'ā tātou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'our [mine and two or more others\'] (plural ā category possession, includes listener)',
+      example: 'Kei hea ā tātou irāmutu?',
+      exampleTranslation: 'Where are our nephews? (The nephews of me and 2+ others, including the listener).',
+      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'tātou' which is the tūkapi kauawhi kiritūnei takitini (plural first person inclusive pronoun).",
+      validated: true
     },
     'w-oo-taatou': {
       maori: 'ō tātou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'our [mine and two or more others\'] (plural ō category possession, includes listener)',
+      example: 'Kei hea ō tātou mātua?',
+      exampleTranslation: 'Where are our parents? (The parents of me and 2+ others, including the listener).',
+      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'tātou' which is the tūkapi kauawhi kiritūnei takitini (plural first person inclusive pronoun).",
+      validated: true
     },
     'w-taa-koutou': {
       maori: 'tā koutou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'your [speaking to three or more people] (singular ā category possession)',
+      example: 'Kei hea tā koutou kurī?',
+      exampleTranslation: 'Where is your dog? (The dog belonging to you three or more people).',
+      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'koutou' which is the tūkapi kiritūnā takitini (plural second person pronoun).",
+      validated: true
     },
     'w-too-koutou': {
       maori: 'tō koutou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'your [speaking to three or more people] (singular ō category possession)',
+      example: 'Kei hea tō koutou whare?',
+      exampleTranslation: 'Where is your house? (The house belonging to you three or more people).',
+      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'koutou' which is the tūkapi kiritūnā takitini (plural second person pronoun).",
+      validated: true
     },
     'w-aa-koutou': {
       maori: 'ā koutou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'your [speaking to three or more people] (plural ā category possession)',
+      example: 'Kei hea ā koutou kurī?',
+      exampleTranslation: 'Where are your dogs? (The dogs belonging to you three or more people).',
+      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'koutou' which is the tūkapi kiritūnā takitini (plural second person pronoun).",
+      validated: true
     },
     'w-oo-koutou': {
       maori: 'ō koutou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'your [speaking to three or more people] (plural ō category possession)',
+      example: 'Kei hea ō koutou mātua?',
+      exampleTranslation: 'Where are your parents? (The parents of you three or more people).',
+      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'koutou' which is the tūkapi kiritūnā takitini (plural second person pronoun).",
+      validated: true
     },
     'w-taa-raatou': {
       maori: 'tā rātou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'their [referring to three or more people] (singular ā category possession)',
+      example: 'Kei hea tā rātou kuri?',
+      exampleTranslation: 'Where is their dog? (The dog belonging to those three or more people).',
+      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'rātou' which is the tūkapi kiritūrā takitini (plural third person pronoun).",
+      validated: true
     },
     'w-too-raatou': {
       maori: 'tō rātou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'their [referring to three or more people] (singular ō category possession)',
+      example: 'Kei hea tō rātou motokā?',
+      exampleTranslation: 'Where is their car? (The car belonging to those three or more people).',
+      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'rātou' which is the tūkapi kiritūrā takitini (plural third person pronoun).",
+      validated: true
     },
     'w-aa-raatou': {
       maori: 'ā rātou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'their [referring to three or more people] (plural ā category possession)',
+      example: 'Kei hea ā rātou kurī?',
+      exampleTranslation: 'Where are their dogs? (The dogs belonging to those three or more people).',
+      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'rātou' which is the tūkapi kiritūrā takitini (plural third person pronoun).",
+      validated: true
     },
     'w-oo-raatou': {
       maori: 'ō rātou',
-      english: '',
-      example: '',
-      exampleTranslation: '',
-      note: "",
-      validated: false
+      english: 'their [referring to three or more people] (plural ō category possession)',
+      example: 'Kei hea ō rātou motokā?',
+      exampleTranslation: 'Where are their cars? (The cars belonging to those three or more people).',
+      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'rātou' which is the tūkapi kiritūrā takitini (plural third person pronoun).",
+      validated: true
     }, 
   //Other Words (Alphabetical)
   'w-a': {
@@ -2985,11 +2985,13 @@ See [[ref|locative nouns|tuwahi]].`,
   },
   'w-ta': {
     maori: 'tā',
-    english: 'to draw, paint, publish, according to',
+    english: `1) Used to indicate [[ref|'a' category|a-o-categories]] possession of something singular - to form [[ref|tūkapi riro|tukapi-riro]] such as tā mātou.
+2) to draw/paint/publish/print
+3) according to, as said by`,
     example: 'Kei te tā whakaahua ia.',
-    exampleTranslation: 'He/she is drawing a picture.',
-    note: 'Has multiple meanings related to creating images or text.',
-    validated: false
+    exampleTranslation: 'He is drawing a picture.',
+    note: '',
+    validated: true
   },
   'w-tae': {
     maori: 'tae',
@@ -3171,24 +3173,24 @@ See [[ref|locative nouns|tuwahi]].`,
     english: 'that (by listener)',
     example: 'He aha tēnā?',
     exampleTranslation: 'What is that?',
-    note: 'Demonstrative pronoun for something close to the person being addressed.',
-    validated: false
+    note: '[[ref|Position definitive|demonstrative-determiners]] for something close to the person being addressed.',
+    validated: true
   },
   'w-tenei': {
     maori: 'tēnei',
     english: 'this',
     example: 'He aha tēnei?',
     exampleTranslation: 'What is this?',
-    note: 'Demonstrative pronoun for something close to the speaker.',
-    validated: false
+    note: '[[ref|Position definitive|demonstrative-determiners]] for something close to the speaker.',
+    validated: true
   },
   'w-tera': {
     maori: 'tērā',
     english: 'that (away from both)',
     example: 'He aha tērā?',
     exampleTranslation: 'What is that over there?',
-    note: 'Demonstrative pronoun for something away from both speaker and listener.',
-    validated: false
+    note: '[[ref|Position definitive|demonstrative-determiners]] for something away from both speaker and listener.',
+    validated: true
   },
   'w-tere': {
     maori: 'tere',
@@ -3204,8 +3206,8 @@ See [[ref|locative nouns|tuwahi]].`,
     english: 'a, one, some',
     example: 'Homai tētahi pukapuka.',
     exampleTranslation: 'Give me a book.',
-    note: "Indefinite article similar to 'a' or 'an' in English.",
-    validated: false
+    note: "[[ref|Indefinite article|punoa]] (pūnoa) similar to 'a' or 'an' in English.",
+    validated: true
   },
   'w-tika': {
     maori: 'tika',
@@ -3280,14 +3282,6 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: 'Look here.',
     note: '',
     validated: true
-  },
-  'w-to': {
-    maori: 'tō',
-    english: 'your (singular)',
-    example: 'Kei hea tō pukapuka?',
-    exampleTranslation: 'Where is your book?',
-    note: 'Second person singular possessive determiner.',
-    validated: false
   },
   'w-toa': {
     maori: 'toa',
