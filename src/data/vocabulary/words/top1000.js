@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 /**
  * Vocabulary words
  * 
@@ -5,408 +6,6 @@
  * example sentences, and validation status.
  */
 export default {
-  //Tūkapi Riro - Possessive Pronouns
-    'w-taku': {
-      maori: 'taku',
-      english: 'my (singular neutral possession)',
-      example: 'Kei hea taku pukapuka?',
-      exampleTranslation: 'Where is my book?',
-      note: "This is a neutral [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'au' which is the tūkapi kiritūnei takitahi (singular first person pronoun).",
-      validated: true
-    },
-    'w-taaku': {
-      maori: 'tāku',
-      english: "my (singular 'a' category possession)",
-      example: 'Kei hea tāku pukapuka?',
-      exampleTranslation: 'Where is my book?',
-      note: "This is an [[ref|'a' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'au' which is the tūkapi kiritūnei takitahi (singular first person pronoun).",
-      validated: true
-    },
-    'w-tooku': {
-      maori: 'tōku',
-      english: "my (singular 'o' category possession)",
-      example: 'Kei hea tōku pōtae?',
-      exampleTranslation: 'Where is my hat?',
-      note: "This is an [[ref|'o' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'au' which is the tūkapi kiritūnei takitahi (singular first person pronoun).",
-      validated: true
-    },      
-    'w-aku': {
-      maori: 'aku',
-      english: 'my (plural neutral possession)',
-      example: 'Kei hea aku pukapuka?',
-      exampleTranslation: 'Where are my books?',
-      note: "This is a neutral [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'au' which is the tūkapi kiritūnei takitahi (singular first person pronoun).",
-      validated: true
-    },
-    'w-aaku': {
-      maori: 'āku',
-      english: 'my (plural ā category possession)',
-      example: 'Kei hea āku pukapuka?',
-      exampleTranslation: 'Where are my books?',
-      note: "This is an [[ref|'a' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'au' which is the tūkapi kiritūnei takitahi (singular first person pronoun).",
-      validated: true
-    },
-    'w-ooku': {
-      maori: 'ōku',
-      english: 'my (plural ō category possession)',
-      example: 'Kei hea ōku pōtae?',
-      exampleTranslation: 'Where are my hats?',
-      note: "This is an [[ref|'o' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'au' which is the tūkapi kiritūnei takitahi (singular first person pronoun).",
-      validated: true
-    },
-    'w-too': {
-      maori: 'tō',
-      english: 'your (singular neutral possession)',
-      example: 'Kei hea tō kī?',
-      exampleTranslation: 'Where is your key?',
-      note: "This is a neutral [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'koe' which is the tūkapi kiritūnā takitahi (singular second person pronoun).",
-      validated: true
-    },
-    'w-taau': {
-      maori: 'tāu',
-      english: 'your (singular ā category possession)',
-      example: 'Kei hea tāu pukapuka?',
-      exampleTranslation: 'Where is your book?',
-      note: "This is an [[ref|'a' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'koe' which is the tūkapi kiritūnā takitahi (singular second person pronoun).",
-      validated: true
-    },
-    'w-toou': {
-      maori: 'tōu',
-      english: 'your (singular ō category possession)',
-      example: 'Kei hea tōu whare?',
-      exampleTranslation: 'Where is your house?',
-      note: "This is an [[ref|'o' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'koe' which is the tūkapi kiritūnā takitahi (singular second person pronoun).",
-      validated: true
-    },
-    'w-oo': {
-      maori: 'ō',
-      english: 'your (plural neutral possession)',
-      example: 'Kei hea ō kī?',
-      exampleTranslation: 'Where are your keys?',
-      note: "This is a neutral [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'koe' which is the tūkapi kiritūnā takitahi (singular second person pronoun).",
-      validated: true
-    },
-    'w-aau': {
-      maori: 'āu',
-      english: 'your (plural ā category possession)',
-      example: 'Kei hea āu pukapuka?',
-      exampleTranslation: 'Where are your books?',
-      note: "This is an [[ref|'a' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'koe' which is the tūkapi kiritūnā takitahi (singular second person pronoun).",
-      validated: true
-    },
-    'w-oou': {
-      maori: 'ōu',
-      english: 'your (plural ō category possession)',
-      example: 'Kei hea ōu pōtae?',
-      exampleTranslation: 'Where are your hats?',
-      note: "This is an [[ref|'o' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'koe' which is the tūkapi kiritūnā takitahi (singular second person pronoun).",
-      validated: true
-    },
-    'w-tana': {
-      maori: 'tana',
-      english: 'his/her/their (singular neutral possession)',
-      example: 'Kei hea tana kāri?',
-      exampleTranslation: 'Where is his card?',
-      note: "This is a neutral [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'ia' which is the tūkapi kiritūrā takitahi (singular third person pronoun).",
-      validated: true
-    },
-    'w-taana': {
-      maori: 'tāna',
-      english: 'his/her/their (singular ā category possession)',
-      example: 'Kei hea tāna pukapuka?',
-      exampleTranslation: 'Where is her book?',
-      note: "This is an [[ref|'a' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'ia' which is the tūkapi kiritūrā takitahi (singular third person pronoun).",
-      validated: true
-    },
-    'w-toona': {
-      maori: 'tōna',
-      english: 'his/her/their (singular ō category possession)',
-      example: 'Kei hea tōna whare?',
-      exampleTranslation: 'Where is his house?',
-      note: "This is an [[ref|'o' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'ia' which is the tūkapi kiritūrā takitahi (singular third person pronoun).",
-      validated: true
-    },
-    'w-ana': {
-      maori: 'ana',
-      english: `his/her/their (plural neutral possession)`,
-      example: 'Kei hea ana kī?',
-      exampleTranslation: 'Where are their keys? (Talking about one person).',
-      note: "This is a neutral [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'ia' which is the tūkapi kiritūrā takitahi (singular third person pronoun).",
-      validated: true
-    },
-    'w-aana': {
-      maori: 'āna',
-      english: 'his/her/their (plural ā category possession)',
-      example: 'Kei hea āna pukapuka?',
-      exampleTranslation: 'Where are her books?',
-      note: "This is an [[ref|'a' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'ia' which is the tūkapi kiritūrā takitahi (singular third person pronoun).",
-      validated: true
-    },
-    'w-oona': {
-      maori: 'ōna',
-      english: 'his/her/their (plural ō category possession)',
-      example: 'Kei hea ōna pōtae?',
-      exampleTranslation: 'Where are his hats?',
-      note: "This is an [[ref|'o' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'ia' which is the tūkapi kiritūrā takitahi (singular third person pronoun).",
-      validated: true
-    },
-    'w-taa-maaua': {
-      maori: 'tā māua',
-      english: 'our [mine and someone else\'s] (singular ā category possession, excludes listener)',
-      example: 'Kei hea tā māua pukapuka?',
-      exampleTranslation: 'Where are our books?',
-      note: "This is an [[ref|'a' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'māua' which is the tūkapi kaupare kiritūnei takirua (dual first person exclusive pronoun).",
-      validated: true
-    },
-    'w-too-maaua': {
-      maori: 'tō māua',
-      english: 'our [mine and someone else\'s] (singular ō category possession, excludes listener)',
-      example: 'Kei hea tō māua whare?',
-      exampleTranslation: 'Where is our house?',
-      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'māua' which is the tūkapi kaupare kiritūnei takirua (dual first person exclusive pronoun).",
-      validated: true
-    },
-    'w-aa-maaua': {
-      maori: 'ā māua',
-      english: 'our [mine and someone else\'s] (plural ā category possession, excludes listener)',
-      example: 'Kei hea ā māua pukapuka?',
-      exampleTranslation: 'Where are our books?',
-      note: "This is an [[ref|'a' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'māua' which is the tūkapi kaupare kiritūnei takirua (dual first person exclusive pronoun).",
-      validated: true
-    },
-    'w-oo-maaua': {
-      maori: 'ō māua',
-      english: 'our [mine and someone else\'s] (plural ō category possession, excludes listener)',
-      example: 'Kei hea ō māua pōtae?',
-      exampleTranslation: 'Where are our hats?',
-      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'māua' which is the tūkapi kaupare kiritūnei takirua (dual first person exclusive pronoun).",
-      validated: true
-    },
-    'w-taa-taaua': {
-      maori: 'tā tāua',
-      english: 'our [mine and yours] (singular ā category possession, includes listener)',
-      example: 'Kei hea tā tāua pukapuka?',
-      exampleTranslation: 'Where is our book?',
-     note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'tāua' which is the tūkapi kauawhi kiritūnei takirua (dual first person inclusive pronoun).",
-      validated: true
-    },
-    'w-too-taaua': {
-      maori: 'tō tāua',
-      english: 'our [mine and yours] (singular ō category possession, includes listener)',
-      example: 'Kei hea tō tāua whare?',
-      exampleTranslation: 'Where is our house?',
-     note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'tāua' which is the tūkapi kauawhi kiritūnei takirua (dual first person inclusive pronoun).",
-      validated: true
-    },
-    'w-aa-taaua': {
-      maori: 'ā tāua',
-      english: 'our [mine and yours] (plural ā category possession, includes listener)',
-      example: 'Kei hea ā tāua pukapuka?',
-      exampleTranslation: 'Where are our books?',
-      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'tāua' which is the tūkapi kauawhi kiritūnei takirua (dual first person inclusive pronoun).",
-      validated: true
-    },
-    'w-oo-taaua': {
-      maori: 'ō tāua',
-      english: 'our [mine and yours] (plural ō category possession, includes listener)',
-      example: 'Kei hea ō tāua pōtae?',
-      exampleTranslation: 'Where are our hats?',
-     note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'tāua' which is the tūkapi kauawhi kiritūnei takirua (dual first person inclusive pronoun).",
-      validated: true
-    },
-    'w-taa-koorua': {
-      maori: 'tā kōrua',
-      english: 'your [speaking to two people] (singular ā category possession)',
-      example: 'Kei hea tā kōrua pukapuka?',
-      exampleTranslation: 'Where is your book? (The book belonging to you two.)',
-      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'kōrua' which is the tūkapi kiritūnā takirua (dual second person pronoun).",
-      validated: true
-    },
-    'w-too-koorua': {
-      maori: 'tō kōrua',
-      english: 'your [speaking to two people] (singular ō category possession)',
-      example: 'Kei hea tō kōrua mātua?',
-      exampleTranslation: 'Where are your parents? (The parents of you two.)',
-      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'kōrua' which is the tūkapi kiritūnā takirua (dual second person pronoun).",
-      validated: true
-    },
-    'w-aa-koorua': {
-      maori: 'ā kōrua',
-      english: 'your [speaking to two people] (plural ā category possession)',
-      example: 'Kei hea ā kōrua pene?',
-      exampleTranslation: 'Where are your pens? (The pens belonging to you two.)',
-      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'kōrua' which is the tūkapi kiritūnā takirua (dual second person pronoun).",
-      validated: true
-    },
-    'w-oo-koorua': {
-      maori: 'ō kōrua',
-      english: 'your [speaking to two people] (plural ō category possession)',
-      example: 'Kei hea ō kōrua whare?',
-      exampleTranslation: 'Where are your houses? (The houses belonging to you two.)',
-      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'kōrua' which is the tūkapi kiritūnā takirua (dual second person pronoun).",
-      validated: true
-    },
-    'w-taa-raaua': {
-      maori: 'tā rāua',
-      english: 'their [referring to two people] (singular ā category possession)',
-      example: 'Kei hea tā rāua kurī?',
-      exampleTranslation: 'Where is their dog? (The dog belonging to those two.)',
-      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'rāua' which is the tūkapi kiritūrā takirua (dual third person pronoun).",
-      validated: true
-    },
-    'w-too-raaua': {
-      maori: 'tō rāua',
-      english: 'their [referring to two people] (singular ō category possession)',
-      example: 'Kei hea tō rāua whare?',
-      exampleTranslation: 'Where is their house? (The house belonging to those two.)',
-      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'rāua' which is the tūkapi kiritūrā takirua (dual third person pronoun).",
-      validated: true
-    },
-    'w-aa-raaua': {
-      maori: 'ā rāua',
-      english: 'their [referring to two people] (plural ā category possession)',
-      example: 'Kei hea ā rāua kurī?',
-      exampleTranslation: 'Where are their dogs? (The dogs belonging to those two.)',
-      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'rāua' which is the tūkapi kiritūrā takirua (dual third person pronoun).",
-      validated: true
-    },
-    'w-oo-raaua': {
-      maori: 'ō rāua',
-      english: 'their [referring to two people] (plural ō category possession)',
-      example: 'Kei hea ō rāua whare?',
-      exampleTranslation: 'Where are their houses? (The houses belonging to those two.)',
-      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'rāua' which is the tūkapi kiritūrā takirua (dual third person pronoun).",
-      validated: true
-    },
-    'w-taa-maatou': {
-      maori: 'tā mātou',
-      english: 'our [mine and two or more others\'] (singular ā category possession, excludes listener)',
-      example: 'Kei hea tā mātou rorohiko?',
-      exampleTranslation: 'Where is our computer? (The computer belonging to me and 2+ others, not including the listener).',
-      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'mātou' which is the tūkapi kaupare kiritūnei takitini (plural first person exclusive pronoun).",
-      validated: true
-    },
-    'w-too-maatou': {
-      maori: 'tō mātou',
-      english: 'our [mine and two or more others\'] (singular ō category possession, excludes listener)',
-      example: 'Kei hea tō mātou whare?',
-      exampleTranslation: 'Where is our house? (The house belonging to me and 2+ others, not including the listener).',
-      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'mātou' which is the tūkapi kaupare kiritūnei takitini (plural first person exclusive pronoun).",
-      validated: true
-    },
-    'w-aa-maatou': {
-      maori: 'ā mātou',
-      english: 'our [mine and two or more others\'] (plural ā category possession, excludes listener)',
-      example: 'Kei hea ā mātou kai?',
-      exampleTranslation: 'Where is our food? (The food belonging to me and 2+ others, not including the listener).',
-      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'mātou' which is the tūkapi kaupare kiritūnei takitini (plural first person exclusive pronoun).",
-      validated: true
-    },
-    'w-oo-maatou': {
-      maori: 'ō mātou',
-      english: 'our [mine and two or more others\'] (plural ō category possession, excludes listener)',
-      example: 'Kei hea ō mātou rūma?',
-      exampleTranslation: 'Where are our rooms? (The rooms belonging to me and 2+ others, not including the listener).',
-      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'mātou' which is the tūkapi kaupare kiritūnei takitini (plural first person exclusive pronoun).",
-      validated: true
-    },
-    'w-taa-taatou': {
-      maori: 'tā tātou',
-      english: 'our [mine and two or more others\'] (singular ā category possession, includes listener)',
-      example: 'Kei hea tā tātou irāmutu?',
-      exampleTranslation: 'Where is our nephew? (The nephew of me and 2+ others, including the listener).',
-      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'tātou' which is the tūkapi kauawhi kiritūnei takitini (plural first person inclusive pronoun).",
-      validated: true
-    },
-    'w-too-taatou': {
-      maori: 'tō tātou',
-      english: 'our [mine and two or more others\'] (singular ō category possession, includes listener)',
-      example: 'Kei hea tō tātou kuia?',
-      exampleTranslation: 'Where is our grandmother? (The grandmother of me and 2+ others, including the listener).',
-      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'tātou' which is the tūkapi kauawhi kiritūnei takitini (plural first person inclusive pronoun).",
-      validated: true
-    },
-    'w-aa-taatou': {
-      maori: 'ā tātou',
-      english: 'our [mine and two or more others\'] (plural ā category possession, includes listener)',
-      example: 'Kei hea ā tātou irāmutu?',
-      exampleTranslation: 'Where are our nephews? (The nephews of me and 2+ others, including the listener).',
-      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'tātou' which is the tūkapi kauawhi kiritūnei takitini (plural first person inclusive pronoun).",
-      validated: true
-    },
-    'w-oo-taatou': {
-      maori: 'ō tātou',
-      english: 'our [mine and two or more others\'] (plural ō category possession, includes listener)',
-      example: 'Kei hea ō tātou mātua?',
-      exampleTranslation: 'Where are our parents? (The parents of me and 2+ others, including the listener).',
-      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'tātou' which is the tūkapi kauawhi kiritūnei takitini (plural first person inclusive pronoun).",
-      validated: true
-    },
-    'w-taa-koutou': {
-      maori: 'tā koutou',
-      english: 'your [speaking to three or more people] (singular ā category possession)',
-      example: 'Kei hea tā koutou kurī?',
-      exampleTranslation: 'Where is your dog? (The dog belonging to you three or more people).',
-      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'koutou' which is the tūkapi kiritūnā takitini (plural second person pronoun).",
-      validated: true
-    },
-    'w-too-koutou': {
-      maori: 'tō koutou',
-      english: 'your [speaking to three or more people] (singular ō category possession)',
-      example: 'Kei hea tō koutou whare?',
-      exampleTranslation: 'Where is your house? (The house belonging to you three or more people).',
-      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'koutou' which is the tūkapi kiritūnā takitini (plural second person pronoun).",
-      validated: true
-    },
-    'w-aa-koutou': {
-      maori: 'ā koutou',
-      english: 'your [speaking to three or more people] (plural ā category possession)',
-      example: 'Kei hea ā koutou kurī?',
-      exampleTranslation: 'Where are your dogs? (The dogs belonging to you three or more people).',
-      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'koutou' which is the tūkapi kiritūnā takitini (plural second person pronoun).",
-      validated: true
-    },
-    'w-oo-koutou': {
-      maori: 'ō koutou',
-      english: 'your [speaking to three or more people] (plural ō category possession)',
-      example: 'Kei hea ō koutou mātua?',
-      exampleTranslation: 'Where are your parents? (The parents of you three or more people).',
-      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'koutou' which is the tūkapi kiritūnā takitini (plural second person pronoun).",
-      validated: true
-    },
-    'w-taa-raatou': {
-      maori: 'tā rātou',
-      english: 'their [referring to three or more people] (singular ā category possession)',
-      example: 'Kei hea tā rātou kuri?',
-      exampleTranslation: 'Where is their dog? (The dog belonging to those three or more people).',
-      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'rātou' which is the tūkapi kiritūrā takitini (plural third person pronoun).",
-      validated: true
-    },
-    'w-too-raatou': {
-      maori: 'tō rātou',
-      english: 'their [referring to three or more people] (singular ō category possession)',
-      example: 'Kei hea tō rātou motokā?',
-      exampleTranslation: 'Where is their car? (The car belonging to those three or more people).',
-      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'rātou' which is the tūkapi kiritūrā takitini (plural third person pronoun).",
-      validated: true
-    },
-    'w-aa-raatou': {
-      maori: 'ā rātou',
-      english: 'their [referring to three or more people] (plural ā category possession)',
-      example: 'Kei hea ā rātou kurī?',
-      exampleTranslation: 'Where are their dogs? (The dogs belonging to those three or more people).',
-      note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'rātou' which is the tūkapi kiritūrā takitini (plural third person pronoun).",
-      validated: true
-    },
-    'w-oo-raatou': {
-      maori: 'ō rātou',
-      english: 'their [referring to three or more people] (plural ō category possession)',
-      example: 'Kei hea ō rātou motokā?',
-      exampleTranslation: 'Where are their cars? (The cars belonging to those three or more people).',
-      note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'rātou' which is the tūkapi kiritūrā takitini (plural third person pronoun).",
-      validated: true
-    }, 
-  //Other Words (Alphabetical)
   'w-a': {
     maori: 'a',
     english: 'the [[ref|nominal particle|puingoa]] used before names and pronouns',
@@ -415,17 +14,81 @@ export default {
     note: 'Not directly translatable into English.',
     validated: true
   },
-  'w-a2': {
+  'w-aa': {
     maori: 'ā',
     english: `1. and, and then
 2. plural of tā
 3. future time marker`,
     example: 'Ā te pō nei ka hui mātou.',
     exampleTranslation: 'Tonight we will meet.',
-    note: 'Has multiple meanings depending on context.',
+    note: '',
     validated: true
   },
-  'w-ae': {
+  'w-aa-koorua': {
+    maori: 'ā kōrua',
+    english: 'your [speaking to two people] (plural ā category possession)',
+    example: 'Kei hea ā kōrua pene?',
+    exampleTranslation: 'Where are your pens? (The pens belonging to you two.)',
+    note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'kōrua' which is the tūkapi kiritūnā takirua (dual second person pronoun).",
+    validated: true
+  },
+  'w-aa-koutou': {
+    maori: 'ā koutou',
+    english: 'your [speaking to three or more people] (plural ā category possession)',
+    example: 'Kei hea ā koutou kurī?',
+    exampleTranslation: 'Where are your dogs? (The dogs belonging to you three or more people).',
+    note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'koutou' which is the tūkapi kiritūnā takitini (plural second person pronoun).",
+    validated: true
+  },
+  'w-aa-maatou': {
+    maori: 'ā mātou',
+    english: "our [mine and two or more others'] (plural ā category possession, excludes listener)",
+    example: 'Kei hea ā mātou kai?',
+    exampleTranslation: 'Where is our food? (The food belonging to me and 2+ others, not including the listener).',
+    note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'mātou' which is the tūkapi kaupare kiritūnei takitini (plural first person exclusive pronoun).",
+    validated: true
+  },
+  'w-aa-maaua': {
+    maori: 'ā māua',
+    english: "our [mine and someone else's] (plural ā category possession, excludes listener)",
+    example: 'Kei hea ā māua pukapuka?',
+    exampleTranslation: 'Where are our books?',
+    note: "This is an [[ref|'a' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'māua' which is the tūkapi kaupare kiritūnei takirua (dual first person exclusive pronoun).",
+    validated: true
+  },
+  'w-aa-raatou': {
+    maori: 'ā rātou',
+    english: 'their [referring to three or more people] (plural ā category possession)',
+    example: 'Kei hea ā rātou kurī?',
+    exampleTranslation: 'Where are their dogs? (The dogs belonging to those three or more people).',
+    note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'rātou' which is the tūkapi kiritūrā takitini (plural third person pronoun).",
+    validated: true
+  },
+  'w-aa-raaua': {
+    maori: 'ā rāua',
+    english: 'their [referring to two people] (plural ā category possession)',
+    example: 'Kei hea ā rāua kurī?',
+    exampleTranslation: 'Where are their dogs? (The dogs belonging to those two.)',
+    note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'rāua' which is the tūkapi kiritūrā takirua (dual third person pronoun).",
+    validated: true
+  },
+  'w-aa-taatou': {
+    maori: 'ā tātou',
+    english: "our [mine and two or more others'] (plural ā category possession, includes listener)",
+    example: 'Kei hea ā tātou irāmutu?',
+    exampleTranslation: 'Where are our nephews? (The nephews of me and 2+ others, including the listener).',
+    note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'tātou' which is the tūkapi kauawhi kiritūnei takitini (plural first person inclusive pronoun).",
+    validated: true
+  },
+  'w-aa-taaua': {
+    maori: 'ā tāua',
+    english: 'our [mine and yours] (plural ā category possession, includes listener)',
+    example: 'Kei hea ā tāua pukapuka?',
+    exampleTranslation: 'Where are our books?',
+    note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'tāua' which is the tūkapi kauawhi kiritūnei takirua (dual first person inclusive pronoun).",
+    validated: true
+  },
+  'w-aae': {
     maori: 'āe',
     english: 'yes',
     example: 'Āe, kei te pai.',
@@ -462,10 +125,10 @@ export default {
     english: 'I, me',
     example: 'Ko ahau te kaiwhakahaere.',
     exampleTranslation: 'I am the manager.',
-    note: 'This is one form of the tūkapi kaupare kiritūnei takitahi (singular first person exclusive [[ref|pronoun|tukapi]]) in te reo Māori.',
+    note: 'This is one form of the tūkapi kaupare kiritūnei takitahi (singular first person exclusive [[ref|pronoun|tukapi]]) in te reo Māori. It\'s almost identical to au, except that where you would say "a au" you instead omit the "a" and just use "ahau".',
     validated: true
   },
-  'w-ahei': {
+  'w-aahei': {
     maori: 'āhei',
     english: 'to be able, to be allowed',
     example: 'Ka āhei koe ki te haere.',
@@ -485,18 +148,17 @@ export default {
     maori: 'ahiahi',
     english: 'early evening, afternoon',
     example: 'I te ahiahi ka hoki mai ia.',
-    exampleTranslation: 'In the afternoon he/she came back.',
-    note: 'Also used as the verb to describe the setting on the sun.',
+    exampleTranslation: 'In the afternoon she came back.',
+    note: 'Also used as the verb to describe the setting of the sun.',
     validated: true
   },
   'w-aho': {
     maori: 'aho',
     english: `1) string, fishing line
-2) to shine
-3) radiant light`,
+2) to shine, radiant light`,
     example: 'He aho ika tēnei.',
     exampleTranslation: 'This is a fishing line.',
-    note: 'Has multiple meanings including string for fishing and light/radiance, among several others.',
+    note: '',
     validated: true
   },
   'w-ahu': {
@@ -506,23 +168,23 @@ export default {
 3) to move in a certain direction`,
     example: 'Kei te ahu whakamua tātou.',
     exampleTranslation: 'We are moving forward.',
-    note: 'Has multiple meanings related to direction and care.',
+    note: '',
     validated: true
   },
-  'w-ahua': {
+  'w-aahua': {
     maori: 'āhua',
     english: 'shape, form, appearance, character',
     example: 'He āhua rerekē tōna.',
     exampleTranslation: 'Its appearance is different.',
-    note: 'Describes the look or form of something.',
+    note: '',
     validated: true
   },
-  'w-ahuatanga': {
+  'w-aahuatanga': {
     maori: 'āhuatanga',
     english: 'characteristic, feature, circumstance, property',
     example: 'He āhuatanga o te ao Māori tēnei.',
     exampleTranslation: 'This is a characteristic of the Māori world.',
-    note: 'Formed from āhua + nominal suffix -tanga.',
+    note: 'Formed from āhua + [[ref|nominal suffix|nominalisation]] -tanga.',
     validated: true
   },
   'w-ai': {
@@ -544,14 +206,13 @@ export default {
   'w-aitua': {
     maori: 'aituā',
     english: `1) disaster, accident, mishap
-2) to suffer an accident or disaster
-3) disastrous, unfortunate`,
+2) to suffer an accident or disaster`,
     example: 'He aituā nui tēnā.',
     exampleTranslation: 'That was a big accident.',
     note: '',
     validated: true
   },
-  'w-akau': {
+  'w-aakau': {
     maori: 'ākau',
     english: 'shore, coast',
     example: 'Ka ruha te kupenga, ka pae kei te ākau.',
@@ -577,7 +238,7 @@ See [[ref|ake|ake]].`,
     note: 'Can mean both learning and teaching.',
     validated: true
   },
-  'w-akonga': {
+  'w-aakonga': {
     maori: 'ākonga',
     english: 'student, learner',
     example: 'He ākonga ahau i te kura.',
@@ -593,12 +254,36 @@ See [[ref|ake|ake]].`,
     note: '',
     validated: true
   },
-  'w-akuanei': {
+  'w-aku': {
+    maori: 'aku',
+    english: 'my (plural neutral possession)',
+    example: 'Kei hea aku pukapuka?',
+    exampleTranslation: 'Where are my books?',
+    note: "This is a neutral [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'au' which is the tūkapi kiritūnei takitahi (singular first person pronoun).",
+    validated: true
+  },
+  'w-aaku': {
+    maori: 'āku',
+    english: 'my (plural ā category possession)',
+    example: 'Kei hea āku pukapuka?',
+    exampleTranslation: 'Where are my books?',
+    note: "This is an [[ref|'a' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'au' which is the tūkapi kiritūnei takitahi (singular first person pronoun).",
+    validated: true
+  },
+  'w-aakuanei': {
     maori: 'ākuanei',
     english: 'soon, presently, shortly',
     example: 'Ka haere mai ia ākuanei.',
     exampleTranslation: 'He/she will come soon.',
     note: 'Indicates near future time.',
+    validated: true
+  },
+  'w-ana': {
+    maori: 'ana',
+    english: 'his/her/their (plural neutral possession)',
+    example: 'Kei hea ana kī?',
+    exampleTranslation: 'Where are their keys? (Talking about one person).',
+    note: "This is a neutral [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'ia' which is the tūkapi kiritūrā takitahi (singular third person pronoun).",
     validated: true
   },
   'w-ana2': {
@@ -607,10 +292,18 @@ See [[ref|ake|ake]].`,
 2) cave`,
     example: 'E haere ana ahau.',
     exampleTranslation: 'I am going.',
-    note: "Multiple uses. A verbal particle which marks continuing action.",
+    note: 'Multiple uses. A verbal particle which marks continuing action.',
     validated: true
   },
-  'w-ana-there': {
+  'w-aana': {
+    maori: 'āna',
+    english: 'his/her/their (plural ā category possession)',
+    example: 'Kei hea āna pukapuka?',
+    exampleTranslation: 'Where are her books?',
+    note: "This is an [[ref|'a' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'ia' which is the tūkapi kiritūrā takitahi (singular third person pronoun).",
+    validated: true
+  },
+  'w-aanaa': {
     maori: 'ānā',
     english: 'there, by you',
     example: 'Ānā, kei a koe.',
@@ -631,10 +324,19 @@ See [[ref|ake|ake]].`,
     english: 'here (by me)',
     example: 'Anei tō pukapuka.',
     exampleTranslation: 'Here is your book.',
-    note: 'Used to present or indicate something near the speaker. Sometimes "anei" is used instead. Refer to [[ref|Ānei, ānā, arā|anei-ana-ara]] for more detail.',
+    note: 'Sometimes "anei" is used instead. Refer to [[ref|Ānei, ānā, arā|anei-ana-ara]] for more detail.',
     validated: true
   },
-  'w-ano': {
+  'w-anga': {
+    maori: `anga`,
+    english: `1) to face or move (in a particular direction)
+2) shell, skeleton, structure, framework`,
+    example: 'Inā kei te mōhio koe ko wai koe, i anga mai koe i hea, kei te mōhio koe, kei te anga atu ki hea.',
+    exampleTranslation: 'If you know who you are and where you are from, then you will know where you are going.',
+    note: '',
+    validated: true
+  },
+  'w-anoo': {
     maori: 'anō',
     english: 'again, also, too, self',
     example: 'Haere mai anō.',
@@ -655,12 +357,12 @@ See [[ref|ake|ake]].`,
   'w-aorangi': {
     maori: 'aorangi',
     english: 'planet',
-    example: '',
-    exampleTranslation: '',
+    example: 'E hia ngā aorangi?',
+    exampleTranslation: 'How many planets are there?',
     note: '',
     validated: true
   },
-  'w-apopo': {
+  'w-aapoopoo': {
     maori: 'āpōpō',
     english: 'tomorrow',
     example: 'Ka haere au āpōpō.',
@@ -668,7 +370,7 @@ See [[ref|ake|ake]].`,
     note: '',
     validated: true
   },
-  'w-aporo': {
+  'w-aaporo': {
     maori: 'āporo',
     english: 'apple',
     example: 'He āporo kākāriki tēnei.',
@@ -680,12 +382,12 @@ See [[ref|ake|ake]].`,
     maori: 'ara',
     english: `1) path, road, way
 2) to rise`,
-    example: '',
-    exampleTranslation: '',
+    example: 'Ka hikōi au i te ara roa.',
+    exampleTranslation: 'I am going to walk the long path.',
     note: '',
     validated: true
   },
-  'w-ara-there': {
+  'w-araa': {
     maori: 'arā',
     english: 'over there, that is',
     example: 'Arā te whare.',
@@ -695,15 +397,15 @@ See [[ref|ake|ake]].`,
 See [[ref|ānei, ānā, arā|anei-ana-ara]].`,
     validated: true
   },
-  'w-arahi': {
+  'w-aarahi': {
     maori: 'ārahi',
     english: 'to lead, guide',
-    example: '',
-    exampleTranslation: '',
+    example: 'Ko te ahurei o te tamaiti ka ārahi i ā tātou mahi.',
+    exampleTranslation: 'Let the uniqueness of the child guide our work.',
     note: '',
     validated: true
   },
-  'w-arai': {
+  'w-aarai': {
     maori: 'ārai',
     english: `1) curtain
 2) to screen off
@@ -718,7 +420,7 @@ See [[ref|ānei, ānā, arā|anei-ana-ara]].`,
     english: 'chief, leader',
     example: 'Ko ia te ariki o te iwi.',
     exampleTranslation: 'He is the chief of the tribe.',
-    note: 'A person of high rank or leadership. In karakia this often refers to "the Lord" or God,',
+    note: 'A person of high rank or leadership. In karakia "Ariki" often refers to "the Lord" or God,',
     validated: true
   },
   'w-aro': {
@@ -732,8 +434,8 @@ See [[ref|ānei, ānā, arā|anei-ana-ara]].`,
   'w-aroha': {
     maori: 'aroha',
     english: 'love, compassion, sympathy',
-    example: '',
-    exampleTranslation: '',
+    example: 'Aroha mai, aroha atu.',
+    exampleTranslation: 'Love and compassion received, love and compassion given.',
     note: '',
     validated: true
   },
@@ -746,7 +448,7 @@ See [[ref|ānei, ānā, arā|anei-ana-ara]].`,
     note: '',
     validated: true
   },
-  'w-ata-gentle': {
+  'w-aata': {
     maori: 'āta',
     english: 'gently, carefully, deliberately',
     example: 'Āta haere.',
@@ -754,7 +456,7 @@ See [[ref|ānei, ānā, arā|anei-ana-ara]].`,
     note: '',
     validated: true
   },
-  'w-ataahua': {
+  'w-aataahua': {
     maori: 'ātaahua',
     english: 'beautiful',
     example: 'He kōtiro ātaahua ia.',
@@ -771,12 +473,12 @@ See [[ref|ānei, ānā, arā|anei-ana-ara]].`,
     note: '',
     validated: true
   },
-  'w-atea': {
+  'w-aatea': {
     maori: 'ātea',
     english: `1) open space
 2) outer space`,
-    example: 'Kei te ātea te kohikohi.',
-    exampleTranslation: 'The gathering is in the open space.',
+    example: 'Kei te ātea te hui.',
+    exampleTranslation: 'The meeting is in the open space.',
     note: 'Refers to open areas or, in modern usage, outer space. The marae ātea is the open area in front of the wharenui on a marae.',
     validated: true
   },
@@ -793,17 +495,34 @@ See [[ref|atu|atu]].`,
   'w-atua': {
     maori: 'atua',
     english: 'god, supernatural being',
-    example: '',
-    exampleTranslation: '',
+    example: 'Ko te mihi tuatahi ki nga atua.',
+    exampleTranslation: 'The first acknowledge is to the gods.',
     note: 'A supernatural being or deity in Māori tradition.',
     validated: true
   },
   'w-au': {
     maori: 'au',
     english: 'I, me',
-    example: 'Kei te pēhea au?',
-    exampleTranslation: 'How am I?',
-    note: 'This is one form of the tūkapi kaupare kiritūnei takitahi (singular first person exclusive [[ref|pronoun|tukapi]]) in te reo Māori.',
+    example: 'Ko wai au?',
+    exampleTranslation: 'Who am I?',
+    note: 'This is one form of the tūkapi kaupare kiritūnei takitahi (singular first person exclusive [[ref|pronoun|tukapi]]) in te reo Māori. An alternative form of it is "ahau".',
+    validated: true
+  },
+  'w-aau': {
+    maori: 'āu',
+    english: 'your (plural ā category possession)',
+    example: 'Kei hea āu pukapuka?',
+    exampleTranslation: 'Where are your books?',
+    note: "This is an [[ref|'a' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'koe' which is the tūkapi kiritūnā takitahi (singular second person pronoun).",
+    validated: true
+  },
+  'w-aua': {
+    maori: 'aua',
+    english: `1) I don't know
+2) those (referring to something previously mentioned in context - plural of taua)`,
+    example: 'He aha tērā? Aua!',
+    exampleTranslation: 'What is that? I don\'t know!',
+    note: 'Depending on intonation can also communicate "who cares?"',
     validated: true
   },
   'w-auahi': {
@@ -822,7 +541,7 @@ See [[ref|atu|atu]].`,
     note: '',
     validated: true
   },
-  'w-aue': {
+  'w-auee': {
     maori: 'auē',
     english: 'alas, expression of woe',
     example: 'Auē! Kua mate ia.',
@@ -831,14 +550,14 @@ See [[ref|atu|atu]].`,
     validated: true
   },
   'w-awa': {
-    maori: 'āwa',
+    maori: 'awa',
     english: 'river',
-    example: 'He nui te āwa.',
+    example: 'He nui te awa.',
     exampleTranslation: 'The river is big.',
     note: '',
     validated: true
   },
-  'w-awangawanga': {
+  'w-aawangawanga': {
     maori: 'āwangawanga',
     english: 'worried, anxious',
     example: 'Kei te āwangawanga au.',
@@ -857,16 +576,16 @@ See [[ref|atu|atu]].`,
   'w-awhi': {
     maori: 'awhi',
     english: 'to hug, embrace',
-    example: '',
-    exampleTranslation: '',
+    example: 'Ka awhi te whaea i tana pēpi',
+    exampleTranslation: 'The mother will embrace her baby.',
     note: '',
     validated: true
   },
-  'w-awhina': {
+  'w-aawhina': {
     maori: 'āwhina',
     english: 'to help',
-    example: '',
-    exampleTranslation: '',
+    example: 'Kei te āwhina ngā tamariki i ō rātou mātua.',
+    exampleTranslation: 'The children are helping their parents.',
     note: '',
     validated: true
   },
@@ -883,19 +602,84 @@ See [[ref|atu|atu]].`,
   },
   'w-ehara': {
     maori: 'ehara',
-    english: 'not, negative marker',
+    english: `1) not, negative marker
+  2) sure enough, for sure`,
     example: 'Ehara tēnei i taku pukapuka.',
     exampleTranslation: 'This is not my book.',
-    note: 'Used to negate nominal sentences (sentences with nouns as predicates).',
+    note: 'Used to negate nominal sentences (sentences with nouns as predicates). See [[ref|whakakāhoretanga|whakakahoretanga]] (negation).',
     validated: true
   },
   'w-eke': {
     maori: 'eke',
     english: `1) to climb up on
 2) to embark`,
-    example: '',
-    exampleTranslation: '',
+    example: 'Ka eke ia ki runga i te pahi.',
+    exampleTranslation: 'She will get onto the bus.',
     note: 'Used for mounting, embarking, boarding. Often combined with other words such as eke ngaru (surf), eke paihikara (cycle) and eke hōiho (horse riding).',
+    validated: true
+  },
+  'w-eenaa': {
+    maori: 'ēnā',
+    english: 'those (near the person being addressed)',
+    example: 'Ko ēnā pukapuka āu?',
+    exampleTranslation: 'Are those your books?',
+    note: '[[ref|Position definitive|demonstrative-determiners]] for objects near listener',
+    validated: true
+  },
+  'w-eenei': {
+    maori: 'ēnei',
+    english: 'these (near the speaker)',
+    example: 'Ko ēnei āku pukapuka.',
+    exampleTranslation: 'These are my books.',
+    note: '[[ref|Position definitive|demonstrative-determiners]] for objects near speaker',
+    validated: true
+  },
+  'w-engari': {
+    maori: 'engari',
+    english: 'but, however',
+    example: 'Kei te ngenge ahau, engari ka haere tonu.',
+    exampleTranslation: 'I am tired, but I will continue on.',
+    note: '',
+    validated: true
+  },
+  'w-eeraa': {
+    maori: 'ērā',
+    english: 'those (distant from both speaker and listener)',
+    example: 'Nā wai ērā kākahu?',
+    exampleTranslation: 'Whose clothes are those?',
+    note: '[[ref|Position definitive|demonstrative-determiners]] for distant objects',
+    validated: true
+  },
+  'w-eetahi': {
+    maori: 'ētahi',
+    english: 'some, several',
+    example: 'Kei konei ētahi tāngata.',
+    exampleTranslation: 'There are some people here.',
+    note: '',
+    validated: true
+  },
+  'w-eetehi': {
+    maori: 'ētehi',
+    english: 'some, several (variant form)',
+    example: 'Kei te hiahia ahau ki ētehi āporo.',
+    exampleTranslation: 'I want some apples.',
+    note: 'Variant form of "ētahi"',
+    validated: true
+  },
+  'w-ha': {
+    maori: 'ha',
+    english: 'oh! what!',
+    example: 'Ha! Kua pakaru te kapu.',
+    exampleTranslation: 'Oh! The cup is broken.',
+    note: 'An expression of surprise.',
+    validated: true
+  },
+  'w-haa': {
+    maori: 'hā',
+    english: 'breath, to breathe',
+    example: 'Hā ki roto. Hā ki waho.',
+    exampleTranslation: 'Breathe in. Breathe out.',
+    note: '',
     validated: true
   },
   'w-haere': {
@@ -906,6 +690,79 @@ See [[ref|atu|atu]].`,
     note: '',
     validated: true
   },
+  'w-haaereere': {
+    maori: 'hāereere',
+    english: 'to wander, roam about',
+    example: 'Kei te hāereere rātou i te ngahere.',
+    exampleTranslation: 'They are wandering in the forest.',
+    note: 'Reduplication indicating continuous action',
+    validated: true
+  },
+  'w-haerenga': {
+    maori: 'haerenga',
+    english: 'journey, trip, expedition',
+    example: 'Kia pai tō haerenga!',
+    exampleTranslation: 'Have a good journey!',
+    note: '[[ref|Nominalisation|nominalisation]] of "haere" (to go)',
+    validated: true
+  },
+  'w-hai': {
+    maori: 'hai',
+    english: 'for, to be used as (variant of "hei")',
+    example: 'Hai aha tēnā?',
+    exampleTranslation: 'What is that for?',
+    note: 'Regional variant of "hei"',
+    validated: true
+  },
+  'w-haina': {
+    maori: 'haina',
+    english: 'to sign, signature',
+    example: 'Haina te pepa.',
+    exampleTranslation: 'Sign the paper.',
+    note: '',
+    validated: true
+  },
+  'w-haka': {
+    maori: 'haka',
+    english: 'performance, dance',
+    example: 'He kaha te haka a te toa rā.',
+    exampleTranslation: 'The haka of that warrior is strong/powerful.',
+    note: '',
+    validated: true
+  },
+  'w-haakari': {
+    maori: 'hākari',
+    english: 'feast, celebration meal',
+    example: 'Nō muri i te hui, ka tū te hākari.',
+    exampleTranslation: 'After the meeting, a feast was held.',
+    note: '',
+    validated: true
+  },
+  'w-haki': {
+    maori: 'haki',
+    english: 'flag',
+    example: 'Kei te kapakapa mai te haki i te hau.',
+    exampleTranslation: 'The flag is fluttering in the wind.',
+    note: 'Derived from "Jack" - an abbreviation of "Union Jack".',
+    validated: true
+  },
+  'w-haakinakina': {
+    maori: 'hākinakina',
+    english: 'sport, recreation',
+    example: 'He pai ki a au ngā momo hākinakina katoa.',
+    exampleTranslation: 'I like all types of sports.',
+    note: '',
+    validated: true
+  },
+  'w-haamama': {
+    maori: 'hāmama',
+    english: `1) to shout, open the mouth
+2) open, gaping`,
+    example: 'Ki te kore koe e whakarongo mai, ka hāmama tōku waha.',
+    exampleTranslation: 'If you don\'t listen, I will shout.',
+    note: 'With verbs for shouting, the doer isn\'t the person, it\'s the mouth.',
+    validated: true
+  },
   'w-hanga': {
     maori: 'hanga',
     english: 'to build, erect, make',
@@ -914,15 +771,47 @@ See [[ref|atu|atu]].`,
     note: '',
     validated: true
   },
-  'w-hangai': {
+  'w-haangai': {
     maori: 'hāngai',
     english: 'opposite, facing',
-    example: '',
-    exampleTranslation: '',
+    example: 'I tū hāngai te whare ki te moana.',
+    exampleTranslation: 'The house stood directly facing the sea.',
     note: '',
     validated: true
   },
-  'w-haora': {
+  'w-hangaia': {
+    maori: 'hangaia',
+    english: 'to build, construct (passive form)',
+    example: 'Kua hangaia e ia tētahi whare hou.',
+    exampleTranslation: 'He has built a new house.',
+    note: 'Passive form of "hanga" (to build)',
+    validated: true
+  },
+  'w-hangarau': {
+    maori: 'hangarau',
+    english: 'technology',
+    example: 'He tino whakahirahira te hangarau hou.',
+    exampleTranslation: 'The new technology is very important.',
+    note: '',
+    validated: true
+  },
+  'w-haangi': {
+    maori: 'hāngi',
+    english: 'earth oven, food cooked in earth oven',
+    example: 'Ka timata te hāngi āpōpō i te ata.',
+    exampleTranslation: 'The hāngi will start tomorrow morning.',
+    note: '',
+    validated: true
+  },
+  'w-hao': {
+    maori: 'hao',
+    english: 'to gather, to catch (as in fishing)',
+    example: 'Kei te hao ika a Hemi.',
+    exampleTranslation: 'James is catching fish.',
+    note: '',
+    validated: true
+  },
+  'w-haaora': {
     maori: 'hāora',
     english: `1) hour
 2) oxygen`,
@@ -931,15 +820,15 @@ See [[ref|atu|atu]].`,
     note: '',
     validated: true
   },
-  'w-haparangi': {
+  'w-haaparangi': {
     maori: 'hāparangi',
     english: 'to shout, bawl',
     example: 'Kaua e hāparangi.',
     exampleTranslation: "Don't shout.",
-    note: '',
+    note: 'With verbs for shouting, the doer isn\'t the person, it\'s the mouth.',
     validated: true
   },
-  'w-hapu': {
+  'w-hapuu': {
     maori: 'hapū',
     english: `1) subtribe
 2) pregnant`,
@@ -952,16 +841,16 @@ See [[ref|atu|atu]].`,
     maori: 'hara',
     english: `1) to make a mistake, transgress
 2) mistake, sin`,
-    example: '',
-    exampleTranslation: '',
+    example: 'E mea ana ahau kia kaua e hara toku māngai.',
+    exampleTranslation: 'I affirm that my mouth shall not transgress. (I will not sin with my words). - Psalms 17:3',
     note: '',
     validated: true
   },
   'w-harakeke': {
     maori: 'harakeke',
     english: 'flax',
-    example: '',
-    exampleTranslation: '',
+    example: 'He kaha ngā muka o te harakeke.',
+    exampleTranslation: 'The fibres of the flax are strong.',
     note: '',
     validated: true
   },
@@ -986,8 +875,8 @@ See [[ref|atu|atu]].`,
     maori: 'hari',
     english: `1) to carry, take
 2) to feel happy`,
-    example: '',
-    exampleTranslation: '',
+    example: 'Mā wai e hari ēnei pukapuka ki te whare pukapuka?',
+    exampleTranslation: 'Who will take/carry these books to the library?',
     note: '',
     validated: true
   },
@@ -995,7 +884,7 @@ See [[ref|atu|atu]].`,
     maori: 'haria',
     english: 'be carried',
     example: 'Kua haria e ia.',
-    exampleTranslation: 'It has been carried by him/her.',
+    exampleTranslation: 'It has been carried by her.',
     note: "Passive form of 'hari' (to carry).",
     validated: true
   },
@@ -1031,11 +920,11 @@ See [[ref|atu|atu]].`,
     note: '',
     validated: true
   },
-  'w-haunga-besides': {
+  'w-haaunga': {
     maori: 'hāunga',
     english: 'besides, apart from',
-    example: '',
-    exampleTranslation: '',
+    example: 'I tae mai te katoa ki te hui, hāunga ko Mere.',
+    exampleTranslation: 'Everyone came to the meeting, except for Mere',
     note: '',
     validated: true
   },
@@ -1050,12 +939,20 @@ See [[ref|atu|atu]].`,
   'w-haurua': {
     maori: 'haurua/hāwhe',
     english: 'half',
-    example: '',
-    exampleTranslation: '',
+    example: 'Homai te haurua o te keke.',
+    exampleTranslation: 'Give me half of the cake.',
     note: '',
     validated: true
   },
-  'w-he-wrong': {
+  'w-he': {
+    maori: 'he',
+    english: 'a, some, indefinite article',
+    example: 'He pukapuka tēnei.',
+    exampleTranslation: 'This is a book.',
+    note: 'The [[ref|pūnoa|pumau]] (indefinite article).',
+    validated: true
+  },
+  'w-hee': {
     maori: 'hē',
     english: 'wrong, error, mistake',
     example: 'Nōku te hē.',
@@ -1104,7 +1001,7 @@ See [[ref|atu|atu]].`,
     note: 'heke + nominal suffix -nga',
     validated: true
   },
-  'w-heki': {
+  'w-heeki': {
     maori: 'hēki',
     english: 'egg',
     example: 'E hia ngā hēki?',
@@ -1123,8 +1020,8 @@ See [[ref|atu|atu]].`,
   'w-heoi': {
     maori: 'hēoi',
     english: 'and so, therefore',
-    example: '',
-    exampleTranslation: '',
+    example: 'I hiahia ia ki te haere ki te takutai, hēoi ka timata te ua.',
+    exampleTranslation: 'She wanted to go to the beach, however it started to rain.',
     note: '',
     validated: true
   },
@@ -1139,12 +1036,12 @@ See [[ref|atu|atu]].`,
   'w-herea': {
     maori: 'herea',
     english: 'be tied',
-    example: '',
-    exampleTranslation: '',
+    example: 'He waka ianei e herea?',
+    exampleTranslation: 'Is this a canoe that can be tied up? (A whakatauaki about the inevitability of death.)',
     note: "Passive form of 'here' (to tie). Here + passive suffix -a.",
     validated: true
   },
-  'w-hi': {
+  'w-hii': {
     maori: 'hī',
     english: 'to fish with a line',
     example: 'I haere mātou ki te hī ika.',
@@ -1180,8 +1077,8 @@ See [[ref|atu|atu]].`,
     maori: 'hiki',
     english: `1) to lift up, raise,
 2) to carry in arms, to nurse`,
-    example: '',
-    exampleTranslation: '',
+    example: 'Kaua e hiki tēnā, he wera rawa!',
+    exampleTranslation: 'Don\'t lift that, it\'s too hot!',
     note: '',
     validated: true
   },
@@ -1189,12 +1086,12 @@ See [[ref|atu|atu]].`,
     maori: 'hiko',
     english: `1) lightning, to flash
 2) electricity`,
-    example: '',
-    exampleTranslation: '',
+    example: 'He taputapu hiko tēnei.',
+    exampleTranslation: 'This is an electrical device.',
     note: '',
     validated: true
   },
-  'w-hikoi': {
+  'w-hiikoi': {
     maori: 'hīkoi',
     english: 'to walk, to step, to march',
     example: 'I hīkoi mātou ki te marae.',
@@ -1229,8 +1126,8 @@ See [[ref|atu|atu]].`,
   'w-hinu': {
     maori: 'hinu',
     english: 'oil, fat',
-    example: '',
-    exampleTranslation: '',
+    example: 'Ka kitea a Matariki, ka wera te hinu.',
+    exampleTranslation: 'When Matariki is seen, the fat is heated.',
     note: '',
     validated: true
   },
@@ -1245,17 +1142,17 @@ See [[ref|atu|atu]].`,
   'w-hoa': {
     maori: 'hoa',
     english: 'friend',
-    example: '',
-    exampleTranslation: '',
-    note: '',
+    example: 'Kei te haere au ki te whare o tōku hoa.',
+    exampleTranslation: 'I am going to my friend\'s house.',
+    note: 'Any word derived from "hoa" is in the [[ref|\'o\' category|a-o-categories]]. This includes hoariri (enemy).',
     validated: true
   },
   'w-hoariri': {
     maori: 'hoariri',
     english: 'enemy',
-    example: '',
-    exampleTranslation: '',
-    note: '',
+    example: 'Ko ia te hoariri nui o te iwi.',
+    exampleTranslation: 'He/She is the great enemy of the people/tribe',
+    note: 'Any word derived from "hoa" is in the [[ref|\'o\' category|a-o-categories]].',
     validated: true
   },
   'w-hoatu': {
@@ -1274,7 +1171,7 @@ See [[ref|atu|atu]].`,
     note: '',
     validated: true
   },
-  'w-hoha': {
+  'w-hoohaa': {
     maori: 'hōhā',
     english: 'to be annoyed',
     example: 'Kei te hōhā au ki a ia.',
@@ -1282,7 +1179,7 @@ See [[ref|atu|atu]].`,
     note: '',
     validated: true
   },
-  'w-hohonu': {
+  'w-hoohonu': {
     maori: 'hōhonu',
     english: `1) deep
 2) esoteric`,
@@ -1291,7 +1188,7 @@ See [[ref|atu|atu]].`,
     note: 'Describes significant depth, physically or metaphorically.',
     validated: true
   },
-  'w-hoia': {
+  'w-hooia': {
     maori: 'hōia',
     english: 'soldier, warrior',
     example: 'He hōia ia i te pakanga.',
@@ -1299,7 +1196,7 @@ See [[ref|atu|atu]].`,
     note: '',
     validated: true
   },
-  'w-hoiho': {
+  'w-hooiho': {
     maori: 'hōiho',
     english: 'horse',
     example: 'Kei te oma te hōiho.',
@@ -1328,7 +1225,7 @@ See [[ref|atu|atu]].`,
     maori: 'hoko',
     english: 'to buy, sell',
     example: 'Kei te hoko kai ia.',
-    exampleTranslation: 'He/she is buying food.',
+    exampleTranslation: 'He is buying food.',
     note: '',
     validated: true
   },
@@ -1336,7 +1233,7 @@ See [[ref|atu|atu]].`,
     maori: 'hokohoko',
     english: 'to shop, trade',
     example: 'Kei te hokohoko ia ki te toa.',
-    exampleTranslation: 'He/she is shopping at the store.',
+    exampleTranslation: 'She is shopping at the store.',
     note: '',
     validated: true
   },
@@ -1348,7 +1245,7 @@ See [[ref|atu|atu]].`,
     note: "Passive form of 'hoko' (to buy/sell). hoko + passive suffix -na",
     validated: true
   },
-  'w-homai': {
+  'w-hoomai': {
     maori: 'hōmai',
     english: 'to give (to speaker)',
     example: 'Hōmai te pakipaki.',
@@ -1359,16 +1256,16 @@ See [[ref|atu|atu]].`,
   'w-hono': {
     maori: 'hono',
     english: 'to join together',
-    example: '',
-    exampleTranslation: '',
+    example: 'Ka hono ngā awa e rua.',
+    exampleTranslation: 'The two rivers join.',
     note: '',
     validated: true
   },
   'w-hopu': {
     maori: 'hopu',
     english: 'to catch',
-    example: '',
-    exampleTranslation: '',
+    example: 'Ka hopu te ngeru i te kiore.',
+    exampleTranslation: 'The cat catches the mouse.',
     note: '',
     validated: true
   },
@@ -1376,8 +1273,8 @@ See [[ref|atu|atu]].`,
     maori: 'horo',
     english: `1) to fall down, crumble, slip
 2) quick`,
-    example: '',
-    exampleTranslation: '',
+    example: 'Kua horo nga pereki.',
+    exampleTranslation: 'The bricks have fallen down.',
     note: '',
     validated: true
   },
@@ -1397,7 +1294,7 @@ See [[ref|atu|atu]].`,
     note: '',
     validated: true
   },
-  'w-hu': {
+  'w-huu': {
     maori: 'hū',
     english: 'shoe',
     example: 'He pai ō hū.',
@@ -1413,6 +1310,14 @@ See [[ref|atu|atu]].`,
     example: 'Kei te kai hua rākau au.',
     exampleTranslation: 'I am eating fruit.',
     note: '',
+    validated: true
+  },
+  'w-huakina': {
+    maori: 'huakina',
+    english: 'open, to open',
+    example: 'Huakina te kūaha.',
+    exampleTranslation: 'Open the door.',
+    note: 'Passive form of "huaki"',
     validated: true
   },
   'w-huarahi': {
@@ -1439,11 +1344,29 @@ See [[ref|atu|atu]].`,
     note: 'A culturally significant bird in te ao Māori.',
     validated: true
   },
+  'w-huka': {
+    maori: 'huka',
+    english: `1) ice, frost
+2) sugar
+3) foam`,
+    example: 'He nui rawa te huka i roto i tēnei inu.',
+    exampleTranslation: 'There is too much sugar in this drink.',
+    note: '',
+    validated: true
+  },
+  'w-huna': {
+    maori: 'huna',
+    english: 'to hide',
+    example: 'Kei te huna ngā tamariki.',
+    exampleTranslation: 'The children are hiding.',
+    note: '',
+    validated: true
+  },
   'w-hunga': {
     maori: 'hunga',
     english: 'group of people',
-    example: '',
-    exampleTranslation: '',
+    example: 'He hunga kaha rātou ki te mahi.',
+    exampleTranslation: 'They are a group of strong workers.',
     note: '',
     validated: true
   },
@@ -1455,6 +1378,31 @@ See [[ref|atu|atu]].`,
     note: 'Describes rotation, changing direction, or transformation.',
     validated: true
   },
+  'w-hurihuri': {
+    maori: 'hurihuri',
+    english: 'to turn around and around, repeatedly',
+    example: 'Kei te hurihuri te wīra.',
+    exampleTranslation: 'The wheel is spinning. ',
+    note: '',
+    validated: true
+  },
+  'w-huritau': {
+    maori: 'huritau',
+    english: 'birthday',
+    example: 'Hari huritau ki a koe!',
+    exampleTranslation: 'Happy birthday to you!',
+    note: '',
+    validated: true
+  },
+  'w-huruhuru': {
+    maori: 'huruhuru',
+    english: `1) body hair, fur
+2) feather`,
+    example: 'He ao te rangi ka uhia a ma te huruhuru te manu ka rere ai.',
+    exampleTranslation: 'It requires clouds to clothe heaven and feathers to make a bird fly.',
+    note: '',
+    validated: true
+  },
   'w-i': {
     maori: 'i',
     english: 'past tense marker, object marker, from',
@@ -1463,9 +1411,17 @@ See [[ref|atu|atu]].`,
     note: 'Has multiple grammatical functions depending on context, including communicating past tense or indicating the direct object of a verbal sentence.',
     validated: true
   },
+  'w-i-naaianei': {
+    maori: 'i nāianei',
+    english: 'now',
+    example: 'Kei te mahi ahau i nāianei.',
+    exampleTranslation: 'I am working now.',
+    note: 'Sometimes written as one word "ināianei"',
+    validated: true
+  },
   'w-ia': {
     maori: 'ia',
-    english: 'he, she, him, her, they (singular)',
+    english: 'he/she, him/her, they/them (singular)',
     example: 'Kei te pānui ia.',
     exampleTranslation: 'He/she is reading.',
     note: 'This is the tūkapi kiritūrā takitahi (singular third person [[ref|pronoun|tukapi]]) in te reo Māori. It does not communicate any information about gender, unlike he/she in English.',
@@ -1479,11 +1435,43 @@ See [[ref|atu|atu]].`,
     note: 'Directional particle indicating downward movement. See [[ref|iho|iho]]',
     validated: true
   },
+  'w-ihu': {
+    maori: 'ihu',
+    english: 'nose, bow of a vessel',
+    example: 'He ihu nui tōna.',
+    exampleTranslation: 'She has a big nose.',
+    note: '',
+    validated: true
+  },
   'w-ika': {
     maori: 'ika',
     english: 'fish',
     example: 'Kei te haere au ki te hī ika.',
     exampleTranslation: 'I am going fishing.',
+    note: '',
+    validated: true
+  },
+  'w-ina': {
+    maori: 'ina',
+    english: 'when, if',
+    example: 'Ina tae mai koe, ka haere tāua.',
+    exampleTranslation: 'When you arrive, we will go.',
+    note: '',
+    validated: true
+  },
+  'w-inaa': {
+    maori: 'inā',
+    english: 'behold, look here, indeed',
+    example: 'Inā te pai o te kai!',
+    exampleTranslation: 'How good the food is!',
+    note: 'Used for emphasis or to draw attention',
+    validated: true
+  },
+  'w-ine': {
+    maori: 'ine',
+    english: 'to measure',
+    example: 'Kei te ine ia i te roa o te rūma.',
+    exampleTranslation: 'He is measuring the length of the room.',
     note: '',
     validated: true
   },
@@ -1495,11 +1483,52 @@ See [[ref|atu|atu]].`,
     note: 'Used for personal names, place names, and names of things.',
     validated: true
   },
+  'w-inu': {
+    maori: 'inu',
+    english: 'to drink',
+    example: 'Kei te inu wai ahau.',
+    exampleTranslation: 'I am drinking water.',
+    note: '',
+    validated: true
+  },
+  'w-ipu': {
+    maori: 'ipu',
+    english: 'container, bowl, vessel',
+    example: 'Horoia te ipu.',
+    exampleTranslation: 'Wash the bowl.',
+    note: '',
+    validated: true
+  },
+  'w-ira': {
+    maori: 'ira',
+    english: `1) dot, spot, decimal point
+2) gene, particle`,
+    example: 'He kākahu whero me ngā ira pango.',
+    exampleTranslation: 'It\'s a red dress with black dots.',
+    note: '',
+    validated: true
+  },
+  'w-irirangi': {
+    maori: 'irirangi',
+    english: 'radio',
+    example: 'Kei te whakarongo ahau ki te reo irirangi.',
+    exampleTranslation: 'I am listening to the radio.',
+    note: 'Usually as "reo irirangi".',
+    validated: true
+  },
   'w-iti': {
     maori: 'iti',
     english: 'small, little',
     example: 'He pēpi iti.',
     exampleTranslation: 'A small baby.',
+    note: '',
+    validated: true
+  },
+  'w-iwa': {
+    maori: 'iwa',
+    english: 'nine',
+    example: 'E iwa ngā āporo.',
+    exampleTranslation: 'There are nine apples.',
     note: '',
     validated: true
   },
@@ -1516,10 +1545,10 @@ See [[ref|atu|atu]].`,
     english: 'verbal particle',
     example: 'Ka haere au āpōpō.',
     exampleTranslation: 'I will go tomorrow.',
-    note: '',
+    note: 'Verbal particle with a range of meanings, see [[ref|ka|ka]].',
     validated: true
   },
-  'w-ka-burn': {
+  'w-kaa': {
     maori: 'kā',
     english: 'to burn, be alight',
     example: 'Kei te kā te ahi.',
@@ -1574,7 +1603,7 @@ See [[ref|atu|atu]].`,
     english: 'teacher',
     example: 'Ko wai tō kaiako?',
     exampleTranslation: 'Who is your teacher?',
-    note: "From 'kai-' (agent prefix) + 'ako' (to teach/learn).",
+    note: "From 'kai-' (agentive prefix) + 'ako' (to teach/learn).",
     validated: true
   },
   'w-kaikorero': {
@@ -1582,7 +1611,7 @@ See [[ref|atu|atu]].`,
     english: 'speaker, orator',
     example: 'He kaikōrero rongonui ia.',
     exampleTranslation: 'He/she is a famous speaker.',
-    note: "From 'kai-' + 'kōrero' (to speak).",
+    note: "From 'kai-' (agentive prefix) + 'kōrero' (to speak).",
     validated: true
   },
   'w-kaimahi': {
@@ -1602,6 +1631,14 @@ See [[ref|atu|atu]].`,
     validated: true
   },
   'w-kainga': {
+    maori: 'kainga',
+    english: 'to be eaten',
+    example: 'I kainga ngā pihikete e ngā tamariki.',
+    exampleTranslation: 'The biscuits were eaten by the children. ',
+    note: 'Passive form of "kai" (to eat).',
+    validated: true
+  },
+  'w-kaainga': {
     maori: 'kāinga',
     english: 'home',
     example: 'Kei te haere au ki te kāinga.',
@@ -1617,15 +1654,15 @@ See [[ref|atu|atu]].`,
     note: '',
     validated: true
   },
-  'w-kaiputaiao': {
+  'w-kaipuutaiao': {
     maori: 'kaipūtaiao',
     english: 'scientist',
     example: 'He kaipūtaiao ia.',
-    exampleTranslation: 'He/she is a scientist.',
+    exampleTranslation: 'He is a scientist.',
     note: "From 'kai-' (agentive prefix) + 'pūtaiao' (science).",
     validated: true
   },
-  'w-kaita': {
+  'w-kaitaa': {
     maori: 'kaitā',
     english: 'big, large, sturdy of build',
     example: 'He tangata kaitā ia.',
@@ -1633,11 +1670,11 @@ See [[ref|atu|atu]].`,
     note: '',
     validated: true
   },
-  'w-kaitakaro': {
+  'w-kaitaakaro': {
     maori: 'kaitākaro',
     english: 'player, sportsperson',
     example: 'He kaitākaro whutupōro ia.',
-    exampleTranslation: 'He/she is a rugby player.',
+    exampleTranslation: 'She is a rugby player.',
     note: "From 'kai-' (agentive prefix) + 'tākaro' (to play).",
     validated: true
   },
@@ -1653,7 +1690,7 @@ See [[ref|atu|atu]].`,
     maori: 'kaituhi',
     english: 'writer, author',
     example: 'He kaituhi pukapuka ia.',
-    exampleTranslation: 'He/she is a book author.',
+    exampleTranslation: 'He is a book author.',
     note: "From 'kai-' (agentive prefix) + 'tuhi' (to write).",
     validated: true
   },
@@ -1661,19 +1698,19 @@ See [[ref|atu|atu]].`,
     maori: 'kaiwhakahaere',
     english: 'manager, boss, administrator, director',
     example: 'Ko ia te kaiwhakahaere.',
-    exampleTranslation: 'He/she is the manager.',
+    exampleTranslation: 'She is the manager.',
     note: "From 'kai-' (agentive prefix) + 'whakahaere' (to manage).",
     validated: true
   },
-  'w-kakahu': {
+  'w-kaakahu': {
     maori: 'kākahu',
     english: 'clothing, garment',
     example: 'He hou ōna kākahu.',
-    exampleTranslation: 'His/her clothes are new.',
+    exampleTranslation: 'Her clothes are new.',
     note: '',
     validated: true
   },
-  'w-kakano': {
+  'w-kaakano': {
     maori: 'kākano',
     english: 'seed',
     example: 'Whakatōkia te kākano.',
@@ -1689,7 +1726,7 @@ See [[ref|atu|atu]].`,
     note: '',
     validated: true
   },
-  'w-kakariki': {
+  'w-kaakaariki': {
     maori: 'kākāriki',
     english: 'green',
     example: 'He kākāriki te rākau.',
@@ -1713,7 +1750,7 @@ See [[ref|atu|atu]].`,
     note: '',
     validated: true
   },
-  'w-kaki': {
+  'w-kakii': {
     maori: 'kakī',
     english: 'neck',
     example: 'Kei te mamae tōku kakī.',
@@ -1724,12 +1761,12 @@ See [[ref|atu|atu]].`,
   'w-kamo': {
     maori: 'kamo',
     english: 'eye',
-    example: '',
-    exampleTranslation: '',
+    example: 'Waiwai ana te roimata ki ōku kamo',
+    exampleTranslation: 'Tears are welling up in my eyes.',
     note: '',
     validated: true
   },
-  'w-kanga': {
+  'w-kaanga': {
     maori: 'kānga',
     english: 'corn',
     example: 'He reka te kānga.',
@@ -1769,7 +1806,23 @@ See [[ref|atu|atu]].`,
     note: '',
     validated: true
   },
-  'w-kapata': {
+  'w-kaaore': {
+    maori: 'kāore',
+    english: 'not - negative used for verb sentences',
+    example: 'Kāore rātou i tae mai ki te hui.',
+    exampleTranslation: 'They did not come to the meeting.',
+    note: '',
+    validated: true
+  },
+  'w-kapa': {
+    maori: 'kapa',
+    english: 'group or row of people',
+    example: 'He kapa kaha rātou.',
+    exampleTranslation: 'They are a strong team/group.',
+    note: '',
+    validated: true
+  },
+  'w-kaapata': {
     maori: 'kāpata',
     english: 'cupboard',
     example: 'Kei roto i te kāpata.',
@@ -1777,7 +1830,7 @@ See [[ref|atu|atu]].`,
     note: '',
     validated: true
   },
-  'w-kapene': {
+  'w-kaapene': {
     maori: 'kāpene',
     english: 'captain',
     example: 'Ko wai te kāpene o te waka?',
@@ -1793,7 +1846,7 @@ See [[ref|atu|atu]].`,
     note: '',
     validated: true
   },
-  'w-kapia': {
+  'w-kaapia': {
     maori: 'kāpia',
     english: 'glue',
     example: 'Homai te kāpia.',
@@ -1812,8 +1865,8 @@ See [[ref|atu|atu]].`,
   'w-kapua': {
     maori: 'kapua',
     english: 'cloud',
-    example: '',
-    exampleTranslation: '',
+    example: 'He maha ngā kapua.',
+    exampleTranslation: 'There are a lot of clouds.',
     note: '',
     validated: true
   },
@@ -1825,13 +1878,817 @@ See [[ref|atu|atu]].`,
     note: '',
     validated: true
   },
-  'w-karahe': {
+  'w-karaahe': {
     maori: 'karāhe',
     english: 'glass, mirror',
     example: 'Kei hea te karāhe?',
     exampleTranslation: 'Where is the mirror?',
     note: '',
     validated: true
+  },
+  'w-karaka': {
+    maori: 'karaka',
+    english: `1) orange\
+2) clock`,
+    example: 'He karaka te ārani.',
+    exampleTranslation: 'The orange is orange.',
+    note: 'Also the name of a native tree with orange berries',
+    validated: true
+  },
+  'w-karakia': {
+    maori: 'karakia',
+    english: 'prayer, ritual chant',
+    example: 'Me karakia tātou.',
+    exampleTranslation: 'Let\'s pray.',
+    note: '',
+    validated: true
+  },
+  'w-karanga': {
+    maori: 'karanga',
+    english: 'to call',
+    example: 'Ka karanga mai ia ki ahau.',
+    exampleTranslation: 'She calls out to me',
+    note: '',
+    validated: true
+  },
+  'w-karani': {
+    maori: 'karani',
+    english: 'granny, grandmother',
+    example: 'He tino mohio tōku karani ki te raranga.',
+    exampleTranslation: 'My granny is very skilled at weaving.',
+    note: '',
+    validated: true
+  },
+  'w-kararehe': {
+    maori: 'kararehe',
+    english: 'animal',
+    example: 'He kararehe nui te hōiho.',
+    exampleTranslation: 'The horse is a big animal.',
+    note: '',
+    validated: true
+  },
+  'w-kare': {
+    maori: 'kare',
+    english: `1) dear - a term of address
+2) ripple
+3) stove, heater`,
+    example: 'E kare, kei te pēhea koe?',
+    exampleTranslation: 'Dear, how are you?',
+    note: '',
+    validated: true
+  },
+  'w-kaare': {
+    maori: 'kāre',
+    english: 'not - negative word',
+    example: 'Kāre au e mōhio ki hea ka tīmata.',
+    exampleTranslation: 'I don\'t know where to start',
+    note: 'Synonym for kāore.',
+    validated: true
+  },
+  'w-karere': {
+    maori: 'karere',
+    english: 'messenger',
+    example: 'I tae mai te karere me te kōrero nui.',
+    exampleTranslation: 'The messenger arrived with important news.',
+    note: '',
+    validated: true
+  },
+  'w-kaareti': {
+    maori: 'kāreti',
+    english: `1) carrot
+2) college`,
+    example: 'He pai ki te rāpeti te kai kāreti.',
+    exampleTranslation: 'The rabbit likes eating carrots.',
+    note: '',
+    validated: true
+  },
+  'w-kaari': {
+    maori: 'kāri',
+    english: 'card, playing card',
+    example: 'Riwhiriwhia ngā kāri.',
+    exampleTranslation: 'Riffle (shuffle) the cards.',
+    note: '',
+    validated: true
+  },
+  'w-karu': {
+    maori: 'karu',
+    english: 'eye',
+    example: 'He karu kahurangi ōna.',
+    exampleTranslation: 'She has blue eyes.',
+    note: '',
+    validated: true
+  },
+  'w-kata': {
+    maori: 'kata',
+    english: 'to laugh',
+    example: 'He kotahi nā Tūhoe ka kata te pō',
+    exampleTranslation: 'Even with only one Tūhoe, the night laughs (a whakatauaki).',
+    note: '',
+    validated: true
+  },
+  'w-kaatahi': {
+    maori: 'kātahi',
+    english: 'then',
+    example: 'Ka kai ia, kātahi ka moe.',
+    exampleTranslation: 'He eats, and then sleeps.',
+    note: '',
+    validated: true
+  },
+  'w-katakata': {
+    maori: 'katakata',
+    english: 'to laugh (frequently), laughter',
+    example: 'Ko te katakata te rongoā pai rawa atu.',
+    exampleTranslation: 'Laughter is the best medicine.',
+    note: '',
+    validated: true
+  },
+  'w-kaati': {
+    maori: 'kāti',
+    english: 'stop, cease (as an interjection or negative command)',
+    example: 'Kāti te katakata!',
+    exampleTranslation: 'Stop laughing!',
+    note: '',
+    validated: true
+  },
+  'w-katoa': {
+    maori: 'katoa',
+    english: 'all',
+    example: 'I kite ahau i ngā manu katoa.',
+    exampleTranslation: 'I saw all the birds.',
+    note: '',
+    validated: true
+  },
+  'w-kau': {
+    maori: 'kau',
+    english: `1) manner particle with various meanings including solitarily, unreservedly, exclusively
+2) cow
+3) to swim`,
+    example: 'Kāore kau he kai i roto i te puku',
+    exampleTranslation: 'There is no food in the stomach.',
+    note: '',
+    validated: true
+  },
+  'w-kaua': {
+    maori: 'kaua',
+    english: 'do not - negative word',
+    example: 'Kaua e whakamā.',
+    exampleTranslation: 'Don\'t be shy/embarassed.',
+    note: '',
+    validated: true
+  },
+  'w-kauaka': {
+    maori: 'kauaka',
+    english: 'do not- negative word',
+    example: 'Kauaka e whakamā.',
+    exampleTranslation: 'Don\'t be shy/embarassed.',
+    note: 'Variant of kaua.',
+    validated: true
+  },
+  'w-kauhoe': {
+    maori: 'kauhoe',
+    english: 'to swim',
+    example: 'Me ako koe ki te kauhoe.',
+    exampleTranslation: 'You should learn to swim.',
+    note: '',
+    validated: true
+  },
+  'w-kaukau': {
+    maori: 'kaukau',
+    english: 'to bathe',
+    example: 'He pai ki te kaukau i te ata.',
+    exampleTranslation: 'It\'s nice to bathe in the morning.',
+    note: '',
+    validated: true
+  },
+  'w-kaumaatua': {
+    maori: 'kaumātua',
+    english: 'elder, elderly',
+    example: 'Kei te noho ngā kaumātua i runga i te paepae.',
+    exampleTranslation: 'The elders are sitting on the speakers\' bench.',
+    note: '',
+    validated: true
+  },
+  'w-kaupapa': {
+    maori: 'kaupapa',
+    english: 'topic, subject, theme',
+    example: 'He aha te kaupapa o te hui?',
+    exampleTranslation: 'What is the topic/agenda of the meeting?',
+    note: '',
+    validated: true
+  },
+  'w-kaute': {
+    maori: 'kaute',
+    english: 'to count',
+    example: 'Kei te kaute ahau i aku moni.',
+    exampleTranslation: 'I am counting my money.',
+    note: '',
+    validated: true
+  },
+  'w-kauwhata': {
+    maori: 'kauwhata',
+    english: 'graph',
+    example: 'Tirohia tēnei kauwhata e whakaatu ana i ngā hoko.',
+    exampleTranslation: 'Look at this graph that shows the sales.',
+    note: '',
+    validated: true
+  },
+  'w-kaawana': {
+    maori: 'kāwana',
+    english: 'government, governor',
+    example: 'He kaupapa tēnei nā te kāwana.',
+    exampleTranslation: 'This is a government initiative.',
+    note: '',
+    validated: true
+  },
+  'w-kaawanatanga': {
+    maori: 'kāwanatanga',
+    english: 'government',
+    example: 'He rerekē ngā momo kāwanatanga huri noa i te ao.',
+    exampleTranslation: 'There are different types of government around the world.',
+    note: 'kāwana + nominal suffix "-tanga"',
+    validated: true
+  },
+  'w-kawe': {
+    maori: 'kawe',
+    english: 'to carry',
+    example: 'Kei te kawe ahau i ngā pukapuka.',
+    exampleTranslation: 'I am carrying the books.',
+    note: '',
+    validated: true
+  },
+  'w-kawea': {
+    maori: 'kawea',
+    english: 'to be carried',
+    example: 'Kawea mai ngā tūru.',
+    exampleTranslation: 'Bring the chairs here.',
+    note: '',
+    validated: true
+  },
+  'w-kawenga': {
+    maori: 'kawenga',
+    english: `1) load, burden, luggage
+2) obligation, liability`,
+    example: 'He taimaha rawa tēnei kawenga māku.',
+    exampleTranslation: 'This load is too heavy for me.',
+    note: 'kawe + nominal suffix "-nga"',
+    validated: true
+  },
+  'w-kaawhe': {
+    maori: 'kāwhe',
+    english: 'calf',
+    example: 'He kāwhe hou tēnei i te pāmu.',
+    exampleTranslation: 'This is a new calf on the farm.',
+    note: '',
+    validated: true
+  },
+  'w-kee': {
+    maori: 'kē',
+    english: 'already, instead',
+    example: 'Kua kai kē au.',
+    exampleTranslation: 'I have already eaten.',
+    note: 'See [[ref|kē|ke]]',
+    validated: true
+  },
+  'w-keehua': {
+    maori: 'kēhua',
+    english: 'ghost',
+    example: 'He pai ki ngā tamariki ngā pūrākau kēhua.',
+    exampleTranslation: 'Children like ghost stories.',
+    note: '',
+    validated: true
+  },
+  'w-kei': {
+    maori: 'kei',
+    english: `1) present time and location preposition
+2) verbal particle for continuing present/future action`,
+    example: 'Kei te tiro kē au.',
+    exampleTranslation: 'I am already looking.',
+    note: '',
+    validated: true
+  },
+  'w-keke': {
+    maori: 'keke',
+    english: 'cake',
+    example: 'Kei te kai au i te keke.',
+    exampleTranslation: 'I am eating the cake.',
+    note: '',
+    validated: true
+  },
+  'w-kekeno': {
+    maori: 'kekeno',
+    english: 'seal',
+    example: 'Kei te takoto te kekeno i runga i ngā kōhatu.',
+    exampleTranslation: 'The seal is lying on the rocks.',
+    note: '',
+    validated: true
+  },
+  'w-keemu': {
+    maori: 'kēmu',
+    english: 'game',
+    example: 'He aha te ingoa o tēnei kēmu?',
+    exampleTranslation: 'What is the name of this game?',
+    note: '',
+    validated: true
+  },
+  'w-kete': {
+    maori: 'kete',
+    english: 'basket',
+    example: 'He mea raranga tēnei kete.',
+    exampleTranslation: 'This basket is woven.',
+    note: '',
+    validated: true
+  },
+  'w-ki': {
+    maori: 'ki',
+    english: `1) to, towards
+2) at, in`,
+    example: 'Titiro ki te manu.',
+    exampleTranslation: 'Look at the bird.',
+    note: 'A particle with a variety of different meanings, generally focused on motion towards something.',
+    validated: true
+  },
+  'w-kii': {
+    maori: 'kī',
+    english: `1) to say
+2) to be full`,
+    example: 'He aha tāu i kī mai?',
+    exampleTranslation: 'What did you say?',
+    note: '',
+    validated: true
+  },
+  'w-kia': {
+    maori: 'kia',
+    english: `1) used to suggest something should be
+2) used to say how many things are needed
+3) used to indicate purpose`,
+    example: 'Kia pai te rā.',
+    exampleTranslation: 'Have a good day.',
+    note: 'A particle with a wide range of uses.',
+    validated: true
+  },
+  'w-kiihai': {
+    maori: 'kīhai',
+    english: 'not - negative word',
+    example: 'Kīhai au i haere ki te hui.',
+    exampleTranslation: 'I did not go to the meeting.',
+    note: '',
+    validated: true
+  },
+  'w-kiiia': {
+    maori: 'kīia',
+    english: 'to be said',
+    example: 'He aha te kupu i kīia?',
+    exampleTranslation: 'What was the word that was said?',
+    note: '',
+    validated: true
+  },
+  'w-kimi': {
+    maori: 'kimi',
+    english: 'to seek, look for',
+    example: 'Kei te kimi ahau i aku kī.',
+    exampleTranslation: 'I am looking for my keys.',
+    note: '',
+    validated: false
+  },
+  'w-kimihia': {
+    maori: 'kimihia',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kino': {
+    maori: 'kino',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kiore': {
+    maori: 'kiore',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kiri': {
+    maori: 'kiri',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kirikiri': {
+    maori: 'kirikiri',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kiromita': {
+    maori: 'kiromita',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kite': {
+    maori: 'kite',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kitea': {
+    maori: 'kitea',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kitenga': {
+    maori: 'kitenga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kiwi': {
+    maori: 'kiwi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-ko': {
+    maori: 'ko',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-koo': {
+    maori: 'kō',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-koa': {
+    maori: 'koa',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-koe': {
+    maori: 'koe',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-koha': {
+    maori: 'koha',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-koohanga': {
+    maori: 'kōhanga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-koohatu': {
+    maori: 'kōhatu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kohi': {
+    maori: 'kohi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kohikohi': {
+    maori: 'kohikohi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-koohua': {
+    maori: 'kōhua',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-koi': {
+    maori: 'koi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-koia': {
+    maori: 'koia',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-koina': {
+    maori: 'koina',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-koinei': {
+    maori: 'koinei',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kooiwi': {
+    maori: 'kōiwi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kookaa': {
+    maori: 'kōkā',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kookiri': {
+    maori: 'kōkiri',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-konaa': {
+    maori: 'konā',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-konei': {
+    maori: 'konei',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kongakonga': {
+    maori: 'kongakonga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-koopae': {
+    maori: 'kōpae',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kore': {
+    maori: 'kore',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-koorere': {
+    maori: 'kōrere',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-koorero': {
+    maori: 'kōrero',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-koorerorero': {
+    maori: 'kōrerorero',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-koorerotia': {
+    maori: 'kōrerotia',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-koro': {
+    maori: 'koro',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-koroua': {
+    maori: 'koroua',
+    english: 'elderly man, grandfather',
+    example: 'He korero pūrākau taku koroua.',
+    exampleTranslation: 'My grandfather tells stories.',
+    note: 'Often the storyteller and holder of family history',
+    validated: false
+  },
+  'w-koorua': {
+    maori: 'kōrua',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kotahi': {
+    maori: 'kotahi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kootiro': {
+    maori: 'kōtiro',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kootuku': {
+    maori: 'kōtuku',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-koutou': {
+    maori: 'koutou',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-koowhai': {
+    maori: 'kōwhai',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kua': {
+    maori: 'kua',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kuhu': {
+    maori: 'kuhu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kui': {
+    maori: 'kui',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kuia': {
+    maori: 'kuia',
+    english: 'elderly woman, grandmother',
+    example: 'He mātau taku kuia ki te raranga.',
+    exampleTranslation: 'My grandmother is skilled at weaving.',
+    note: 'An important role in Māori society, keeper of knowledge',
+    validated: false
+  },
+  'w-kuini': {
+    maori: 'kuini',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kukume': {
+    maori: 'kukume',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kuumara': {
+    maori: 'kūmara',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kuupenga': {
+    maori: 'kūpenga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kupu': {
+    maori: 'kupu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kura': {
+    maori: 'kura',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-kurii': {
+    maori: 'kurī',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-ma': {
     maori: 'mā',
@@ -1861,6 +2718,14 @@ See [[ref|atu|atu]].`,
     exampleTranslation: 'This is a warm day.',
     note: '',
     validated: true
+  },
+  'w-maahanga': {
+    maori: 'māhanga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-mahara': {
     maori: 'mahara',
@@ -1902,6 +2767,22 @@ See [[ref|atu|atu]].`,
     exampleTranslation: 'I am working.',
     note: '',
     validated: true
+  },
+  'w-mahia': {
+    maori: 'mahia',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-mahue': {
+    maori: 'mahue',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-mahunga': {
     maori: 'māhunga',
@@ -2027,6 +2908,14 @@ See [[ref|mai|mai]].`,
     exampleTranslation: 'How many thousand people?',
     note: '',
     validated: true
+  },
+  'w-manu': {
+    maori: 'manu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-manuhiri': {
     maori: 'manuhiri',
@@ -2184,6 +3073,14 @@ See [[ref|mai|mai]].`,
     note: '',
     validated: true
   },
+  'w-maatau': {
+    maori: 'mātau',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-matauranga': {
     maori: 'mātauranga',
     english: 'education, knowledge, skill',
@@ -2260,6 +3157,14 @@ See [[ref|mai|mai]].`,
     note: '',
     validated: true
   },
+  'w-maau': {
+    maori: 'māu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-maua': {
     maori: 'māua',
     english: 'we, us (two people, excluding addressee)',
@@ -2327,6 +3232,14 @@ See [[ref|mai|mai]].`,
     note: '',
     validated: true
   },
+  'w-meatia': {
+    maori: 'meatia',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-mehemea': {
     maori: 'mehemea',
     english: 'if',
@@ -2342,6 +3255,30 @@ See [[ref|mai|mai]].`,
     exampleTranslation: 'It is up to you if you want to bring a representative.',
     note: '',
     validated: true
+  },
+  'w-meneti': {
+    maori: 'meneti',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-mere': {
+    maori: 'mere',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-miiere': {
+    maori: 'mīere',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-miharo': {
     maori: 'mīharo',
@@ -2359,6 +3296,54 @@ See [[ref|mai|mai]].`,
     exampleTranslation: 'I greet you.',
     note: '',
     validated: true
+  },
+  'w-miihini': {
+    maori: 'mīhini',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-miraka': {
+    maori: 'miraka',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-miriona': {
+    maori: 'miriona',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-miro': {
+    maori: 'miro',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-mita': {
+    maori: 'mita',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-miiti': {
+    maori: 'mīti',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-mo': {
     maori: 'mō',
@@ -2385,6 +3370,22 @@ See [[ref|mai|mai]].`,
     note: '',
     validated: true
   },
+  'w-moemoeaa': {
+    maori: 'moemoeā',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-moenga': {
+    maori: 'moenga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-mohio': {
     maori: 'mōhio',
     english: 'to know',
@@ -2393,6 +3394,78 @@ See [[ref|mai|mai]].`,
     note: '',
     validated: true
   },
+  'w-moohiotanga': {
+    maori: 'mōhiotanga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-moohiotia': {
+    maori: 'mōhiotia',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-moka': {
+    maori: 'moka',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-mookai': {
+    maori: 'mōkai',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-mokemoke': {
+    maori: 'mokemoke',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-moko': {
+    maori: 'moko',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-mokomoko': {
+    maori: 'mokomoko',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-mokopuna': {
+    maori: 'mokopuna',
+    english: 'grandchild',
+    example: 'Ko ia te mokopuna tuatahi.',
+    exampleTranslation: 'He/she is the first grandchild.',
+    note: 'Highly valued in Māori culture as the continuation of the family line',
+    validated: false
+  },
+  'w-mooku': {
+    maori: 'mōku',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-momo': {
     maori: 'momo',
     english: 'type, kind',
@@ -2400,6 +3473,14 @@ See [[ref|mai|mai]].`,
     exampleTranslation: 'What kind of tree is this?',
     note: 'Used to classify or categorize things.',
     validated: true
+  },
+  'w-moona': {
+    maori: 'mōna',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-moni': {
     maori: 'moni',
@@ -2426,6 +3507,22 @@ See [[ref|mai|mai]].`,
     note: '',
     validated: true
   },
+  'w-motuhake': {
+    maori: 'motuhake',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-moutere': {
+    maori: 'moutere',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-mua': {
     maori: 'mua',
     english: 'front, before',
@@ -2433,6 +3530,14 @@ See [[ref|mai|mai]].`,
     exampleTranslation: 'In front of the house.',
     note: 'A [[ref|locative noun|tuwahi]] used to indicate position (front) or time (before).',
     validated: true
+  },
+  'w-mura': {
+    maori: 'mura',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-muri': {
     maori: 'muri',
@@ -2474,6 +3579,14 @@ See [[ref|mai|mai]].`,
     note: "Indicates ownership or agency. [[ref|'Ā' category possessive|a-o-categories]], singular form.",
     validated: true
   },
+  'w-nama': {
+    maori: 'nama',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-nana': {
     maori: 'nāna',
     english: 'his/hers or singular theirs.',
@@ -2482,6 +3595,14 @@ See [[ref|mai|mai]].`,
     note: "Indicates ownership or agency by a third person. [[ref|'Ā' category possessive|a-o-categories]], singular form.",
     validated: true
   },
+  'w-nanakia': {
+    maori: 'nanakia',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-nau': {
     maori: 'nau',
     english: 'to come, go',
@@ -2489,6 +3610,14 @@ See [[ref|mai|mai]].`,
     exampleTranslation: 'Welcome, come here!',
     note: 'Often used in greetings and welcomes.',
     validated: true
+  },
+  'w-naawai': {
+    maori: 'nāwai',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-ne': {
     maori: 'nē',
@@ -2514,6 +3643,14 @@ See [[ref|mai|mai]].`,
     note: '',
     validated: true
   },
+  'w-nekeneke': {
+    maori: 'nekeneke',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-nga': {
     maori: 'ngā',
     english: 'the (plural)',
@@ -2538,6 +3675,14 @@ See [[ref|mai|mai]].`,
     note: 'Refers to the emotional or spiritual heart, not the physical organ.',
     validated: true
   },
+  'w-ngaarara': {
+    maori: 'ngārara',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-ngaro': {
     maori: 'ngaro',
     english: 'to be lost, missing',
@@ -2545,6 +3690,54 @@ See [[ref|mai|mai]].`,
     exampleTranslation: 'My glasses are lost.',
     note: '',
     validated: true
+  },
+  'w-ngaru': {
+    maori: 'ngaru',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-ngata': {
+    maori: 'ngata',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-ngaatahi': {
+    maori: 'ngātahi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-ngaati': {
+    maori: 'Ngāti',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-ngau': {
+    maori: 'ngau',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-ngaungau': {
+    maori: 'ngaungau',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-ngawari': {
     maori: 'ngāwari',
@@ -2582,6 +3775,14 @@ See [[ref|mai|mai]].`,
     note: '',
     validated: true
   },
+  'w-noke': {
+    maori: 'noke',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-noku': {
     maori: 'nōku',
     english: 'mine',
@@ -2606,12 +3807,36 @@ See [[ref|mai|mai]].`,
     note: '',
     validated: true
   },
+  'w-nuku': {
+    maori: 'nuku',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-nunui': {
+    maori: 'nunui',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-o': {
     maori: 'o',
     english: 'of, belonging to',
     example: 'Ko te ingoa o te tamaiti.',
     exampleTranslation: 'The name of the child.',
     note: "This particle is used to introduce possessive comments for [[ref|'o' category|a-o-categories]] relationships.",
+    validated: true
+  },
+  'w-oo': {
+    maori: 'ō',
+    english: 'your (plural neutral possession)',
+    example: 'Kei hea ō kī?',
+    exampleTranslation: 'Where are your keys?',
+    note: "This is a neutral [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'koe' which is the tūkapi kiritūnā takitahi (singular second person pronoun).",
     validated: true
   },
   'w-o-macron': {
@@ -2623,12 +3848,116 @@ See [[ref|mai|mai]].`,
     note: 'This particle can either be the plural form of the neutral second person possessive tō, or it can form an [[ref|\'o\' category|a-o-categories]] possessive [[ref|determiner|pumau]] such as in "Ko tēnei ō mātou whare" (These are our houses).',
     validated: true
   },
+  'w-oo-koorua': {
+    maori: 'ō kōrua',
+    english: 'your [speaking to two people] (plural ō category possession)',
+    example: 'Kei hea ō kōrua whare?',
+    exampleTranslation: 'Where are your houses? (The houses belonging to you two.)',
+    note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'kōrua' which is the tūkapi kiritūnā takirua (dual second person pronoun).",
+    validated: true
+  },
+  'w-oo-koutou': {
+    maori: 'ō koutou',
+    english: 'your [speaking to three or more people] (plural ō category possession)',
+    example: 'Kei hea ō koutou mātua?',
+    exampleTranslation: 'Where are your parents? (The parents of you three or more people).',
+    note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'koutou' which is the tūkapi kiritūnā takitini (plural second person pronoun).",
+    validated: true
+  },
+  'w-oo-maatou': {
+    maori: 'ō mātou',
+    english: "our [mine and two or more others'] (plural ō category possession, excludes listener)",
+    example: 'Kei hea ō mātou rūma?',
+    exampleTranslation: 'Where are our rooms? (The rooms belonging to me and 2+ others, not including the listener).',
+    note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'mātou' which is the tūkapi kaupare kiritūnei takitini (plural first person exclusive pronoun).",
+    validated: true
+  },
+  'w-oo-maaua': {
+    maori: 'ō māua',
+    english: "our [mine and someone else's] (plural ō category possession, excludes listener)",
+    example: 'Kei hea ō māua pōtae?',
+    exampleTranslation: 'Where are our hats?',
+    note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'māua' which is the tūkapi kaupare kiritūnei takirua (dual first person exclusive pronoun).",
+    validated: true
+  },
+  'w-oo-raatou': {
+    maori: 'ō rātou',
+    english: 'their [referring to three or more people] (plural ō category possession)',
+    example: 'Kei hea ō rātou motokā?',
+    exampleTranslation: 'Where are their cars? (The cars belonging to those three or more people).',
+    note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'rātou' which is the tūkapi kiritūrā takitini (plural third person pronoun).",
+    validated: true
+  },
+  'w-oo-raaua': {
+    maori: 'ō rāua',
+    english: 'their [referring to two people] (plural ō category possession)',
+    example: 'Kei hea ō rāua whare?',
+    exampleTranslation: 'Where are their houses? (The houses belonging to those two.)',
+    note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'rāua' which is the tūkapi kiritūrā takirua (dual third person pronoun).",
+    validated: true
+  },
+  'w-oo-taatou': {
+    maori: 'ō tātou',
+    english: "our [mine and two or more others'] (plural ō category possession, includes listener)",
+    example: 'Kei hea ō tātou mātua?',
+    exampleTranslation: 'Where are our parents? (The parents of me and 2+ others, including the listener).',
+    note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'tātou' which is the tūkapi kauawhi kiritūnei takitini (plural first person inclusive pronoun).",
+    validated: true
+  },
+  'w-oo-taaua': {
+    maori: 'ō tāua',
+    english: 'our [mine and yours] (plural ō category possession, includes listener)',
+    example: 'Kei hea ō tāua pōtae?',
+    exampleTranslation: 'Where are our hats?',
+    note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'tāua' which is the tūkapi kauawhi kiritūnei takirua (dual first person inclusive pronoun).",
+    validated: true
+  },
+  'w-oho': {
+    maori: 'oho',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-ohorere': {
+    maori: 'ohorere',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-ooku': {
+    maori: 'ōku',
+    english: 'my (plural ō category possession)',
+    example: 'Kei hea ōku pōtae?',
+    exampleTranslation: 'Where are my hats?',
+    note: "This is an [[ref|'o' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'au' which is the tūkapi kiritūnei takitahi (singular first person pronoun).",
+    validated: true
+  },
   'w-oku': {
     maori: 'ōku',
     english: "my (plural, 'o' category)",
     example: 'Kei hea ōku hū?',
     exampleTranslation: 'Where are my shoes?',
     note: "This is the tūkapi riro kiritūnei takitini (first person plural [[ref|possessive pronoun|tukapi-riro]]) in the [[ref|'o' category|a-o-categories]] in te reo Māori.",
+    validated: true
+  },
+  'w-oma': {
+    maori: 'oma',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-oona': {
+    maori: 'ōna',
+    english: 'his/her/their (plural ō category possession)',
+    example: 'Kei hea ōna pōtae?',
+    exampleTranslation: 'Where are his hats?',
+    note: "This is an [[ref|'o' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'ia' which is the tūkapi kiritūrā takitahi (singular third person pronoun).",
     validated: true
   },
   'w-ona': {
@@ -2639,6 +3968,22 @@ See [[ref|mai|mai]].`,
     note: "This is the tūkapi riro kiritūrā takitini (third person plural [[ref|possessive pronoun|tukapi-riro]]) in the [[ref|'o' category|a-o-categories]] in te reo Māori.",
     validated: true
   },
+  'w-one': {
+    maori: 'one',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-oneone': {
+    maori: 'oneone',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-ono': {
     maori: 'ono',
     english: 'six',
@@ -2646,6 +3991,14 @@ See [[ref|mai|mai]].`,
     exampleTranslation: 'There are six children.',
     note: '',
     validated: true
+  },
+  'w-ope': {
+    maori: 'ope',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-ora': {
     maori: 'ora',
@@ -2655,12 +4008,60 @@ See [[ref|mai|mai]].`,
     note: '',
     validated: true
   },
+  'w-oranga': {
+    maori: 'oranga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-oreore': {
+    maori: 'oreore',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-oorite': {
+    maori: 'ōrite',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-otaota': {
+    maori: 'otaota',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-oti': {
     maori: 'oti',
     english: 'to be completed',
     example: 'Kua oti te mahi.',
     exampleTranslation: 'The work has been completed.',
     note: '',
+    validated: true
+  },
+  'w-otiraa': {
+    maori: 'otirā',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-oou': {
+    maori: 'ōu',
+    english: 'your (plural ō category possession)',
+    example: 'Kei hea ōu pōtae?',
+    exampleTranslation: 'Where are your hats?',
+    note: "This is an [[ref|'o' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitini (plural possessive pronoun). It is one of the possessive forms of 'koe' which is the tūkapi kiritūnā takitahi (singular second person pronoun).",
     validated: true
   },
   'w-pa': {
@@ -2673,6 +4074,46 @@ See [[ref|mai|mai]].`,
     note: '',
     validated: true
   },
+  'w-pae': {
+    maori: 'pae',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-paepae': {
+    maori: 'paepae',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pahi': {
+    maori: 'pahi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-paahi': {
+    maori: 'pāhi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pahuu': {
+    maori: 'pahū',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-pai': {
     maori: 'pai',
     english: 'good',
@@ -2680,6 +4121,46 @@ See [[ref|mai|mai]].`,
     exampleTranslation: 'This food is good.',
     note: '',
     validated: true
+  },
+  'w-painga': {
+    maori: 'painga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-paipa': {
+    maori: 'paipa',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pakanga': {
+    maori: 'pakanga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pakari': {
+    maori: 'pakari',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pakaru': {
+    maori: 'pakaru',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-pakeha': {
     maori: 'Pākehā',
@@ -2698,6 +4179,102 @@ See [[ref|mai|mai]].`,
     note: '',
     validated: true
   },
+  'w-paakete': {
+    maori: 'pākete',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-paki': {
+    maori: 'paki',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pakipaki': {
+    maori: 'pakipaki',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pakitara': {
+    maori: 'pakitara',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pakiwaitara': {
+    maori: 'pakiwaitara',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-paku': {
+    maori: 'paku',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pakupaku': {
+    maori: 'pakupaku',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-paamu': {
+    maori: 'pāmu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pana': {
+    maori: 'pana',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-panana': {
+    maori: 'panana',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-panga': {
+    maori: 'panga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-paangarau': {
+    maori: 'pāngarau',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-pango': {
     maori: 'pango',
     english: 'black',
@@ -2705,6 +4282,14 @@ See [[ref|mai|mai]].`,
     exampleTranslation: 'His/her hair is black.',
     note: '',
     validated: true
+  },
+  'w-pani': {
+    maori: 'pani',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-panui': {
     maori: 'pānui',
@@ -2714,6 +4299,14 @@ See [[ref|mai|mai]].`,
     exampleTranslation: 'I am reading a book.',
     note: '',
     validated: true
+  },
+  'w-paoro': {
+    maori: 'paoro',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-papa': {
     maori: 'papa',
@@ -2747,6 +4340,214 @@ See [[ref|mai|mai]].`,
     note: '',
     validated: true
   },
+  'w-parauri': {
+    maori: 'parauri',
+    english: 'brown',
+    example: 'He parauri tōna makawe.',
+    exampleTranslation: 'His/her hair is brown.',
+    note: '',
+    validated: false
+  },
+  'w-pare': {
+    maori: 'pare',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pari': {
+    maori: 'pari',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-parirau': {
+    maori: 'parirau',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-paru': {
+    maori: 'paru',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-paruparu': {
+    maori: 'paruparu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pata': {
+    maori: 'pata',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-paatai': {
+    maori: 'pātai',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-paatata': {
+    maori: 'pātata',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-paatene': {
+    maori: 'pātene',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-paatiki': {
+    maori: 'pātiki',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-paatiitii': {
+    maori: 'pātītī',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-patu': {
+    maori: 'patu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-patua': {
+    maori: 'patua',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pau': {
+    maori: 'pau',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-paaua': {
+    maori: 'pāua',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pea': {
+    maori: 'pea',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-peehea': {
+    maori: 'pēhea',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-peita': {
+    maori: 'peita',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-peka': {
+    maori: 'peka',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-peekana': {
+    maori: 'pēkana',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pekapeka': {
+    maori: 'pekapeka',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-peke': {
+    maori: 'peke',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-peeke': {
+    maori: 'pēke',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-peenaa': {
+    maori: 'pēnā',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pene': {
+    maori: 'pene',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-penei': {
     maori: 'pēnei',
     english: 'like this',
@@ -2754,6 +4555,550 @@ See [[ref|mai|mai]].`,
     exampleTranslation: 'Do it like this.',
     note: '',
     validated: true
+  },
+  'w-pepa': {
+    maori: 'pepa',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-peepi': {
+    maori: 'pēpi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-peeraa': {
+    maori: 'pērā',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pere': {
+    maori: 'pere',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-peewhea': {
+    maori: 'pēwhea',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pii': {
+    maori: 'pī',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-piki': {
+    maori: 'piki',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pikitia': {
+    maori: 'pikitia',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-piipii': {
+    maori: 'pīpī',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-piirangi': {
+    maori: 'pīrangi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pirau': {
+    maori: 'pirau',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-piri': {
+    maori: 'piri',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pirihimana': {
+    maori: 'pirihimana',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-piriti': {
+    maori: 'piriti',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-piro': {
+    maori: 'piro',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pito': {
+    maori: 'pito',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-piupiu': {
+    maori: 'piupiu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-poo': {
+    maori: 'pō',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-poaka': {
+    maori: 'poaka',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-poohatu': {
+    maori: 'pōhatu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pooheehee': {
+    maori: 'pōhēhē',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-poi': {
+    maori: 'poi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-poka': {
+    maori: 'poka',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pono': {
+    maori: 'pono',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-poraka': {
+    maori: 'poraka',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-poro': {
+    maori: 'poro',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pooro': {
+    maori: 'pōro',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-porohita': {
+    maori: 'porohita',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-porowhita': {
+    maori: 'porowhita',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pootae': {
+    maori: 'pōtae',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-poti': {
+    maori: 'poti',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-poto': {
+    maori: 'poto',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pou': {
+    maori: 'pou',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pouaka': {
+    maori: 'pouaka',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pouaka whakaata': {
+    maori: 'pouaka whakaata',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pounamu': {
+    maori: 'pounamu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-poouri': {
+    maori: 'pōuri',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-puu': {
+    maori: 'pū',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-puare': {
+    maori: 'puare',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-puehu': {
+    maori: 'puehu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-puhi': {
+    maori: 'puhi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-puukaha': {
+    maori: 'pūkaha',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pukapuka': {
+    maori: 'pukapuka',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-puke': {
+    maori: 'puke',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-puukenga': {
+    maori: 'pūkenga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-puku': {
+    maori: 'puku',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-puumau': {
+    maori: 'pūmau',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-puna': {
+    maori: 'puna',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-puungaawerewere': {
+    maori: 'pūngāwerewere',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-punua': {
+    maori: 'punua',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-puoro': {
+    maori: 'puoro',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pupuu': {
+    maori: 'pupū',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pupuhi': {
+    maori: 'pupuhi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-pupuri': {
+    maori: 'pupuri',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-puuraakau': {
+    maori: 'pūrākau',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-purapura': {
+    maori: 'purapura',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-purei': {
+    maori: 'purei',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-puurere': {
+    maori: 'pūrere',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-puurerehua': {
+    maori: 'pūrerehua',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-puru': {
+    maori: 'puru',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-purua': {
+    maori: 'purua',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-puta': {
+    maori: 'puta',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-puutaiao': {
+    maori: 'pūtaiao',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-puutake': {
+    maori: 'pūtake',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-putanga': {
+    maori: 'putanga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-puutea': {
+    maori: 'pūtea',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-putiputi': {
+    maori: 'putiputi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-putu': {
+    maori: 'putu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-ra': {
     maori: 'rā',
@@ -2781,6 +5126,22 @@ See [[ref|mai|mai]].`,
     exampleTranslation: 'There are many trees in the forest.',
     note: '',
     validated: true
+  },
+  'w-raki': {
+    maori: 'raki',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-rama': {
+    maori: 'rama',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-ranei': {
     maori: 'rānei',
@@ -2815,6 +5176,38 @@ See [[ref|mai|mai]].`,
     note: '',
     validated: true
   },
+  'w-rango': {
+    maori: 'rango',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-rangona': {
+    maori: 'rangona',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-rapa': {
+    maori: 'rapa',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-rapu': {
+    maori: 'rapu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-rarangi': {
     maori: 'rārangi',
     english: `1) to list, arrange
@@ -2831,6 +5224,30 @@ See [[ref|mai|mai]].`,
     exampleTranslation: "It's under the table.",
     note: 'A [[ref||locative noun|tuwahi]] indicating position below something else.',
     validated: true
+  },
+  'w-raru': {
+    maori: 'raru',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-raruraru': {
+    maori: 'raruraru',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-rata': {
+    maori: 'rata',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-ratou': {
     maori: 'rātou',
@@ -2866,6 +5283,54 @@ See [[ref|mai|mai]].`,
     note: '',
     validated: true
   },
+  'w-rawe': {
+    maori: 'rawe',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-raawhiti': {
+    maori: 'rāwhiti',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-reehia': {
+    maori: 'rēhia',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-reira': {
+    maori: 'reira',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-reka': {
+    maori: 'reka',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-rekareka': {
+    maori: 'rekareka',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-reo': {
     maori: 'reo',
     english: 'language, voice',
@@ -2893,6 +5358,54 @@ See [[ref|mai|mai]].`,
     note: '',
     validated: true
   },
+  'w-rerenga': {
+    maori: 'rerenga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-rererangi': {
+    maori: 'rererangi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-reri': {
+    maori: 'reri',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-reta': {
+    maori: 'reta',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-reti': {
+    maori: 'reti',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-retireti': {
+    maori: 'retireti',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-rima': {
     maori: 'rima',
     english: 'five',
@@ -2909,6 +5422,38 @@ See [[ref|mai|mai]].`,
     note: '',
     validated: true
   },
+  'w-ringaringa': {
+    maori: 'ringaringa',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-rino': {
+    maori: 'rino',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-riipene': {
+    maori: 'rīpene',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-riri': {
+    maori: 'riri',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-riro': {
     maori: 'riro',
     english: 'to be taken, obtained, carried away',
@@ -2916,6 +5461,30 @@ See [[ref|mai|mai]].`,
     exampleTranslation: 'My bag is gone.',
     note: '',
     validated: true
+  },
+  'w-rita': {
+    maori: 'rita',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-rite': {
+    maori: 'rite',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-riiwai': {
+    maori: 'rīwai',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-ro': {
     maori: 'rō',
@@ -2934,6 +5503,30 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-roanga': {
+    maori: 'roanga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-rohe': {
+    maori: 'rohe',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-roimata': {
+    maori: 'roimata',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-rongo': {
     maori: 'rongo',
     english: 'to hear, feel, perceive',
@@ -2942,6 +5535,22 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-rongoaa': {
+    maori: 'rongoā',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-rongonui': {
+    maori: 'rongonui',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-ropu': {
     maori: 'rōpū',
     english: 'group',
@@ -2949,6 +5558,22 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: 'Which group are you from?',
     note: '',
     validated: true
+  },
+  'w-rori': {
+    maori: 'rori',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-rorohiko': {
+    maori: 'rorohiko',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-roto': {
     maori: 'roto',
@@ -2966,6 +5591,14 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: 'There are two books.',
     note: '',
     validated: true
+  },
+  'w-ruku': {
+    maori: 'ruku',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-ruma': {
     maori: 'rūma',
@@ -2993,6 +5626,70 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-taa-koorua': {
+    maori: 'tā kōrua',
+    english: 'your [speaking to two people] (singular ā category possession)',
+    example: 'Kei hea tā kōrua pukapuka?',
+    exampleTranslation: 'Where is your book? (The book belonging to you two.)',
+    note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'kōrua' which is the tūkapi kiritūnā takirua (dual second person pronoun).",
+    validated: true
+  },
+  'w-taa-koutou': {
+    maori: 'tā koutou',
+    english: 'your [speaking to three or more people] (singular ā category possession)',
+    example: 'Kei hea tā koutou kurī?',
+    exampleTranslation: 'Where is your dog? (The dog belonging to you three or more people).',
+    note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'koutou' which is the tūkapi kiritūnā takitini (plural second person pronoun).",
+    validated: true
+  },
+  'w-taa-maatou': {
+    maori: 'tā mātou',
+    english: "our [mine and two or more others'] (singular ā category possession, excludes listener)",
+    example: 'Kei hea tā mātou rorohiko?',
+    exampleTranslation: 'Where is our computer? (The computer belonging to me and 2+ others, not including the listener).',
+    note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'mātou' which is the tūkapi kaupare kiritūnei takitini (plural first person exclusive pronoun).",
+    validated: true
+  },
+  'w-taa-maaua': {
+    maori: 'tā māua',
+    english: "our [mine and someone else's] (singular ā category possession, excludes listener)",
+    example: 'Kei hea tā māua pukapuka?',
+    exampleTranslation: 'Where are our books?',
+    note: "This is an [[ref|'a' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'māua' which is the tūkapi kaupare kiritūnei takirua (dual first person exclusive pronoun).",
+    validated: true
+  },
+  'w-taa-raatou': {
+    maori: 'tā rātou',
+    english: 'their [referring to three or more people] (singular ā category possession)',
+    example: 'Kei hea tā rātou kuri?',
+    exampleTranslation: 'Where is their dog? (The dog belonging to those three or more people).',
+    note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'rātou' which is the tūkapi kiritūrā takitini (plural third person pronoun).",
+    validated: true
+  },
+  'w-taa-raaua': {
+    maori: 'tā rāua',
+    english: 'their [referring to two people] (singular ā category possession)',
+    example: 'Kei hea tā rāua kurī?',
+    exampleTranslation: 'Where is their dog? (The dog belonging to those two.)',
+    note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'rāua' which is the tūkapi kiritūrā takirua (dual third person pronoun).",
+    validated: true
+  },
+  'w-taa-taatou': {
+    maori: 'tā tātou',
+    english: "our [mine and two or more others'] (singular ā category possession, includes listener)",
+    example: 'Kei hea tā tātou irāmutu?',
+    exampleTranslation: 'Where is our nephew? (The nephew of me and 2+ others, including the listener).',
+    note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'tātou' which is the tūkapi kauawhi kiritūnei takitini (plural first person inclusive pronoun).",
+    validated: true
+  },
+  'w-taa-taaua': {
+    maori: 'tā tāua',
+    english: 'our [mine and yours] (singular ā category possession, includes listener)',
+    example: 'Kei hea tā tāua pukapuka?',
+    exampleTranslation: 'Where is our book?',
+    note: "This is an [[ref|'ā' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'tāua' which is the tūkapi kauawhi kiritūnei takirua (dual first person inclusive pronoun).",
+    validated: true
+  },
   'w-tae': {
     maori: 'tae',
     english: 'to reach, arrive',
@@ -3009,6 +5706,30 @@ See [[ref|locative nouns|tuwahi]].`,
     note: "Passive form of 'tae', used to express ability or possibility.",
     validated: true
   },
+  'w-taenga': {
+    maori: 'taenga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-taha': {
+    maori: 'taha',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-taahau': {
+    maori: 'tāhau',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-tahi': {
     maori: 'tahi',
     english: 'one',
@@ -3016,6 +5737,70 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: 'There is one book.',
     note: "The number one, often with prefix 'ko-' as 'kotahi'.",
     validated: true
+  },
+  'w-taahuhu': {
+    maori: 'tāhuhu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tahuri': {
+    maori: 'tahuri',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tai': {
+    maori: 'tai',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-taaia': {
+    maori: 'tāia',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-taiapa': {
+    maori: 'taiapa',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-taihoa': {
+    maori: 'taihoa',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-taitama': {
+    maori: 'taitama',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-taka': {
+    maori: 'taka',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-takaro': {
     maori: 'tākaro',
@@ -3035,6 +5820,54 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-taki': {
+    maori: 'taki',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-takiwaa': {
+    maori: 'takiwā',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-takoto': {
+    maori: 'takoto',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-taku': {
+    maori: 'taku',
+    english: 'my (singular neutral possession)',
+    example: 'Kei hea taku pukapuka?',
+    exampleTranslation: 'Where is my book?',
+    note: "This is a neutral [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'au' which is the tūkapi kiritūnei takitahi (singular first person pronoun).",
+    validated: true
+  },
+  'w-taaku': {
+    maori: 'tāku',
+    english: "my (singular 'a' category possession)",
+    example: 'Kei hea tāku pukapuka?',
+    exampleTranslation: 'Where is my book?',
+    note: "This is an [[ref|'a' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'au' which is the tūkapi kiritūnei takitahi (singular first person pronoun).",
+    validated: true
+  },
+  'w-taakuta': {
+    maori: 'tākuta',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-tama': {
     maori: 'tama',
     english: 'son, nephew',
@@ -3042,6 +5875,14 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: 'Where is your son?',
     note: '',
     validated: true
+  },
+  'w-tamaahine': {
+    maori: 'tamāhine',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-tamaiti': {
     maori: 'tamaiti',
@@ -3057,6 +5898,38 @@ See [[ref|locative nouns|tuwahi]].`,
     example: 'Kei te tākaro ngā tamariki.',
     exampleTranslation: 'The children are playing.',
     note: 'Plural form of "tamaiti".',
+    validated: true
+  },
+  'w-tamataane': {
+    maori: 'tamatāne',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tame': {
+    maori: 'tame',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tana': {
+    maori: 'tana',
+    english: 'his/her/their (singular neutral possession)',
+    example: 'Kei hea tana kāri?',
+    exampleTranslation: 'Where is his card?',
+    note: "This is a neutral [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'ia' which is the tūkapi kiritūrā takitahi (singular third person pronoun).",
+    validated: true
+  },
+  'w-taana': {
+    maori: 'tāna',
+    english: 'his/her/their (singular ā category possession)',
+    example: 'Kei hea tāna pukapuka?',
+    exampleTranslation: 'Where is her book?',
+    note: "This is an [[ref|'a' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'ia' which is the tūkapi kiritūrā takitahi (singular third person pronoun).",
     validated: true
   },
   'w-tane': {
@@ -3093,6 +5966,22 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-tango': {
+    maori: 'tango',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tangohia': {
+    maori: 'tangohia',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-taniwha': {
     maori: 'taniwha',
     english: 'monster, guardian',
@@ -3100,6 +5989,22 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: 'A story about the river guardian.',
     note: 'A traditional supernatural creature, often associated with bodies of water.',
     validated: true
+  },
+  'w-tao': {
+    maori: 'tao',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-taaone': {
+    maori: 'tāone',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-taonga': {
     maori: 'taonga',
@@ -3110,6 +6015,118 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-tapa': {
+    maori: 'tapa',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tapahi': {
+    maori: 'tapahi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tapahia': {
+    maori: 'tapahia',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-taapiri': {
+    maori: 'tāpiri',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tapu': {
+    maori: 'tapu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-taputapu': {
+    maori: 'taputapu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tapuwae': {
+    maori: 'tapuwae',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-taara': {
+    maori: 'tāra',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-taraiwa': {
+    maori: 'taraiwa',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-taraka': {
+    maori: 'taraka',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tarau': {
+    maori: 'tarau',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tari': {
+    maori: 'tari',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-taringa': {
+    maori: 'taringa',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-taro': {
+    maori: 'taro',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-tata': {
     maori: 'tata',
     english: 'near',
@@ -3117,6 +6134,38 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: 'Near the school.',
     note: 'Indicates proximity in space or time.',
     validated: true
+  },
+  'w-taatahi': {
+    maori: 'tātahi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-taatai': {
+    maori: 'tātai',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tatari': {
+    maori: 'tatari',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tatau': {
+    maori: 'tatau',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-tatou': {
     maori: 'tātou',
@@ -3136,6 +6185,14 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-taau': {
+    maori: 'tāu',
+    english: 'your (singular ā category possession)',
+    example: 'Kei hea tāu pukapuka?',
+    exampleTranslation: 'Where is your book?',
+    note: "This is an [[ref|'a' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'koe' which is the tūkapi kiritūnā takitahi (singular second person pronoun).",
+    validated: true
+  },
   'w-taua': {
     maori: 'taua',
     english: 'that (previously mentioned)',
@@ -3144,13 +6201,77 @@ See [[ref|locative nouns|tuwahi]].`,
     note: 'Used to refer back to something already mentioned in the conversation.',
     validated: true
   },
-  'w-taua-we': {
+  'w-taaa': {
     maori: 'tāua',
     english: 'we, us (inclusive, two people)',
     example: 'Ka haere tāua ki te kāinga.',
     exampleTranslation: 'You and I will go home.',
     note: 'This is the tūkapi kaukauawhipare kiritūnei takirua (dual first person inclusive [[ref|pronoun|tukapi]]) in te reo Māori.',
     validated: true
+  },
+  'w-tauhou': {
+    maori: 'tauhou',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tauira': {
+    maori: 'tauira',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-taumaha': {
+    maori: 'taumaha',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-taumata': {
+    maori: 'taumata',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-taunga': {
+    maori: 'taunga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-taupoki': {
+    maori: 'taupoki',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-taura': {
+    maori: 'taura',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tautoko': {
+    maori: 'tautoko',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-tawhiti': {
     maori: 'tawhiti',
@@ -3160,6 +6281,14 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-tawhito': {
+    maori: 'tawhito',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-te': {
     maori: 'te',
     english: 'the (singular)',
@@ -3167,6 +6296,38 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: 'Where is the book?',
     note: 'The pū tautuhi ([[ref|definite article|pumau]]) used before singular nouns.',
     validated: true
+  },
+  'w-teehea': {
+    maori: 'tēhea',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-teina': {
+    maori: 'teina',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-teitei': {
+    maori: 'teitei',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tekau': {
+    maori: 'tekau',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-tena': {
     maori: 'tēnā',
@@ -3183,6 +6344,14 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: 'What is this?',
     note: '[[ref|Position definitive|demonstrative-determiners]] for something close to the speaker.',
     validated: true
+  },
+  'w-teepu': {
+    maori: 'tēpu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-tera': {
     maori: 'tērā',
@@ -3209,6 +6378,38 @@ See [[ref|locative nouns|tuwahi]].`,
     note: "[[ref|Indefinite article|punoa]] (pūnoa) similar to 'a' or 'an' in English.",
     validated: true
   },
+  'w-teetehi': {
+    maori: 'tētehi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tii': {
+    maori: 'tī',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tiaki': {
+    maori: 'tiaki',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tihi': {
+    maori: 'tihi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-tika': {
     maori: 'tika',
     english: 'to be correct, right, straight',
@@ -3234,6 +6435,22 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-tiikina': {
+    maori: 'tīkina',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tiima': {
+    maori: 'tīma',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-timata': {
     maori: 'tīmata',
     english: 'to begin, start',
@@ -3242,6 +6459,22 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-tiimatanga': {
+    maori: 'tīmatanga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tina': {
+    maori: 'tina',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-tinana': {
     maori: 'tinana',
     english: 'body',
@@ -3249,6 +6482,30 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: 'My body hurts.',
     note: '',
     validated: true
+  },
+  'w-tini': {
+    maori: 'tini',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tiini': {
+    maori: 'tīni',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tinihanga': {
+    maori: 'tinihanga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-tino': {
     maori: 'tino',
@@ -3267,6 +6524,46 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-tipua': {
+    maori: 'tipua',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tipuna': {
+    maori: 'tipuna',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tiipuna': {
+    maori: 'tīpuna',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tira': {
+    maori: 'tira',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tiriti': {
+    maori: 'tiriti',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-tiro': {
     maori: 'tiro',
     english: 'to look',
@@ -3275,12 +6572,108 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-tirohanga': {
+    maori: 'tirohanga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tirohia': {
+    maori: 'tirohia',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tirotiro': {
+    maori: 'tirotiro',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-titiro': {
     maori: 'titiro',
     english: 'to look at',
     example: 'Titiro mai.',
     exampleTranslation: 'Look here.',
     note: '',
+    validated: true
+  },
+  'w-too': {
+    maori: 'tō',
+    english: 'your (singular neutral possession)',
+    example: 'Kei hea tō kī?',
+    exampleTranslation: 'Where is your key?',
+    note: "This is a neutral [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'koe' which is the tūkapi kiritūnā takitahi (singular second person pronoun).",
+    validated: true
+  },
+  'w-too-koorua': {
+    maori: 'tō kōrua',
+    english: 'your [speaking to two people] (singular ō category possession)',
+    example: 'Kei hea tō kōrua mātua?',
+    exampleTranslation: 'Where are your parents? (The parents of you two.)',
+    note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'kōrua' which is the tūkapi kiritūnā takirua (dual second person pronoun).",
+    validated: true
+  },
+  'w-too-koutou': {
+    maori: 'tō koutou',
+    english: 'your [speaking to three or more people] (singular ō category possession)',
+    example: 'Kei hea tō koutou whare?',
+    exampleTranslation: 'Where is your house? (The house belonging to you three or more people).',
+    note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'koutou' which is the tūkapi kiritūnā takitini (plural second person pronoun).",
+    validated: true
+  },
+  'w-too-maatou': {
+    maori: 'tō mātou',
+    english: "our [mine and two or more others'] (singular ō category possession, excludes listener)",
+    example: 'Kei hea tō mātou whare?',
+    exampleTranslation: 'Where is our house? (The house belonging to me and 2+ others, not including the listener).',
+    note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'mātou' which is the tūkapi kaupare kiritūnei takitini (plural first person exclusive pronoun).",
+    validated: true
+  },
+  'w-too-maaua': {
+    maori: 'tō māua',
+    english: "our [mine and someone else's] (singular ō category possession, excludes listener)",
+    example: 'Kei hea tō māua whare?',
+    exampleTranslation: 'Where is our house?',
+    note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'māua' which is the tūkapi kaupare kiritūnei takirua (dual first person exclusive pronoun).",
+    validated: true
+  },
+  'w-too-raatou': {
+    maori: 'tō rātou',
+    english: 'their [referring to three or more people] (singular ō category possession)',
+    example: 'Kei hea tō rātou motokā?',
+    exampleTranslation: 'Where is their car? (The car belonging to those three or more people).',
+    note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'rātou' which is the tūkapi kiritūrā takitini (plural third person pronoun).",
+    validated: true
+  },
+  'w-too-raaua': {
+    maori: 'tō rāua',
+    english: 'their [referring to two people] (singular ō category possession)',
+    example: 'Kei hea tō rāua whare?',
+    exampleTranslation: 'Where is their house? (The house belonging to those two.)',
+    note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'rāua' which is the tūkapi kiritūrā takirua (dual third person pronoun).",
+    validated: true
+  },
+  'w-too-taatou': {
+    maori: 'tō tātou',
+    english: "our [mine and two or more others'] (singular ō category possession, includes listener)",
+    example: 'Kei hea tō tātou kuia?',
+    exampleTranslation: 'Where is our grandmother? (The grandmother of me and 2+ others, including the listener).',
+    note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'tātou' which is the tūkapi kauawhi kiritūnei takitini (plural first person inclusive pronoun).",
+    validated: true
+  },
+  'w-too-taaua': {
+    maori: 'tō tāua',
+    english: 'our [mine and yours] (singular ō category possession, includes listener)',
+    example: 'Kei hea tō tāua whare?',
+    exampleTranslation: 'Where is our house?',
+    note: "This is an [[ref|'ō' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'tāua' which is the tūkapi kauawhi kiritūnei takirua (dual first person inclusive pronoun).",
     validated: true
   },
   'w-toa': {
@@ -3294,6 +6687,158 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-toe': {
+    maori: 'toe',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-toenga': {
+    maori: 'toenga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tohoraa': {
+    maori: 'tohorā',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tohu': {
+    maori: 'tohu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tohua': {
+    maori: 'tohua',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tohunga': {
+    maori: 'tohunga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tohutohu': {
+    maori: 'tohutohu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-toi': {
+    maori: 'toi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-toka': {
+    maori: 'toka',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tookena': {
+    maori: 'tōkena',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tokomaha': {
+    maori: 'tokomaha',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tokorua': {
+    maori: 'tokorua',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tokotoru': {
+    maori: 'tokotoru',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tooku': {
+    maori: 'tōku',
+    english: "my (singular 'o' category possession)",
+    example: 'Kei hea tōku pōtae?',
+    exampleTranslation: 'Where is my hat?',
+    note: "This is an [[ref|'o' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'au' which is the tūkapi kiritūnei takitahi (singular first person pronoun).",
+    validated: true
+  },
+  'w-tomo': {
+    maori: 'tomo',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-toona': {
+    maori: 'tōna',
+    english: 'his/her/their (singular ō category possession)',
+    example: 'Kei hea tōna whare?',
+    exampleTranslation: 'Where is his house?',
+    note: "This is an [[ref|'o' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'ia' which is the tūkapi kiritūrā takitahi (singular third person pronoun).",
+    validated: true
+  },
+  'w-tonga': {
+    maori: 'tonga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tono': {
+    maori: 'tono',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tonoa': {
+    maori: 'tonoa',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-tonu': {
     maori: 'tonu',
     english: 'still, continue',
@@ -3302,12 +6847,68 @@ See [[ref|locative nouns|tuwahi]].`,
     note: 'See [[ref|tonu|tonu]].',
     validated: true
   },
+  'w-tonutia': {
+    maori: 'tonutia',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-toro': {
+    maori: 'toro',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-toroa': {
+    maori: 'toroa',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-toru': {
     maori: 'toru',
     english: 'three',
     example: 'E toru ngā pukapuka.',
     exampleTranslation: 'There are three books.',
     note: '',
+    validated: true
+  },
+  'w-tote': {
+    maori: 'tote',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tootika': {
+    maori: 'tōtika',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-toto': {
+    maori: 'toto',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-toou': {
+    maori: 'tōu',
+    english: 'your (singular ō category possession)',
+    example: 'Kei hea tōu whare?',
+    exampleTranslation: 'Where is your house?',
+    note: "This is an [[ref|'o' category|a-o-categories]] [[ref|tūkapi riro|tukapi-riro]] takitahi (singular possessive pronoun). It is one of the possessive forms of 'koe' which is the tūkapi kiritūnā takitahi (singular second person pronoun).",
     validated: true
   },
   'w-tu': {
@@ -3327,6 +6928,38 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-tuahine': {
+    maori: 'tuahine',
+    english: 'sister (of a male)',
+    example: 'Kei te kura taku tuahine.',
+    exampleTranslation: 'My sister is at school.',
+    note: 'Used by male speakers to refer to their sisters',
+    validated: false
+  },
+  'w-tuakana': {
+    maori: 'tuakana',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tuanui': {
+    maori: 'tuanui',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tuaraa': {
+    maori: 'tuarā',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-tuarua': {
     maori: 'tuarua',
     english: 'second',
@@ -3343,6 +6976,22 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-tuatoru': {
+    maori: 'tuatoru',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tuawhaa': {
+    maori: 'tuawhā',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-tuhi': {
     maori: 'tuhi',
     english: 'to write, draw',
@@ -3350,6 +6999,46 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: 'She is writing a letter.',
     note: '',
     validated: true
+  },
+  'w-tuhia': {
+    maori: 'tuhia',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tuhinga': {
+    maori: 'tuhinga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tuhituhi': {
+    maori: 'tuhituhi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tuhituhinga': {
+    maori: 'tuhituhinga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tuki': {
+    maori: 'tuki',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-tuku': {
     maori: 'tuku',
@@ -3361,6 +7050,150 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-tukua': {
+    maori: 'tukua',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tukuna': {
+    maori: 'tukuna',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tukutuku': {
+    maori: 'tukutuku',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tuumanako': {
+    maori: 'tūmanako',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tumeke': {
+    maori: 'tumeke',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tuna': {
+    maori: 'tuna',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tungaane': {
+    maori: 'tungāne',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tunu': {
+    maori: 'tunu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tuupato': {
+    maori: 'tūpato',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tupu': {
+    maori: 'tupu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tuupuna': {
+    maori: 'tūpuna',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tuuranga': {
+    maori: 'tūranga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-ture': {
+    maori: 'ture',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tuurehu': {
+    maori: 'tūrehu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-turituri': {
+    maori: 'turituri',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tuuru': {
+    maori: 'tūru',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tuutaki': {
+    maori: 'tūtaki',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-tutuki': {
+    maori: 'tutuki',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-tuturu': {
     maori: 'tūturu',
     english: `1) real, authentic
@@ -3369,6 +7202,126 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: 'This is a true story.',
     note: '',
     validated: true
+  },
+  'w-uu': {
+    maori: 'ū',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-ua': {
+    maori: 'ua',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-uaua': {
+    maori: 'uaua',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-uhi': {
+    maori: 'uhi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-uhia': {
+    maori: 'uhia',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-ui': {
+    maori: 'ui',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-uira': {
+    maori: 'uira',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-uku': {
+    maori: 'uku',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-umere': {
+    maori: 'umere',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-upoko': {
+    maori: 'upoko',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-uri': {
+    maori: 'uri',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-uru': {
+    maori: 'uru',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-uta': {
+    maori: 'uta',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-utu': {
+    maori: 'utu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-uwha': {
+    maori: 'uwha',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-wa': {
     maori: 'wā',
@@ -3388,6 +7341,14 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-waenga': {
+    maori: 'waenga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-waenganui': {
     maori: 'waenganui',
     english: 'middle, center, between',
@@ -3404,6 +7365,22 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-waha': {
+    maori: 'waha',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-waahanga': {
+    maori: 'wāhanga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-wahi': {
     maori: 'wāhi',
     english: `1) place
@@ -3414,6 +7391,14 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-wahie': {
+    maori: 'wahie',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-wahine': {
     maori: 'wahine',
     english: 'woman',
@@ -3421,6 +7406,14 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: 'She is a beautiful woman.',
     note: '',
     validated: true
+  },
+  'w-waahine': {
+    maori: 'wāhine',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-waho': {
     maori: 'waho',
@@ -3440,6 +7433,14 @@ See [[ref|locative nouns|tuwahi]].`,
     note: 'Has multiple meanings including water and the [[ref|interrogative|tupatai]] \'who?"',
     validated: true
   },
+  'w-waiariki': {
+    maori: 'waiariki',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-waiata': {
     maori: 'waiata',
     english: 'to sing, song',
@@ -3447,6 +7448,38 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: 'Her song is good.',
     note: '',
     validated: true
+  },
+  'w-waihanga': {
+    maori: 'waihanga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-waiho': {
+    maori: 'waiho',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-waimarie': {
+    maori: 'waimarie',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-wairua': {
+    maori: 'wairua',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-waka': {
     maori: 'waka',
@@ -3457,6 +7490,22 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-waananga': {
+    maori: 'wānanga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-wao': {
+    maori: 'wao',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-wareware': {
     maori: 'wareware',
     english: 'to forget, forgetful',
@@ -3464,6 +7513,86 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: 'I have forgotten.',
     note: '',
     validated: true
+  },
+  'w-waru': {
+    maori: 'waru',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-waatea': {
+    maori: 'wātea',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-wawata': {
+    maori: 'wawata',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-wawe': {
+    maori: 'wawe',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-wehe': {
+    maori: 'wehe',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-wehenga': {
+    maori: 'wehenga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-wehi': {
+    maori: 'wehi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-weka': {
+    maori: 'weka',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-wera': {
+    maori: 'wera',
+    english: 'hot',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-wero': {
+    maori: 'wero',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-wha': {
     maori: 'whā',
@@ -3489,6 +7618,30 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-whaaia': {
+    maori: 'whāia',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whaainga': {
+    maori: 'whāinga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whaaiti': {
+    maori: 'whāiti',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-whakaae': {
     maori: 'whakaae',
     english: 'to agree',
@@ -3504,6 +7657,14 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: 'He is photographing the family.',
     note: '',
     validated: true
+  },
+  'w-whakaari': {
+    maori: 'whakaari',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-whakaaro': {
     maori: 'whakaaro',
@@ -3521,6 +7682,54 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-whakaaturanga': {
+    maori: 'whakaaturanga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakahaere': {
+    maori: 'whakahaere',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakahau': {
+    maori: 'whakahau',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakaheke': {
+    maori: 'whakaheke',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakahiihii': {
+    maori: 'whakahīhī',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakahirahira': {
+    maori: 'whakahirahira',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-whakahoki': {
     maori: 'whakahoki',
     english: 'to return, to reply',
@@ -3528,6 +7737,62 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: 'Return the book.',
     note: '',
     validated: true
+  },
+  'w-whakahokia': {
+    maori: 'whakahokia',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakairo': {
+    maori: 'whakairo',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakakii': {
+    maori: 'whakakī',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakamaa': {
+    maori: 'whakamā',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakamahi': {
+    maori: 'whakamahi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakamahia': {
+    maori: 'whakamahia',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakamaaori': {
+    maori: 'whakamāori',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-whakamarama': {
     maori: 'whakamārama',
@@ -3537,6 +7802,190 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-whakamaatau': {
+    maori: 'whakamātau',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakamaatautau': {
+    maori: 'whakamātautau',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakamau': {
+    maori: 'whakamau',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakamaua': {
+    maori: 'whakamaua',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakamiiharo': {
+    maori: 'whakamīharo',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakamua': {
+    maori: 'whakamua',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakamuri': {
+    maori: 'whakamuri',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakamutunga': {
+    maori: 'whakamutunga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakangaa': {
+    maori: 'whakangā',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakangahau': {
+    maori: 'whakangahau',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakanui': {
+    maori: 'whakanui',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakaora': {
+    maori: 'whakaora',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakapae': {
+    maori: 'whakapae',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakapai': {
+    maori: 'whakapai',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakapaipai': {
+    maori: 'whakapaipai',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakapakari': {
+    maori: 'whakapakari',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakapapa': {
+    maori: 'whakapapa',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakapiri': {
+    maori: 'whakapiri',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakapono': {
+    maori: 'whakapono',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakaputa': {
+    maori: 'whakaputa',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakararo': {
+    maori: 'whakararo',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakarite': {
+    maori: 'whakarite',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakaritea': {
+    maori: 'whakaritea',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-whakarongo': {
     maori: 'whakarongo',
     english: 'to listen',
@@ -3545,6 +7994,22 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-whakarunga': {
+    maori: 'whakarunga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakataa': {
+    maori: 'whakatā',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-whakataetae': {
     maori: 'whakataetae',
     english: 'competition',
@@ -3552,6 +8017,22 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: 'This is a competition.',
     note: '',
     validated: true
+  },
+  'w-whakatakoto': {
+    maori: 'whakatakoto',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakatata': {
+    maori: 'whakatata',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-whakatau': {
     maori: 'whakatau',
@@ -3569,6 +8050,62 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-whakatikatika': {
+    maori: 'whakatikatika',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakatipu': {
+    maori: 'whakatipu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakatoi': {
+    maori: 'whakatoi',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakatuu': {
+    maori: 'whakatū',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakatuupato': {
+    maori: 'whakatūpato',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakatuuria': {
+    maori: 'whakatūria',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whakauru': {
+    maori: 'whakauru',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-whakautu': {
     maori: 'whakautu',
     english: 'to reply, respond',
@@ -3584,6 +8121,14 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: '',
     note: '',
     validated: true
+  },
+  'w-whaaki': {
+    maori: 'whāki',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-whanau': {
     maori: 'whānau',
@@ -3602,6 +8147,22 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-whanga': {
+    maori: 'whanga',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whaangai': {
+    maori: 'whāngai',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-whanui': {
     maori: 'whānui',
     english: 'broad, wide',
@@ -3610,6 +8171,14 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-whara': {
+    maori: 'whara',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-whare': {
     maori: 'whare',
     english: 'house, building',
@@ -3617,6 +8186,14 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: 'Where is your house?',
     note: '',
     validated: true
+  },
+  'w-wharekura': {
+    maori: 'wharekura',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-whatu': {
     maori: 'whatu',
@@ -3627,6 +8204,22 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: 'His eyes are beautiful.',
     note: '',
     validated: true
+  },
+  'w-whawhai': {
+    maori: 'whawhai',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whea': {
+    maori: 'whea',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-whenua': {
     maori: 'whenua',
@@ -3652,6 +8245,14 @@ See [[ref|locative nouns|tuwahi]].`,
     note: '',
     validated: true
   },
+  'w-whiti': {
+    maori: 'whiti',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
   'w-whitu': {
     maori: 'whitu',
     english: 'seven',
@@ -3659,6 +8260,22 @@ See [[ref|locative nouns|tuwahi]].`,
     exampleTranslation: '',
     note: '',
     validated: true
+  },
+  'w-whiu': {
+    maori: 'whiu',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
+  },
+  'w-whiua': {
+    maori: 'whiua',
+    english: '',
+    example: '',
+    exampleTranslation: '',
+    note: '',
+    validated: false
   },
   'w-whiwhi': {
     maori: 'whiwhi',

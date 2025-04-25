@@ -6,14 +6,6 @@
  * from the older ID format and to avoid collisions.
  */
 export default {
-  'w-karaka': {
-    maori: 'karaka',
-    english: 'orange',
-    example: 'He karaka te ārani.',
-    exampleTranslation: 'The orange is orange.',
-    note: 'Also the name of a native tree with orange berries',
-    validated: false
-  },
   'w-kikorangi': {
     maori: 'kikorangi',
     english: 'light blue, sky blue',

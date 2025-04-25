@@ -119,6 +119,7 @@ const VocabListDetail = () => {
             <option value="10">10 words</option>
             <option value="20">20 words</option>
             <option value="50">50 words</option>
+            <option value="100">100 words</option>
           </select>
         </div>
         
