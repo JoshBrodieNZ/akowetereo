@@ -30,8 +30,10 @@ export const lessonStreams = [
       'level1-pronunciation', 
       'level1-introductions', 
       'level1-phrases',
-      'level1-ko-sentences', 
+      'level1-ko-sentences',
+      'level1-interrogative-wai', 
       'level1-he-sentences',
+      'level1-interrogative-aha',
       'lesson-with-exercises'],
     wrapUpContent: {
       title: 'Level 1: Foundations Complete!',

@@ -307,7 +307,7 @@ export const vocabularyLists = [
       'w-koohua',
       'w-koi',
       'w-koia',
-      'w-koina',
+      'w-koinaa',
       'w-koinei',
       'w-kooiwi',
       'w-kookaa',
