@@ -1,4 +1,3 @@
-/* eslint-disable import/no-anonymous-default-export */
 /**
  * Vocabulary words
  * 
@@ -327,15 +326,6 @@ See [[ref|ake|ake]].`,
     note: 'Sometimes "anei" is used instead. Refer to [[ref|Ānei, ānā, arā|anei-ana-ara]] for more detail.',
     validated: true
   },
-  'w-anga': {
-    maori: `anga`,
-    english: `1) to face or move (in a particular direction)
-2) shell, skeleton, structure, framework`,
-    example: 'Inā kei te mōhio koe ko wai koe, i anga mai koe i hea, kei te mōhio koe, kei te anga atu ki hea.',
-    exampleTranslation: 'If you know who you are and where you are from, then you will know where you are going.',
-    note: '',
-    validated: true
-  },
   'w-anoo': {
     maori: 'anō',
     english: 'again, also, too, self',
@@ -521,7 +511,7 @@ See [[ref|atu|atu]].`,
     english: `1) I don't know
 2) those (referring to something previously mentioned in context - plural of taua)`,
     example: 'He aha tērā? Aua!',
-    exampleTranslation: 'What is that? I don\'t know!',
+    exampleTranslation: "What is that? I don't know!",
     note: 'Depending on intonation can also communicate "who cares?"',
     validated: true
   },
@@ -759,8 +749,8 @@ See [[ref|atu|atu]].`,
     english: `1) to shout, open the mouth
 2) open, gaping`,
     example: 'Ki te kore koe e whakarongo mai, ka hāmama tōku waha.',
-    exampleTranslation: 'If you don\'t listen, I will shout.',
-    note: 'With verbs for shouting, the doer isn\'t the person, it\'s the mouth.',
+    exampleTranslation: "If you don't listen, I will shout.",
+    note: "With verbs for shouting, the doer isn't the person, it's the mouth.",
     validated: true
   },
   'w-hanga': {
@@ -825,7 +815,7 @@ See [[ref|atu|atu]].`,
     english: 'to shout, bawl',
     example: 'Kaua e hāparangi.',
     exampleTranslation: "Don't shout.",
-    note: 'With verbs for shouting, the doer isn\'t the person, it\'s the mouth.',
+    note: "With verbs for shouting, the doer isn't the person, it's the mouth.",
     validated: true
   },
   'w-hapuu': {
@@ -1078,7 +1068,7 @@ See [[ref|atu|atu]].`,
     english: `1) to lift up, raise,
 2) to carry in arms, to nurse`,
     example: 'Kaua e hiki tēnā, he wera rawa!',
-    exampleTranslation: 'Don\'t lift that, it\'s too hot!',
+    exampleTranslation: "Don't lift that, it's too hot!",
     note: '',
     validated: true
   },
@@ -1143,7 +1133,7 @@ See [[ref|atu|atu]].`,
     maori: 'hoa',
     english: 'friend',
     example: 'Kei te haere au ki te whare o tōku hoa.',
-    exampleTranslation: 'I am going to my friend\'s house.',
+    exampleTranslation: "I am going to my friend's house.",
     note: 'Any word derived from "hoa" is in the [[ref|\'o\' category|a-o-categories]]. This includes hoariri (enemy).',
     validated: true
   },
@@ -1378,45 +1368,12 @@ See [[ref|atu|atu]].`,
     note: 'Describes rotation, changing direction, or transformation.',
     validated: true
   },
-  'w-hurihuri': {
-    maori: 'hurihuri',
-    english: 'to turn around and around, repeatedly',
-    example: 'Kei te hurihuri te wīra.',
-    exampleTranslation: 'The wheel is spinning. ',
-    note: '',
-    validated: true
-  },
-  'w-huritau': {
-    maori: 'huritau',
-    english: 'birthday',
-    example: 'Hari huritau ki a koe!',
-    exampleTranslation: 'Happy birthday to you!',
-    note: '',
-    validated: true
-  },
-  'w-huruhuru': {
-    maori: 'huruhuru',
-    english: `1) body hair, fur
-2) feather`,
-    example: 'He ao te rangi ka uhia a ma te huruhuru te manu ka rere ai.',
-    exampleTranslation: 'It requires clouds to clothe heaven and feathers to make a bird fly.',
-    note: '',
-    validated: true
-  },
   'w-i': {
     maori: 'i',
     english: 'past tense marker, object marker, from',
     example: 'I haere au ki te kura.',
     exampleTranslation: 'I went to school.',
     note: 'Has multiple grammatical functions depending on context, including communicating past tense or indicating the direct object of a verbal sentence.',
-    validated: true
-  },
-  'w-i-naaianei': {
-    maori: 'i nāianei',
-    english: 'now',
-    example: 'Kei te mahi ahau i nāianei.',
-    exampleTranslation: 'I am working now.',
-    note: 'Sometimes written as one word "ināianei"',
     validated: true
   },
   'w-ia': {
@@ -1504,7 +1461,7 @@ See [[ref|atu|atu]].`,
     english: `1) dot, spot, decimal point
 2) gene, particle`,
     example: 'He kākahu whero me ngā ira pango.',
-    exampleTranslation: 'It\'s a red dress with black dots.',
+    exampleTranslation: "It's a red dress with black dots.",
     note: '',
     validated: true
   },
@@ -1546,14 +1503,6 @@ See [[ref|atu|atu]].`,
     example: 'Ka haere au āpōpō.',
     exampleTranslation: 'I will go tomorrow.',
     note: 'Verbal particle with a range of meanings, see [[ref|ka|ka]].',
-    validated: true
-  },
-  'w-kaa': {
-    maori: 'kā',
-    english: 'to burn, be alight',
-    example: 'Kei te kā te ahi.',
-    exampleTranslation: 'The fire is burning.',
-    note: '',
     validated: true
   },
   'w-kaha': {
@@ -1654,30 +1603,6 @@ See [[ref|atu|atu]].`,
     note: '',
     validated: true
   },
-  'w-kaipuutaiao': {
-    maori: 'kaipūtaiao',
-    english: 'scientist',
-    example: 'He kaipūtaiao ia.',
-    exampleTranslation: 'He is a scientist.',
-    note: "From 'kai-' (agentive prefix) + 'pūtaiao' (science).",
-    validated: true
-  },
-  'w-kaitaa': {
-    maori: 'kaitā',
-    english: 'big, large, sturdy of build',
-    example: 'He tangata kaitā ia.',
-    exampleTranslation: 'He is a big person.',
-    note: '',
-    validated: true
-  },
-  'w-kaitaakaro': {
-    maori: 'kaitākaro',
-    english: 'player, sportsperson',
-    example: 'He kaitākaro whutupōro ia.',
-    exampleTranslation: 'She is a rugby player.',
-    note: "From 'kai-' (agentive prefix) + 'tākaro' (to play).",
-    validated: true
-  },
   'w-kaitiaki': {
     maori: 'kaitiaki',
     english: 'caretaker, caregiver',
@@ -1702,35 +1627,11 @@ See [[ref|atu|atu]].`,
     note: "From 'kai-' (agentive prefix) + 'whakahaere' (to manage).",
     validated: true
   },
-  'w-kaakahu': {
-    maori: 'kākahu',
-    english: 'clothing, garment',
-    example: 'He hou ōna kākahu.',
-    exampleTranslation: 'Her clothes are new.',
-    note: '',
-    validated: true
-  },
-  'w-kaakano': {
-    maori: 'kākano',
-    english: 'seed',
-    example: 'Whakatōkia te kākano.',
-    exampleTranslation: 'Plant the seed.',
-    note: '',
-    validated: true
-  },
   'w-kakara': {
     maori: 'kakara',
     english: 'scent, smell',
     example: 'He kakara pai.',
     exampleTranslation: 'It smells good.',
-    note: '',
-    validated: true
-  },
-  'w-kaakaariki': {
-    maori: 'kākāriki',
-    english: 'green',
-    example: 'He kākāriki te rākau.',
-    exampleTranslation: 'The tree is green.',
     note: '',
     validated: true
   },
@@ -1750,27 +1651,11 @@ See [[ref|atu|atu]].`,
     note: '',
     validated: true
   },
-  'w-kakii': {
-    maori: 'kakī',
-    english: 'neck',
-    example: 'Kei te mamae tōku kakī.',
-    exampleTranslation: 'My neck hurts.',
-    note: '',
-    validated: true
-  },
   'w-kamo': {
     maori: 'kamo',
     english: 'eye',
     example: 'Waiwai ana te roimata ki ōku kamo',
     exampleTranslation: 'Tears are welling up in my eyes.',
-    note: '',
-    validated: true
-  },
-  'w-kaanga': {
-    maori: 'kānga',
-    english: 'corn',
-    example: 'He reka te kānga.',
-    exampleTranslation: 'The corn is delicious.',
     note: '',
     validated: true
   },
@@ -1878,18 +1763,9 @@ See [[ref|atu|atu]].`,
     note: '',
     validated: true
   },
-  'w-karaahe': {
-    maori: 'karāhe',
-    english: 'glass, mirror',
-    example: 'Kei hea te karāhe?',
-    exampleTranslation: 'Where is the mirror?',
-    note: '',
-    validated: true
-  },
   'w-karaka': {
     maori: 'karaka',
-    english: `1) orange\
-2) clock`,
+    english: '1) orange2) clock',
     example: 'He karaka te ārani.',
     exampleTranslation: 'The orange is orange.',
     note: 'Also the name of a native tree with orange berries',
@@ -1899,7 +1775,7 @@ See [[ref|atu|atu]].`,
     maori: 'karakia',
     english: 'prayer, ritual chant',
     example: 'Me karakia tātou.',
-    exampleTranslation: 'Let\'s pray.',
+    exampleTranslation: "Let's pray.",
     note: '',
     validated: true
   },
@@ -1941,7 +1817,7 @@ See [[ref|atu|atu]].`,
     maori: 'kāre',
     english: 'not - negative word',
     example: 'Kāre au e mōhio ki hea ka tīmata.',
-    exampleTranslation: 'I don\'t know where to start',
+    exampleTranslation: "I don't know where to start",
     note: 'Synonym for kāore.',
     validated: true
   },
@@ -2032,7 +1908,7 @@ See [[ref|atu|atu]].`,
     maori: 'kaua',
     english: 'do not - negative word',
     example: 'Kaua e whakamā.',
-    exampleTranslation: 'Don\'t be shy/embarassed.',
+    exampleTranslation: "Don't be shy/embarassed.",
     note: '',
     validated: true
   },
@@ -2040,7 +1916,7 @@ See [[ref|atu|atu]].`,
     maori: 'kauaka',
     english: 'do not- negative word',
     example: 'Kauaka e whakamā.',
-    exampleTranslation: 'Don\'t be shy/embarassed.',
+    exampleTranslation: "Don't be shy/embarassed.",
     note: 'Variant of kaua.',
     validated: true
   },
@@ -2056,7 +1932,7 @@ See [[ref|atu|atu]].`,
     maori: 'kaukau',
     english: 'to bathe',
     example: 'He pai ki te kaukau i te ata.',
-    exampleTranslation: 'It\'s nice to bathe in the morning.',
+    exampleTranslation: "It's nice to bathe in the morning.",
     note: '',
     validated: true
   },
@@ -2064,7 +1940,7 @@ See [[ref|atu|atu]].`,
     maori: 'kaumātua',
     english: 'elder, elderly',
     example: 'Kei te noho ngā kaumātua i runga i te paepae.',
-    exampleTranslation: 'The elders are sitting on the speakers\' bench.',
+    exampleTranslation: "The elders are sitting on the speakers' bench.",
     note: '',
     validated: true
   },
@@ -2257,7 +2133,7 @@ See [[ref|atu|atu]].`,
     exampleTranslation: 'The correct answers must be sought.',
     note: 'Kimi + passive suffix -hia.',
     validated: true
-    },
+  },
   'w-kino': {
     maori: 'kino',
     english: 'bad',
@@ -2273,15 +2149,15 @@ See [[ref|atu|atu]].`,
     exampleTranslation: 'There were many rats in the old house.',
     note: '',
     validated: true
-    },
+  },
   'w-kiri': {
     maori: 'kiri',
     english: 'skin',
     example: 'Kua tīkākā taku kiri i te rā',
-    exampleTranslation: 'I\'m sunburnt (my skin has been burnt by the sun)',
+    exampleTranslation: "I'm sunburnt (my skin has been burnt by the sun)",
     note: '',
     validated: true
-    },
+  },
   'w-kirikiri': {
     maori: 'kirikiri',
     english: 'sand',
@@ -2302,10 +2178,10 @@ See [[ref|atu|atu]].`,
     maori: 'kite',
     english: 'to see',
     example: 'Kaore au i kite i a koe inanahi.',
-    exampleTranslation: 'I didn\'t see you yesterday.',
+    exampleTranslation: "I didn't see you yesterday.",
     note: '',
     validated: true
-    },
+  },
   'w-kitea': {
     maori: 'kitea',
     english: 'to be seen, to be found',
@@ -2345,7 +2221,7 @@ See [[ref|atu|atu]].`,
     exampleTranslation: 'We should look over there (yonder).',
     note: '',
     validated: true
-    },
+  },
   'w-koa': {
     maori: 'koa',
     english: `1) please
@@ -2354,7 +2230,7 @@ See [[ref|atu|atu]].`,
     exampleTranslation: 'Each heart knows its own bitterness and no-one else can share in its joy (Proverbs - 14:10)',
     note: '',
     validated: true
-    },
+  },
   'w-koe': {
     maori: 'koe',
     english: 'you',
@@ -2375,15 +2251,15 @@ See [[ref|atu|atu]].`,
     maori: 'kōhanga',
     english: 'nest',
     example: 'Kei runga i te rākau te kōhanga manu.',
-    exampleTranslation: 'The bird\'s nest is in the tree.',
-    note: 'The word \'kōhanga\' literally means \'nest\'. It is also famously used in the term \'Kōhanga Reo\', which are Māori language immersion preschools, metaphorically representing a nurturing nest for the language and culture.',
+    exampleTranslation: "The bird's nest is in the tree.",
+    note: "The word 'kōhanga' literally means 'nest'. It is also famously used in the term 'Kōhanga Reo', which are Māori language immersion preschools, metaphorically representing a nurturing nest for the language and culture.",
     validated: true
   },
   'w-koohatu': {
     maori: 'kōhatu',
     english: 'stone',
     example: 'Taringa kōhatu.',
-    exampleTranslation: 'Someone who doesn\'t listen (stone ears).',
+    exampleTranslation: "Someone who doesn't listen (stone ears).",
     note: '',
     validated: true
   },
@@ -2394,7 +2270,7 @@ See [[ref|atu|atu]].`,
     exampleTranslation: 'I am collecting the fallen leaves.',
     note: '',
     validated: true
-    },
+  },
   'w-kohikohi': {
     maori: 'kohikohi',
     english: 'to collect, gather',
@@ -2410,7 +2286,7 @@ See [[ref|atu|atu]].`,
     exampleTranslation: 'I should boil the potatoes.',
     note: '',
     validated: true
-    },
+  },
   'w-koi': {
     maori: 'koi',
     english: 'sharp',
@@ -2431,7 +2307,7 @@ See [[ref|atu|atu]].`,
     maori: 'koinā',
     english: 'it is that',
     example: 'Koinā tāku!',
-    exampleTranslation: 'That\'s what I reckon! (kīwaha)',
+    exampleTranslation: "That's what I reckon! (kīwaha)",
     note: 'variation of koia nā',
     validated: true
   },
@@ -2448,7 +2324,7 @@ See [[ref|atu|atu]].`,
     english: 'human bone, human skeletal remains',
     example: 'I kitea ngā kōiwi o tūpuna.',
     exampleTranslation: 'The bones of ancestors were found.',
-    note: 'The word \'kōiwi\' specifically refers to human bone or human skeletal remains. For animal bones, the more general term is often \'wheua\'. Kōiwi is also used to refer to descendants.',
+    note: "The word 'kōiwi' specifically refers to human bone or human skeletal remains. For animal bones, the more general term is often 'wheua'. Kōiwi is also used to refer to descendants.",
     validated: true
   },
   'w-kookaa': {
@@ -2467,7 +2343,7 @@ See [[ref|atu|atu]].`,
     exampleTranslation: 'The warrior charged at the enemy.',
     note: '',
     validated: true
-    },
+  },
   'w-konaa': {
     maori: 'konā',
     english: 'there, by listener',
@@ -2475,7 +2351,7 @@ See [[ref|atu|atu]].`,
     exampleTranslation: 'The books are there (near you).',
     note: 'See [[ref|konei, konā, korā|konei-kona-kora]].',
     validated: true
-    },
+  },
   'w-konei': {
     maori: 'konei',
     english: 'here, by speaker',
@@ -2497,47 +2373,47 @@ See [[ref|atu|atu]].`,
     english: 'disc',
     example: 'He kōpae waiata tāku.',
     exampleTranslation: 'I have a music disc.',
-    note: 'The word \'kōpae\' can refer to various types of discs, such as CDs, DVDs, or describe the shape of something as circular.',
+    note: "The word 'kōpae' can refer to various types of discs, such as CDs, DVDs, or describe the shape of something as circular.",
     validated: true
-    },
+  },
   'w-kore': {
     maori: 'kore',
     english: 'zero, nothing',
     example: 'Kore kau he moni i roto i taku pōkeke.',
     exampleTranslation: 'There is absolutely no money in my pocket.',
-    note: '\'Kore\' can also be used as a negative particle, similar to \'not\' or \'no\', depending on the grammatical structure.',
+    note: "'Kore' can also be used as a negative particle, similar to 'not' or 'no', depending on the grammatical structure.",
     validated: true
-    },
+  },
   'w-koorere': {
     maori: 'kōrere',
-    english: '',
-    example: '',
-    exampleTranslation: '',
+    english: 'tap, faucet',
+    example: 'Whakamaua te kōrere wai.',
+    exampleTranslation: 'Turn off the tap.',
     note: '',
-    validated: false
+    validated: true
   },
   'w-koorero': {
     maori: 'kōrero',
-    english: '',
-    example: '',
-    exampleTranslation: '',
+    english: 'to talk, speak',
+    example: 'He pai ki ahau ki te kōrero Maori!',
+    exampleTranslation: 'I like to speak Māori!',
     note: '',
-    validated: false
+    validated: true
   },
   'w-koorerorero': {
     maori: 'kōrerorero',
-    english: '',
-    example: '',
-    exampleTranslation: '',
+    english: 'to discuss',
+    example: 'Kei te kōrerorero ngā tauira nei ki a rāua anō.',
+    exampleTranslation: 'These students are talking to each other.',
     note: '',
-    validated: false
+    validated: true
   },
   'w-koorerotia': {
     maori: 'kōrerotia',
-    english: '',
+    english: 'to be spoken (to/about)',
     example: '',
     exampleTranslation: '',
-    note: '',
+    note: 'kōrero + passive suffix -tia',
     validated: false
   },
   'w-koro': {
@@ -3711,14 +3587,6 @@ See [[ref|mai|mai]].`,
   },
   'w-ngaatahi': {
     maori: 'ngātahi',
-    english: '',
-    example: '',
-    exampleTranslation: '',
-    note: '',
-    validated: false
-  },
-  'w-ngaati': {
-    maori: 'Ngāti',
     english: '',
     example: '',
     exampleTranslation: '',
@@ -6201,14 +6069,6 @@ See [[ref|locative nouns|tuwahi]].`,
     example: 'Kei hea taua pukapuka?',
     exampleTranslation: 'Where is that book (we were talking about)?',
     note: 'Used to refer back to something already mentioned in the conversation.',
-    validated: true
-  },
-  'w-taaa': {
-    maori: 'tāua',
-    english: 'we, us (inclusive, two people)',
-    example: 'Ka haere tāua ki te kāinga.',
-    exampleTranslation: 'You and I will go home.',
-    note: 'This is the tūkapi kaukauawhipare kiritūnei takirua (dual first person inclusive [[ref|pronoun|tukapi]]) in te reo Māori.',
     validated: true
   },
   'w-tauhou': {
