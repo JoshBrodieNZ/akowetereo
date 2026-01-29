@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { glossaryData } from '../../../data/glossary';
-import { vocabularyLists } from '../../../data/vocabulary/lists';
+import useGlossary from '../../../hooks/useGlossary';
+import { useVocab } from '../../../contexts/VocabContext';
 import Modal from '../Modal';
 import './InsertReferenceModal.css';
 
@@ -14,18 +14,22 @@ import './InsertReferenceModal.css';
  * @returns {JSX.Element} Modal component
  */
 const InsertReferenceModal = ({ isOpen, onClose, onInsert }) => {
+  // Use hooks to access data
+  const { glossaryData } = useGlossary();
+  const { lists: vocabularyLists } = useVocab();
+
   // State for the reference type (ref or vocab)
   const [referenceType, setReferenceType] = useState('ref');
-  
+
   // State for the display text
   const [displayText, setDisplayText] = useState('');
-  
+
   // State for the selected reference item
   const [selectedItem, setSelectedItem] = useState(null);
-  
+
   // State for filtering reference items
   const [searchQuery, setSearchQuery] = useState('');
-  
+
   // State for the filtered list of items
   const [filteredItems, setFilteredItems] = useState([]);
 
@@ -45,22 +49,22 @@ const InsertReferenceModal = ({ isOpen, onClose, onInsert }) => {
     const query = searchQuery.toLowerCase();
 
     if (referenceType === 'ref') {
-      items = glossaryData
-        .filter(term => 
-          !query || 
-          (term.term && term.term.toLowerCase().includes(query)) || 
+      items = (glossaryData || [])
+        .filter(term =>
+          !query ||
+          (term.term && term.term.toLowerCase().includes(query)) ||
           (term.maoriTerm && term.maoriTerm.toLowerCase().includes(query))
         )
         .sort((a, b) => a.term.localeCompare(b.term));
     } else {
-      items = vocabularyLists
+      items = (vocabularyLists || [])
         .filter(list => !query || list.title.toLowerCase().includes(query))
         .sort((a, b) => a.title.localeCompare(b.title));
     }
 
     setFilteredItems(items);
     setSelectedItem(null); // Clear selection when list changes
-  }, [referenceType, searchQuery]);
+  }, [referenceType, searchQuery, glossaryData, vocabularyLists]);
 
   // Handle type change
   const handleTypeChange = (e) => {
@@ -72,7 +76,7 @@ const InsertReferenceModal = ({ isOpen, onClose, onInsert }) => {
   // Handle item selection
   const handleItemSelect = (item) => {
     setSelectedItem(item);
-    
+
     // If no display text has been entered, use the item's term or title as default
     if (!displayText) {
       setDisplayText(referenceType === 'ref' ? item.term : item.title);
@@ -82,29 +86,29 @@ const InsertReferenceModal = ({ isOpen, onClose, onInsert }) => {
   // Handle form submission
   const handleSubmit = (e) => {
     e.preventDefault();
-    
+
     if (!selectedItem) {
       alert('Please select a reference item');
       return;
     }
-    
+
     if (!displayText.trim()) {
       alert('Please enter display text');
       return;
     }
-    
+
     // Create the reference format based on type
     const referenceFormat = referenceType === 'ref'
       ? `[[ref|${displayText}|${selectedItem.id}]]`
       : `[[vocab|${displayText}|${selectedItem.id}]]`;
-    
+
     onInsert(referenceFormat);
     onClose();
   };
 
   return (
-    <Modal 
-      isOpen={isOpen} 
+    <Modal
+      isOpen={isOpen}
       onClose={onClose}
       title="Insert Reference"
       className="insert-reference-modal"
@@ -179,7 +183,7 @@ const InsertReferenceModal = ({ isOpen, onClose, onInsert }) => {
                     <div className="reference-item-subtitle">{item.maoriTerm}</div>
                   )}
                   <div className="reference-item-description">
-                    {referenceType === 'ref' 
+                    {referenceType === 'ref'
                       ? item.shortDefinition || 'No description available'
                       : item.description || 'No description available'
                     }
@@ -206,5 +210,6 @@ const InsertReferenceModal = ({ isOpen, onClose, onInsert }) => {
     </Modal>
   );
 };
+
 
 export default InsertReferenceModal;

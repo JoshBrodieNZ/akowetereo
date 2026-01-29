@@ -1,6 +1,5 @@
-import React, { createContext, useContext, useState } from 'react';
-import { vocabularyLists } from '../data/vocabulary';
-import { wordCollections } from '../data/vocabulary/words';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
+import { fetchVocabLists, fetchVocabWords } from '../data/vocabulary';
 import { formatVocabListToJsCode, formatObjectToJsCode } from '../utils/debug/codeFormatter';
 
 /**
@@ -21,24 +20,65 @@ export default VocabContext;
 export const useVocab = () => useContext(VocabContext);
 
 export const VocabProvider = ({ children }) => {
-  // Initialize with the original data from vocabulary files
-  const [lists, setLists] = useState(vocabularyLists);
-  
-  // Combine all words from all collections into a single array
-  const initialWords = [];
-  wordCollections.forEach(collection => {
-    Object.entries(collection.words).forEach(([id, wordData]) => {
-      initialWords.push({
-        id,
-        ...wordData
-      });
-    });
-  });
-  
-  const [words, setWords] = useState(initialWords);
-  
+  // Initialize with empty arrays
+  const [lists, setLists] = useState([]);
+  const [words, setWords] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  // Store original data for reset functionality
+  const originalListsRef = useRef([]);
+  const originalWordsRef = useRef([]);
+
   // Track if temporary changes have been made
   const [hasTemporaryChanges, setHasTemporaryChanges] = useState(false);
+
+  // Fetch data on mount
+  useEffect(() => {
+    let mounted = true;
+
+    const loadData = async () => {
+      try {
+        setIsLoading(true);
+
+        // Fetch both lists and words in parallel
+        const [listsData, wordsMap] = await Promise.all([
+          fetchVocabLists(),
+          fetchVocabWords()
+        ]);
+
+        // Convert words map to array for internal state, adding ID if needed
+        // The JSON export is a map { id: { ...data } }
+        const wordsArray = Object.entries(wordsMap).map(([id, wordData]) => ({
+          id,
+          ...wordData
+        }));
+
+        if (mounted) {
+          setLists(listsData);
+          setWords(wordsArray);
+
+          // Deep copy for reset reference
+          originalListsRef.current = JSON.parse(JSON.stringify(listsData));
+          originalWordsRef.current = JSON.parse(JSON.stringify(wordsArray));
+
+          setIsLoading(false);
+        }
+      } catch (err) {
+        if (mounted) {
+          console.error("Failed to load vocabulary:", err);
+          setError(err);
+          setIsLoading(false);
+        }
+      }
+    };
+
+    loadData();
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   // CRUD operations for vocabulary lists
   const addList = (newList) => {
@@ -47,7 +87,7 @@ export const VocabProvider = ({ children }) => {
   };
 
   const updateList = (updatedList) => {
-    setLists(prev => 
+    setLists(prev =>
       prev.map(list => list.id === updatedList.id ? updatedList : list)
     );
     setHasTemporaryChanges(true);
@@ -65,7 +105,7 @@ export const VocabProvider = ({ children }) => {
   };
 
   const updateWord = (updatedWord) => {
-    setWords(prev => 
+    setWords(prev =>
       prev.map(word => word.id === updatedWord.id ? updatedWord : word)
     );
     setHasTemporaryChanges(true);
@@ -73,41 +113,46 @@ export const VocabProvider = ({ children }) => {
 
   const deleteWord = (wordId) => {
     setWords(prev => prev.filter(word => word.id !== wordId));
-    
+
     // Also remove the word from any lists that contain it
-    setLists(prev => 
+    setLists(prev =>
       prev.map(list => ({
         ...list,
         wordIds: list.wordIds.filter(id => id !== wordId)
       }))
     );
-    
+
     setHasTemporaryChanges(true);
   };
 
   // Reset to original data
   const resetVocab = () => {
-    setLists(vocabularyLists);
-    
-    const resetWords = [];
-    wordCollections.forEach(collection => {
-      Object.entries(collection.words).forEach(([id, wordData]) => {
-        resetWords.push({
-          id,
-          ...wordData
+    if (originalListsRef.current.length > 0) {
+      setLists(JSON.parse(JSON.stringify(originalListsRef.current)));
+      setWords(JSON.parse(JSON.stringify(originalWordsRef.current)));
+      setHasTemporaryChanges(false);
+    } else {
+      // Fallback re-fetch
+      Promise.all([fetchVocabLists(), fetchVocabWords()])
+        .then(([listsData, wordsMap]) => {
+          const wordsArray = Object.entries(wordsMap).map(([id, wordData]) => ({
+            id,
+            ...wordData
+          }));
+          setLists(listsData);
+          setWords(wordsArray);
+          originalListsRef.current = listsData;
+          originalWordsRef.current = wordsArray;
+          setHasTemporaryChanges(false);
         });
-      });
-    });
-    
-    setWords(resetWords);
-    setHasTemporaryChanges(false);
+    }
   };
 
   // Helper function to get words for a specific list
   const getWordsForList = (listId) => {
     const list = lists.find(l => l.id === listId);
     if (!list) return [];
-    
+
     return list.wordIds
       .map(wordId => words.find(word => word.id === wordId))
       .filter(Boolean); // Filter out any undefined values
@@ -121,7 +166,7 @@ export const VocabProvider = ({ children }) => {
   // Code generation utility for words
   const generateWordsCode = (wordsList) => {
     if (!wordsList || wordsList.length === 0) return '';
-    
+
     // Convert array of words to object structure required by the formatObjectToJsCode utility
     const wordsObj = wordsList.reduce((acc, word) => {
       const { id, ...wordWithoutId } = word;
@@ -134,11 +179,11 @@ export const VocabProvider = ({ children }) => {
         note: wordWithoutId.note || '',
         validated: wordWithoutId.validated || false
       };
-      
+
       acc[id] = cleanWordData;
       return acc;
     }, {});
-    
+
     return `/**
  * Vocabulary words
  * 
@@ -151,7 +196,7 @@ export default ${formatObjectToJsCode(wordsObj)};`;
   // Code generation utility for a list
   const generateListCode = (list) => {
     if (!list) return '';
-    
+
     return formatVocabListToJsCode(list);
   };
 
@@ -159,6 +204,8 @@ export default ${formatObjectToJsCode(wordsObj)};`;
     <VocabContext.Provider value={{
       lists,
       words,
+      isLoading,
+      error,
       hasTemporaryChanges,
       addList,
       updateList,

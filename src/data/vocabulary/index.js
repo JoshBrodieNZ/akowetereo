@@ -1,74 +1,67 @@
 /**
  * Main vocabulary module
  * 
- * This file exports the vocabulary lists and utility functions for working with vocabulary.
- * The new architecture separates word data from word lists to prevent duplication.
+ * This file exported the vocabulary lists and utility functions.
+ * Now refactored to fetch data asynchronously.
  */
 
-// Import the vocabulary lists
-import { vocabularyLists, findVocabListById, getVocabListStats } from './lists';
-
-// Import the word database functions
-import { getWordById, getWordsByIds, getAllWords } from './words';
+// INITIAL EMPTY STATES
+export const vocabularyLists = [];
 
 /**
- * Get all words for a specific vocabulary list
- * @param {string} listId - The vocabulary list ID
- * @returns {Array|null} Array of word objects or null if list not found
+ * Fetch vocabulary lists from JSON
+ * @returns {Promise<Array>}
  */
-export const getWordsForList = (listId) => {
-  const list = findVocabListById(listId);
-  if (!list) return null;
-  
-  // Remove duplicates - ensure each word ID appears only once
-  const uniqueWordIds = [...new Set(list.wordIds)];
-  
-  return getWordsByIds(uniqueWordIds);
+export const fetchVocabLists = async () => {
+  try {
+    const response = await fetch('/data/vocabulary-lists.json');
+    if (!response.ok) {
+      throw new Error(`Failed to load vocabulary lists: ${response.status} ${response.statusText}`);
+    }
+    return await response.json();
+  } catch (error) {
+    console.error('Error fetching vocabulary lists:', error);
+    return [];
+  }
 };
 
 /**
- * Get a filtered set of words for practice
- * @param {string} listId - The vocabulary list ID
- * @param {boolean} includeKnown - Whether to include words marked as known
- * @param {number} count - Maximum number of words to return
- * @param {Object} vocabularyProgress - User's vocabulary progress
- * @returns {Array} Array of word objects for practice
+ * Fetch all vocabulary words from JSON
+ * @returns {Promise<Object>} Map of word ID -> word object
  */
-export const getWordsForPractice = (listId, includeKnown, count, vocabularyProgress) => {
-  const list = findVocabListById(listId);
-  if (!list) return [];
-  
-  // Get known words array or empty array if not defined
-  const knownWords = vocabularyProgress?.knownWords || [];
-  
-  // Filter words based on settings
-  let wordIds = [...list.wordIds];
-  
-  // Remove duplicates - ensure each word ID appears only once
-  wordIds = [...new Set(wordIds)];
-  
-  if (!includeKnown) {
-    wordIds = wordIds.filter(id => !knownWords.includes(id));
+export const fetchVocabWords = async () => {
+  try {
+    const response = await fetch('/data/vocabulary-words.json');
+    if (!response.ok) {
+      throw new Error(`Failed to load vocabulary words: ${response.status} ${response.statusText}`);
+    }
+    return await response.json();
+  } catch (error) {
+    console.error('Error fetching vocabulary words:', error);
+    return {};
   }
-  
-  // If no words available, use all words
-  if (wordIds.length === 0) {
-    wordIds = [...new Set([...list.wordIds])];
-  }
-  
-  // Shuffle and limit to requested count
-  const shuffled = [...wordIds].sort(() => 0.5 - Math.random());
-  const selectedIds = shuffled.slice(0, Math.min(count, shuffled.length));
-  
-  // Get the full word objects
-  return getWordsByIds(selectedIds);
 };
+
+// Deprecated functions that rely on static data.
+// These should not be used anymore, but kept as placeholders/warnings if imported directly.
+
+export const findVocabListById = (id) => {
+  console.warn('findVocabListById called synchronously. This relies on context now.');
+  return undefined;
+};
+
+export const getVocabListStats = () => ({});
+export const getWordById = () => undefined;
+export const getWordsByIds = () => [];
+export const getAllWords = () => ({});
+export const getWordsForList = () => [];
+export const getWordsForPractice = () => [];
 
 // Export all the vocabulary functionality
 export {
-  vocabularyLists,
-  findVocabListById,
-  getVocabListStats,
-  getWordById,
-  getAllWords
+  //   vocabularyLists, // exported above
+  //   findVocabListById,
+  //   getVocabListStats,
+  //   getWordById,
+  //   getAllWords
 };

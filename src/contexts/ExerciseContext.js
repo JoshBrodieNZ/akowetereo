@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useState } from 'react';
-import { exercisesData } from '../data/exercises/exercisesData';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
+import { fetchExercises } from '../data/exercises/exercisesData';
 import { formatExerciseToJsCode } from '../utils/debug/codeFormatter';
 
 /**
@@ -20,11 +20,46 @@ export default ExerciseContext;
 export const useExercises = () => useContext(ExerciseContext);
 
 export const ExerciseProvider = ({ children }) => {
-  // Initialize with the original data from exercise files
-  const [exercises, setExercises] = useState(exercisesData);
-  
+  // Initialize with empty array
+  const [exercises, setExercises] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  // Store original data for reset functionality
+  const originalExercisesRef = useRef([]);
+
   // Track if temporary changes have been made
   const [hasTemporaryChanges, setHasTemporaryChanges] = useState(false);
+
+  // Fetch exercises on mount
+  useEffect(() => {
+    let mounted = true;
+
+    const loadExercises = async () => {
+      try {
+        setIsLoading(true);
+        const data = await fetchExercises();
+
+        if (mounted) {
+          setExercises(data);
+          originalExercisesRef.current = JSON.parse(JSON.stringify(data));
+          setIsLoading(false);
+        }
+      } catch (err) {
+        if (mounted) {
+          console.error("Failed to load exercises:", err);
+          setError(err);
+          setIsLoading(false);
+        }
+      }
+    };
+
+    loadExercises();
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   // CRUD operations for exercises
   const addExercise = (newExercise) => {
@@ -33,7 +68,7 @@ export const ExerciseProvider = ({ children }) => {
   };
 
   const updateExercise = (updatedExercise) => {
-    setExercises(prev => 
+    setExercises(prev =>
       prev.map(exercise => exercise.id === updatedExercise.id ? updatedExercise : exercise)
     );
     setHasTemporaryChanges(true);
@@ -46,8 +81,16 @@ export const ExerciseProvider = ({ children }) => {
 
   // Reset to original data
   const resetExercises = () => {
-    setExercises(exercisesData);
-    setHasTemporaryChanges(false);
+    if (originalExercisesRef.current.length > 0) {
+      setExercises(JSON.parse(JSON.stringify(originalExercisesRef.current)));
+      setHasTemporaryChanges(false);
+    } else {
+      fetchExercises().then(data => {
+        setExercises(data);
+        originalExercisesRef.current = data;
+        setHasTemporaryChanges(false);
+      });
+    }
   };
 
   // Helper function to find an exercise by ID
@@ -58,13 +101,15 @@ export const ExerciseProvider = ({ children }) => {
   // Code generation utility
   const generateExerciseCode = (exercise) => {
     if (!exercise) return '';
-    
+
     return formatExerciseToJsCode(exercise);
   };
 
   return (
     <ExerciseContext.Provider value={{
       exercises,
+      isLoading,
+      error,
       hasTemporaryChanges,
       addExercise,
       updateExercise,

@@ -30,20 +30,20 @@ export const GlossaryContext = createContext();
  */
 export const GlossaryProvider = ({ children }) => {
   const { settings } = useSettings();
-  const { terms, findTermById: findContextTerm, searchTerms: searchContextTerms, hasTemporaryChanges } = useGrammarTerms();
-  
+  const { terms, findTermById: findContextTerm, searchTerms: searchContextTerms, hasTemporaryChanges, isLoading } = useGrammarTerms();
+
   // Controls whether the glossary sidebar is visible
   const [isOpen, setIsOpen] = useState(false);
-  
+
   // Controls whether the sidebar is in narrow or expanded layout
   const [isExpanded, setIsExpanded] = useState(false);
-  
+
   // The currently selected grammar term
   const [activeTerm, setActiveTerm] = useState(null);
-  
+
   // Current view mode in the sidebar: 'detail', 'list', or 'search'
   const [sidebarView, setSidebarView] = useState('detail');
-  
+
   /**
    * Find a grammar term by its unique identifier
    * Uses the context when available, or falls back to the original data
@@ -55,11 +55,11 @@ export const GlossaryProvider = ({ children }) => {
     // Try to find the term in the context first (this will include any temporary changes)
     const contextTerm = findContextTerm(id);
     if (contextTerm) return contextTerm;
-    
+
     // Fall back to the original data if not found in the context
     return findTerm(id);
   }, [findContextTerm]);
-  
+
   /**
    * Opens the glossary sidebar and displays a specific term
    * Used throughout the application when users click on glossary term links
@@ -72,14 +72,14 @@ export const GlossaryProvider = ({ children }) => {
       setActiveTerm(term);
       setSidebarView('detail'); // Always show detail view when opening a specific term
       setIsOpen(true);
-      
+
       // Auto-expand sidebar if setting is enabled
       if (settings.autoExpandSidebar) {
         setIsExpanded(true);
       }
     }
   }, [findTermById, settings.autoExpandSidebar]);
-  
+
   /**
    * Closes the glossary sidebar
    * Also resets the expanded state to ensure consistent behavior on next open
@@ -88,7 +88,7 @@ export const GlossaryProvider = ({ children }) => {
     setIsOpen(false);
     setIsExpanded(false); // Reset expanded state when closing
   }, []);
-  
+
   /**
    * Toggles between narrow and expanded sidebar views
    * The expanded view shows more content and details
@@ -96,7 +96,7 @@ export const GlossaryProvider = ({ children }) => {
   const toggleExpanded = useCallback(() => {
     setIsExpanded(prev => !prev);
   }, []);
-  
+
   /**
    * Searches glossary terms by a query string
    * Uses the context when available, or falls back to the original search
@@ -108,13 +108,14 @@ export const GlossaryProvider = ({ children }) => {
     // Use the context's search function to include temporary changes
     return searchContextTerms(query);
   }, [searchContextTerms]);
-  
+
   return (
     <GlossaryContext.Provider value={{
       isOpen,
       isExpanded,
       activeTerm,
       glossaryData: terms, // Use terms from the context
+      isLoading, // Expose loading state
       sidebarView,
       setSidebarView,
       openGlossary,

@@ -1,0 +1,249 @@
+[
+  {
+    "id": "lesson-1",
+    "title": "Basic Sentence Structure",
+    "description": "Learn the fundamental word order in te reo Māori sentences.",
+    "exercise": "exercise-1",
+    "tags": [
+      "grammar",
+      "sentence-structure",
+      "beginner"
+    ],
+    "level": 1,
+    "courseId": "misc",
+    "path": "/data/lessons/misc/lesson-1.json"
+  },
+  {
+    "id": "lesson-2",
+    "title": "Basic Sentence Structure in Te Reo Māori",
+    "description": "Learn about the fundamental VSO word order and how it differs from English.",
+    "exercise": "exercise-2",
+    "tags": [
+      "grammar",
+      "verb-forms",
+      "beginner"
+    ],
+    "level": 1,
+    "courseId": "misc",
+    "path": "/data/lessons/misc/lesson-2.json"
+  },
+  {
+    "id": "lesson-3",
+    "title": "Simple Sentences Without Verbs",
+    "description": "Learn about he and ko sentences in te reo Māori - two important non-verbal sentence types.",
+    "exercise": "exercise-3",
+    "tags": [
+      "grammar",
+      "sentence-structure",
+      "intermediate"
+    ],
+    "level": 2,
+    "courseId": "misc",
+    "path": "/data/lessons/misc/lesson-3.json"
+  },
+  {
+    "id": "lesson-4",
+    "title": "Non-Verbal Sentence Types",
+    "description": "Explore the different types of non-verbal sentences in te reo Māori and their uses.",
+    "exercise": "exercise-4",
+    "tags": [
+      "grammar",
+      "sentence-structure",
+      "intermediate"
+    ],
+    "level": 2,
+    "courseId": "misc",
+    "path": "/data/lessons/misc/lesson-4.json"
+  },
+  {
+    "id": "lesson-5",
+    "title": "Verbal Particles",
+    "description": "Learn about the particles that indicate tense, aspect, and mood in te reo Māori.",
+    "exercise": "exercise-5",
+    "tags": [
+      "tikanga",
+      "culture",
+      "intermediate"
+    ],
+    "level": 2,
+    "courseId": "misc",
+    "path": "/data/lessons/misc/lesson-5.json"
+  },
+  {
+    "id": "lesson-6",
+    "title": "Word Classes in Te Reo Māori",
+    "description": "Learn about the main types of words and their functions in te reo Māori sentences.",
+    "exercise": "exercise-6",
+    "courseId": "misc",
+    "path": "/data/lessons/misc/lesson-6.json"
+  },
+  {
+    "id": "lesson-7",
+    "title": "Commands and Negation",
+    "description": "Learn how to give commands and make negative statements in te reo Māori.",
+    "exercise": "exercise-7",
+    "courseId": "misc",
+    "path": "/data/lessons/misc/lesson-7.json"
+  },
+  {
+    "id": "lesson-8",
+    "title": "Questions in Te Reo Māori",
+    "description": "Learn how to ask different types of questions in te reo Māori.",
+    "exercise": "exercise-8",
+    "courseId": "misc",
+    "path": "/data/lessons/misc/lesson-8.json"
+  },
+  {
+    "id": "lesson-9",
+    "title": "Phrases in Te Reo Māori",
+    "description": "Learn about different types of phrases and their functions in sentences.",
+    "exercise": "exercise-9",
+    "courseId": "misc",
+    "path": "/data/lessons/misc/lesson-9.json"
+  },
+  {
+    "id": "lesson-10",
+    "title": "Advanced Verb Forms",
+    "description": "Learn about experience verbs, neuter verbs, and passive constructions.",
+    "exercise": "exercise-10",
+    "courseId": "misc",
+    "path": "/data/lessons/misc/lesson-10.json"
+  },
+  {
+    "id": "lesson-11",
+    "title": "A/O Categories of Possession",
+    "description": "Learn about the two categories of possession in te reo Māori and when to use each.",
+    "exercise": "exercise-11",
+    "courseId": "misc",
+    "path": "/data/lessons/misc/lesson-11.json"
+  },
+  {
+    "id": "lesson-12",
+    "title": "Complex Sentences",
+    "description": "Learn how to form more complex sentence structures with multiple clauses.",
+    "exercise": "exercise-12",
+    "courseId": "misc",
+    "path": "/data/lessons/misc/lesson-12.json"
+  },
+  {
+    "id": "level1-pronunciation",
+    "title": "Pronunciation",
+    "description": "Learn how to pronounce Māori words.",
+    "exercise": null,
+    "validated": true,
+    "tags": [
+      "beginner",
+      "pronunciation"
+    ],
+    "level": 1,
+    "courseId": "level-1-foundations",
+    "path": "/data/lessons/level-1-foundations/level1-pronunciation.json"
+  },
+  {
+    "id": "level1-introductions",
+    "title": "Introductions",
+    "description": "A quick overview of some simple greetings and introductions while we're getting familiar with the features of the platform.",
+    "exercise": null,
+    "tags": [
+      "beginner",
+      "pronunciation"
+    ],
+    "level": 1,
+    "validated": true,
+    "courseId": "level-1-foundations",
+    "path": "/data/lessons/level-1-foundations/level1-introductions.json"
+  },
+  {
+    "id": "level1-phrases",
+    "title": "Phrases",
+    "description": "This lessons introduces an essential building block of te reo Māori, the phrase.",
+    "exercise": null,
+    "validated": false,
+    "tags": [
+      "beginner",
+      "grammar"
+    ],
+    "level": 1,
+    "courseId": "level-1-foundations",
+    "path": "/data/lessons/level-1-foundations/level1-phrases.json"
+  },
+  {
+    "id": "level1-ko-sentences",
+    "title": "Identification Sentences with Ko",
+    "description": "Learn how to form basic identification sentences using the particle ko to indicate identity and focus.",
+    "level": 1,
+    "tags": [
+      "level 1",
+      "sentence structure",
+      "ko",
+      "foundations",
+      "phrases"
+    ],
+    "validated": false,
+    "exercise": "exercise-level1-ko-sentences",
+    "courseId": "level-1-foundations",
+    "path": "/data/lessons/level-1-foundations/level1-ko-sentences.json"
+  },
+  {
+    "id": "level1-he-sentences",
+    "title": "Classification Sentences with He",
+    "description": "Learn how to form basic classification sentences using the particle he to describe what something is.",
+    "level": 1,
+    "tags": [
+      "level 1",
+      "sentence structure",
+      "he",
+      "foundations",
+      "phrases",
+      "classification"
+    ],
+    "validated": false,
+    "exercise": "exercise-level1-he-sentences",
+    "courseId": "level-1-foundations",
+    "path": "/data/lessons/level-1-foundations/level1-he-sentences.json"
+  },
+  {
+    "id": "level2-possessives",
+    "title": "Simple Possessive Phrases",
+    "description": "Learn how to form and use simple possessive phrases using taku/tō patterns to express ownership.",
+    "level": 2,
+    "tags": [
+      "level 2",
+      "possessives",
+      "phrases",
+      "foundation"
+    ],
+    "validated": false,
+    "exercise": "exercise-level2-possessives",
+    "courseId": "level-2-expanding",
+    "path": "/data/lessons/level-2-expanding/level2-possessives.json"
+  },
+  {
+    "id": "level3-a-category",
+    "title": "A Category Possessives",
+    "description": "Learn about the A category of possessives in te reo Māori and when to use them.",
+    "level": 3,
+    "tags": [
+      "level 3",
+      "possessives",
+      "a category",
+      "intermediate"
+    ],
+    "validated": false,
+    "exercise": "exercise-level3-a-category",
+    "courseId": "level-3-4-part1",
+    "path": "/data/lessons/level-3-4-part1/level3-a-category.json"
+  },
+  {
+    "id": "lesson-with-exercises",
+    "title": "Lesson With Embedded Exercises",
+    "description": "A demonstration of exercises integrated into the lesson flow",
+    "level": 1,
+    "tags": [
+      "demo",
+      "exercises"
+    ],
+    "courseId": "level-1-foundations",
+    "path": "/data/lessons/level-1-foundations/lesson-with-exercises.json"
+  }
+]

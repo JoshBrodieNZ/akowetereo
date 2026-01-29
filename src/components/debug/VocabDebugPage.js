@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useVocab } from '../../contexts/VocabContext';
-import { wordCollections } from '../../data/vocabulary/words';
 import VocabListEditor from './VocabListEditor';
 import Toast from '../ui/Toast';
 import './VocabDebugPage.css';
@@ -9,10 +8,11 @@ import './VocabDebugPage.css';
 const VocabDebugPage = () => {
   const navigate = useNavigate();
   // Use the VocabContext instead of direct imports
-  const { 
-    lists, 
-    hasTemporaryChanges, 
-    getWordsForList, 
+  const {
+    lists,
+    words, // Using words from context
+    hasTemporaryChanges,
+    getWordsForList,
     getWordById,
     addList,
     updateList,
@@ -22,7 +22,7 @@ const VocabDebugPage = () => {
     generateWordsCode,
     generateListCode
   } = useVocab();
-  
+
   const [selectedListId, setSelectedListId] = useState(null);
   const [selectedList, setSelectedList] = useState(null);
   const [wordsData, setWordsData] = useState([]);
@@ -42,72 +42,57 @@ const VocabDebugPage = () => {
   });
 
   // Function to detect words defined in multiple word files (actual duplicates)
+  // NOTE: This feature is limited now that we load from a single JSON source.
+  // We can still check for ID collisions in the loaded data, but source file info is lost.
   const findDuplicateWords = () => {
-    // Create a map to track which word IDs appear in which files
-    const wordFileMap = {};
-    
-    // Process each word collection from the imported wordCollections array
-    wordCollections.forEach(({ name, words }) => {
-      // Record each word's source
-      Object.keys(words).forEach(wordId => {
-        if (!wordFileMap[wordId]) {
-          wordFileMap[wordId] = [];
-        }
-        wordFileMap[wordId].push(`Defined in: ${name}`);
-      });
-    });
-    
-    // Find words that are defined in more than one file (actual duplicates)
-    const duplicates = Object.keys(wordFileMap).filter(id => 
-      wordFileMap[id].length > 1
-    );
-    
-    setDuplicateWordIds(duplicates);
-    setWordSources(wordFileMap);
+    // Placeholder: with JSON data, duplicates are naturally handled by the map structure.
+    // If we needed to find duplicates in source files, that would be done during export.
+    setDuplicateWordIds([]);
+    setWordSources({});
   };
-  
+
   // Run the duplicate check when component mounts
   useEffect(() => {
     findDuplicateWords();
-  }, []);
+  }, [words]); // Re-run if words change
 
   // Handle list selection
   const handleListSelect = (listId) => {
     console.log('Selecting list:', listId); // Debug logging
-    
+
     // Always reset showJsonExport when changing lists
     setShowJsonExport(false);
-    
+
     // Reset the export contents when changing lists
     setWordsFileExport('');
     setListEntryExport('');
-    
+
     setSelectedListId(listId);
     const list = lists.find(list => list.id === listId);
     setSelectedList(list);
     setShowNewListForm(false);
-    
+
     // Load words for the selected list and sort alphabetically
     if (list) {
       console.log('Found list:', list); // Debug logging
-      
+
       const listWords = getWordsForList(listId);
       console.log('Original words from getWordsForList:', listWords); // Debug logging
-      
+
       // Sort words alphabetically by Māori term
       const sortedWords = [...(listWords || [])].sort((a, b) => {
         return a.maori.localeCompare(b.maori);
       });
-      
+
       console.log('Sorted words about to be set in state:', sortedWords); // Debug logging
-      
+
       setWordsData(sortedWords);
-      
+
       // Do NOT auto-generate export - force the user to click the button
       // This ensures they always get the right data and know what they're copying
     }
   };
-  
+
   // Toggle the new list form
   const toggleNewListForm = () => {
     setShowNewListForm(!showNewListForm);
@@ -126,7 +111,7 @@ const VocabDebugPage = () => {
     setSelectedList(null);
     setWordsData([]);
   };
-  
+
   // Handle changes to the new list form
   const handleNewListChange = (field, value) => {
     setNewList(prev => ({
@@ -134,7 +119,7 @@ const VocabDebugPage = () => {
       [field]: value
     }));
   };
-  
+
   // Create a new list
   const handleCreateList = () => {
     // Basic validation
@@ -146,27 +131,27 @@ const VocabDebugPage = () => {
       });
       return;
     }
-    
+
     // Create a new empty list
     const createdList = {
       ...newList,
       wordIds: [] // Start with empty word list
     };
-    
+
     // Add the new list to the context
     addList(createdList);
-    
+
     // Set the new list as selected
     setSelectedListId(createdList.id);
     setSelectedList(createdList);
     setWordsData([]);
     setShowNewListForm(false);
-    
+
     // Generate the export code for the empty list
     setTimeout(() => {
       generateJsonExport(false);
     }, 100);
-    
+
     setToast({
       show: true,
       message: 'New vocabulary list created. Add words to the list and copy the export code when finished.',
@@ -178,15 +163,15 @@ const VocabDebugPage = () => {
   const generateJsonExport = (showWarnings = true) => {
     console.log('Generating export, current selectedList:', selectedList?.id); // Debug logging
     console.log('Generating export, current wordsData:', wordsData); // Debug logging
-    
+
     // First, reset the export state to ensure we don't have stale data
     setWordsFileExport('');
     setListEntryExport('');
-    
+
     // Clone the current state to ensure we're working with the latest data
-    const currentWordsData = [...wordsData]; 
+    const currentWordsData = [...wordsData];
     console.log('Using cloned wordsData for export:', currentWordsData);
-    
+
     if (!selectedList || !currentWordsData.length) {
       if (showWarnings) {
         setToast({
@@ -203,21 +188,21 @@ const VocabDebugPage = () => {
     // We'll preserve duplicates in the display but deduplicate for export
     // Create a map where we keep only the most recent definition of each ID
     const wordMap = {};
-    
+
     // Keep only the last definition of each word ID
     // This way, if the user edits a duplicate, we export the edited version
     currentWordsData.forEach(word => {
       wordMap[word.id] = word;
     });
-    
+
     // Convert the map to an array
     const uniqueWords = Object.values(wordMap);
-    
+
     // Sort words alphabetically for the export
     const sortedWords = [...uniqueWords].sort((a, b) => {
       return a.maori.localeCompare(b.maori);
     });
-    
+
     console.log('Sorted words for export:', sortedWords);
 
     // Format list data
@@ -239,9 +224,9 @@ const VocabDebugPage = () => {
       .replace(/\/\/ Vocabulary List: .*\n/, '')
       .replace(/export default /, '')
       .replace(/;$/, '');
-    
+
     setListEntryExport(cleanListOutput);
-    
+
     // Show the export section
     setShowJsonExport(true);
   };
@@ -270,23 +255,23 @@ const VocabDebugPage = () => {
     // Generate an ID for the new word - typically prefixed with 'w-'
     const baseId = 'w-' + newWord.maori.toLowerCase().replace(/[^a-z0-9]/g, '-');
     let newId = baseId;
-    
+
     // Check if the ID already exists and append a number if needed
     let counter = 1;
     while (getWordById(newId)) {
       newId = `${baseId}-${counter}`;
       counter++;
     }
-    
+
     // Add the new word with its ID
-    const wordWithId = { 
-      id: newId, 
+    const wordWithId = {
+      id: newId,
       ...newWord
     };
-    
+
     // Add the word to the context
     addWord(wordWithId);
-    
+
     // Update the selected list to include this word ID
     if (selectedList) {
       const updatedList = {
@@ -296,17 +281,17 @@ const VocabDebugPage = () => {
       updateList(updatedList);
       setSelectedList(updatedList);
     }
-    
+
     // Add the word and sort the list alphabetically
-    const updatedWords = [...wordsData, wordWithId].sort((a, b) => 
+    const updatedWords = [...wordsData, wordWithId].sort((a, b) =>
       a.maori.localeCompare(b.maori)
     );
-    
+
     setWordsData(updatedWords);
-    
+
     // Set showJsonExport to false to force user to regenerate the export
     setShowJsonExport(false);
-    
+
     setToast({
       show: true,
       message: 'Word added. Click "Generate Code" to update the export.',
@@ -317,29 +302,29 @@ const VocabDebugPage = () => {
   // Update an existing word
   const handleUpdateWord = (updatedWord) => {
     console.log('Updating word:', updatedWord); // Debug logging
-    
+
     // Update the word in the context
     updateWord(updatedWord);
-    
+
     // Update the local state for the editor
-    const updatedWords = wordsData.map(word => 
+    const updatedWords = wordsData.map(word =>
       word.id === updatedWord.id ? updatedWord : word
     );
     // Re-sort the list in case the Māori term changed
-    const sortedWords = [...updatedWords].sort((a, b) => 
+    const sortedWords = [...updatedWords].sort((a, b) =>
       a.maori.localeCompare(b.maori)
     );
-    
+
     // Debug logging to check if the note is still present before setting state
     const updatedWordInSorted = sortedWords.find(w => w.id === updatedWord.id);
     console.log('Word after sorting:', updatedWordInSorted);
-    
+
     setWordsData(sortedWords);
-    
+
     // Set showJsonExport to false to force user to regenerate the export
     // This ensures they always get the latest data
     setShowJsonExport(false);
-    
+
     setToast({
       show: true,
       message: 'Word updated. Click "Generate Code" to update the export.',
@@ -351,7 +336,7 @@ const VocabDebugPage = () => {
   const handleDeleteWord = (wordId) => {
     // Delete the word from the context
     deleteWord(wordId);
-    
+
     // Update the selected list to remove this word ID
     if (selectedList) {
       const updatedList = {
@@ -361,18 +346,18 @@ const VocabDebugPage = () => {
       updateList(updatedList);
       setSelectedList(updatedList);
     }
-    
+
     // Update the local state
     const updatedWords = wordsData.filter(word => word.id !== wordId);
     // Keep the list sorted
-    const sortedWords = [...updatedWords].sort((a, b) => 
+    const sortedWords = [...updatedWords].sort((a, b) =>
       a.maori.localeCompare(b.maori)
     );
     setWordsData(sortedWords);
-    
+
     // Set showJsonExport to false to force user to regenerate the export
     setShowJsonExport(false);
-    
+
     setToast({
       show: true,
       message: 'Word deleted. Click "Generate Code" to update the export.',
@@ -383,48 +368,48 @@ const VocabDebugPage = () => {
   return (
     <div className="vocab-debug-page">
       {toast.show && (
-        <Toast 
-          message={toast.message} 
-          type={toast.type} 
+        <Toast
+          message={toast.message}
+          type={toast.type}
           onClose={() => setToast({ ...toast, show: false })}
         />
       )}
       <div className="vocab-debug-header">
         <h2 className="page-title">Vocabulary Debug Tool</h2>
-        <button 
+        <button
           className="back-to-dashboard"
           onClick={() => navigate('/debug')}
         >
           Back to Debug Dashboard
         </button>
       </div>
-      
+
       <div className="debug-warning">
-        <p><strong>Note:</strong> This tool is for development purposes only. Changes made here 
-        will not be saved to the application. You must copy the exported code and manually update 
-        the appropriate files in the codebase.</p>
+        <p><strong>Note:</strong> This tool is for development purposes only. Changes made here
+          will not be saved to the application. You must copy the exported code and manually update
+          the appropriate files in the codebase.</p>
       </div>
-      
+
       {hasTemporaryChanges && (
         <div className="temporary-changes-warning">
           <p>
-            <strong>Note:</strong> Changes made here are temporary and will be lost on page refresh. 
+            <strong>Note:</strong> Changes made here are temporary and will be lost on page refresh.
             To make permanent changes, export the code and update the source files.
           </p>
         </div>
       )}
-      
+
       <div className="vocab-lists-selector">
         <div className="selector-header">
           <h3>Select a Vocabulary List</h3>
-          <button 
+          <button
             className="create-list-btn"
             onClick={toggleNewListForm}
           >
             {showNewListForm ? 'Cancel' : 'Create New List'}
           </button>
         </div>
-        
+
         {showNewListForm ? (
           <div className="new-list-form">
             <h4>Create New Vocabulary List</h4>
@@ -478,8 +463,8 @@ const VocabDebugPage = () => {
         ) : (
           <div className="lists-grid">
             {lists.map(list => (
-              <div 
-                key={list.id} 
+              <div
+                key={list.id}
                 className={`list-item ${selectedListId === list.id ? 'selected' : ''}`}
                 onClick={() => handleListSelect(list.id)}
               >
@@ -491,17 +476,17 @@ const VocabDebugPage = () => {
           </div>
         )}
       </div>
-      
+
       {selectedList && (
         <>
           <div className="selected-list-actions">
             <h3>Editing: {selectedList.title}</h3>
             <div className="export-buttons-container">
-              <button 
+              <button
                 onClick={() => {
                   // Always generate a fresh export
                   generateJsonExport(true);
-                  
+
                   // After export is generated, copy if button was in copy mode
                   if (showJsonExport && wordsFileExport) {
                     setTimeout(() => {
@@ -513,11 +498,11 @@ const VocabDebugPage = () => {
               >
                 {showJsonExport && wordsFileExport ? 'Copy Words File' : 'Generate Code'}
               </button>
-              <button 
+              <button
                 onClick={() => {
                   // Always generate a fresh export
                   generateJsonExport(true);
-                  
+
                   // After export is generated, copy if button was in copy mode
                   if (showJsonExport && listEntryExport) {
                     setTimeout(() => {
@@ -531,8 +516,8 @@ const VocabDebugPage = () => {
               </button>
             </div>
           </div>
-          
-          <VocabListEditor 
+
+          <VocabListEditor
             words={wordsData}
             onAddWord={handleAddWord}
             onUpdateWord={handleUpdateWord}
@@ -540,16 +525,16 @@ const VocabDebugPage = () => {
             duplicateWordIds={duplicateWordIds}
             wordSources={wordSources}
           />
-          
+
           {/* Hidden export content for clipboard operations - not visible to users */}
           {showJsonExport && (
             <div className="hidden-export-content" style={{ display: 'none' }}>
-              <textarea 
+              <textarea
                 id="wordsFileExportArea"
                 value={wordsFileExport}
                 readOnly
               />
-              <textarea 
+              <textarea
                 id="listEntryExportArea"
                 value={listEntryExport}
                 readOnly

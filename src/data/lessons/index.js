@@ -1,78 +1,56 @@
 // This file dynamically imports all lesson modules and exports them as an array
 // It also includes stream-aware functions for navigating lessons within streams
 
-// Original lessons
-import lesson1 from './modules/lesson-1';
-import lesson2 from './modules/lesson-2';
-import lesson3 from './modules/lesson-3';
-import lesson4 from './modules/lesson-4';
-import lesson5 from './modules/lesson-5';
-import lesson6 from './modules/lesson-6';
-import lesson7 from './modules/lesson-7';
-import lesson8 from './modules/lesson-8';
-import lesson9 from './modules/lesson-9';
-import lesson10 from './modules/lesson-10';
-import lesson11 from './modules/lesson-11';
-import lesson12 from './modules/lesson-12';
-
-// Curriculum Lessons - Level 1
-import level1Pronunciation from './modules/curriculum/level1-pronunciation';
-import level1Introductions from './modules/curriculum/level1-introductions';
-import level1Phrases from './modules/curriculum/level1-phrases';
-import level1KoSentences from './modules/curriculum/level1-ko-sentences';
-import level1HeSentences from './modules/curriculum/level1-he-sentences';
-
-// Curriculum Lessons - Level 2 (placeholder)
-import level2Possessives from './modules/curriculum/level2-possessives';
-
-// Curriculum Lessons - Level 3 (placeholder)
-import level3ACategory from './modules/curriculum/level3-a-category';
-
-// Demo lessons with embedded exercises
-import lessonWithExercises from './modules/lesson-with-exercises';
-
 // Import stream-related utilities
 import { findStreamByLessonId, findStreamById, findNextStream, getAllStreams, calculateStreamCompletion, isStreamCompleted } from './streams';
 
-/**
- * All lesson modules array
- * To add a new lesson:
- * 1. Create a new file in the modules directory (e.g., lesson-2.js)
- * 2. Export the lesson object as default
- * 3. Import it here and add it to the lessonsData array
- */
+// INITIAL EMPTY STATE
+// This will be populated by the Context via fetch
+export const lessonsData = [];
 
-export const lessonsData = [
-  // Original lessons
-  lesson1,
-  lesson2,
-  lesson3,
-  lesson4,
-  lesson5,
-  lesson6,
-  lesson7,
-  lesson8,
-  lesson9,
-  lesson10,
-  lesson11,
-  lesson12,
-  
-  // Curriculum Lessons - Level 1
-  level1Pronunciation,
-  level1Introductions,
-  level1Phrases,
-  level1KoSentences,
-  level1HeSentences,
-  
-  // Curriculum Lessons - Level 2
-  level2Possessives,
-  
-  // Curriculum Lessons - Level 3
-  level3ACategory,
-  
-  // Demo lessons
-  lessonWithExercises
-];
+/**
+ * Fetch lessons manifest (metadata only) from the JSON file
+ * @returns {Promise<Array>}
+ */
+export const fetchLessons = async () => {
+  try {
+    // Fetch the manifest which contains metadata for all lessons but no content
+    const response = await fetch('/data/lessons/manifest.json');
+    if (!response.ok) {
+      // Fallback to full lessons.json if manifest doesn't exist (backward compatibility during migration)
+      console.warn('Manifest not found, attempting to load full lessons.json');
+      const fallbackResponse = await fetch('/data/lessons.json');
+      if (!fallbackResponse.ok) {
+        throw new Error(`Failed to load lessons: ${fallbackResponse.status}`);
+      }
+      return await fallbackResponse.json();
+    }
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error('Error fetching lessons:', error);
+    return [];
+  }
+};
+
+/**
+ * Fetch full content for a specific lesson
+ * @param {string} courseId - The course/stream ID (folder name)
+ * @param {string} lessonId - The lesson ID
+ * @returns {Promise<Object|null>} - The full lesson object or null
+ */
+export const fetchLessonContent = async (courseId, lessonId) => {
+  try {
+    const response = await fetch(`/data/lessons/${courseId}/${lessonId}.json`);
+    if (!response.ok) {
+      throw new Error(`Failed to load lesson content: ${response.status}`);
+    }
+    return await response.json();
+  } catch (error) {
+    console.error(`Error fetching lesson content for ${lessonId}:`, error);
+    return null;
+  }
+};
 
 /**
  * Find a lesson by ID
@@ -97,32 +75,32 @@ export const findNextLesson = (currentId) => {
     console.log('findNextLesson called with null/undefined ID');
     return null;
   }
-  
+
   console.log(`Finding next lesson after: ${currentId}`);
   console.log('Available lessons:', lessonsData.map(l => l.id));
-  
+
   const currentIndex = lessonsData.findIndex(lesson => lesson.id === currentId);
   console.log(`Current lesson index: ${currentIndex}`);
-  
+
   if (currentIndex === -1) {
-    console.log(`Lesson with ID ${currentId} not found in lessonsData`); 
+    console.log(`Lesson with ID ${currentId} not found in lessonsData`);
     return null;
   }
-  
+
   if (currentIndex === lessonsData.length - 1) {
     console.log('Current lesson is the last one in the sequence');
     return null;
   }
-  
+
   const nextLesson = lessonsData[currentIndex + 1];
   console.log(`Next lesson found: ${nextLesson?.id || 'null'}`);
-  
+
   // Verify the next lesson has the required properties
   if (!nextLesson || !nextLesson.id || !nextLesson.title) {
     console.error('Invalid next lesson data:', nextLesson);
     return null;
   }
-  
+
   return nextLesson;
 };
 
@@ -135,14 +113,14 @@ export const findNextLessonInStream = (currentId) => {
   // Find the stream containing this lesson
   const stream = findStreamByLessonId(currentId);
   if (!stream) return null;
-  
+
   // Find the position of the current lesson in the stream
   const currentIndex = stream.lessons.indexOf(currentId);
   if (currentIndex === -1 || currentIndex === stream.lessons.length - 1) {
     // This is the last lesson in the stream or not found
     return null;
   }
-  
+
   // Get the next lesson ID in the stream
   const nextLessonId = stream.lessons[currentIndex + 1];
   return findLessonById(nextLessonId);
@@ -156,7 +134,7 @@ export const findNextLessonInStream = (currentId) => {
 export const isLastLessonInStream = (lessonId) => {
   const stream = findStreamByLessonId(lessonId);
   if (!stream) return false;
-  
+
   return stream.lessons[stream.lessons.length - 1] === lessonId;
 };
 
@@ -168,7 +146,7 @@ export const isLastLessonInStream = (lessonId) => {
 export const findFirstLessonInStream = (streamId) => {
   const stream = findStreamById(streamId);
   if (!stream || !stream.lessons.length) return null;
-  
+
   return findLessonById(stream.lessons[0]);
 };
 
@@ -180,7 +158,7 @@ export const findFirstLessonInStream = (streamId) => {
 export const findLessonByExercise = (exerciseId) => {
   // Handle null or undefined input
   if (!exerciseId) return null;
-  
+
   const lesson = lessonsData.find(lesson => lesson.exercise === exerciseId);
   return lesson || null;
 };
@@ -191,13 +169,13 @@ export const findLessonByExercise = (exerciseId) => {
  */
 export const getAllTags = () => {
   const allTags = new Set();
-  
+
   lessonsData.forEach(lesson => {
     if (Array.isArray(lesson.tags)) {
       lesson.tags.forEach(tag => allTags.add(tag));
     }
   });
-  
+
   return Array.from(allTags).sort();
 };
 
@@ -207,13 +185,13 @@ export const getAllTags = () => {
  */
 export const getAllLevels = () => {
   const allLevels = new Set();
-  
+
   lessonsData.forEach(lesson => {
     if (typeof lesson.level === 'number') {
       allLevels.add(lesson.level);
     }
   });
-  
+
   return Array.from(allLevels).sort((a, b) => a - b);
 };
 
@@ -228,16 +206,16 @@ export const findRelatedLessons = (currentLessonId, limit = 3) => {
   if (!currentLesson || !Array.isArray(currentLesson.tags) || currentLesson.tags.length === 0) {
     return [];
   }
-  
+
   // Find lessons that share tags with the current lesson
   const relatedLessons = lessonsData
     .filter(lesson => {
       // Don't include the current lesson
       if (lesson.id === currentLessonId) return false;
-      
+
       // Check if the lesson has tags
       if (!Array.isArray(lesson.tags) || lesson.tags.length === 0) return false;
-      
+
       // Check if any tags match
       return lesson.tags.some(tag => currentLesson.tags.includes(tag));
     })
@@ -251,7 +229,7 @@ export const findRelatedLessons = (currentLessonId, limit = 3) => {
     })
     // Sort by matching tag count (highest first)
     .sort((a, b) => b.matchScore - a.matchScore);
-  
+
   // Return limited number of related lessons
   return relatedLessons.slice(0, limit);
 };
@@ -266,27 +244,27 @@ export const getFilteredLessons = (tag, level) => {
   return lessonsData.filter(lesson => {
     // If no filters are applied, return all lessons
     if (!tag && !level) return true;
-    
+
     // Filter by tag if specified
     if (tag && (!lesson.tags || !lesson.tags.includes(tag))) {
       return false;
     }
-    
+
     // Filter by level if specified
     if (level && lesson.level !== level) {
       return false;
     }
-    
+
     return true;
   });
 };
 
 // Re-export stream utilities for convenience
-export { 
+export {
   findStreamById,
   findStreamByLessonId,
   findNextStream,
   getAllStreams,
   calculateStreamCompletion,
-  isStreamCompleted 
+  isStreamCompleted
 };

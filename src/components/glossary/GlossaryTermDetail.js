@@ -1,7 +1,7 @@
-import React, { useState} from 'react';
+import React, { useState } from 'react';
 import useGlossary from '../../hooks/useGlossary';
 import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
-import {getChildTerms, getAncestorPath, isParentTerm } from '../../data/glossary';
+import { getChildTerms, getAncestorPath, isParentTerm } from '../../data/glossary';
 import SentenceAnalyzerModal from '../lessons/SentenceAnalyzerModal';
 import SentenceHighlighter from '../lessons/SentenceHighlighter';
 import ElementContainer from '../shared/elements/ElementContainer';
@@ -11,10 +11,10 @@ import './GlossaryTermDetail.css';
 // Utility function to normalize text from template literals
 const normalizeMarkdownText = (text) => {
   if (!text) return '';
-  
+
   // Remove common leading whitespace from all lines (caused by template literals)
   const lines = text.split('\n');
-  
+
   // Find minimum leading whitespace (ignoring empty lines)
   const leadingSpaces = lines
     .filter(line => line.trim())
@@ -22,9 +22,9 @@ const normalizeMarkdownText = (text) => {
       const match = line.match(/^\s*/);
       return match ? match[0].length : 0;
     });
-  
+
   const minLeadingSpace = Math.min(...leadingSpaces);
-  
+
   // Remove that amount of whitespace from the beginning of all lines
   return lines
     .map(line => line.slice(minLeadingSpace))
@@ -33,55 +33,55 @@ const normalizeMarkdownText = (text) => {
 };
 
 const GlossaryTermDetail = ({ term }) => {
-  const { openGlossary } = useGlossary();
-  
+  const { openGlossary, terms } = useGlossary(); // Get terms from context
+
   // Add state for the analyzer modal
   const [analyzerModalOpen, setAnalyzerModalOpen] = useState(false);
   const [selectedExample, setSelectedExample] = useState(null);
-  
+
   if (!term) return null;
-  
-  // Get child terms using the centralized hierarchy
-  const childTerms = isParentTerm(term.id) ? getChildTerms(term.id) : [];
-  
-  // Get the full ancestor path using the centralized hierarchy
-  const ancestorPath = getAncestorPath(term.id);
-  
+
+  // Get child terms using the centralized hierarchy, passing the terms list
+  const childTerms = isParentTerm(term.id) ? getChildTerms(term.id, terms) : [];
+
+  // Get the full ancestor path using the centralized hierarchy, passing the terms list
+  const ancestorPath = getAncestorPath(term.id, terms).filter(Boolean); // Filter out undefined ancestors
+
   // Convert old format term to new format if needed
   const displayTerm = isOldFormatTerm(term) ? migrateGlossaryTerm(term) : term;
-  
+
   const handleTermClick = (termId) => {
     openGlossary(termId);
   };
-  
+
   // Function to handle ESC key press
   const handleEscKeyPress = (event) => {
     if (event.key === 'Escape') {
       closeAnalyzerModal();
     }
   };
-  
+
   const openAnalyzerModal = (example) => {
     setSelectedExample(example);
     setAnalyzerModalOpen(true);
-    
+
     // Add event listener for ESC key
     document.addEventListener('keydown', handleEscKeyPress);
-    
+
     // Prevent scrolling the body
     document.body.style.overflow = 'hidden';
   };
-  
+
   const closeAnalyzerModal = () => {
     setAnalyzerModalOpen(false);
     setSelectedExample(null);
-    
+
     // Remove event listener for ESC key
     document.removeEventListener('keydown', handleEscKeyPress);
-    
+
     // Restore body scrolling
     document.body.style.overflow = 'auto';
-  };  
+  };
   // Function to render legacy format content
   const renderLegacyContent = () => {
     return (
@@ -90,7 +90,7 @@ const GlossaryTermDetail = ({ term }) => {
           <h4>Detailed Explanation</h4>
           <MarkdownWithGlossary text={normalizeMarkdownText(term.longDefinition)} />
         </div>
-        
+
         {term.examples && term.examples.length > 0 && (
           <div className="term-examples">
             <h4>Examples</h4>
@@ -100,7 +100,7 @@ const GlossaryTermDetail = ({ term }) => {
                   <div className="maori-text"><MarkdownWithGlossary text={normalizeMarkdownText(example.maori)} /></div>
                   <div className="english-text"><MarkdownWithGlossary text={normalizeMarkdownText(example.english)} /></div>
                   <div className="explanation-text"><MarkdownWithGlossary text={normalizeMarkdownText(example.explanation)} /></div>
-                  
+
                   {/* Updated to work with the modal system */}
                   {example.breakdown && (
                     <SentenceHighlighter
@@ -118,7 +118,7 @@ const GlossaryTermDetail = ({ term }) => {
       </>
     );
   };
-  
+
   // Function to render new format content with flexible elements
   const renderFlexibleContent = () => {
     // Get examples with breakdowns for analyzer buttons    
@@ -126,9 +126,9 @@ const GlossaryTermDetail = ({ term }) => {
       <div className="term-flexible-content">
         {displayTerm.elements.map((element, index) => (
           <div key={index} className="glossary-element">
-            <ElementContainer 
-              element={element} 
-              contextClass="glossary-element" 
+            <ElementContainer
+              element={element}
+              contextClass="glossary-element"
               onOpenModal={openAnalyzerModal}
             />
           </div>
@@ -136,7 +136,7 @@ const GlossaryTermDetail = ({ term }) => {
       </div>
     );
   };
-  
+
   return (
     <div className="glossary-term-detail">
       <div className="term-header-container">
@@ -146,14 +146,14 @@ const GlossaryTermDetail = ({ term }) => {
         )}
       </div>
       <p className="term-maori-name">{displayTerm.maoriTerm}</p>
-      
+
       {/* Show ancestor path if this term has one */}
       {ancestorPath.length > 0 && (
         <div className="ancestor-path">
           <div className="breadcrumb-trail">
             {ancestorPath.map((ancestor, index) => (
               <div key={ancestor.id} className="breadcrumb-item">
-                <button 
+                <button
                   className="ancestor-link"
                   onClick={() => handleTermClick(ancestor.id)}
                 >
@@ -166,21 +166,21 @@ const GlossaryTermDetail = ({ term }) => {
           </div>
         </div>
       )}
-      
+
       <div className="term-short-definition">
         <MarkdownWithGlossary text={normalizeMarkdownText(displayTerm.shortDefinition)} />
       </div>
-      
+
       {/* Render content based on format */}
       {displayTerm.elements ? renderFlexibleContent() : renderLegacyContent()}
-      
+
       {/* Show child terms if this is a parent term */}
       {childTerms.length > 0 && (
         <div className="child-terms">
           <h4>{displayTerm.categoryTitle || 'Subtypes'}</h4>
           <div className="child-terms-list">
             {childTerms.map((childTerm) => (
-              <button 
+              <button
                 key={childTerm.id}
                 className="child-term-btn"
                 onClick={() => handleTermClick(childTerm.id)}
@@ -191,18 +191,18 @@ const GlossaryTermDetail = ({ term }) => {
           </div>
         </div>
       )}
-      
+
       {displayTerm.relatedTerms && displayTerm.relatedTerms.length > 0 && (
         <div className="related-terms">
           <h4>Related Terms</h4>
           <div className="related-terms-list">
             {displayTerm.relatedTerms.map((relatedTermId, index) => (
-              <button 
+              <button
                 key={index}
                 className="related-term-btn"
                 onClick={() => handleTermClick(relatedTermId)}
               >
-                {relatedTermId.split('-').map(word => 
+                {relatedTermId.split('-').map(word =>
                   word.charAt(0).toUpperCase() + word.slice(1)
                 ).join(' ')}
               </button>
@@ -210,7 +210,7 @@ const GlossaryTermDetail = ({ term }) => {
           </div>
         </div>
       )}
-      
+
       {/* Render the modal when needed */}
       {analyzerModalOpen && selectedExample && (
         <SentenceAnalyzerModal

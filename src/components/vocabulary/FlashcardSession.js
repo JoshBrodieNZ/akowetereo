@@ -1,9 +1,10 @@
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, useRef } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { ProgressContext } from '../../contexts/ProgressContext';
-import { findVocabListById, getWordsForPractice } from '../../data/vocabulary';
+import { useVocab } from '../../contexts/VocabContext';
 import Flashcard from './Flashcard';
 import SessionCompleteSummary from './SessionCompleteSummary';
+import LoadingSpinner from '../ui/LoadingSpinner';
 import './FlashcardSession.css';
 
 const FlashcardSession = () => {
@@ -11,12 +12,13 @@ const FlashcardSession = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { progress, markWordAsKnown, markWordAsLearning, setLastWordList } = useContext(ProgressContext);
-  
+  const { lists, words, isLoading, getWordsForList } = useVocab();
+
   // Parse query parameters
   const queryParams = new URLSearchParams(location.search);
   const requestedCount = parseInt(queryParams.get('count') || '10', 10);
   const includeKnown = queryParams.get('includeKnown') === 'true';
-  
+
   const [currentIndex, setCurrentIndex] = useState(0);
   const [sessionWords, setSessionWords] = useState([]);
   const [isRevealed, setIsRevealed] = useState(false);
@@ -26,63 +28,89 @@ const FlashcardSession = () => {
     learningCount: 0,
     totalWords: 0
   });
-  
-  const vocabList = findVocabListById(listId);
-  
+
+  // Find the list using context data
+  const vocabList = lists.find(l => l.id === listId);
+
   // Track whether this is the first render
-  const firstRenderRef = React.useRef(true);
-  
+  const initializedRef = useRef(false);
+
+  // Reset initialization when listId changes
   useEffect(() => {
-    // Only run this effect on the initial render
-    if (!firstRenderRef.current) return;
-    if (!vocabList) return;
-    
-    // Mark this component as no longer in first render
-    firstRenderRef.current = false;
-    
+    initializedRef.current = false;
+  }, [listId]);
+
+  // Initialize session when data is available
+  useEffect(() => {
+    if (isLoading || !vocabList || initializedRef.current) return;
+
     // Mark this list as the last one practiced
     setLastWordList(vocabList.id);
-    
-    // Get practice words using the new centralized function
-    const vocabularyProgress = progress.vocabularyProgress || {};
-    const practiceWords = getWordsForPractice(
-      listId,
-      includeKnown,
-      requestedCount,
-      vocabularyProgress
-    );
-    
+
+    // Logic to select words for practice
+    // 1. Get all words for this list
+    const rawListWords = getWordsForList(listId);
+    const allListWords = rawListWords.filter(word => word.validated === true);
+
+    // 2. Filter based on known status if needed
+    let eligibleWords = allListWords;
+    if (!includeKnown && progress.vocabularyProgress) {
+      eligibleWords = allListWords.filter(word => {
+        // Check if word is known in progress
+        const isKnown = progress.vocabularyProgress[word.id]?.status === 'known';
+        return !isKnown;
+      });
+    }
+
+    // If filtering removed all words (all known) and we're in "unknown only" mode,
+    // we might want to suggest reviewing all, or just show empty (handled below).
+    // For now, if empty and includeKnown is false, we try to pull from learning/new.
+
+    // 3. Shuffle (Fisher-Yates)
+    const shuffled = [...eligibleWords];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    // 4. Slice to requested count
+    const practiceWords = shuffled.slice(0, requestedCount);
+
     setSessionWords(practiceWords);
     setSessionStats(prev => ({ ...prev, totalWords: practiceWords.length }));
-  }, [vocabList, includeKnown, requestedCount, listId, progress, setLastWordList]);
-  
+
+    initializedRef.current = true;
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isLoading, vocabList, listId, includeKnown, requestedCount, getWordsForList, setLastWordList]);
+
   // Handle showing the translation
   const handleReveal = () => {
     setIsRevealed(true);
   };
-  
+
   // Handle user response (knew it or still learning)
   const handleResponse = (knew) => {
     const currentWord = sessionWords[currentIndex];
-    
+
     // Update progress based on user response
     if (knew) {
       markWordAsKnown(currentWord.id);
-      setSessionStats(prev => ({ 
-        ...prev, 
-        knownCount: prev.knownCount + 1 
+      setSessionStats(prev => ({
+        ...prev,
+        knownCount: prev.knownCount + 1
       }));
     } else {
       markWordAsLearning(currentWord.id);
-      setSessionStats(prev => ({ 
-        ...prev, 
-        learningCount: prev.learningCount + 1 
+      setSessionStats(prev => ({
+        ...prev,
+        learningCount: prev.learningCount + 1
       }));
     }
-    
+
     // First set the card back to unrevealed state
     setIsRevealed(false);
-    
+
     // Wait for the card to flip back before changing the word
     setTimeout(() => {
       // Move to next word or complete session
@@ -93,14 +121,24 @@ const FlashcardSession = () => {
       }
     }, 300); // This should match half the flip animation duration
   };
-  
-  // If no vocabulary list is found
+
+  // Show loading spinner while loading
+  if (isLoading) {
+    return (
+      <div className="flashcard-session loading">
+        <LoadingSpinner />
+        <p>Loading vocabulary list...</p>
+      </div>
+    );
+  }
+
+  // If no vocabulary list is found (and not loading)
   if (!vocabList) {
     return (
       <div className="flashcard-error">
         <h2>Vocabulary List Not Found</h2>
         <p>We couldn't find the vocabulary list you're looking for.</p>
-        <button 
+        <button
           onClick={() => navigate('/vocabulary')}
           className="error-btn"
         >
@@ -109,14 +147,15 @@ const FlashcardSession = () => {
       </div>
     );
   }
-  
+
   // If no words were found for the session
   if (sessionWords.length === 0) {
     return (
       <div className="flashcard-error">
         <h2>No Words Available</h2>
         <p>There are no words available for practice with your current settings.</p>
-        <button 
+        <p>Tip: Try enabling "Include Known Words" if you have mastered this list.</p>
+        <button
           onClick={() => navigate(`/vocabulary/${listId}`)}
           className="error-btn"
         >
@@ -125,21 +164,21 @@ const FlashcardSession = () => {
       </div>
     );
   }
-  
+
   // If session is complete, show summary
   if (sessionComplete) {
     return (
-      <SessionCompleteSummary 
+      <SessionCompleteSummary
         stats={sessionStats}
         listId={listId}
         navigate={navigate}
       />
     );
   }
-  
+
   // Current word to display
   const currentWord = sessionWords[currentIndex];
-  
+
   return (
     <div className="flashcard-session">
       <div className="session-header">
@@ -148,33 +187,35 @@ const FlashcardSession = () => {
           <div className="session-progress">
             <span className="progress-text">{currentIndex + 1}/{sessionWords.length}</span>
             <div className="progress-bar">
-              <div 
-                className="progress-fill" 
+              <div
+                className="progress-fill"
                 style={{ width: `${((currentIndex + 1) / sessionWords.length) * 100}%` }}
               ></div>
             </div>
           </div>
         </div>
       </div>
-      
+
       <div className="flashcard-container">
-        <Flashcard
-          word={currentWord}
-          isRevealed={isRevealed}
-          onReveal={handleReveal}
-          key={currentWord.id} /* This ensures a fresh component for each word */
-        />
-        
+        {currentWord && (
+          <Flashcard
+            word={currentWord}
+            isRevealed={isRevealed}
+            onReveal={handleReveal}
+            key={currentWord.id} /* This ensures a fresh component for each word */
+          />
+        )}
+
         <div className="response-buttons-container">
           {isRevealed && (
             <div className="response-buttons">
-              <button 
+              <button
                 className="knew-it-btn"
                 onClick={() => handleResponse(true)}
               >
                 I knew it
               </button>
-              <button 
+              <button
                 className="learning-btn"
                 onClick={() => handleResponse(false)}
               >
@@ -184,8 +225,8 @@ const FlashcardSession = () => {
           )}
         </div>
       </div>
-      
-      <button 
+
+      <button
         className="exit-btn"
         onClick={() => navigate(`/vocabulary/${listId}`)}
       >
