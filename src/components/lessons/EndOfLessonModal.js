@@ -1,14 +1,8 @@
 import React, { useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { 
-  findNextLesson, 
-  findRelatedLessons, 
-  findNextLessonInStream, 
-  isLastLessonInStream, 
-  findStreamByLessonId,
-  isStreamCompleted
-} from '../../data/lessons';
 import { ProgressContext } from '../../contexts/ProgressContext';
+import { useLessons } from '../../contexts/LessonContext';
+import { useStreams } from '../../contexts/StreamContext';
 import './EndOfLessonModal.css';
 
 const EndOfLessonModal = ({ 
@@ -20,27 +14,58 @@ const EndOfLessonModal = ({
 }) => {
   const navigate = useNavigate();
   const { progress } = useContext(ProgressContext);
-  
-  // Stream-aware navigation - find next lesson in the same stream
-  const nextLessonInStream = findNextLessonInStream(lesson.id);
+  const { lessons, findNextLesson } = useLessons();
+  const { findStreamByLessonId } = useStreams();
   
   // Get the current stream (for wrap-up navigation)
   const currentStream = findStreamByLessonId(lesson.id);
   
+  // Stream-aware navigation - find next lesson in the same stream
+  let nextLessonInStream = null;
+  if (currentStream && currentStream.lessons) {
+    const currentIndex = currentStream.lessons.indexOf(lesson.id);
+    if (currentIndex !== -1 && currentIndex < currentStream.lessons.length - 1) {
+      const nextId = currentStream.lessons[currentIndex + 1];
+      nextLessonInStream = lessons.find(l => l.id === nextId);
+    }
+  }
+  
   // Check if this is the last lesson in its stream - only valid if it's in a stream
-  const isLastInStream = currentStream ? isLastLessonInStream(lesson.id) : false;
+  const isLastInStream = currentStream && currentStream.lessons
+    ? currentStream.lessons[currentStream.lessons.length - 1] === lesson.id
+    : false;
   
   // Check if all lessons in the stream are completed after this lesson
-  const isStreamNowCompleted = currentStream ? 
-    isStreamCompleted(currentStream.id, [...progress.completedLessons, lesson.id]) : 
-    false;
+  const isStreamNowCompleted = currentStream && currentStream.lessons
+    ? currentStream.lessons.every(id => 
+        id === lesson.id || progress.completedLessons.includes(id)
+      ) 
+    : false;
   
   console.log('Lesson:', lesson.id, 'Stream:', currentStream?.id, 'IsLastInStream:', isLastInStream, 'IsStreamNowCompleted:', isStreamNowCompleted);
   
   // For backward compatibility
   const nextLesson = nextLessonInStream || findNextLesson(lesson.id);
   
-  const relatedLessons = findRelatedLessons(lesson.id, 3);
+  // Find related lessons logic
+  const findRelated = (currentId, limit = 3) => {
+    if (!lessons || !lessons.length) return [];
+    
+    // Find lessons that share tags with the current lesson
+    const current = lessons.find(l => l.id === currentId);
+    if (!current || !current.tags) return [];
+    
+    return lessons
+      .filter(l => l.id !== currentId && l.tags && l.tags.some(t => current.tags.includes(t)))
+      .map(l => ({
+        ...l,
+        matchScore: l.tags.filter(t => current.tags.includes(t)).length
+      }))
+      .sort((a, b) => b.matchScore - a.matchScore)
+      .slice(0, limit);
+  };
+  
+  const relatedLessons = findRelated(lesson.id, 3);
   
   // Note: We no longer need handleContinueToExercise as the modal 
   // is only shown when the exercise is already completed

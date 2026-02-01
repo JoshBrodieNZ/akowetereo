@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { findVocabListById } from '../data/vocabulary';
+import { useVocab } from '../contexts/VocabContext';
 
 /**
  * Custom hook for vocabulary navigation
@@ -7,10 +7,16 @@ import { findVocabListById } from '../data/vocabulary';
  */
 const useVocabulary = () => {
   const navigate = useNavigate();
+  const { lists } = useVocab();
+  
+  // Find a vocabulary list by ID from the loaded context data
+  const getVocabListById = (id) => {
+    return lists.find(list => list.id === id);
+  };
   
   // Navigate to a vocabulary list by ID
   const navigateToVocabList = (vocabListId) => {
-    const vocabList = findVocabListById(vocabListId);
+    const vocabList = getVocabListById(vocabListId);
     if (vocabList) {
       // Navigate using React Router
       navigate(`/vocabulary/${vocabListId}`);
@@ -19,7 +25,7 @@ const useVocabulary = () => {
     }
   };
   
-  return { navigateToVocabList };
+  return { navigateToVocabList, getVocabListById };
 };
 
 export default useVocabulary;

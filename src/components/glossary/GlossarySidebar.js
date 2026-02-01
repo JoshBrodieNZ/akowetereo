@@ -21,9 +21,11 @@ const GlossarySidebar = () => {
   } = useGlossary();
 
   const [searchQuery, setSearchQuery] = useState('');
+  const [showCopyFeedback, setShowCopyFeedback] = useState(false);
 
   // Helper function to highlight search matches in text
   const highlightMatch = useCallback((text, query) => {
+    // ... existing code ...
     if (!text || !query) return text;
 
     const lowerText = text.toLowerCase();
@@ -62,6 +64,13 @@ const GlossarySidebar = () => {
       setSearchQuery('');
     }
   }, [isOpen]);
+
+  const handleCopyLink = () => {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      setShowCopyFeedback(true);
+      setTimeout(() => setShowCopyFeedback(false), 2000);
+    });
+  };
 
   // If glossary is not open, don't render anything
   if (!isOpen) return null;
@@ -213,18 +222,20 @@ const GlossarySidebar = () => {
             <button
               className="expand-collapse-btn"
               onClick={toggleExpanded}
-              title={isExpanded ? "Collapse sidebar" : "Expand sidebar"}
-              aria-label={isExpanded ? "Collapse sidebar" : "Expand sidebar"}
+              title={isExpanded ? "Switch to compact view" : "Switch to wide view"}
+              aria-label={isExpanded ? "Switch to compact view" : "Switch to wide view"}
             >
-              {isExpanded ? "►" : "◄"}
+              {isExpanded ? "Compact View" : "Wide View"}
             </button>
             <h2>Grammar Reference</h2>
           </div>
-          <button
-            className="close-btn"
-            onClick={closeGlossary}
-            aria-label="Close grammar reference"
-          >Close Sidebar</button>
+          <div className="header-controls">
+            <button
+              className="close-btn"
+              onClick={closeGlossary}
+              aria-label="Close grammar reference"
+            >Close Sidebar</button>
+          </div>
         </div>
       </div>
 

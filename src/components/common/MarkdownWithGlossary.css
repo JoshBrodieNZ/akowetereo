@@ -261,6 +261,15 @@
   text-decoration: underline;
 }
 
+/* Māori Text Highlight styling */
+.maori-text-highlight {
+  color: var(--primary-dark, #2E7D32);
+  background-color: rgba(76, 175, 80, 0.1);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-weight: 500;
+}
+
 /* Mobile responsive styles */
 @media screen and (max-width: 768px) {
   .markdown-content {

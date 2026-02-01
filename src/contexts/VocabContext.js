@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { fetchVocabLists, fetchVocabWords } from '../data/vocabulary';
-import { formatVocabListToJsCode, formatObjectToJsCode } from '../utils/debug/codeFormatter';
+import { formatVocabListToJson, formatVocabWordsMapToJson } from '../utils/debug/codeFormatter';
 
 /**
  * VocabContext
@@ -184,20 +184,14 @@ export const VocabProvider = ({ children }) => {
       return acc;
     }, {});
 
-    return `/**
- * Vocabulary words
- * 
- * Each word has a unique ID and properties for Māori term, English translation,
- * example sentences, and validation status.
- */
-export default ${formatObjectToJsCode(wordsObj)};`;
+    return formatVocabWordsMapToJson(wordsObj);
   };
 
   // Code generation utility for a list
   const generateListCode = (list) => {
     if (!list) return '';
 
-    return formatVocabListToJsCode(list);
+    return formatVocabListToJson(list);
   };
 
   return (

@@ -30,6 +30,7 @@ const ExampleElement = ({
   explanation, 
   breakdown, 
   note,
+  simpleLanguage = false,
   className = '',
   onOpenModal
 }) => {
@@ -65,6 +66,7 @@ const ExampleElement = ({
           sentence={maoriText}
           translation={englishText}
           breakdown={breakdown}
+          simpleLanguage={simpleLanguage}
           onOpenModal={onOpenModal || (() => setAnalyzerModalOpen(true))}
         />
       )}
@@ -77,6 +79,7 @@ const ExampleElement = ({
           sentence={maoriText}
           translation={englishText}
           breakdown={breakdown}
+          simpleLanguage={simpleLanguage}
         />
       )}
       

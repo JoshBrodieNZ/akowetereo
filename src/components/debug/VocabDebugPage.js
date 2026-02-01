@@ -219,13 +219,7 @@ const VocabDebugPage = () => {
     setWordsFileExport(wordsOutput);
 
     const listOutput = generateListCode(listData);
-    // Remove the export default and comment for clean integration into vocabularyLists array
-    const cleanListOutput = listOutput
-      .replace(/\/\/ Vocabulary List: .*\n/, '')
-      .replace(/export default /, '')
-      .replace(/;$/, '');
-
-    setListEntryExport(cleanListOutput);
+    setListEntryExport(listOutput);
 
     // Show the export section
     setShowJsonExport(true);
@@ -294,7 +288,7 @@ const VocabDebugPage = () => {
 
     setToast({
       show: true,
-      message: 'Word added. Click "Generate Code" to update the export.',
+      message: 'Word added. Click "Generate JSON" to update the export.',
       type: 'success'
     });
   };
@@ -327,7 +321,7 @@ const VocabDebugPage = () => {
 
     setToast({
       show: true,
-      message: 'Word updated. Click "Generate Code" to update the export.',
+      message: 'Word updated. Click "Generate JSON" to update the export.',
       type: 'info'
     });
   };
@@ -360,7 +354,7 @@ const VocabDebugPage = () => {
 
     setToast({
       show: true,
-      message: 'Word deleted. Click "Generate Code" to update the export.',
+      message: 'Word deleted. Click "Generate JSON" to update the export.',
       type: 'info'
     });
   };
@@ -490,13 +484,13 @@ const VocabDebugPage = () => {
                   // After export is generated, copy if button was in copy mode
                   if (showJsonExport && wordsFileExport) {
                     setTimeout(() => {
-                      copyToClipboard(wordsFileExport, 'Words file code copied to clipboard!');
+                      copyToClipboard(wordsFileExport, 'Words file JSON copied to clipboard!');
                     }, 50);
                   }
                 }}
                 className="export-btn"
               >
-                {showJsonExport && wordsFileExport ? 'Copy Words File' : 'Generate Code'}
+                {showJsonExport && wordsFileExport ? 'Copy Words JSON' : 'Generate JSON'}
               </button>
               <button
                 onClick={() => {
@@ -506,13 +500,13 @@ const VocabDebugPage = () => {
                   // After export is generated, copy if button was in copy mode
                   if (showJsonExport && listEntryExport) {
                     setTimeout(() => {
-                      copyToClipboard(listEntryExport, 'List entry code copied to clipboard!');
+                      copyToClipboard(listEntryExport, 'List entry JSON copied to clipboard!');
                     }, 50);
                   }
                 }}
                 className="export-btn"
               >
-                {showJsonExport && listEntryExport ? 'Copy List Entry' : 'Generate Code'}
+                {showJsonExport && listEntryExport ? 'Copy List JSON' : 'Generate JSON'}
               </button>
             </div>
           </div>

@@ -3,14 +3,6 @@ import ElementEditor from './ElementEditor';
 import './SlideEditor.css';
 
 const SlideEditor = ({ slide, onSlideChange }) => {
-  const [currentSlide, setCurrentSlide] = useState(slide);
-  
-  // Keep current slide state in sync with prop changes
-  // but only when the slide reference changes
-  useEffect(() => {
-    setCurrentSlide(slide);
-  }, [slide]);
-  
   // Handle adding a new element
   const handleAddElement = (type) => {
     // Create a new element based on type
@@ -60,60 +52,57 @@ const SlideEditor = ({ slide, onSlideChange }) => {
     }
     
     // If this is the first element added, initialize the elements array
-    const elements = currentSlide.elements ? [...currentSlide.elements] : [];
+    const elements = slide.elements ? [...slide.elements] : [];
     
     // Update the slide
     const updatedSlide = {
-      ...currentSlide,
+      ...slide,
       elements: [...elements, newElement]
     };
     
-    setCurrentSlide(updatedSlide);
     onSlideChange(updatedSlide);
   };
   
   // Handle element changes
   const handleElementChange = (index, updatedElement) => {
-    if (!currentSlide.elements) return;
+    if (!slide.elements) return;
     
-    const elements = [...currentSlide.elements];
+    const elements = [...slide.elements];
     elements[index] = updatedElement;
     
     const updatedSlide = {
-      ...currentSlide,
+      ...slide,
       elements
     };
     
-    setCurrentSlide(updatedSlide);
     onSlideChange(updatedSlide);
   };
   
   
   // Handle deleting an element
   const handleDeleteElement = (index) => {
-    if (!currentSlide.elements) return;
+    if (!slide.elements) return;
     
-    const elements = [...currentSlide.elements];
+    const elements = [...slide.elements];
     elements.splice(index, 1);
     
     const updatedSlide = {
-      ...currentSlide,
+      ...slide,
       elements
     };
     
-    setCurrentSlide(updatedSlide);
     onSlideChange(updatedSlide);
   };
   
   // Handle moving an element up or down
   const handleMoveElement = (index, direction) => {
-    if (!currentSlide.elements) return;
+    if (!slide.elements) return;
     if (direction !== 'up' && direction !== 'down') return;
     
     const newIndex = direction === 'up' ? index - 1 : index + 1;
-    if (newIndex < 0 || newIndex >= currentSlide.elements.length) return;
+    if (newIndex < 0 || newIndex >= slide.elements.length) return;
     
-    const elements = [...currentSlide.elements];
+    const elements = [...slide.elements];
     const element = elements[index];
     
     // Remove the element and insert it at the new position
@@ -121,11 +110,10 @@ const SlideEditor = ({ slide, onSlideChange }) => {
     elements.splice(newIndex, 0, element);
     
     const updatedSlide = {
-      ...currentSlide,
+      ...slide,
       elements
     };
     
-    setCurrentSlide(updatedSlide);
     onSlideChange(updatedSlide);
   };
   
@@ -135,13 +123,12 @@ const SlideEditor = ({ slide, onSlideChange }) => {
         <label>Title</label>
         <input 
           type="text" 
-          value={currentSlide.title || ''} 
+          value={slide.title || ''} 
           onChange={(e) => {
             const updatedSlide = {
-              ...currentSlide,
+              ...slide,
               title: e.target.value
             };
-            setCurrentSlide(updatedSlide);
             onSlideChange(updatedSlide);
           }}
           placeholder="Slide Title"
@@ -150,7 +137,7 @@ const SlideEditor = ({ slide, onSlideChange }) => {
       
       <div className="elements-section">
         <div className="elements-header">
-          <h4>Elements ({currentSlide.elements?.length || 0})</h4>
+          <h4>Elements ({slide.elements?.length || 0})</h4>
           <div className="add-element-buttons">
             <button onClick={() => handleAddElement('text')} className="add-btn">Add Text</button>
             <button onClick={() => handleAddElement('explanation')} className="add-btn">Add Explanation</button>
@@ -160,9 +147,9 @@ const SlideEditor = ({ slide, onSlideChange }) => {
           </div>
         </div>
         
-        {currentSlide.elements && currentSlide.elements.length > 0 ? (
+        {slide.elements && slide.elements.length > 0 ? (
           <div className="elements-list">
-            {currentSlide.elements.map((element, index) => (
+            {slide.elements.map((element, index) => (
               <ElementEditor 
                 key={index}
                 element={element}
@@ -171,7 +158,7 @@ const SlideEditor = ({ slide, onSlideChange }) => {
                 onMoveUp={() => handleMoveElement(index, 'up')}
                 onMoveDown={() => handleMoveElement(index, 'down')}
                 canMoveUp={index > 0}
-                canMoveDown={index < currentSlide.elements.length - 1}
+                canMoveDown={index < slide.elements.length - 1}
               />
             ))}
           </div>

@@ -62,23 +62,24 @@
 }
 
 .expand-collapse-btn {
-  background: none;
-  border: none;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   color: white;
-  font-size: 1.2rem;
+  font-size: 0.85rem;
   cursor: pointer;
-  padding: 0;
+  padding: 4px 12px;
   margin: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
-  transition: transform 0.2s ease;
+  border-radius: 4px; /* Match close button radius */
+  transition: background-color 0.2s ease;
+  height: auto;
+  width: auto;
 }
 
 .expand-collapse-btn:hover {
-  transform: scale(1.1);
+  background-color: rgba(255, 255, 255, 0.3);
 }
 
 .close-btn {
@@ -93,6 +94,27 @@
 }
 
 .close-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.copy-link-btn {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 4px 10px;
+  transition: background-color 0.2s ease;
+  border-radius: 4px;
+}
+
+.copy-link-btn:hover {
   background-color: rgba(255, 255, 255, 0.2);
 }
 

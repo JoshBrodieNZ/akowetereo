@@ -3,7 +3,7 @@ import Modal from '../common/Modal';
 import SentenceHighlighter from './SentenceHighlighter';
 import './SentenceAnalyzerModal.css';
 
-const SentenceAnalyzerModal = ({ isOpen, onClose, sentence, translation, breakdown }) => {
+const SentenceAnalyzerModal = ({ isOpen, onClose, sentence, translation, breakdown, simpleLanguage }) => {
   if (!breakdown) return null;
 
   // Ensure Modal component exists before rendering
@@ -31,6 +31,7 @@ const SentenceAnalyzerModal = ({ isOpen, onClose, sentence, translation, breakdo
               translation={translation}
               breakdown={breakdown}
               alwaysExpanded={true}
+              simpleLanguage={simpleLanguage}
             />
           </div>
         </div>

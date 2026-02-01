@@ -263,6 +263,8 @@
 .lesson-index {
   width: 30px;
   height: 30px;
+  min-width: 30px; /* Prevent being squashed */
+  min-height: 30px; /* Prevent being squashed */
   border-radius: 50%;
   background-color: var(--primary-color);
   color: var(--white);
@@ -271,11 +273,14 @@
   justify-content: center;
   font-weight: bold;
   margin-right: 15px;
+  flex-shrink: 0; /* Prevent shrinking */
 }
 
 .lesson-details {
   flex: 1;
   padding-right: 20px;
+  min-width: 0; /* Critical: Allows text to wrap instead of pushing layout */
+  overflow-wrap: break-word; /* Ensure text wraps */
 }
 
 .lesson-details h4 {
@@ -288,6 +293,8 @@
   margin-top: 0;
   margin-bottom: 10px;
   color: var(--dark-gray);
+  white-space: normal !important; /* Force wrapping to override any potential conflicts */
+  overflow-wrap: break-word; /* Ensure words break if needed */
 }
 
 .lesson-tags {
@@ -308,9 +315,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center; /* Center content vertically */
   gap: 5px;
+  min-width: 100px; /* Increased from 80px to accommodate 'Review' text completely */
+  flex-shrink: 0; /* Prevent it from shrinking too much */
 }
 
+/* ... existing code ... */
 .completed-badge {
   color: var(--primary-color);
   font-size: 1.2rem;
@@ -323,13 +334,17 @@
 }
 
 .lesson-link {
-  padding: 8px 15px;
+  padding: 8px 0; /* Remove horizontal padding, rely on width */
   background-color: var(--primary-color);
   color: var(--white);
   border-radius: 5px;
   text-decoration: none;
   font-weight: bold;
   transition: background-color 0.2s ease;
+  white-space: nowrap; /* Prevent text wrapping */
+  display: inline-block; /* Ensure it respects padding/dimensions */
+  text-align: center;
+  width: 90px; /* Fixed width for consistency between 'Start' and 'Review' */
 }
 
 .lesson-link:hover {

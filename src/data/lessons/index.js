@@ -1,9 +1,6 @@
 // This file dynamically imports all lesson modules and exports them as an array
 // It also includes stream-aware functions for navigating lessons within streams
 
-// Import stream-related utilities
-import { findStreamByLessonId, findStreamById, findNextStream, getAllStreams, calculateStreamCompletion, isStreamCompleted } from './streams';
-
 // INITIAL EMPTY STATE
 // This will be populated by the Context via fetch
 export const lessonsData = [];
@@ -12,23 +9,61 @@ export const lessonsData = [];
  * Fetch lessons manifest (metadata only) from the JSON file
  * @returns {Promise<Array>}
  */
+/**
+ * Fetch lessons by iterating through streams and loading individual lesson files
+ * Replaces the need for a separate manifest.json
+ * @returns {Promise<Array>}
+ */
 export const fetchLessons = async () => {
   try {
-    // Fetch the manifest which contains metadata for all lessons but no content
-    const response = await fetch('/data/lessons/manifest.json');
-    if (!response.ok) {
-      // Fallback to full lessons.json if manifest doesn't exist (backward compatibility during migration)
-      console.warn('Manifest not found, attempting to load full lessons.json');
-      const fallbackResponse = await fetch('/data/lessons.json');
-      if (!fallbackResponse.ok) {
-        throw new Error(`Failed to load lessons: ${fallbackResponse.status}`);
-      }
-      return await fallbackResponse.json();
+    // 1. Fetch streams first
+    const streamsResponse = await fetch('/data/streams.json');
+    if (!streamsResponse.ok) {
+      throw new Error(`Failed to load streams: ${streamsResponse.status}`);
     }
-    const data = await response.json();
-    return data;
+    const streams = await streamsResponse.json();
+    
+    // 2. Collect all promises to fetch lesson headers
+    const lessonPromises = [];
+    
+    streams.forEach(stream => {
+      // Use the stream ID as the folder name (convention)
+      const courseId = stream.id;
+      
+      if (stream.lessons && Array.isArray(stream.lessons)) {
+        stream.lessons.forEach(lessonId => {
+          // fetch individual lesson file
+          const p = fetch(`/data/lessons/${courseId}/${lessonId}.json`)
+            .then(res => {
+              if (!res.ok) return null; // Skip missing files
+              return res.json();
+            })
+            .then(lessonData => {
+              if (!lessonData) return null;
+              // Ensure critical metadata is present or defaulted
+              return {
+                ...lessonData,
+                courseId: courseId, // Track where it came from
+                path: `/data/lessons/${courseId}/${lessonId}.json`
+              };
+            })
+            .catch(err => {
+              console.warn(`Failed to generate manifest entry for ${lessonId}:`, err);
+              return null;
+            });
+            
+          lessonPromises.push(p);
+        });
+      }
+    });
+
+    // 3. Resolve all and filter out nulls
+    const results = await Promise.all(lessonPromises);
+    const validLessons = results.filter(l => l !== null);
+    
+    return validLessons;
   } catch (error) {
-    console.error('Error fetching lessons:', error);
+    console.error('Error fetching lessons via streams:', error);
     return [];
   }
 };
@@ -102,52 +137,6 @@ export const findNextLesson = (currentId) => {
   }
 
   return nextLesson;
-};
-
-/**
- * Find the next lesson within the same stream
- * @param {string} currentId - The current lesson ID
- * @returns {Object|null} - The next lesson object if found, null otherwise
- */
-export const findNextLessonInStream = (currentId) => {
-  // Find the stream containing this lesson
-  const stream = findStreamByLessonId(currentId);
-  if (!stream) return null;
-
-  // Find the position of the current lesson in the stream
-  const currentIndex = stream.lessons.indexOf(currentId);
-  if (currentIndex === -1 || currentIndex === stream.lessons.length - 1) {
-    // This is the last lesson in the stream or not found
-    return null;
-  }
-
-  // Get the next lesson ID in the stream
-  const nextLessonId = stream.lessons[currentIndex + 1];
-  return findLessonById(nextLessonId);
-};
-
-/**
- * Check if a lesson is the last one in its stream
- * @param {string} lessonId - The lesson ID to check
- * @returns {boolean} - True if it's the last lesson, false otherwise
- */
-export const isLastLessonInStream = (lessonId) => {
-  const stream = findStreamByLessonId(lessonId);
-  if (!stream) return false;
-
-  return stream.lessons[stream.lessons.length - 1] === lessonId;
-};
-
-/**
- * Find the first lesson in a stream
- * @param {string} streamId - The stream ID
- * @returns {Object|null} - The first lesson object if found, null otherwise
- */
-export const findFirstLessonInStream = (streamId) => {
-  const stream = findStreamById(streamId);
-  if (!stream || !stream.lessons.length) return null;
-
-  return findLessonById(stream.lessons[0]);
 };
 
 /**
@@ -257,14 +246,4 @@ export const getFilteredLessons = (tag, level) => {
 
     return true;
   });
-};
-
-// Re-export stream utilities for convenience
-export {
-  findStreamById,
-  findStreamByLessonId,
-  findNextStream,
-  getAllStreams,
-  calculateStreamCompletion,
-  isStreamCompleted
 };

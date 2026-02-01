@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useExercises } from '../../../contexts/ExerciseContext';
 import Toast from '../../ui/Toast';
-import { formatExerciseToJsCode } from '../../../utils/debug/codeFormatter';
+import { formatExerciseToJson } from '../../../utils/debug/codeFormatter';
 import './ExerciseDebugPage.css';
 import ExerciseEditor from './ExerciseEditor';
 
@@ -74,7 +74,7 @@ const ExerciseDebugPage = () => {
     if (!exercise) return;
     
     // Use the centralized formatting utility
-    const formattedExercise = formatExerciseToJsCode(exercise);
+    const formattedExercise = formatExerciseToJson(exercise);
     
     setJsonExport(formattedExercise);
     setShowExport(true);
@@ -86,7 +86,7 @@ const ExerciseDebugPage = () => {
       .then(() => {
         setToast({
           show: true,
-          message: 'Exercise code copied to clipboard!',
+          message: 'Exercise JSON copied to clipboard!',
           type: 'success'
         });
       })
@@ -170,7 +170,7 @@ const ExerciseDebugPage = () => {
                     className="generate-export-btn"
                     onClick={() => generateExport()}
                   >
-                    Generate Code
+                    Generate JSON
                   </button>
                   
                   {showExport && (
@@ -192,7 +192,7 @@ const ExerciseDebugPage = () => {
               
               {showExport && (
                 <div className="export-container">
-                  <h3>Generated Code</h3>
+                  <h3>Generated JSON</h3>
                   <div className="export-code">
                     <pre>{jsonExport}</pre>
                   </div>

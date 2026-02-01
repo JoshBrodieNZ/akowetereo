@@ -46,6 +46,7 @@ const ElementContainer = ({ element, contextClass = '', onOpenModal, lessonId, o
           translation={element.translation}
           breakdown={element.breakdown}
           note={element.note}
+          simpleLanguage={element.simpleLanguage}
           className={contextClass}
           onOpenModal={onOpenModal}
         />;

@@ -281,6 +281,13 @@
   20px;
 }
 
+.text-separator {
+  border: 0;
+  border-top: 1px solid var(--medium-gray);
+  margin: 0.5rem 0;
+  width: 100%;
+}
+
 @media (max-width: 768px) {
   .lesson-content {
     padding: 15px;

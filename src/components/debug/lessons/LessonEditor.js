@@ -2,25 +2,33 @@ import React, { useState, useEffect } from 'react';
 import SlideEditor from './SlideEditor';
 import TagsEditor from './TagsEditor';
 import RichTextEditor from '../../common/RichTextEditor/RichTextEditor';
-import { findStreamByLessonId } from '../../../data/lessons/streams';
+import { useStreams } from '../../../contexts/StreamContext';
 import './LessonEditor.css';
 
 const LessonEditor = ({ lesson, onLessonChange }) => {
   const [expandedSlides, setExpandedSlides] = useState({});
   const [streamInfo, setStreamInfo] = useState(null);
+  const { findStreamByLessonId } = useStreams();
   
-  // Find which stream this lesson belongs to and reset expanded slides when lesson changes
+  // Find which stream this lesson belongs to
   useEffect(() => {
     if (lesson && lesson.id) {
       const stream = findStreamByLessonId(lesson.id);
       setStreamInfo(stream);
-      
-      // Reset expanded slides state when lesson ID changes
-      setExpandedSlides({});
     } else {
       setStreamInfo(null);
     }
-  }, [lesson]); // Run when lesson changes, which includes lesson.id changes
+  }, [lesson.id, findStreamByLessonId]);
+
+  // Reset expanded slides ONLY when lesson ID changes (distinct from initial load)
+  // We use a ref to track the previous ID
+  const prevLessonIdRef = React.useRef(lesson?.id);
+  useEffect(() => {
+    if (prevLessonIdRef.current !== lesson?.id) {
+       setExpandedSlides({});
+       prevLessonIdRef.current = lesson?.id;
+    }
+  }, [lesson?.id]);
   
   // Handle changes to lesson properties
   const handleLessonChange = (field, value) => {

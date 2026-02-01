@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import RichTextEditor from '../../common/RichTextEditor/RichTextEditor';
-// For now, we'll use a placeholder for BreakdownEditor
-// TODO: Implement a full BreakdownEditor component
+import BreakdownEditor from './BreakdownEditor';
 import './ExampleEditor.css';
 
 /**
@@ -21,8 +20,26 @@ const ExampleEditor = ({ example, onExampleChange }) => {
       [field]: value
     });
   };
+
+  // Ensure breakdown object exists
+  const breakdown = example.breakdown || {
+    sentence: [],
+    clause: [],
+    phrase: [],
+    word: []
+  };
+
+  const handleBreakdownChange = (level, data) => {
+    const updatedBreakdown = {
+      ...breakdown,
+      [level]: data
+    };
+    
+    // We update the 'breakdown' field of the example object
+    handleFieldChange('breakdown', updatedBreakdown);
+  };
   
-return (
+  return (
     <div className="example-editor">
       <div className="form-group">
         <label>Sentence (in te reo Māori)</label>
@@ -42,6 +59,17 @@ return (
           onChange={(e) => handleFieldChange('translation', e.target.value)}
           placeholder="Enter the English translation of the sentence"
         />
+      </div>
+
+      <div className="form-group checkbox-group">
+        <label>
+          <input 
+            type="checkbox"
+            checked={example.simpleLanguage || false}
+            onChange={(e) => handleFieldChange('simpleLanguage', e.target.checked)}
+          />
+          Use Simple Language (Preceding/Following words vs Preposed/Postposed Periphery)
+        </label>
       </div>
       
       <div className="form-group">
@@ -66,9 +94,35 @@ return (
         </div>
         
         {showBreakdownEditor && (
-          <div className="breakdown-editor-placeholder">
-            <p>The breakdown editor is currently in development.</p>
-            <p>You can still edit breakdowns directly in the lesson JSON or use the debugger's code viewer.</p>
+          <div className="breakdown-editors-container">
+            <BreakdownEditor 
+              level="sentence"
+              title="Sentence Level"
+              breakdownData={breakdown.sentence || []}
+              onBreakdownChange={(data) => handleBreakdownChange('sentence', data)}
+            />
+            
+            <BreakdownEditor 
+              level="clause"
+              title="Clause Level"
+              breakdownData={breakdown.clause || []}
+              onBreakdownChange={(data) => handleBreakdownChange('clause', data)}
+            />
+            
+            <BreakdownEditor 
+              level="phrase"
+              title="Phrase Level"
+              breakdownData={breakdown.phrase || []}
+              onBreakdownChange={(data) => handleBreakdownChange('phrase', data)}
+              includeStructure={true}
+            />
+            
+            <BreakdownEditor 
+              level="word"
+              title="Word Level"
+              breakdownData={breakdown.word || []}
+              onBreakdownChange={(data) => handleBreakdownChange('word', data)}
+            />
           </div>
         )}
       </div>

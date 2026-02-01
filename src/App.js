@@ -85,6 +85,7 @@ const AppContent = () => {
             <Route path="/vocabulary/:listId" element={<VocabListDetail />} />
             <Route path="/vocabulary/:listId/practice" element={<FlashcardSession />} />
             <Route path="/grammar" element={<GrammarReference />} />
+            <Route path="/grammar/:termId" element={<GrammarReference />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="/policies/ai" element={<AIPolicy />} />
             <Route path="/policies/terms" element={<TermsOfUse />} />

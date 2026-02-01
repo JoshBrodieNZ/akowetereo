@@ -33,7 +33,8 @@ const SentenceHighlighter = ({
   translation, 
   breakdown, 
   onOpenModal,
-  alwaysExpanded = false 
+  alwaysExpanded = false,
+  simpleLanguage = false
 }) => {
   const [selectedLevel, setSelectedLevel] = useState(null);
   const [selectedElement, setSelectedElement] = useState(null);
@@ -128,7 +129,8 @@ const SentenceHighlighter = ({
       onOpenModal({
         sentence,
         translation,
-        breakdown
+        breakdown,
+        simpleLanguage
       });
     }
   };
@@ -212,7 +214,7 @@ const SentenceHighlighter = ({
                       <div className="phrase-parts">
                         {selectedElement.structure.preposed && (
                           <div className="phrase-part preposed-periphery">
-                            <span className="part-label">Preposed periphery</span>
+                            <span className="part-label">{simpleLanguage ? "Preceding words" : "Preposed periphery"}</span>
                             <span className="part-text">{selectedElement.structure.preposed}</span>
                           </div>
                         )}
@@ -224,7 +226,7 @@ const SentenceHighlighter = ({
                         )}
                         {selectedElement.structure.postposed && (
                           <div className="phrase-part postposed-periphery">
-                            <span className="part-label">Postposed periphery</span>
+                            <span className="part-label">{simpleLanguage ? "Following words" : "Postposed periphery"}</span>
                             <span className="part-text">{selectedElement.structure.postposed}</span>
                           </div>
                         )}

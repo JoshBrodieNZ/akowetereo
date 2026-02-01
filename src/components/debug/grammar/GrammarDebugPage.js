@@ -5,7 +5,7 @@ import { useGrammarTerms } from '../../../contexts/GrammarTermsContext';
 import GrammarSelector from './GrammarSelector';
 import GrammarTermEditor from './GrammarTermEditor';
 import Toast from '../../ui/Toast';
-import { formatGrammarTermToJsCode } from '../../../utils/debug/codeFormatter';
+import { formatGrammarTermToJson } from '../../../utils/debug/codeFormatter';
 import { isOldFormatTerm, migrateGlossaryTerm } from '../../../utils/migration/glossaryMigration';
 import './GrammarDebugPage.css';
 
@@ -275,7 +275,7 @@ const GrammarDebugPage = () => {
     const termForExport = JSON.parse(JSON.stringify(editedTerm));
     
     // Use the centralized formatting utility
-    const exportText = formatGrammarTermToJsCode(termForExport);
+    const exportText = formatGrammarTermToJson(termForExport);
     
     setTermExport(exportText);
     setShowExport(true);
@@ -602,12 +602,12 @@ const GrammarDebugPage = () => {
                         generateTermExport(true);
                       } else {
                         // For subsequent clicks when export is already visible, copy it
-                        copyToClipboard(termExport, 'Grammar term code copied to clipboard!');
+                        copyToClipboard(termExport, 'Grammar term JSON copied to clipboard!');
                       }
                     }}
                     className="export-btn"
                   >
-                    {showExport ? 'Copy Code' : 'Generate Code'}
+                    {showExport ? 'Copy JSON' : 'Generate JSON'}
                   </button>
                 </div>
               </div>
@@ -621,15 +621,15 @@ const GrammarDebugPage = () => {
               
               {showExport && (
                 <div className="export-container">
-                  <h3>Generated Code</h3>
+                  <h3>Generated JSON</h3>
                   <pre className="code-preview">
                     {termExport}
                   </pre>
                   <button 
-                    onClick={() => copyToClipboard(termExport, 'Grammar term code copied to clipboard!')}
+                    onClick={() => copyToClipboard(termExport, 'Grammar term JSON copied to clipboard!')}
                     className="copy-code-btn"
                   >
-                    Copy Code
+                    Copy JSON
                   </button>
                 </div>
               )}

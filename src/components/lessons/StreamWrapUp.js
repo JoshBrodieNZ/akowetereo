@@ -1,7 +1,8 @@
 import React, { useContext, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { findStreamById, findNextStream, findFirstLessonInStream } from '../../data/lessons';
 import { ProgressContext } from '../../contexts/ProgressContext';
+import { useStreams } from '../../contexts/StreamContext';
+import { useLessons } from '../../contexts/LessonContext';
 import './StreamWrapUp.css';
 
 /**
@@ -14,16 +15,21 @@ const StreamWrapUp = () => {
   const { streamId } = useParams();
   const navigate = useNavigate();
   const { progress, completeStream } = useContext(ProgressContext);
+  const { streams, findStreamById } = useStreams();
+  const { findLessonById } = useLessons();
   
   // Find the current stream
   const stream = findStreamById(streamId);
   
   // Find the next stream if available
-  const nextStream = findNextStream(streamId);
+  const currentStreamIndex = streams.findIndex(s => s.id === streamId);
+  const nextStream = (currentStreamIndex !== -1 && currentStreamIndex < streams.length - 1)
+    ? streams[currentStreamIndex + 1]
+    : null;
   
   // Get first lesson of next stream
-  const firstLessonOfNextStream = nextStream 
-    ? findFirstLessonInStream(nextStream.id) 
+  const firstLessonOfNextStream = nextStream && nextStream.lessons.length > 0
+    ? findLessonById(nextStream.lessons[0]) 
     : null;
     
   // Mark the stream as complete if all lessons are completed

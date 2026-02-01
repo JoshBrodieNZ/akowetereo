@@ -1,13 +1,72 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
 import { findTermById, getHierarchyLevel, isParentTerm, getChildIds, termsHierarchy } from '../../data/glossary'; // Added missing imports
 import useGlossary from '../../hooks/useGlossary';
 import './GrammarReference.css';
 
 const GrammarReference = () => {
-  const { openGlossary, isOpen, isExpanded, glossaryData, searchTerms, hasTemporaryChanges } = useGlossary();
+  const { termId } = useParams();
+  const navigate = useNavigate();
+  const { openGlossary, closeGlossary, isOpen, activeTerm, isExpanded, glossaryData, searchTerms, hasTemporaryChanges } = useGlossary();
   const [searchQuery, setSearchQuery] = useState('');
   const [collapsedSections, setCollapsedSections] = useState({});
   const [allExpanded, setAllExpanded] = useState(true);
+  
+  // Track if we have successfully opened the sidebar for the current term
+  // This helps distinguish between "loading state" (closed -> open) and "user action" (open -> closed)
+  // Track previous state to detect changes and source of truth
+  const lastTermId = useRef(termId);
+  const lastActiveTermId = useRef(activeTerm?.id);
+  const lastIsOpen = useRef(isOpen);
+
+  // Unified sync effect to prevent render loops
+  useEffect(() => {
+    const urlChanged = termId !== lastTermId.current;
+    const activeTermChanged = activeTerm?.id !== lastActiveTermId.current;
+    const isOpenChanged = isOpen !== lastIsOpen.current;
+
+    // Update refs
+    lastTermId.current = termId;
+    lastActiveTermId.current = activeTerm?.id;
+    lastIsOpen.current = isOpen;
+
+    // 1. URL Navigation (High Priority)
+    if (urlChanged) {
+        if (termId) {
+            // URL has a term, sync glossary to it if needed
+            if (!activeTerm || activeTerm.id !== termId || !isOpen) {
+                openGlossary(termId);
+            }
+        } else {
+            // URL has no term, close glossary if open
+            if (isOpen) closeGlossary();
+        }
+        return;
+    }
+
+    // 2. Sidebar Interaction (User switched term in sidebar)
+    if (activeTermChanged) {
+        // If sidebar term changed and doesn't match URL, update URL
+        if (activeTerm && activeTerm.id !== termId) {
+            navigate(`/grammar/${activeTerm.id}`);
+        }
+        return;
+    }
+    
+    // 3. Sidebar Closed by User
+    if (isOpenChanged && !isOpen && termId) {
+        // If user closed sidebar while on a term URL, go back to index
+        navigate('/grammar');
+        return;
+    }
+    
+    // 4. Initial Load / Stabilization
+    // If not a change event but we have a mismatch (e.g. fresh load), sync to URL
+    if (termId && (!activeTerm || activeTerm.id !== termId)) {
+        openGlossary(termId);
+    }
+  
+  }, [termId, activeTerm, isOpen, navigate, openGlossary, closeGlossary]);
   
   // Use the improved search function that handles nested terms properly
   const filteredTerms = searchQuery
@@ -143,7 +202,8 @@ const GrammarReference = () => {
     if (event) {
       event.stopPropagation();
     }
-    openGlossary(termId);
+    // Navigate to the URL, let the useEffect handle opening the glossary
+    navigate(`/grammar/${termId}`);
   };
 
   const toggleSection = (sectionId, event) => {

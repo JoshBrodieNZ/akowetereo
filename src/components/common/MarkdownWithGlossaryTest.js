@@ -13,6 +13,10 @@ This paragraph contains a [[ref|glossary term|kianga]] link and these vocabulary
 
 Here's a term that doesn't exist: [[ref|non-existent term|nonexistent-term]].
 
+## Māori Text Highlighting
+
+This is regular text, but {{this is marked as Māori text}}. You can use it inline for things like {{te reo Māori}} or {{Aotearoa}}.
+
 ## Table Test
 
 | Term | Explanation |

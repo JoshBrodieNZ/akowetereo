@@ -299,6 +299,7 @@ const RichTextEditor = ({
       // This ensures React has finished updating the DOM
       requestAnimationFrame(() => {
         if (textareaRef.current) { // Check ref is still valid
+          textareaRef.current.focus();
           textareaRef.current.selectionStart = start;
           textareaRef.current.selectionEnd = end;
         }

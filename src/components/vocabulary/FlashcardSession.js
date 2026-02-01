@@ -12,7 +12,7 @@ const FlashcardSession = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { progress, markWordAsKnown, markWordAsLearning, setLastWordList } = useContext(ProgressContext);
-  const { lists, words, isLoading, getWordsForList } = useVocab();
+  const { lists, isLoading, getWordsForList } = useVocab();
 
   // Parse query parameters
   const queryParams = new URLSearchParams(location.search);

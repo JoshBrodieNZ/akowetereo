@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useProgress } from '../../hooks/useProgress';
 import { exercisesData } from '../../data/exercises/exercisesData';
-import { findLessonByExercise} from '../../data/lessons';
+import { useLessons } from '../../contexts/LessonContext';
 import MultipleChoiceExercise from './MultipleChoiceExercise';
 import DragDropMatchingExercise from './DragDropMatchingExercise';
 import WordArrangementExercise from './WordArrangementExercise';
@@ -32,6 +32,7 @@ const ExerciseView = ({
   const { exerciseId } = useParams();
   const navigate = useNavigate();
   const { completeExercise } = useProgress();
+  const { lessons } = useLessons();
   
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [score, setScore] = useState(0); // Track numeric score
@@ -45,7 +46,7 @@ const ExerciseView = ({
   const exercise = embeddedExercise || exercisesData.find(ex => ex.id === exerciseId);
   
   // Find the lesson associated with this exercise (only for standalone mode)
-  const associatedLesson = !embedMode ? findLessonByExercise(exerciseId) : null;
+  const associatedLesson = !embedMode && lessons ? lessons.find(l => l.exercise === exerciseId) : null;
   
   useEffect(() => {
     // Reset states when exercise changes

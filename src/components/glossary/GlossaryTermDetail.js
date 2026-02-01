@@ -145,7 +145,35 @@ const GlossaryTermDetail = ({ term }) => {
           <div className="unvalidated-term-badge">Placeholder Content</div>
         )}
       </div>
-      <p className="term-maori-name">{displayTerm.maoriTerm}</p>
+      <div className="term-subheader-actions">
+        <p className="term-maori-name">{displayTerm.maoriTerm}</p>
+        <button 
+          className="term-copy-link-btn"
+          onClick={() => {
+            // Construct the correct URL for this specific term
+            const baseUrl = window.location.href.split('#')[0]; // Base URL without hash
+            const termUrl = `${baseUrl}#/grammar/${displayTerm.id}`;
+            
+            navigator.clipboard.writeText(termUrl).then(() => {
+              // Just use a simple alert or toast if we had one, for now button text feedback
+              // But since we can't easily add state for just this button inside map without component extraction
+              // We'll rely on the existing sidebar feedback mechanism or add local state if needed
+              // Adding local state for feedback:
+              const btn = document.activeElement;
+              if (btn) {
+                const originalText = btn.innerText;
+                btn.innerText = "Copied!";
+                setTimeout(() => {
+                  btn.innerText = originalText;
+                }, 2000);
+              }
+            });
+          }}
+          title="Copy direct link to this term"
+        >
+          Copy Link
+        </button>
+      </div>
 
       {/* Show ancestor path if this term has one */}
       {ancestorPath.length > 0 && (

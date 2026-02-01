@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { lessonsData } from '../../../data/lessons';
+import { useLessons } from '../../../contexts/LessonContext';
 import { useStreams } from '../../../contexts/StreamContext';
 import StreamEditor from './StreamEditor';
 import StreamSelector from './StreamSelector';
@@ -10,6 +10,7 @@ import './StreamDebugPage.css';
 const StreamDebugPage = () => {
   const navigate = useNavigate();
   const { streams, addStream, updateStream, hasTemporaryChanges, generateStreamsCode } = useStreams();
+  const { lessons } = useLessons();
   const [selectedStreamId, setSelectedStreamId] = useState(null);
   const [editedStream, setEditedStream] = useState(null);
   const [streamExport, setStreamExport] = useState('');
@@ -180,18 +181,18 @@ const StreamDebugPage = () => {
                   generateStreamExport(true);
                 } else {
                   // For subsequent clicks when export is already visible, copy it
-                  copyToClipboard(streamExport, 'Stream code copied to clipboard!');
+                  copyToClipboard(streamExport, 'Stream JSON copied to clipboard!');
                 }
               }}
               className="export-btn"
             >
-              {showExport ? 'Copy Full streams.js Code' : 'Generate streams.js Code'}
+              {showExport ? 'Copy streams JSON' : 'Generate streams JSON'}
             </button>
           </div>
           
           <StreamEditor 
             stream={editedStream}
-            allLessons={lessonsData}
+            allLessons={lessons}
             onStreamChange={handleStreamChange}
           />
           

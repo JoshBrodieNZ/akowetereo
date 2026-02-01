@@ -57,7 +57,7 @@ const LessonDetail = () => {
   useEffect(() => {
     if (lesson && lesson.content) {
       // Check if there's a saved position for this lesson
-      if (progress.currentLesson === lessonId && progress.currentSlide !== undefined) {
+      if (lesson.content && progress.currentLesson === lessonId && progress.currentSlide !== undefined) {
         setCurrentSlide(progress.currentSlide);
         console.log('Restoring saved slide position:', progress.currentSlide);
 
@@ -65,7 +65,7 @@ const LessonDetail = () => {
         // If it does, don't immediately set exerciseInProgress to false
         const slideIndex = progress.currentSlide;
         const slidesWithExercises = lesson.content.map((slide, index) => {
-          const hasExercise = slide.elements.some(el => el.type === 'exercise-ref');
+          const hasExercise = slide.elements && slide.elements.some(el => el.type === 'exercise-ref');
           return { index, hasExercise };
         });
 
@@ -91,7 +91,7 @@ const LessonDetail = () => {
   useEffect(() => {
     if (lesson && lesson.content && currentSlide < lesson.content.length) {
       const currentContent = lesson.content[currentSlide];
-      const hasExercise = currentContent.elements.some(el => el.type === 'exercise-ref');
+      const hasExercise = currentContent.elements && currentContent.elements.some(el => el.type === 'exercise-ref');
 
       // If there's no exercise in this slide, make sure navigation is enabled
       if (!hasExercise) {
@@ -286,7 +286,16 @@ const LessonDetail = () => {
 
         {/* Render slide elements */}
         <div className="slide-elements">
-          {currentContent.elements.map((element, index) => {
+          {currentContent.elements && currentContent.elements.map((element, index) => {
+            // Check if we need to add a separator between consecutive text blocks
+            let separator = null;
+            if (index > 0) {
+              const prevElement = currentContent.elements[index - 1];
+              if (element.type === 'text' && prevElement.type === 'text') {
+                separator = <hr className="text-separator" />;
+              }
+            }
+
             // For exercise elements, add lessonId and handlers
             if (element.type === 'exercise-ref') {
               // Set exercise in progress state directly
@@ -297,18 +306,26 @@ const LessonDetail = () => {
               }
 
               return (
-                <SlideElement
-                  key={index}
-                  element={{
-                    ...element,
-                    lessonId: lessonId,
-                    onComplete: handleExerciseComplete
-                  }}
-                  onContinue={handleExerciseContinue}
-                />
+                <React.Fragment key={index}>
+                  {separator}
+                  <SlideElement
+                    element={{
+                      ...element,
+                      lessonId: lessonId,
+                      onComplete: handleExerciseComplete
+                    }}
+                    onContinue={handleExerciseContinue}
+                  />
+                </React.Fragment>
               );
             }
-            return <SlideElement key={index} element={element} />;
+            
+            return (
+              <React.Fragment key={index}>
+                {separator}
+                <SlideElement element={element} />
+              </React.Fragment>
+            );
           })}
         </div>
       </div>

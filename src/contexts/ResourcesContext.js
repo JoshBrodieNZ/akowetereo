@@ -91,26 +91,9 @@ export const ResourcesProvider = ({ children }) => {
     });
   };
 
-  // Deprecated code generation functions - leaving them as stubs or adapted to JSON if needed.
-  // The editor might break if we simply remove them. I'll keep them working on 'resources' state
-  // but note that they generate JS code which is now legacy.
-
-  const generateResourcesCodeForCategory = (categoryId) => {
-    // Simplified implementation for compatibility
-    const resourcesInCategory = resources.filter(r => r.category === categoryId);
-    return JSON.stringify(resourcesInCategory, null, 2);
-  };
-
-  const generateResourcesCode = () => {
-    const categoryIds = [...new Set(resources.map(r => r.category))];
-    return categoryIds.reduce((acc, catId) => {
-      acc[catId] = generateResourcesCodeForCategory(catId);
-      return acc;
-    }, {});
-  };
-
-  const generateResourceIndexCode = () => {
-    return "// Obsolete: Resources are now loaded from JSON.";
+  // Generate JSON export for all resources
+  const generateJsonExport = () => {
+    return JSON.stringify(resources, null, 2);
   };
 
   const value = {
@@ -123,9 +106,7 @@ export const ResourcesProvider = ({ children }) => {
     deleteResource,
     resetResources,
     hasTemporaryChanges,
-    generateResourcesCode,
-    generateResourcesCodeForCategory,
-    generateResourceIndexCode
+    generateJsonExport
   };
 
   return (

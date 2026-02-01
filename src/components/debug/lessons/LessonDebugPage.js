@@ -4,7 +4,7 @@ import { useLessons } from '../../../contexts/LessonContext';
 import LessonSelector from './LessonSelector';
 import LessonEditor from './LessonEditor';
 import Toast from '../../ui/Toast';
-import { formatLessonToJsCode } from '../../../utils/debug/codeFormatter';
+import { formatLessonToJson } from '../../../utils/debug/codeFormatter';
 import './LessonDebugPage.css';
 
 const LessonDebugPage = () => {
@@ -14,7 +14,7 @@ const LessonDebugPage = () => {
   const [editedLesson, setEditedLesson] = useState(null);
   const [lessonExport, setLessonExport] = useState('');
   const [showExport, setShowExport] = useState(false);
-  const [showLessonSelector, setShowLessonSelector] = useState(true);
+
   const [toast, setToast] = useState({ show: false, message: '', type: 'info' });
 
   // Handle lesson selection
@@ -53,8 +53,7 @@ const LessonDebugPage = () => {
       setEditedLesson(JSON.parse(JSON.stringify(lesson)));
       setShowExport(false);
 
-      // Collapse the lesson selector to focus on editing
-      setShowLessonSelector(false);
+
     }
   };
 
@@ -100,17 +99,9 @@ const LessonDebugPage = () => {
 
   // Handle changes to the edited lesson
   const handleLessonChange = (updatedLesson) => {
-    // Use a callback version of setState to ensure we're working with the latest state
-    setEditedLesson(prevLesson => {
-      // If we're updating the same lesson ID, merge the changes
-      if (prevLesson && prevLesson.id === updatedLesson.id) {
-        // Update the lesson in the context
-        updateLesson(updatedLesson);
-        return updatedLesson;
-      }
-      // Otherwise, it's a new lesson selection
-      return updatedLesson;
-    });
+    // Update local state and context state independently
+    setEditedLesson(updatedLesson);
+    updateLesson(updatedLesson);
     setShowExport(false);
   };
 
@@ -132,7 +123,7 @@ const LessonDebugPage = () => {
     const lessonForExport = JSON.parse(JSON.stringify(editedLesson));
 
     // Use the centralized formatting utility
-    const exportText = formatLessonToJsCode(lessonForExport);
+    const exportText = formatLessonToJson(lessonForExport);
 
     setLessonExport(exportText);
     setShowExport(true);
@@ -195,41 +186,37 @@ const LessonDebugPage = () => {
       <div className="lesson-selector-container">
         <div className="selector-header">
           <h3>
-            {selectedLessonId && !showLessonSelector ? (
+            {selectedLessonId ? (
               <button
                 className="toggle-selector-btn"
-                onClick={() => setShowLessonSelector(true)}
+                onClick={() => {
+                  setSelectedLessonId(null);
+                  setEditedLesson(null);
+                  setLessonExport('');
+                }}
               >
-                Show Lesson List
+                &larr; Return to Lesson List
               </button>
             ) : "Lessons"}
           </h3>
-          <button
-            className="create-lesson-btn"
-            onClick={handleCreateNewLesson}
-          >
-            Create New Lesson
-          </button>
+          {!selectedLessonId && (
+            <button
+              className="create-lesson-btn"
+              onClick={handleCreateNewLesson}
+            >
+              Create New Lesson
+            </button>
+          )}
         </div>
 
-        {/* Only render lesson selector if showLessonSelector is true or no lesson is selected */}
-        {(showLessonSelector || !selectedLessonId) && (
+        {/* Only render lesson selector if no lesson is selected */}
+        {!selectedLessonId && (
           <div className="selector-wrapper">
             <LessonSelector
               lessons={lessons}
               selectedLessonId={selectedLessonId}
               onLessonSelect={handleLessonSelect}
             />
-            {showLessonSelector && selectedLessonId && (
-              <div className="selector-actions">
-                <button
-                  className="collapse-selector-btn"
-                  onClick={() => setShowLessonSelector(false)}
-                >
-                  Hide Lesson List
-                </button>
-              </div>
-            )}
           </div>
         )}
       </div>
@@ -245,12 +232,12 @@ const LessonDebugPage = () => {
                   generateLessonExport(true);
                 } else {
                   // For subsequent clicks when export is already visible, copy it
-                  copyToClipboard(lessonExport, 'Lesson code copied to clipboard!');
+                  copyToClipboard(lessonExport, 'Lesson JSON copied to clipboard!');
                 }
               }}
               className="export-btn"
             >
-              {showExport ? 'Copy Code' : 'Generate Code'}
+              {showExport ? 'Copy JSON' : 'Generate JSON'}
             </button>
           </div>
 

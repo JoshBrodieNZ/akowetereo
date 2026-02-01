@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { lessonStreams, findStreamByLessonId } from '../../../data/lessons/streams';
+import { useStreams } from '../../../contexts/StreamContext';
 import './LessonSelector.css';
 
 const LessonSelector = ({ lessons, selectedLessonId, onLessonSelect }) => {
+  const { streams, findStreamByLessonId } = useStreams();
   const [organizedLessons, setOrganizedLessons] = useState({
     byStream: {},
     orphaned: []
@@ -10,13 +11,15 @@ const LessonSelector = ({ lessons, selectedLessonId, onLessonSelect }) => {
   
   // Organize lessons by stream on component mount or when lessons change
   useEffect(() => {
+    if (!streams || streams.length === 0) return;
+
     const organized = {
       byStream: {},
       orphaned: []
     };
     
     // Create empty arrays for each stream
-    lessonStreams.forEach(stream => {
+    streams.forEach(stream => {
       organized.byStream[stream.id] = [];
     });
     
@@ -26,6 +29,10 @@ const LessonSelector = ({ lessons, selectedLessonId, onLessonSelect }) => {
       
       if (stream) {
         // Add lesson to its stream bucket
+        // Ensure the bucket exists
+        if (!organized.byStream[stream.id]) {
+            organized.byStream[stream.id] = [];
+        }
         organized.byStream[stream.id].push(lesson);
       } else {
         // Add to orphaned lessons
@@ -35,7 +42,7 @@ const LessonSelector = ({ lessons, selectedLessonId, onLessonSelect }) => {
     
     // For each stream, sort the lessons according to their order in the stream
     Object.keys(organized.byStream).forEach(streamId => {
-      const stream = lessonStreams.find(s => s.id === streamId);
+      const stream = streams.find(s => s.id === streamId);
       if (stream) {
         organized.byStream[streamId].sort((a, b) => {
           return stream.lessons.indexOf(a.id) - stream.lessons.indexOf(b.id);
@@ -44,7 +51,7 @@ const LessonSelector = ({ lessons, selectedLessonId, onLessonSelect }) => {
     });
     
     setOrganizedLessons(organized);
-  }, [lessons]);
+  }, [lessons, streams, findStreamByLessonId]);
   
   // Render a single lesson item
   const renderLessonItem = (lesson) => {
@@ -56,12 +63,12 @@ const LessonSelector = ({ lessons, selectedLessonId, onLessonSelect }) => {
         onClick={() => onLessonSelect(lesson.id)}
       >
         <h4 className={isSelected ? 'lesson-title-selected' : ''}>{lesson.title}</h4>
-        <p className={isSelected ? 'lesson-text-selected' : ''}>{lesson.content.length} slides</p>
         {lesson.exercise && (
           <span className={`exercise-tag ${isSelected ? 'exercise-tag-selected' : ''}`}>
             Exercise: {lesson.exercise}
           </span>
         )}
+        <p className={isSelected ? 'lesson-text-selected' : ''}>{lesson.content?.length || 0} slides</p>
       </div>
     );
   };
@@ -75,7 +82,7 @@ const LessonSelector = ({ lessons, selectedLessonId, onLessonSelect }) => {
         // Skip streams with no lessons
         if (streamLessons.length === 0) return null;
         
-        const stream = lessonStreams.find(s => s.id === streamId);
+        const stream = streams.find(s => s.id === streamId);
         
         return (
           <div key={streamId} className="stream-section">

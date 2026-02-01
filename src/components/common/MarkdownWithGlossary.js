@@ -3,8 +3,6 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import useGlossary from '../../hooks/useGlossary';
 import useVocabulary from '../../hooks/useVocabulary';
-import { findTermById } from '../../data/glossary';
-import { findVocabListById } from '../../data/vocabulary';
 import logger from '../../utils/logging/logger';
 import './MarkdownWithGlossary.css';
 
@@ -14,10 +12,10 @@ import './MarkdownWithGlossary.css';
  */
 const MarkdownWithGlossary = ({ text }) => {
   // Get the glossary context
-  const { openGlossary } = useGlossary();
+  const { openGlossary, findTermById } = useGlossary();
   
   // Get the vocabulary navigation hook
-  const { navigateToVocabList } = useVocabulary();
+  const { navigateToVocabList, getVocabListById } = useVocabulary();
   
   /**
    * Pre-process the markdown text to transform custom link syntax into regular markdown links
@@ -29,14 +27,24 @@ const MarkdownWithGlossary = ({ text }) => {
   const processCustomLinks = (markdown) => {
     if (!markdown || typeof markdown !== 'string') return '';
     
-    // Pattern: [[ref|display text|term-id]] or [[vocab|display text|vocab-id]]
-    const linkPattern = /\[\[(ref|vocab)\|(.*?)\|(.*?)\]\]/g;
+    // Pattern 1: [[ref|display text|term-id]] or [[vocab|display text|vocab-id]]
+    // Pattern 2: {{text}} for Māori text highlighting
     
-    // Replace with regular markdown links with data attributes
-    return markdown.replace(linkPattern, (match, type, display, id) => {
+    let processed = markdown;
+
+    // Handle Māori text highlighting {{text}} -> [text](#maori)
+    processed = processed.replace(/\{\{(.*?)\}\}/g, (match, text) => {
+      return `[${text}](#maori)`;
+    });
+
+    // Handle glossary/vocab links
+    const linkPattern = /\[\[(ref|vocab)\|(.*?)\|(.*?)\]\]/g;
+    processed = processed.replace(linkPattern, (match, type, display, id) => {
       // Create an identifier that includes both the type and ID
       return `[${display}](#${type}:${id})`;
     });
+
+    return processed;
   };
   
   // Process the text to transform custom links
@@ -90,7 +98,7 @@ const MarkdownWithGlossary = ({ text }) => {
    * Extracted as a separate component for better reusability and testability
    */
   const VocabListButton = ({ id, children }) => {
-    const itemExists = findVocabListById(id) !== undefined;
+    const itemExists = getVocabListById(id) !== undefined;
     const className = itemExists ? 'vocab-list-button' : 'vocab-list-button disabled';
     
     const handleClick = (e) => {
@@ -141,9 +149,16 @@ const MarkdownWithGlossary = ({ text }) => {
    * logic into smaller, more focused components
    */
   const CustomLink = ({ href, children }) => {
+    // Special highlight for Māori text: #maori (created by our preprocessor)
+    if (href === '#maori') {
+      return <span className="maori-text-highlight">{children}</span>;
+    }
+
     // Special link format: #type:id (created by our preprocessor)
     if (href && href.startsWith('#')) {
-      const [type, id] = href.substring(1).split(':');
+      const parts = href.substring(1).split(':');
+      const type = parts[0];
+      const id = parts.slice(1).join(':');
       
       if (type === 'ref' && id) {
         return <GlossaryTermButton id={id}>{children}</GlossaryTermButton>;

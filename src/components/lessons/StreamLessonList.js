@@ -2,11 +2,7 @@ import React, { useState, useContext, useEffect, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ProgressContext } from '../../contexts/ProgressContext';
 import { useLessons } from '../../contexts/LessonContext';
-import { 
-  getAllStreams,
-  calculateStreamCompletion,
-  isStreamCompleted
-} from '../../data/lessons';
+import { useStreams } from '../../contexts/StreamContext';
 import './StreamLessonList.css';
 
 /**
@@ -18,10 +14,23 @@ import './StreamLessonList.css';
 const StreamLessonList = () => {
   const { progress } = useContext(ProgressContext);
   const { findLessonById, hasTemporaryChanges } = useLessons();
+  const { streams } = useStreams();
   const [expandedStreams, setExpandedStreams] = useState({});
-  const [streams, setStreams] = useState([]);
   const navigate = useNavigate();
   
+  // Helper: Calculate completion percentage
+  const calculateStreamCompletion = useCallback((stream, completedLessons) => {
+    if (!stream || !stream.lessons || !stream.lessons.length) return 0;
+    const completedCount = stream.lessons.filter(id => completedLessons.includes(id)).length;
+    return Math.round((completedCount / stream.lessons.length) * 100);
+  }, []);
+
+  // Helper: Check if stream is fully completed
+  const isStreamCompleted = useCallback((stream, completedLessons) => {
+    if (!stream || !stream.lessons || !stream.lessons.length) return false;
+    return stream.lessons.every(id => completedLessons.includes(id));
+  }, []);
+
   // Check if all lessons in a stream are unimplemented (coming soon)
   const streamOnlyHasComingSoonLessons = useCallback((stream) => {
     // If there are no lessons, it's not a coming soon stream
@@ -31,22 +40,24 @@ const StreamLessonList = () => {
     return stream.lessons.every(lessonId => !findLessonById(lessonId));
   }, [findLessonById]);
   
-  // Initialize streams data
+  // Initialize expanded state
   useEffect(() => {
-    const allStreams = getAllStreams();
-    setStreams(allStreams);
-    
+    if (!streams.length) return;
+
     // Initialize expanded state - collapse completed streams and coming-soon-only streams
-    const initialExpandedState = {};
-    allStreams.forEach(stream => {
-      const completed = isStreamCompleted(stream.id, progress.completedLessons);
-      const onlyComingSoon = streamOnlyHasComingSoonLessons(stream);
-      
-      // Auto-collapse if the stream is completed OR only has coming soon lessons
-      initialExpandedState[stream.id] = !(completed || onlyComingSoon);
+    // Only set specific keys if not already set (to preserve user interaction if streams reload)
+    setExpandedStreams(prev => {
+      const next = { ...prev };
+      streams.forEach(stream => {
+        if (next[stream.id] === undefined) {
+             const completed = isStreamCompleted(stream, progress.completedLessons);
+             const onlyComingSoon = streamOnlyHasComingSoonLessons(stream);
+             next[stream.id] = !(completed || onlyComingSoon);
+        }
+      });
+      return next;
     });
-    setExpandedStreams(initialExpandedState);
-  }, [progress.completedLessons, streamOnlyHasComingSoonLessons]);
+  }, [streams, progress.completedLessons, streamOnlyHasComingSoonLessons, isStreamCompleted]);
   
   // Toggle a stream's expanded state
   const toggleStream = (streamId, event) => {
@@ -93,7 +104,7 @@ const StreamLessonList = () => {
     // First lesson of a stream is available if the previous stream is completed
     if (lessonIndex === 0 && streamIndex > 0) {
       const prevStream = streams[streamIndex - 1];
-      return isStreamCompleted(prevStream.id, progress.completedLessons);
+      return isStreamCompleted(prevStream, progress.completedLessons);
     }
     
     return false;
@@ -107,7 +118,7 @@ const StreamLessonList = () => {
 
   // Calculate how many streams are expanded
   const expandedCount = Object.values(expandedStreams).filter(Boolean).length;
-  const allExpanded = expandedCount === streams.length;
+  const allExpanded = streams.length > 0 && expandedCount === streams.length;
   
   return (
     <div className="stream-lesson-list">
@@ -138,15 +149,15 @@ const StreamLessonList = () => {
       <div className="streams-container">
         {streams.map((stream, streamIndex) => {
           const isExpanded = expandedStreams[stream.id] || false;
-          const completion = calculateStreamCompletion(stream.id, progress.completedLessons);
-          const isCompleted = isStreamCompleted(stream.id, progress.completedLessons);
+          const completion = calculateStreamCompletion(stream, progress.completedLessons);
+          const isCompleted = isStreamCompleted(stream, progress.completedLessons);
           
           // Check if this stream is available (previous stream completed or first stream)
           const isStreamAvailable = 
             progress.unlockAllLessons || 
             streamIndex === 0 || 
             (streamIndex > 0 && (
-              isStreamCompleted(streams[streamIndex - 1].id, progress.completedLessons) || 
+              isStreamCompleted(streams[streamIndex - 1], progress.completedLessons) || 
               progress.completedStreams?.includes(streams[streamIndex - 1].id)
             ));
           

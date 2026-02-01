@@ -38,12 +38,35 @@
   margin-bottom: 10px;
 }
 
+.term-subheader-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
 .term-maori-name {
   color: var(--dark-gray);
   font-style: italic;
   margin-top: 0;
-  margin-bottom: 20px;
+  margin-bottom: 0;
   font-size: 1.1rem;
+}
+
+.term-copy-link-btn {
+  background: none;
+  border: 1px solid var(--medium-gray);
+  color: var(--secondary-color);
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.term-copy-link-btn:hover {
+  background-color: var(--light-gray);
+  border-color: var(--secondary-color);
 }
 
 .term-short-definition {

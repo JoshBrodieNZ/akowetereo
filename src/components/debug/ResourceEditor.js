@@ -11,9 +11,7 @@ const ResourceEditor = () => {
     updateResource, 
     deleteResource,  
     hasTemporaryChanges, 
-    generateResourcesCode,
-    generateResourcesCodeForCategory,
-    generateResourceIndexCode
+    generateJsonExport
   } = useResources();
   
   const [editMode, setEditMode] = useState(false);
@@ -34,9 +32,9 @@ const ResourceEditor = () => {
   });
   
   // Code export state
-  const [exportedCodeMap, setExportedCodeMap] = useState({});
-  const [indexFileCode, setIndexFileCode] = useState('');
-  const [selectedExportCategory, setSelectedExportCategory] = useState('index');
+  // Code export state
+  const [jsonExport, setJsonExport] = useState('');
+  const [showExport, setShowExport] = useState(false);
   const [toast, setToast] = useState({ show: false, message: '', type: 'info' });
   const textAreaRef = useRef(null);
   
@@ -70,22 +68,7 @@ const ResourceEditor = () => {
     }
   }, [selectedResourceId, resources]);
 
-  // Generate code for all categories
-  useEffect(() => {
-    try {
-      // Generate code for all categories
-      const codeMap = generateResourcesCode();
-      console.log('Generated code map:', Object.keys(codeMap));
-      setExportedCodeMap(codeMap);
-      
-      // Generate index file code
-      const indexCode = generateResourceIndexCode();
-      console.log('Generated index code', indexCode ? 'successfully' : 'failed');
-      setIndexFileCode(indexCode);
-    } catch (error) {
-      console.error('Error generating resource code:', error);
-    }
-  }, [resources, generateResourcesCode, generateResourceIndexCode]);
+
 
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -138,10 +121,15 @@ const ResourceEditor = () => {
     });
   };
 
+  const handleGenerateExport = () => {
+    const json = generateJsonExport();
+    setJsonExport(json);
+    setShowExport(true);
+  };
+
   const handleCopyCode = () => {
-    if (textAreaRef.current) {
-      textAreaRef.current.select();
-      document.execCommand('copy');
+    if (jsonExport) {
+      navigator.clipboard.writeText(jsonExport);
       setToast({
         show: true,
         message: 'Code copied to clipboard!',
@@ -150,47 +138,8 @@ const ResourceEditor = () => {
     }
   };
 
-  // Get unique categories from resources
+  // Get unique categories from resources for the dropdown
   const uniqueCategories = [...new Set(resources.map(r => r.category))];
-  console.log('Available categories in UI:', uniqueCategories);
-  
-  // Get current code based on selected category
-  const getCurrentCode = () => {
-    console.log('Current selected category:', selectedExportCategory);
-    console.log('Available code map keys:', Object.keys(exportedCodeMap));
-    
-    if (selectedExportCategory === 'index') {
-      return indexFileCode || '// No index code available';
-    } else {
-      // Check if we have resources in this category
-      const resourcesInCategory = resources.filter(r => r.category === selectedExportCategory);
-      console.log(`Resources in ${selectedExportCategory}:`, resourcesInCategory.length);
-      
-      // Check if we have code generated for this category
-      const code = exportedCodeMap[selectedExportCategory];
-      
-      if (code) {
-        return code;
-      } else if (resourcesInCategory.length > 0) {
-        // We have resources but no code - regenerate it
-        try {
-          const newCode = generateResourcesCodeForCategory(selectedExportCategory);
-          if (newCode) {
-            // Update the code map with the new code
-            setExportedCodeMap(prev => ({
-              ...prev,
-              [selectedExportCategory]: newCode
-            }));
-            return newCode;
-          }
-        } catch (error) {
-          console.error('Error generating code for category:', error);
-        }
-      }
-      
-      return `// No code available for category: ${selectedExportCategory}\n// ${resourcesInCategory.length} resources found but code generation failed`;
-    }
-  };
 
   return (
     <div className="resource-editor">
@@ -445,57 +394,42 @@ const ResourceEditor = () => {
       )}
       
       <div className="code-export-section">
-        <h3>Export Resources Code</h3>
+        <h3>Export Resources JSON</h3>
         <div className="code-export-controls">
-          <select 
-            value={selectedExportCategory} 
-            onChange={(e) => {
-              const newValue = e.target.value;
-              console.log(`Changing export category to: ${newValue}`);
-              
-              // Log resources for this category
-              const resourcesInCategory = resources.filter(r => r.category === newValue);
-              console.log(`Resources in ${newValue}:`, resourcesInCategory);
-              
-              setSelectedExportCategory(newValue);
-            }}
-            className="export-category-selector"
-          >
-            <option value="index">index.js (Main file)</option>
-            {uniqueCategories.map(category => (
-              <option key={category} value={category}>
-                {category}.js ({category.charAt(0).toUpperCase() + category.slice(1)})
-              </option>
-            ))}
-          </select>
-          
-          <div className="file-path-display">
-            Path: <span className="file-path">/src/data/resources/{selectedExportCategory === 'index' ? 'index.js' : `lists/${selectedExportCategory}.js`}</span>
-          </div>
-          
           <button 
-            onClick={handleCopyCode}
-            className="btn-copy-code"
+            onClick={handleGenerateExport}
+            className="btn-generate-code"
           >
-            Copy Code
+            Generate JSON
           </button>
+          
+          {showExport && (
+            <button 
+              onClick={handleCopyCode}
+              className="btn-copy-code"
+            >
+              Copy JSON
+            </button>
+          )}
         </div>
         
-        <textarea
-          ref={textAreaRef}
-          value={getCurrentCode()}
-          onChange={() => {}} // Read-only
-          className="export-code-textarea"
-          readOnly
-        />
-        
-        <div className="export-instructions">
-          <p>
-            <strong>Instructions:</strong> Copy the code above and save it to the appropriate file. 
-            Each category should be saved as its own file in the <code>/src/data/resources/lists/</code> directory, 
-            with the index.js file saved directly in the <code>/src/data/resources/</code> directory.
-          </p>
-        </div>
+        {showExport && (
+          <>
+            <textarea
+              ref={textAreaRef}
+              value={jsonExport}
+              onChange={() => {}} // Read-only
+              className="export-code-textarea"
+              readOnly
+            />
+            
+            <div className="export-instructions">
+              <p>
+                <strong>Instructions:</strong> Copy the JSON above and paste it into <code>/public/data/resources.json</code>.
+              </p>
+            </div>
+          </>
+        )}
       </div>
       
       {toast.show && (

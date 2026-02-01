@@ -85,6 +85,9 @@
   cursor: pointer;
   transition: all 0.2s ease;
   border: 1px solid #dee2e6;
+  display: flex; /* Enforce flex layout */
+  align-items: center; /* Vertical alignment */
+  gap: 1rem; /* Horizontal spacing */
 }
 
 .lesson-item:hover {
@@ -113,13 +116,17 @@
 }
 
 .lesson-item h4 {
-  margin: 0 0 0.5rem;
+  margin: 0; /* Remove margin for flex row */
+  flex-grow: 1; /* Title fills available space */
 }
 
 .lesson-item p {
-  margin: 0 0 0.5rem;
+  margin: 0;
   color: inherit;
   opacity: 0.8;
+  white-space: normal; /* Allow wrapping */
+  overflow-wrap: break-word; /* Ensure words wrap if needed */
+  font-size: 0.9rem;
 }
 
 .exercise-tag {
@@ -127,6 +134,7 @@
   background-color: rgba(0, 0, 0, 0.1);
   padding: 0.2rem 0.5rem;
   border-radius: 4px;
-  font-size: 0.8rem;
-  opacity: 0.8;
+  font-size: 0.75rem;
+  opacity: 0.9;
+  white-space: nowrap;
 }
