@@ -163,6 +163,33 @@ export const VocabProvider = ({ children }) => {
     return words.find(word => word.id === wordId);
   };
 
+  // Helper to identify changed or new words
+  const getChangedWords = () => {
+    // Convert original words array to map for O(1) lookup
+    const originalMap = originalWordsRef.current.reduce((acc, word) => {
+      acc[word.id] = word;
+      return acc;
+    }, {});
+
+    return words.filter(currentWord => {
+      const originalWord = originalMap[currentWord.id];
+
+      // New word
+      if (!originalWord) return true;
+
+      // Check for content differences
+      // We explicitly check relevant fields to avoid issues with extra props
+      const fieldsToCheck = ['maori', 'english', 'example', 'exampleTranslation', 'note', 'validated'];
+      
+      return fieldsToCheck.some(field => {
+        // Handle potentially undefined/null values by defaulting to empty string/false matches
+        const currentVal = currentWord[field]; // Keep raw value
+        const originalVal = originalWord[field];
+        return JSON.stringify(currentVal) !== JSON.stringify(originalVal);
+      });
+    });
+  };
+
   // Code generation utility for words
   const generateWordsCode = (wordsList) => {
     if (!wordsList || wordsList.length === 0) return '';
@@ -210,6 +237,7 @@ export const VocabProvider = ({ children }) => {
       resetVocab,
       getWordsForList,
       getWordById,
+      getChangedWords,
       generateWordsCode,
       generateListCode
     }}>

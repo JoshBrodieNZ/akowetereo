@@ -234,8 +234,17 @@
   transition: background-color 0.2s;
 }
 
+
 .export-btn:hover {
   background-color: #1976d2;
+}
+
+.export-btn.secondary {
+  background-color: #6c757d;
+}
+
+.export-btn.secondary:hover {
+  background-color: #5a6268;
 }
 
 .json-export-container {
