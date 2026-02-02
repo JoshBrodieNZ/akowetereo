@@ -14,6 +14,7 @@ const Footer = () => {
           <Link to="/policies/privacy" className="footer-link">Privacy</Link>
           <Link to="/policies/ai" className="footer-link">AI Policy</Link>
           <Link to="/help" className="footer-link">Help</Link>
+          <a href="https://github.com/JoshBrodieNZ/akowetereo_data/issues" target="_blank" rel="noopener noreferrer" className="footer-link">Report an issue</a>
           {process.env.REACT_APP_DEBUG_MODE === 'true' && <Link to="/debug" className="footer-link">Debug</Link>}
         </div>
       </div>
