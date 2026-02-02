@@ -1,7 +1,7 @@
 import React, { useState, useContext } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
-import { getVocabListStats } from '../../data/vocabulary';
+// import { getVocabListStats } from '../../data/vocabulary'; // Deprecated
 import { ProgressContext } from '../../contexts/ProgressContext';
 import { useVocab } from '../../contexts/VocabContext';
 import './VocabListDetail.css';
@@ -23,7 +23,6 @@ const VocabListDetail = () => {
 
   // Use the context's list rather than imported function
   const vocabList = lists.find(list => list.id === listId);
-  const stats = vocabList ? getVocabListStats(vocabList.id, vocabularyProgress) : null;
 
   if (!vocabList) {
     return (
@@ -42,6 +41,21 @@ const VocabListDetail = () => {
 
   // Filter out unvalidated words (unless in debug mode - but user said hidden from main interface)
   const listWords = rawListWords.filter(word => word.validated === true);
+
+  // Calculate stats
+  const totalWords = listWords.length;
+  const listKnownCount = listWords.filter(word => knownWords.includes(word.id)).length;
+  const listLearningCount = listWords.filter(word => learningWords.includes(word.id)).length;
+  const masteryPercentage = totalWords > 0 
+    ? Math.round((listKnownCount / totalWords) * 100) 
+    : 0;
+  
+  const stats = {
+    totalWords,
+    knownCount: listKnownCount,
+    learningCount: listLearningCount,
+    masteryPercentage
+  };
 
   // Get filtered words based on known status
   const filteredWords = includeKnown

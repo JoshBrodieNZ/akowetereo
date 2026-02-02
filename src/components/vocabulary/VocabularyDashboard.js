@@ -1,7 +1,7 @@
 import React, { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { ProgressContext } from '../../contexts/ProgressContext';
-import { getVocabListStats } from '../../data/vocabulary';
+// import { getVocabListStats } from '../../data/vocabulary'; // Deprecated
 import { useVocab } from '../../contexts/VocabContext';
 import './VocabularyDashboard.css';
 
@@ -34,7 +34,17 @@ const VocabularyDashboard = () => {
       
       <div className="vocab-lists-grid">
         {lists.map(list => {
-          const stats = getVocabListStats(list.id, vocabularyProgress);
+          // Calculate stats locally
+          const totalWords = list.wordIds?.length || 0;
+          const knownWords = vocabularyProgress.knownWords || [];
+          const knownCount = list.wordIds?.filter(id => knownWords.includes(id)).length || 0;
+          const masteryPercentage = totalWords > 0 ? Math.round((knownCount / totalWords) * 100) : 0;
+          
+          const stats = {
+            totalWords,
+            knownCount,
+            masteryPercentage
+          };
           
           return (
             <Link 

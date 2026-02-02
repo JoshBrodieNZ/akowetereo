@@ -169,18 +169,34 @@ const VocabDebugPage = () => {
     setListEntryExport('');
 
     // Clone the current state to ensure we're working with the latest data
-    const currentWordsData = [...wordsData];
-    console.log('Using cloned wordsData for export:', currentWordsData);
+    // Use the global words array from context to ensure we export the FULL vocabulary list
+    // This is important because vocabulary-words.json is a shared resource for all lists
+    const allWords = [...words];
+    console.log('Using global words for export:', allWords);
 
-    if (!selectedList || !currentWordsData.length) {
+    if (!selectedList) {
+       // We need a selected list to generate the list entry
+       // If we wanted to allow exporting just words without a list, we'd need to separate these flows
+       // For now, we'll keep the existing structure but warn if no list is selected
+       if (showWarnings) {
+          setToast({
+            show: true,
+            message: 'Please select a list first.',
+            type: 'warning'
+          });
+       }
+       setShowJsonExport(false);
+       return;
+    }
+
+    if (!allWords.length) {
       if (showWarnings) {
         setToast({
           show: true,
-          message: 'No words to export. Please add words to the list first.',
+          message: 'No words found in the system to export.',
           type: 'warning'
         });
       }
-      // Make sure we're not showing exports if there's nothing to export
       setShowJsonExport(false);
       return;
     }
@@ -191,7 +207,7 @@ const VocabDebugPage = () => {
 
     // Keep only the last definition of each word ID
     // This way, if the user edits a duplicate, we export the edited version
-    currentWordsData.forEach(word => {
+    allWords.forEach(word => {
       wordMap[word.id] = word;
     });
 

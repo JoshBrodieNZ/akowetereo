@@ -317,5 +317,15 @@ export const formatVocabListToJson = (vocabList) => {
  */
 export const formatVocabWordsMapToJson = (wordsMap) => {
   if (!wordsMap) return '';
-  return formatObjectToJson(wordsMap);
+  
+  // Sort keys alphabetically to ensure consistent output order
+  // This constructs a new object with keys inserted in alphabetical order
+  const sortedKeys = Object.keys(wordsMap).sort();
+  const sortedMap = {};
+  
+  sortedKeys.forEach(key => {
+    sortedMap[key] = wordsMap[key];
+  });
+  
+  return formatObjectToJson(sortedMap);
 };
