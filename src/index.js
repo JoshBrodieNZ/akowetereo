@@ -16,7 +16,10 @@ window.enableDebugMode = () => {
   
   // Navigate to the debug dashboard
   setTimeout(() => {
-    window.location.href = '/debug';
+    // Use hash navigation since we're using HashRouter
+    window.location.hash = '/debug';
+    // Reload to ensure the app re-renders with the debug routes enabled
+    window.location.reload();
   }, 500);
   
   return 'Debug mode enabled. Redirecting to debug dashboard...';
