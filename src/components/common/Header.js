@@ -38,7 +38,7 @@ const Header = () => {
                 to="/lessons" 
                 className={`nav-link ${isNavActive('/lessons') ? 'active' : ''}`}
               >
-                Lessons
+                Lessons <span className="nav-badge">WIP</span>
               </Link>
             </li>
             <li className="nav-item">
@@ -54,7 +54,7 @@ const Header = () => {
                 to="/grammar" 
                 className={`nav-link ${isNavActive('/grammar') ? 'active' : ''}`}
               >
-                Grammar Reference
+                Grammar Reference <span className="nav-badge">WIP</span>
               </Link>
             </li>
             <li className="nav-item">

@@ -110,6 +110,21 @@
   background-color: rgba(0, 0, 0, 0.4);
 }
 
+.nav-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  background-color: #ffca28; /* Material Amber 400 */
+  color: #333;
+  padding: 2px 5px;
+  border-radius: 4px;
+  margin-left: 6px;
+  vertical-align: text-bottom;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+
 @media (max-width: 768px) {
   .header-container {
     flex-direction: column;
