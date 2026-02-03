@@ -7,7 +7,7 @@ import { useVocab } from '../contexts/VocabContext';
  */
 const useVocabulary = () => {
   const navigate = useNavigate();
-  const { lists } = useVocab();
+  const { lists, getWordById } = useVocab();
   
   // Find a vocabulary list by ID from the loaded context data
   const getVocabListById = (id) => {
@@ -25,7 +25,7 @@ const useVocabulary = () => {
     }
   };
   
-  return { navigateToVocabList, getVocabListById };
+  return { navigateToVocabList, getVocabListById, getWordById };
 };
 
 export default useVocabulary;

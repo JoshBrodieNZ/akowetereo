@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState, useRef, useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import useGlossary from '../../hooks/useGlossary';
@@ -15,7 +15,7 @@ const MarkdownWithGlossary = ({ text }) => {
   const { openGlossary, findTermById } = useGlossary();
   
   // Get the vocabulary navigation hook
-  const { navigateToVocabList, getVocabListById } = useVocabulary();
+  const { navigateToVocabList, getVocabListById, getWordById } = useVocabulary();
   
   /**
    * Pre-process the markdown text to transform custom link syntax into regular markdown links
@@ -27,7 +27,7 @@ const MarkdownWithGlossary = ({ text }) => {
   const processCustomLinks = (markdown) => {
     if (!markdown || typeof markdown !== 'string') return '';
     
-    // Pattern 1: [[ref|display text|term-id]] or [[vocab|display text|vocab-id]]
+    // Pattern 1: [[ref|display text|term-id]] or [[vocab|display text|vocab-id]] or [[word|display text|word-id]]
     // Pattern 2: {{text}} for Māori text highlighting
     
     let processed = markdown;
@@ -37,8 +37,8 @@ const MarkdownWithGlossary = ({ text }) => {
       return `[${text}](#maori)`;
     });
 
-    // Handle glossary/vocab links
-    const linkPattern = /\[\[(ref|vocab)\|(.*?)\|(.*?)\]\]/g;
+    // Handle glossary/vocab/word links
+    const linkPattern = /\[\[(ref|vocab|word)\|(.*?)\|(.*?)\]\]/g;
     processed = processed.replace(linkPattern, (match, type, display, id) => {
       // Create an identifier that includes both the type and ID
       return `[${display}](#${type}:${id})`;
@@ -127,6 +127,88 @@ const MarkdownWithGlossary = ({ text }) => {
       </button>
     );
   };
+
+  /**
+   * VocabWordButton - A specialized button component for vocabulary word references
+   * Shows a popover with word details when clicked
+   */
+  const VocabWordButton = ({ id, children }) => {
+    const word = getWordById(id);
+    const [showPopover, setShowPopover] = useState(false);
+    const buttonRef = useRef(null);
+    const itemExists = word !== undefined;
+    const className = itemExists ? 'vocab-word-button' : 'vocab-word-button disabled';
+    
+    // Close popover when clicking outside
+    useEffect(() => {
+      const handleClickOutside = (event) => {
+        if (buttonRef.current && !buttonRef.current.contains(event.target)) {
+          setShowPopover(false);
+        }
+      };
+
+      if (showPopover) {
+        document.addEventListener('mousedown', handleClickOutside);
+      }
+      return () => {
+        document.removeEventListener('mousedown', handleClickOutside);
+      };
+    }, [showPopover]);
+
+    const handleClick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      if (!itemExists) {
+        logger.referenceWarning('vocabulary word', id);
+        return;
+      }
+      
+      setShowPopover(!showPopover);
+    };
+    
+    return (
+      <span className="vocab-word-wrapper" ref={buttonRef}>
+        <button 
+          type="button" 
+          className={className} 
+          onClick={handleClick}
+          data-item-id={id}
+          data-link-type="word"
+          aria-label={`View word details: ${children}`}
+          aria-expanded={showPopover}
+        >
+          {children}
+          <span className="vocab-word-icon" aria-hidden="true">📝</span>
+        </button>
+        
+        {showPopover && word && (
+          <div className="vocab-word-popover">
+            <div className="popover-header">
+              <strong>{word.maori}</strong>
+              <button className="popover-close" onClick={(e) => {
+                e.preventDefault(); 
+                e.stopPropagation();
+                setShowPopover(false);
+              }}>×</button>
+            </div>
+            <div className="popover-body">
+              <p className="english-trans">{word.english}</p>
+              {word.example && (
+                <div className="example-block">
+                  <p className="example-maori">{word.example}</p>
+                  {word.exampleTranslation && (
+                    <p className="example-trans">{word.exampleTranslation}</p>
+                  )}
+                </div>
+              )}
+              {word.note && <p className="word-note">{word.note}</p>}
+            </div>
+          </div>
+        )}
+      </span>
+    );
+  };
   
   /**
    * ExternalLink - A specialized component for external links
@@ -166,6 +248,10 @@ const MarkdownWithGlossary = ({ text }) => {
       
       if (type === 'vocab' && id) {
         return <VocabListButton id={id}>{children}</VocabListButton>;
+      }
+
+      if (type === 'word' && id) {
+        return <VocabWordButton id={id}>{children}</VocabWordButton>;
       }
     }
     

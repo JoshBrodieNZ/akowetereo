@@ -25,6 +25,10 @@ This is regular text, but {{this is marked as Māori text}}. You can use it inli
 | [[ref|Noun|tuingoa]] | A word that names a person, place, or thing |
 | [[ref|Adjective|tuahua]] | A word that describes a noun |
 
+## Word Link Test
+
+Here is a link to a specific word: [[word|kiore|w-kiore]]. Click it to see the popover details.
+
 ## Code Block Test
 
 \`\`\`javascript
@@ -55,6 +59,7 @@ function test() {
         <ul>
           <li><strong>Glossary terms</strong> (with ⓘ icon) - Click to open the glossary sidebar</li>
           <li><strong>Vocabulary lists</strong> (with 📚 icon) - Click to navigate to that vocabulary list</li>
+          <li><strong>Specific Words</strong> (with 📝 icon) - Click to see word details in a popover</li>
           <li>To return to this test page after viewing a vocabulary list, use the browser's back button</li>
         </ul>
       </div>
