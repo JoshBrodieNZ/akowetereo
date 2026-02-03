@@ -299,9 +299,10 @@ const LessonEditor = ({ lesson, onLessonChange }) => {
                     e.stopPropagation();
                     handleDeleteSlide(index);
                   }} 
+                  title="Delete Slide"
                   className="delete-btn"
                 >
-                  Delete
+                  ✕
                 </button>
               </div>
             </div>

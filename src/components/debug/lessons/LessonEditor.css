@@ -152,8 +152,8 @@
   gap: 0.5rem;
 }
 
-.move-btn,
-.delete-btn {
+.lesson-editor .move-btn,
+.lesson-editor .delete-btn {
   background-color: #6c757d;
   color: white;
   border: none;
@@ -167,19 +167,19 @@
   justify-content: center;
 }
 
-.move-btn:hover {
+.lesson-editor .move-btn:hover {
   background-color: #5a6268;
 }
 
-.delete-btn {
+.lesson-editor .delete-btn {
   background-color: #dc3545;
 }
 
-.delete-btn:hover {
+.lesson-editor .delete-btn:hover {
   background-color: #c82333;
 }
 
-.move-btn:disabled {
+.lesson-editor .move-btn:disabled {
   background-color: #ced4da;
   cursor: not-allowed;
 }

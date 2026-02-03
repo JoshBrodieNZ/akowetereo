@@ -10,6 +10,7 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
   const [showAddForm, setShowAddForm] = useState(false);
   const [reviewMode, setReviewMode] = useState(false);
   const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
+  const [hideValidated, setHideValidated] = useState(false);
   const [newWord, setNewWord] = useState({
     maori: '',
     english: '',
@@ -21,11 +22,17 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
   // Word being edited (separate state to avoid modifying the original until save)
   const [editingWord, setEditingWord] = useState(null);
 
-  // Filter words based on search term
-  const filteredWords = words.filter(word => 
-    word.maori.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    word.english.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  // Filter words based on search term and validation status
+  const filteredWords = words.filter(word => {
+    const matchesSearch = word.maori.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      word.english.toLowerCase().includes(searchTerm.toLowerCase());
+      
+    if (hideValidated && word.validated) {
+      return false;
+    }
+    
+    return matchesSearch;
+  });
 
   // Start editing a word
   const startEditing = (word) => {
@@ -150,7 +157,7 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
   };
   
   // Start the review mode
-  const startReviewMode = () => {
+  const startReviewMode = (startingIndex = null) => {
     if (words.length === 0) {
       setToast({
         show: true,
@@ -162,21 +169,36 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
     
     setReviewMode(true);
     setShowAddForm(false);
-    setCurrentReviewIndex(0);
     
-    // Start with the first unvalidated word if possible
-    const firstUnvalidatedIndex = words.findIndex(word => !word.validated);
-    if (firstUnvalidatedIndex !== -1) {
-      setCurrentReviewIndex(firstUnvalidatedIndex);
+    let indexToUse = 0;
+
+    // Use provided starting index if valid (checking null explicitly as 0 is falsy)
+    if (startingIndex !== null && typeof startingIndex === 'number' && startingIndex >= 0 && startingIndex < words.length) {
+       indexToUse = startingIndex;
+    } else {
+       // Otherwise try to find the first unvalidated word
+       const firstUnvalidatedIndex = words.findIndex(word => !word.validated);
+       if (firstUnvalidatedIndex !== -1) {
+         indexToUse = firstUnvalidatedIndex;
+       }
     }
     
+    setCurrentReviewIndex(indexToUse);
+    
     // Set the current word to edit
-    const indexToUse = firstUnvalidatedIndex !== -1 ? firstUnvalidatedIndex : 0;
     setEditingWord({ ...words[indexToUse] });
     setEditingWordId(words[indexToUse].id);
     
     // Adjust modal textarea heights after rendering
     adjustModalTextareas();
+  };
+
+  // Start review from a specific word
+  const startReviewFromWord = (wordId) => {
+    const index = words.findIndex(w => w.id === wordId);
+    if (index !== -1) {
+      startReviewMode(index);
+    }
   };
   
   // Move to next word in review mode
@@ -309,6 +331,18 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
             className="search-input"
           />
         </div>
+        
+        <div className="filter-controls">
+          <label className="checkbox-label">
+            <input
+              type="checkbox"
+              checked={hideValidated}
+              onChange={(e) => setHideValidated(e.target.checked)}
+            />
+            Hide Validated
+          </label>
+        </div>
+
         <div className="editor-actions">
           <button 
             className="review-words-btn"
@@ -524,10 +558,17 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
                     <td title={word.english}>{word.english}</td>
                     <td className="example-cell" title={word.example || ''}>{word.example || '-'}</td>
                     <td className="example-cell" title={word.exampleTranslation || ''}>{word.exampleTranslation || '-'}</td>
-                    <td className="note-cell" title={word.note || ''}>{word.note || '-'}</td>
+                    <td className="note-cell" title={word.note || ''}>
+                      <div className="note-content">
+                        {word.note || '-'}
+                      </div>
+                    </td>
                     <td className="actions-cell">
-                      <button onClick={() => startEditing(word)} className="edit-btn">Edit</button>
-                      <button onClick={() => handleDelete(word.id)} className="delete-btn">Delete</button>
+                      <div className="actions-wrapper">
+                        <button onClick={() => startReviewFromWord(word.id)} className="action-btn review-btn" title="Start validation review from this word">Start Review</button>
+                        <button onClick={() => startEditing(word)} className="action-btn edit-btn">Edit</button>
+                        <button onClick={() => handleDelete(word.id)} className="action-btn delete-btn">Delete</button>
+                      </div>
                     </td>
                   </>
                 ) : (
@@ -584,8 +625,10 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
                         />
                       </td>
                       <td className="actions-cell">
-                        <button onClick={saveWord} className="save-btn">Save</button>
-                        <button onClick={cancelEditing} className="cancel-btn">Cancel</button>
+                        <div className="actions-wrapper">
+                          <button onClick={saveWord} className="action-btn save-btn">Save</button>
+                          <button onClick={cancelEditing} className="action-btn cancel-btn">Cancel</button>
+                        </div>
                       </td>
                     </>
                   )
