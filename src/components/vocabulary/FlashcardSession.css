@@ -27,10 +27,9 @@
   color: var(--primary-color);
   margin: 0;
   font-size: 1.2rem; /* Smaller than previous h2 */
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 60%; /* Limit title width */
+  line-height: 1.2;
+  /* Allow wrapping */
+  word-wrap: break-word;
 }
 
 .session-progress {

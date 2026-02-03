@@ -66,8 +66,9 @@
 
 .vocab-list-header {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: flex-start;
+  gap: 8px;
   margin-bottom: 10px;
 }
 
@@ -75,6 +76,9 @@
   font-size: 1.4rem;
   color: var(--primary-color);
   margin: 0;
+  overflow-wrap: break-word; /* Ensure long words break */
+  white-space: normal; /* Force wrapping */
+  width: 100%; /* Ensure full width */
 }
 
 .vocab-list-category {
@@ -85,6 +89,7 @@
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  align-self: flex-start;
 }
 
 .vocab-list-description {
