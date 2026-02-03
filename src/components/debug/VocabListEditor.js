@@ -220,27 +220,28 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
       // Find the next unvalidated word
       let nextIndex = (currentReviewIndex + 1) % updatedWords.length;
       const startIndex = nextIndex;
+      let foundUnvalidated = false;
       
-      // Try to find an unvalidated word, but don't get stuck in an infinite loop
-      while (updatedWords[nextIndex]?.validated && nextIndex !== startIndex) {
-        nextIndex = (nextIndex + 1) % updatedWords.length;
-      }
-      
-      // If we went through all words and they're all validated
-      if (updatedWords[nextIndex]?.validated && nextIndex === startIndex) {
-        // Check if we made a full circle and all words are validated
-        const allValidated = updatedWords.every(word => word.validated);
-        if (allValidated) {
-          setToast({
-            show: true,
-            message: 'All words have been validated! Review completed.',
-            type: 'success'
-          });
-          setReviewMode(false);
-          setEditingWordId(null);
-          setEditingWord(null);
-          return;
+      // Check potential next words until we find an unvalidated one or loop back
+      do {
+        if (!updatedWords[nextIndex].validated) {
+          foundUnvalidated = true;
+          break;
         }
+        nextIndex = (nextIndex + 1) % updatedWords.length;
+      } while (nextIndex !== startIndex);
+      
+      // If no unvalidated words found (and we looped back)
+      if (!foundUnvalidated) {
+        setToast({
+          show: true,
+          message: 'All words have been validated! Review completed.',
+          type: 'success'
+        });
+        setReviewMode(false);
+        setEditingWordId(null);
+        setEditingWord(null);
+        return;
       }
       
       setCurrentReviewIndex(nextIndex);
@@ -268,8 +269,33 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
         word.id === updatedWord.id ? updatedWord : word
       );
       
-      // Move to next word
-      const nextIndex = (currentReviewIndex + 1) % updatedWords.length;
+      // Find the next unvalidated word
+      let nextIndex = (currentReviewIndex + 1) % updatedWords.length;
+      const startIndex = nextIndex;
+      let foundUnvalidated = false;
+      
+      // Check potential next words until we find an unvalidated one or loop back
+      do {
+        if (!updatedWords[nextIndex].validated) {
+          foundUnvalidated = true;
+          break;
+        }
+        nextIndex = (nextIndex + 1) % updatedWords.length;
+      } while (nextIndex !== startIndex);
+      
+      // If no unvalidated words found (meaning all words are validated)
+      if (!foundUnvalidated) {
+        setToast({
+          show: true,
+          message: 'All words have been validated! Review completed.',
+          type: 'success'
+        });
+        setReviewMode(false);
+        setEditingWordId(null);
+        setEditingWord(null);
+        return;
+      }
+      
       setCurrentReviewIndex(nextIndex);
       setEditingWord({ ...updatedWords[nextIndex] });
       setEditingWordId(updatedWords[nextIndex].id);
