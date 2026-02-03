@@ -16,7 +16,7 @@ const GrammarDebugPage = () => {
   const [editedTerm, setEditedTerm] = useState(null);
   const [termExport, setTermExport] = useState('');
   const [showExport, setShowExport] = useState(false);
-  const [setShowMigrationPrompt] = useState(false);
+  const [showMigrationPrompt, setShowMigrationPrompt] = useState(false);
   const [showNewTermForm, setShowNewTermForm] = useState(false);
   const [newTermTab, setNewTermTab] = useState('basic');
   const [newTerm, setNewTerm] = useState({
@@ -353,7 +353,7 @@ const GrammarDebugPage = () => {
             terms={terms}
             selectedTermId={selectedTermId}
             onSelectTerm={handleTermSelect}
-            termsByLevel={getTermsByHierarchyLevel()}
+            termsByLevel={getTermsByHierarchyLevel(terms)}
           />
         </div>
         
