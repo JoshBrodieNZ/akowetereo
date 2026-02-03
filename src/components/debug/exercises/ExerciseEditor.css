@@ -105,7 +105,7 @@
   flex-shrink: 0;
 }
 
-.question-text {
+.question-list-item .question-text {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

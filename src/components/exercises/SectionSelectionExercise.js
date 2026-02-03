@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
 import './SectionSelectionExercise.css';
 
 const SectionSelectionExercise = ({ 
@@ -46,10 +47,14 @@ const SectionSelectionExercise = ({
   
   return (
     <div className="section-selection-exercise">
-      <h3 className="question-text">{question.questionText}</h3>
+      <div className="question-text">
+        <MarkdownWithGlossary text={question.questionText} />
+      </div>
       
       {question.instructionText && (
-        <p className="instruction-text">{question.instructionText}</p>
+        <div className="instruction-text">
+          <MarkdownWithGlossary text={question.instructionText} />
+        </div>
       )}
       
       <div className="sentence-container">
@@ -60,7 +65,7 @@ const SectionSelectionExercise = ({
               className={`sentence-section ${selectedSection === index ? 'selected' : ''}`}
               onClick={() => handleSectionClick(index)}
             >
-              {section}
+              <MarkdownWithGlossary text={section} />
             </div>
           ))}
         </div>
@@ -68,7 +73,7 @@ const SectionSelectionExercise = ({
       
       {selectedSection !== null ? (
         <div className="selection-display">
-          <p>You selected: <span className="selected-text">{sections[selectedSection]}</span></p>
+          <p>You selected: <span className="selected-text"><MarkdownWithGlossary text={sections[selectedSection]} /></span></p>
         </div>
       ) : (
         <div className="selection-display empty">
@@ -100,7 +105,8 @@ const SectionSelectionExercise = ({
       
       {question.note && (
         <div className="exercise-note">
-          <p><strong>Note:</strong> {question.note}</p>
+          <div className="note-label"><strong>Note:</strong></div>
+          <MarkdownWithGlossary text={question.note} />
         </div>
       )}
     </div>

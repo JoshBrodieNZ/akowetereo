@@ -1,10 +1,23 @@
 import React, { useMemo, useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import useGlossary from '../../hooks/useGlossary';
 import useVocabulary from '../../hooks/useVocabulary';
 import logger from '../../utils/logging/logger';
 import './MarkdownWithGlossary.css';
+
+/* Add this to MarkdownWithGlossary.css */
+/* 
+.markdown-paragraph {
+  display: block;
+  margin-bottom: 1em;
+}
+
+.markdown-paragraph:last-child {
+  margin-bottom: 0;
+}
+*/
 
 /**
  * Enhanced Markdown component with support for both glossary and vocabulary links
@@ -135,23 +148,37 @@ const MarkdownWithGlossary = ({ text }) => {
   const VocabWordButton = ({ id, children }) => {
     const word = getWordById(id);
     const [showPopover, setShowPopover] = useState(false);
+    const [popoverPos, setPopoverPos] = useState({ top: 0, left: 0 });
     const buttonRef = useRef(null);
     const itemExists = word !== undefined;
     const className = itemExists ? 'vocab-word-button' : 'vocab-word-button disabled';
     
-    // Close popover when clicking outside
+    // Close popover when clicking outside or scrolling
     useEffect(() => {
       const handleClickOutside = (event) => {
-        if (buttonRef.current && !buttonRef.current.contains(event.target)) {
-          setShowPopover(false);
+        if (buttonRef.current && buttonRef.current.contains(event.target)) {
+          return; // Button click handled by onClick
         }
+        
+        const popoverEl = document.querySelector('.vocab-word-popover');
+        if (popoverEl && popoverEl.contains(event.target)) {
+          return; // Click inside popover
+        }
+
+        setShowPopover(false);
+      };
+
+      const handleScroll = () => {
+        if (showPopover) setShowPopover(false); 
       };
 
       if (showPopover) {
         document.addEventListener('mousedown', handleClickOutside);
+        window.addEventListener('scroll', handleScroll, true);
       }
       return () => {
         document.removeEventListener('mousedown', handleClickOutside);
+        window.removeEventListener('scroll', handleScroll, true);
       };
     }, [showPopover]);
 
@@ -164,8 +191,53 @@ const MarkdownWithGlossary = ({ text }) => {
         return;
       }
       
+      if (!showPopover) {
+        // Calculate position before showing
+        const rect = buttonRef.current.getBoundingClientRect();
+        setPopoverPos({
+          top: rect.top - 10,
+          left: rect.left + (rect.width / 2)
+        });
+      }
+      
       setShowPopover(!showPopover);
     };
+    
+    const popoverContent = showPopover && word ? (
+      <div 
+        className="vocab-word-popover"
+        style={{
+          position: 'fixed',
+          top: `${popoverPos.top}px`,
+          left: `${popoverPos.left}px`,
+          transform: 'translate(-50%, -100%)',
+          zIndex: 10000,
+          margin: 0,
+          bottom: 'auto'
+        }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="popover-header">
+          <strong>{word.maori}</strong>
+          <button className="popover-close" onClick={(e) => {
+            e.preventDefault(); 
+            e.stopPropagation();
+            setShowPopover(false);
+          }}>×</button>
+        </div>
+        <div className="popover-body">
+          <p className="english-trans">{word.english}</p>
+          {word.example && (
+             <div className="example-block">
+               <p className="example-maori">{word.example}</p>
+               {word.exampleTranslation && (
+                 <p className="example-trans">{word.exampleTranslation}</p>
+               )}
+             </div>
+          )}
+        </div>
+      </div>
+    ) : null;
     
     return (
       <span className="vocab-word-wrapper" ref={buttonRef}>
@@ -182,30 +254,7 @@ const MarkdownWithGlossary = ({ text }) => {
           <span className="vocab-word-icon" aria-hidden="true">📝</span>
         </button>
         
-        {showPopover && word && (
-          <div className="vocab-word-popover">
-            <div className="popover-header">
-              <strong>{word.maori}</strong>
-              <button className="popover-close" onClick={(e) => {
-                e.preventDefault(); 
-                e.stopPropagation();
-                setShowPopover(false);
-              }}>×</button>
-            </div>
-            <div className="popover-body">
-              <p className="english-trans">{word.english}</p>
-              {word.example && (
-                <div className="example-block">
-                  <p className="example-maori">{word.example}</p>
-                  {word.exampleTranslation && (
-                    <p className="example-trans">{word.exampleTranslation}</p>
-                  )}
-                </div>
-              )}
-              {word.note && <p className="word-note">{word.note}</p>}
-            </div>
-          </div>
-        )}
+        {showPopover && createPortal(popoverContent, document.body)}
       </span>
     );
   };
@@ -295,7 +344,10 @@ const MarkdownWithGlossary = ({ text }) => {
           pre: ({node, ...props}) => <pre className="markdown-code-block" {...props} />,
           
           // Add custom handling for blockquote
-          blockquote: ({node, ...props}) => <blockquote className="markdown-blockquote" {...props} />
+          blockquote: ({node, ...props}) => <blockquote className="markdown-blockquote" {...props} />,
+          
+          // Render paragraphs as spans to avoid DOM nesting issues (p inside p)
+          p: ({node, ...props}) => <span className="markdown-paragraph" {...props} />
         }}
       >
         {processedText}

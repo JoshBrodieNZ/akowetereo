@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
 import './DragDropMatchingExercise.css';
 
 const DragDropMatchingExercise = ({ 
@@ -247,7 +248,9 @@ const DragDropMatchingExercise = ({
   
   return (
     <div className="drag-drop-matching-exercise">
-      <h3 className="question-text">{question.questionText}</h3>
+      <div className="question-text">
+        <MarkdownWithGlossary text={question.questionText} />
+      </div>
       
       <div className="matching-container">
         <div className="matching-columns">
@@ -258,7 +261,7 @@ const DragDropMatchingExercise = ({
               <div key={`row-${index}`} className="match-row">
                 {/* Left item */}
                 <div className="match-item left-item">
-                  {leftItem}
+                  <MarkdownWithGlossary text={leftItem} />
                 </div>
                 
                 {/* Right drop area */}
@@ -280,7 +283,7 @@ const DragDropMatchingExercise = ({
                         handleRemoveMatch(index);
                       }}
                     >
-                      {rightItem}
+                      <MarkdownWithGlossary text={rightItem} />
                       <span className="drag-hint">✖</span>
                     </div>
                   ) : (
@@ -319,7 +322,7 @@ const DragDropMatchingExercise = ({
               onDragStart={() => handleDragStart(item, 'answer', index)}
               onClick={() => handleAnswerClick(item, index)}
             >
-              {item}
+              <MarkdownWithGlossary text={item} />
               <span className="drag-hint">☰</span>
               {selectedAnswerIndex === index && <span className="selection-indicator" aria-hidden="true">✓</span>}
             </div>

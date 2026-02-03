@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
 import './WordArrangementExercise.css';
 
 const WordArrangementExercise = ({ 
@@ -306,7 +307,9 @@ const WordArrangementExercise = ({
   
   return (
     <div className="word-arrangement-exercise">
-      <h3 className="question-text">{question.questionText}</h3>
+      <div className="question-text">
+        <MarkdownWithGlossary text={question.questionText} />
+      </div>
       
       {question.targetLanguage && (
         <div className="target-language">
@@ -317,7 +320,7 @@ const WordArrangementExercise = ({
       
       {question.sourceText && (
         <div className="source-text">
-          <p>{question.sourceText}</p>
+          <MarkdownWithGlossary text={question.sourceText} />
         </div>
       )}
       
@@ -372,7 +375,7 @@ const WordArrangementExercise = ({
                       handleDrop(e, 'arrangement', index);
                     }}
                   >
-                    <span className="word-text">{word}</span>
+                    <span className="word-text"><MarkdownWithGlossary text={word} /></span>
                     {!disabled && (
                       <button 
                         className="remove-word-btn"
@@ -427,7 +430,7 @@ const WordArrangementExercise = ({
               onDragStart={(e) => handleDragStart(e, word, index, 'bank')}
               onClick={() => handleWordBankItemClick(word, index)}
             >
-              {word}
+              <MarkdownWithGlossary text={word} />
               <span className="tap-hint">Tap to add</span>
             </div>
           ))}

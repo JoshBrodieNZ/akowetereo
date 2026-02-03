@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useProgress } from '../../hooks/useProgress';
+import { useExercises } from '../../contexts/ExerciseContext';
 import ExerciseView from '../exercises/ExerciseView';
 import './ExerciseInLesson.css';
 
@@ -14,7 +15,8 @@ import './ExerciseInLesson.css';
  */
 function ExerciseInLesson({ exerciseId, context, instructionOverride, onComplete, onContinue }) {
   const { getExerciseInLessonStatus } = useProgress();
-  const [setCompleted] = useState(false);
+  const { exercises } = useExercises();
+  const [completed, setCompleted] = useState(false);
   const [hasShownExercise, setHasShownExercise] = useState(false);
   
   // Check if this exercise was previously completed
@@ -32,11 +34,10 @@ function ExerciseInLesson({ exerciseId, context, instructionOverride, onComplete
     }
   }, [exerciseId, getExerciseInLessonStatus, setCompleted]);
   
-  // Get the exercise data
-  const { exercisesData } = require('../../data/exercises/exercisesData.js');
-  const exercise = exercisesData.find(ex => ex.id === exerciseId);
+  // Get the exercise data from context
+  const exercise = exercises.find(ex => ex.id === exerciseId);
   
-  console.log('ExerciseInLesson: Rendering exercise:', { exerciseId, exercise: !!exercise });
+  console.log('ExerciseInLesson: Rendering exercise:', { exerciseId, found: !!exercise });
   
   if (!exercise) {
     return <div className="error-message">Exercise with ID "{exerciseId}" not found</div>;

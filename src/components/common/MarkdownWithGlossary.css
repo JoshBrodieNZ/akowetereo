@@ -430,3 +430,13 @@
   font-style: italic;
   border-top: 1px dashed #eee;
 }
+
+/* Paragraph styling for markdown rendered as spans */
+.markdown-paragraph {
+  display: block;
+  margin-bottom: 0.8em;
+}
+
+.markdown-paragraph:last-child {
+  margin-bottom: 0;
+}

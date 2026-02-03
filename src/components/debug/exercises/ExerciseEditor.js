@@ -13,7 +13,7 @@ const ExerciseEditor = ({ exercise, onUpdate }) => {
       setTitle(exercise.title || '');
       setId(exercise.id || '');
       setQuestions(exercise.questions || []);
-      setSelectedQuestionIndex(null);
+      // Don't reset selection on updates, relying on parent key to reset on exercise switch
     }
   }, [exercise]);
   

@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
 import './MultipleChoiceExercise.css';
 
 const MultipleChoiceExercise = ({ 
@@ -15,6 +16,11 @@ const MultipleChoiceExercise = ({
 }) => {
   const [selectedOption, setSelectedOption] = useState(null);
   
+  // Reset selection when question changes
+  useEffect(() => {
+    setSelectedOption(null);
+  }, [question]);
+  
   const handleOptionSelect = (option) => {
     if (disabled) return;
     
@@ -30,7 +36,9 @@ const MultipleChoiceExercise = ({
   
   return (
     <div className="multiple-choice">
-      <h3 className="question-text">{question.questionText}</h3>
+      <div className="question-text">
+        <MarkdownWithGlossary text={question.questionText} />
+      </div>
       
       {question.image && (
         <div className="question-image-container">
@@ -46,7 +54,9 @@ const MultipleChoiceExercise = ({
             onClick={() => handleOptionSelect(option)}
           >
             <div className="option-marker">{String.fromCharCode(65 + index)}</div>
-            <div className="option-text">{option}</div>
+            <div className="option-text">
+              <MarkdownWithGlossary text={option} />
+            </div>
           </div>
         ))}
       </div>

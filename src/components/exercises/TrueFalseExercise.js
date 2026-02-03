@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
 import './TrueFalseExercise.css';
 
 /**
@@ -29,6 +30,11 @@ const TrueFalseExercise = ({
 }) => {
   const [selectedAnswer, setSelectedAnswer] = useState(null);
 
+  // Reset selection when question changes
+  useEffect(() => {
+    setSelectedAnswer(null);
+  }, [question]);
+
   // Handle clicking a true/false option
   const handleOptionClick = (value) => {
     // Don't allow changes if disabled
@@ -51,7 +57,15 @@ const TrueFalseExercise = ({
 
   return (
     <div className="true-false-exercise">
-      <h3 className="question-text">{question.questionText}</h3>
+      <div className="question-text">
+        <MarkdownWithGlossary text={question.questionText} />
+      </div>
+      
+      {question.statement && (
+        <div className="statement-text">
+          <MarkdownWithGlossary text={question.statement} />
+        </div>
+      )}
       
       <div className="true-false-options">
         <button 

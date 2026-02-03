@@ -103,7 +103,7 @@ const EndOfLessonModal = ({
         </div>
         
         <div className="modal-content">
-          <p className="completion-message">
+          <p className="completion-message" style={{ marginBottom: '10px' }}>
             You've completed <strong>{lesson.title}</strong>!
           </p>
           

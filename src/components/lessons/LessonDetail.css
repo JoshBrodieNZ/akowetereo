@@ -112,7 +112,6 @@
   padding-left: 1em;
   margin-left: 0;
   margin-bottom: 1em;
-  font-style: italic;
 }
 
 /* Markdown table styles */
@@ -163,7 +162,6 @@
 
 .note-box {
   border-left: 4px solid var(--warning-color);
-  font-style: italic;
 }
 
 .explanation-box h4 {
@@ -174,7 +172,6 @@
 .example-box h4 {
   margin-bottom: 6px; /* Reduced from 10px */
   color: var(--text-color);
-  font-style: italic;
   font-size: 1.1em;
   font-weight: 500;
   border-bottom: 1px solid var(--light-gray);
@@ -197,6 +194,7 @@
   padding-top: 4px; /* Reduced from 6px */
   border-top: 1px dashed var(--light-gray);
   font-size: 0.95em;
+  font-family: Georgia, 'Times New Roman', serif;
 }
 
 .note-label {
@@ -208,7 +206,6 @@
 
 .example-note .markdown-content {
   display: inline;
-  font-style: italic;
 }
 
 .example-note .markdown-content p {
@@ -221,7 +218,6 @@
 
 .note-text {
   color: var(--dark-gray);
-  font-style: italic;
 }
 
 .note-label {

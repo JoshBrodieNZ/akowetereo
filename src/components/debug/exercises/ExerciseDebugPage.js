@@ -5,6 +5,7 @@ import Toast from '../../ui/Toast';
 import { formatExerciseToJson } from '../../../utils/debug/codeFormatter';
 import './ExerciseDebugPage.css';
 import ExerciseEditor from './ExerciseEditor';
+import ExerciseView from '../../exercises/ExerciseView';
 
 const ExerciseDebugPage = () => {
   const navigate = useNavigate();
@@ -15,6 +16,7 @@ const ExerciseDebugPage = () => {
   const [toast, setToast] = useState({ show: false, message: '', type: 'info' });
   const [jsonExport, setJsonExport] = useState('');
   const [showExport, setShowExport] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
   
   // Handle exercise selection
   const handleExerciseSelect = (exerciseId) => {
@@ -23,6 +25,7 @@ const ExerciseDebugPage = () => {
     const exercise = exercises.find(ex => ex.id === exerciseId);
     setSelectedExercise(JSON.parse(JSON.stringify(exercise))); // Deep copy
     setShowExport(false);
+    setShowPreview(false);
   };
   
   // Handle creating a new exercise
@@ -42,6 +45,7 @@ const ExerciseDebugPage = () => {
     
     setSelectedExercise(newExercise);
     setShowExport(false);
+    setShowPreview(false);
   };
   
   // Handle updating the exercise
@@ -167,6 +171,12 @@ const ExerciseDebugPage = () => {
                 
                 <div className="editor-actions">
                   <button 
+                    className="generate-export-btn preview-btn"
+                    onClick={() => setShowPreview(true)}
+                  >
+                    Preview
+                  </button>
+                  <button 
                     className="generate-export-btn"
                     onClick={() => generateExport()}
                   >
@@ -185,7 +195,7 @@ const ExerciseDebugPage = () => {
               </div>
               
               <ExerciseEditor 
-                key={selectedExercise.id || 'new-exercise'}
+                key={isCreatingNew ? 'new-exercise-session' : selectedExerciseId}
                 exercise={selectedExercise}
                 onUpdate={handleExerciseUpdate}
               />
@@ -206,6 +216,44 @@ const ExerciseDebugPage = () => {
           )}
         </div>
       </div>
+      
+      {/* Exercise Preview Modal */}
+      {showPreview && selectedExercise && (
+        <div className="preview-modal-overlay">
+          <div className="preview-modal-content">
+            <button 
+              className="close-preview-btn" 
+              onClick={() => setShowPreview(false)}
+              aria-label="Close Preview"
+            >
+              ×
+            </button>
+            
+            <div className="preview-header">
+              <h3 className="preview-title">Preview: {selectedExercise.title}</h3>
+              <div style={{ fontSize: '0.9rem', color: '#666' }}>
+                Note: Scores in preview are not saved
+              </div>
+            </div>
+            
+            <div className="preview-content-scroll">
+              <ExerciseView 
+                exercise={selectedExercise}
+                embedMode={true}
+                hideTitle={false}
+                onComplete={(score) => {
+                  setToast({
+                    show: true,
+                    message: `Exercise completed! Score: ${score}`,
+                    type: 'success'
+                  });
+                  setShowPreview(false);
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
