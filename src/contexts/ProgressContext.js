@@ -36,6 +36,7 @@ export const ProgressProvider = ({ children }) => {
     lessonExercises: {}, // Track embedded exercises completed within lessons
     currentLesson: null,
     currentSlide: 0, // Track current slide in current lesson
+    lessonProgress: {}, // Track progress per lesson
     lastAccessed: Date.now(),
     unlockAllLessons: false, // Add default value for unlockAllLessons
     vocabularyProgress: {
@@ -56,6 +57,7 @@ export const ProgressProvider = ({ children }) => {
   if (!progress.completedExercises) progress.completedExercises = [];
   if (!progress.completedStreams) progress.completedStreams = [];
   if (!progress.lessonExercises) progress.lessonExercises = {};
+  if (!progress.lessonProgress) progress.lessonProgress = {};
   if (!progress.currentSlide) progress.currentSlide = 0;
 
   /**
@@ -100,15 +102,23 @@ export const ProgressProvider = ({ children }) => {
    */
   const completeLesson = (lessonId) => {
     setProgress(prev => {
-      // Only add if not already in the array
+      // Remove progress for this lesson so it starts at the beginning next time
+      const lessonProgress = prev.lessonProgress || {};
+      const newLessonProgress = { ...lessonProgress };
+      delete newLessonProgress[lessonId];
+
+      const updates = {
+        ...prev,
+        lessonProgress: newLessonProgress,
+        lastAccessed: Date.now(),
+      };
+
+      // Only add to completed list if not already there
       if (!prev.completedLessons.includes(lessonId)) {
-        return {
-          ...prev,
-          completedLessons: [...prev.completedLessons, lessonId],
-          lastAccessed: Date.now(),
-        };
+        updates.completedLessons = [...prev.completedLessons, lessonId];
       }
-      return prev;
+      
+      return updates;
     });
   };
 
@@ -138,14 +148,34 @@ export const ProgressProvider = ({ children }) => {
    * @param {string} lessonId - ID of the current lesson
    * @param {number} slideIndex - Optional index of the current slide
    */
-  const setCurrentLesson = (lessonId, slideIndex = 0) => {
+  const setCurrentLesson = (lessonId, slideIndex) => {
     setProgress(prev => {
+      // Initialize lessonProgress if it doesn't exist
+      const lessonProgress = prev.lessonProgress || {};
+      
+      // Determine the slide index to use
+      // If slideIndex is provided, use it
+      // Otherwise, try to find saved progress for this lesson
+      // Default to 0 if no progress is saved
+      let targetSlide = slideIndex;
+      if (targetSlide === undefined) {
+        targetSlide = lessonProgress[lessonId]?.currentSlide || 0;
+      }
+      
       // Update both lesson and slide if they have changed
-      if (prev.currentLesson !== lessonId || (slideIndex !== undefined && prev.currentSlide !== slideIndex)) {
+      if (prev.currentLesson !== lessonId || prev.currentSlide !== targetSlide) {
         return {
           ...prev,
           currentLesson: lessonId,
-          currentSlide: slideIndex,
+          currentSlide: targetSlide,
+          lessonProgress: {
+            ...lessonProgress,
+            [lessonId]: {
+              ...lessonProgress[lessonId],
+              currentSlide: targetSlide,
+              lastAccessed: Date.now()
+            }
+          },
           lastAccessed: Date.now(),
         };
       }
@@ -160,9 +190,31 @@ export const ProgressProvider = ({ children }) => {
    */
   const setCurrentSlide = (slideIndex) => {
     setProgress(prev => {
+      const currentLessonId = prev.currentLesson;
+      
+      // If no lesson is active, just update global slide (fallback)
+      if (!currentLessonId) {
+        return {
+          ...prev,
+          currentSlide: slideIndex,
+          lastAccessed: Date.now(),
+        };
+      }
+      
+      // Update lesson-specific progress
+      const lessonProgress = prev.lessonProgress || {};
+      
       return {
         ...prev,
         currentSlide: slideIndex,
+        lessonProgress: {
+          ...lessonProgress,
+          [currentLessonId]: {
+            ...lessonProgress[currentLessonId],
+            currentSlide: slideIndex,
+            lastAccessed: Date.now()
+          }
+        },
         lastAccessed: Date.now(),
       };
     });
@@ -376,6 +428,37 @@ export const ProgressProvider = ({ children }) => {
     return progress.lessonExercises?.[`${lessonId}_${exerciseId}`] || null;
   };
 
+  /**
+   * Gets the progress for a specific lesson
+   * 
+   * @param {string} lessonId - ID of the lesson
+   * @returns {Object|null} Lesson progress object or null
+   */
+  const getLessonProgress = (lessonId) => {
+    return progress.lessonProgress?.[lessonId] || null;
+  };
+
+  /**
+   * Resets progress for a specific lesson
+   * 
+   * @param {string} lessonId - ID of the lesson to reset
+   */
+  const resetLessonProgress = (lessonId) => {
+    setProgress(prev => {
+      const lessonProgress = prev.lessonProgress || {};
+      const newLessonProgress = { ...lessonProgress };
+      delete newLessonProgress[lessonId];
+      
+      return {
+        ...prev,
+        lessonProgress: newLessonProgress,
+        // Also reset current slide if this is the active lesson
+        currentSlide: prev.currentLesson === lessonId ? 0 : prev.currentSlide,
+        lastAccessed: Date.now(),
+      };
+    });
+  };
+
   return (
     <ProgressContext.Provider value={{
       progress,
@@ -392,7 +475,9 @@ export const ProgressProvider = ({ children }) => {
       importProgress,
       markWordAsKnown,
       markWordAsLearning,
-      setLastWordList
+      setLastWordList,
+      getLessonProgress,
+      resetLessonProgress
     }}>
       {children}
     </ProgressContext.Provider>

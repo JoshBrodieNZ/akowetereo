@@ -12,7 +12,7 @@ import './StreamLessonList.css';
  * to the grammar reference, featuring nested levels of grouping.
  */
 const StreamLessonList = () => {
-  const { progress } = useContext(ProgressContext);
+  const { progress, resetLessonProgress, getLessonProgress } = useContext(ProgressContext);
   const { findLessonById, hasTemporaryChanges } = useLessons();
   const { streams } = useStreams();
   const [expandedStreams, setExpandedStreams] = useState({});
@@ -232,7 +232,12 @@ const StreamLessonList = () => {
                         <div 
                           key={lessonId}
                           className={`lesson-item ${isCompleted ? 'completed' : ''} ${!isAvailable ? 'locked' : ''} ${lesson.validated !== true ? 'unvalidated' : ''}`}
-                          onClick={() => {
+                          onClick={(e) => {
+                            // Don't navigate if clicking restart button
+                            if (e.target.closest('button') || e.target.closest('a')) {
+                              return;
+                            }
+                            
                             if (isAvailable) {
                               // Navigate using React Router's navigate function
                               navigate(`/lessons/${lessonId}`);
@@ -256,15 +261,47 @@ const StreamLessonList = () => {
                             {isCompleted && <span className="completed-badge">✓</span>}
                             
                             {isAvailable ? (
-                              <Link 
-                                to={`/lessons/${lessonId}`} 
-                                className="lesson-link"
-                                onClick={(e) => {
-                                  e.stopPropagation(); // Prevent triggering parent click handler
-                                }}
-                              >
-                                {isCompleted ? 'Review' : 'Start'}
-                              </Link>
+                              <div className="action-buttons">
+                                {progress.lessonProgress?.[lessonId] && progress.lessonProgress[lessonId].currentSlide > 0 && !isCompleted ? (
+                                  <>
+                                    <Link 
+                                      to={`/lessons/${lessonId}`} 
+                                      className="lesson-link continue-link"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                      }}
+                                    >
+                                      Continue
+                                    </Link>
+                                    <button
+                                      className="restart-btn"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        if (window.confirm('Are you sure you want to restart this lesson from the beginning?')) {
+                                          resetLessonProgress(lessonId);
+                                          // Optional: Navigate immediately or let user click Start
+                                          // navigate(`/lessons/${lessonId}`);
+                                        }
+                                      }}
+                                    >
+                                      Restart
+                                    </button>
+                                  </>
+                                ) : (
+                                  <Link 
+                                    to={`/lessons/${lessonId}`} 
+                                    className="lesson-link"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      if (isCompleted) {
+                                        resetLessonProgress(lessonId);
+                                      }
+                                    }}
+                                  >
+                                    {isCompleted ? 'Review' : 'Start'}
+                                  </Link>
+                                )}
+                              </div>
                             ) : (
                               <span className="locked-badge">🔒</span>
                             )}

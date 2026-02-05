@@ -454,3 +454,33 @@
     text-align: center;
   }
 }
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  width: 100%;
+}
+
+.restart-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  cursor: pointer;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+
+.restart-btn:hover {
+  color: var(--error-color);
+}
+
+.continue-link {
+  background-color: var(--secondary-color);
+}
+
+.continue-link:hover {
+  background-color: var(--secondary-dark);
+}

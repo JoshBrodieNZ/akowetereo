@@ -36,18 +36,24 @@ const Flashcard = ({ word, isRevealed, onReveal }) => {
             <h3 className="word-maori">{word.maori}</h3>
           </div>
           
-          <div className={`word-content ${isRevealed ? 'visible' : 'hidden'} ${!word.example ? 'no-example' : ''} ${hasNotes && notesExpanded ? 'content-hidden' : ''}`}>
-            <div className={`word-english ${!word.example ? 'emphasized' : ''}`}>
+          <div className={`word-content ${isRevealed ? 'visible' : 'hidden'} ${hasNotes && notesExpanded ? 'content-hidden' : ''}`}>
+            <div className="word-english">
               <MarkdownWithGlossary text={word.english} />
             </div>
             
-            {word.example && (
-              <div className="word-example">
-                <div className="example-banner">EXAMPLE</div>
-                <div className="example-text"><MarkdownWithGlossary text={word.example} /></div>
-                <div className="example-translation"><MarkdownWithGlossary text={word.exampleTranslation} /></div>
-              </div>
-            )}
+            <div className="word-example">
+              <div className="example-banner">EXAMPLE</div>
+              {word.example ? (
+                <>
+                  <div className="example-text"><MarkdownWithGlossary text={word.example} /></div>
+                  <div className="example-translation"><MarkdownWithGlossary text={word.exampleTranslation} /></div>
+                </>
+              ) : (
+                <div className="example-placeholder">
+                  This word doesn't have any example sentences defined. We're still working on adding example sentences for all of the words, but if you want to write one yourself you can <a href="https://github.com/JoshBrodieNZ/akowetereo_data/issues/2" target="_blank" rel="noopener noreferrer">submit it here</a>.
+                </div>
+              )}
+            </div>
             
             {word.relatedGlossaryTerms && word.relatedGlossaryTerms.length > 0 && (
               <div className="related-terms">

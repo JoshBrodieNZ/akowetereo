@@ -54,38 +54,34 @@ const LessonDetail = () => {
 
   // When navigating to a new lesson, always start at the first slide
   // This only happens on initial render or when lesson changes
+  // When navigating to a new lesson or when progress updates, sync with the stored slide
   useEffect(() => {
-    if (lesson && lesson.content) {
-      // Check if there's a saved position for this lesson
-      if (lesson.content && progress.currentLesson === lessonId && progress.currentSlide !== undefined) {
-        setCurrentSlide(progress.currentSlide);
-        console.log('Restoring saved slide position:', progress.currentSlide);
+    if (lesson && lesson.content && progress.currentLesson === lessonId) {
+      // The context now handles restoring the correct slide index for this lesson
+      // We just need to sync our local state with it
+      const savedSlideIndex = progress.currentSlide || 0;
+      
+      // Only update if different to prevent loops
+      if (currentSlide !== savedSlideIndex) {
+        console.log('Restoring saved slide position:', savedSlideIndex);
+        setCurrentSlide(savedSlideIndex);
 
         // Check if current slide contains an exercise
-        // If it does, don't immediately set exerciseInProgress to false
-        const slideIndex = progress.currentSlide;
         const slidesWithExercises = lesson.content.map((slide, index) => {
           const hasExercise = slide.elements && slide.elements.some(el => el.type === 'exercise-ref');
           return { index, hasExercise };
         });
 
-        const currentSlideHasExercise = slideIndex < slidesWithExercises.length &&
-          slidesWithExercises[slideIndex].hasExercise;
-
-        console.log('Current slide has exercise:', currentSlideHasExercise);
+        const currentSlideHasExercise = savedSlideIndex < slidesWithExercises.length &&
+          slidesWithExercises[savedSlideIndex].hasExercise;
 
         // Initialize exercise in progress state based on current slide
         if (!currentSlideHasExercise) {
           setExerciseInProgress(false);
         }
-      } else {
-        setCurrentSlide(0);
-        // New lesson load always starts with navigation unblocked
-        setExerciseInProgress(false);
-        console.log('Resetting to first slide on lesson change or initial load');
       }
     }
-  }, [lesson, progress.currentLesson, progress.currentSlide, lessonId]);
+  }, [lesson, lessonId, progress.currentLesson, progress.currentSlide, currentSlide]);
 
   // Check for exercises in the current slide whenever the slide changes
   useEffect(() => {

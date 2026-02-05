@@ -1,17 +1,13 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { ProgressContext } from '../../contexts/ProgressContext';
-import { lessonsData } from '../../data/lessons';
+import { useLessons } from '../../contexts/LessonContext';
 import './Dashboard.css';
 
 const Dashboard = () => {
   const { progress } = useContext(ProgressContext);
-  const [totalLessons, setTotalLessons] = useState(0);
-  
-  useEffect(() => {
-    // Get the total number of lessons dynamically
-    setTotalLessons(lessonsData.length);
-  }, []);
+  const { lessons } = useLessons();
+  const totalLessons = lessons.length;
   
   return (
     <div className="dashboard">
