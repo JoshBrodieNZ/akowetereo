@@ -42,12 +42,49 @@ function editorHtmlToMarkdown(html) {
     // Fix any broken list indentation
     markdown = markdown.replace(/\n\s{1,3}\*/g, '\n*');
     
+    // Fix escaping of glossary links [[...]]
+    markdown = markdown.replace(/\\\[\\\[/g, '[[').replace(/\\\]\\\]/g, ']]');
+    
+    // Ensure pipes in custom links are escaped for table compatibility
+    markdown = escapeCustomLinks(markdown);
+    
     return markdown.trim();
   } catch (error) {
     console.error('Error converting HTML to Markdown:', error);
     // Fallback to raw HTML if conversion fails
     return html;
   }
+}
+
+/**
+ * Unescapes glossary links that Tiptap/Markdown might have escaped
+ * \[\[link\]\] -> [[link]]
+ */
+function unescapeBrackets(markdown) {
+  if (!markdown) return '';
+  return markdown.replace(/\\\[\\\[/g, '[[').replace(/\\\]\\\]/g, ']]');
+}
+
+/**
+ * Escapes pipes in custom link syntax [[type|display|id]] to explicit \|
+ * This prevents the markdown parser from interpreting them as table cell separators.
+ * Uses a replace callback to perform normalization (unescape then escape) 
+ * to ensure we don't double-escape and handles all pipes in the tag.
+ */
+function escapeCustomLinks(markdown) {
+  if (!markdown) return '';
+  
+  // Match the full custom link pattern [[type|...|...]]
+  return markdown.replace(/\[\[(ref|vocab|word).*?\]\]/g, (match) => {
+    // First, unescape any existing escaped pipes to normalize
+    // We handle both backslash escapes and HTML entities to be safe
+    const unescaped = match
+      .replace(/\\\|/g, '|')
+      .replace(/&#124;/g, '|');
+      
+    // Then, escape all pipes to backslash format which is standard for Markdown tables
+    return unescaped.replace(/\|/g, '\\|');
+  });
 }
 
 /**
@@ -81,10 +118,11 @@ const RichTextEditor = ({
   placeholder = 'Type or paste content here...',
   readOnly = false
 }) => {
-  // Keep track of internal content to prevent issues with external updates
-  const [internalContent, setInternalContent] = useState('');
+  // Keep track of internal content to prevent issues with internal/external state sync
+  const [internalContent, setInternalContent] = useState(value || '');
   const [isInitialized, setIsInitialized] = useState(false);
   const [markdownMode, setMarkdownMode] = useState(false);
+  const [editorKey, setEditorKey] = useState(0); // Key to force re-initialization
   
   // Create refs for cursor position handling
   const textareaRef = useRef(null);
@@ -204,7 +242,13 @@ const RichTextEditor = ({
   };
   
   // Use the markdown content directly with the markdown extension
-  const initialContent = value || '';
+  // We must escape pipes in our custom links so they aren't parsed as table cell delimiters
+  // Prioritize internalContent if available (e.g. from markdown editing), fallback to prop
+  const currentContent = internalContent !== '' ? internalContent : (value || '');
+  
+  // Ensure brackets are unescaped first, then escape pipes
+  // This order is critical: if brackets are escaped \[[...\]], escapeCustomLinks won't match
+  const initialContent = escapeCustomLinks(unescapeBrackets(currentContent));
   
   const editor = useEditor({
     extensions: [
@@ -267,21 +311,30 @@ const RichTextEditor = ({
       
       // When content changes, get markdown directly from the editor
       try {
-        const markdown = editor.storage.markdown.getMarkdown();
+        let markdown = editor.storage.markdown.getMarkdown();
+        
+        // Fix escaping of glossary links [[...]]
+        // TipTap markdown often escapes these as \[\[...\]\]
+        markdown = unescapeBrackets(markdown);
+        
+        // Ensure pipes in custom links are escaped for table compatibility
+        markdown = escapeCustomLinks(markdown);
+        
         setInternalContent(markdown);
         onChange(markdown);
       } catch (error) {
         handleEditorError(error, 'getting markdown from editor', () => {
           // Fallback to our custom html-to-markdown converter if the extension fails
           const html = editor.getHTML();
-          const markdown = editorHtmlToMarkdown(html);
+          let markdown = editorHtmlToMarkdown(html);
+          // escapeCustomLinks is already called inside editorHtmlToMarkdown
           setInternalContent(markdown);
           onChange(markdown);
         });
       }
     },
     editable: !readOnly,
-  });
+  }, [editorKey]); // Re-initialize when editorKey changes
 
   // Mark as initialized after first render
   useEffect(() => {
@@ -309,24 +362,15 @@ const RichTextEditor = ({
   
   // Update content when value changes externally
   useEffect(() => {
-    if (value !== internalContent) {
-      // Always update internal state for controlled component
+    // Check if value is different from what we have internally
+    if (value !== undefined && value !== internalContent) {
       setInternalContent(value);
-      
-      // For TipTap, only update if editor exists and is initialized
-      if (editor && isInitialized) {
-        // Update editor content whenever value changes from external source
-        // This ensures that when we switch lessons, the content updates properly
-        try {
-          // We're using storage.markdown to preserve markdown formatting
-          editor.storage.markdown.setMarkdown(value || '');
-        } catch (error) {
-          // Fallback to regular setContent if the markdown extension fails
-          editor.commands.setContent(value || '');
-        }
-      }
+      // Force re-initialization of editor to load new content
+      setEditorKey(prev => prev + 1);
     }
-  }, [editor, value, isInitialized, internalContent]);
+  }, [value]);
+  // Note: We removed the dependency on 'editor' and 'internalContent' to prevent loops
+  // and removed the broken setMarkdown call. Re-init is safer.
   
   // No separate effect needed for markdown mode changes as we handle this in toggleMarkdownMode
 
@@ -334,20 +378,27 @@ const RichTextEditor = ({
     return <div>Loading editor...</div>;
   }
 
-  // Toggle between rich text and markdown mode
   // Toggle between rich text and markdown modes
   const toggleMarkdownMode = () => {
-    if (markdownMode && editor) {
-      // When switching from markdown to rich text mode, use the current content
+    if (markdownMode) {
+      // Switching FROM Markdown TO Rich Text
+      // Force editor re-initialization to load the markdown from textarea
+      setEditorKey(prev => prev + 1);
+    } else if (editor) {
+      // Switching FROM Rich Text TO Markdown
+      // Ensure internalContent is up to date (it should be via onUpdate, but just in case)
       try {
-        // Try to parse markdown directly using the markdown extension
-        // This method prevents HTML entity issues
-        editor.storage.markdown.setMarkdown(internalContent);
-      } catch (error) {
-        handleEditorError(error, 'setting markdown content', () => {
-          // Fallback to regular setContent if the markdown extension fails
-          editor.commands.setContent(internalContent);
-        });
+         let markdown = editor.storage.markdown.getMarkdown();
+         
+         // Helper functions handle the critical ordering:
+         // 1. Unescape brackets (so regex can match)
+         // 2. Escape pipes (so tables don't break side effects)
+         const escapedMarkdown = escapeCustomLinks(unescapeBrackets(markdown));
+         
+         setInternalContent(escapedMarkdown);
+         onChange(escapedMarkdown);
+      } catch (e) {
+         // Ignore, rely on existing internalContent
       }
     }
     

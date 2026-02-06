@@ -299,6 +299,56 @@ export const formatGrammarTermToJson = (term) => {
 };
 
 /**
+ * Specialized JSON formatter for ALL grammar terms
+ * 
+ * @param {Array} terms - The array of grammar term objects to format
+ * @returns {string} Formatted JSON string
+ */
+export const formatAllGrammarTermsToJson = (terms) => {
+  if (!terms || !Array.isArray(terms)) return '[]';
+  
+  const processedTerms = terms.map(term => {
+    // specific cleaning logic for each term
+    const processedTerm = {...term};
+    processedTerm.maoriTerm = processedTerm.maoriTerm || '';
+    processedTerm.shortDefinition = processedTerm.shortDefinition || '';
+    
+    // Remove hierarchy-related properties
+    delete processedTerm.isParent;
+    delete processedTerm.childTerms;
+    delete processedTerm.hierarchyLevel;
+    delete processedTerm.breadcrumbPath;
+    delete processedTerm.parentTerm;
+    delete processedTerm.categoryTitle; 
+    
+    // Handle markdown formatting normalization
+    if (processedTerm.longDefinition && !processedTerm.elements) {
+      let longDef = processedTerm.longDefinition;
+      longDef = longDef.replace(/\s{3,}/g, ' ');
+      longDef = longDef.replace(/^-\s+/gm, '* ');
+      longDef = longDef.replace(/^(\d+)\.\s+/gm, '$1. ');
+      longDef = longDef.replace(/\n\n\n+/g, '\n\n');
+      processedTerm.longDefinition = longDef;
+    } else if (processedTerm.elements) {
+      processedTerm.elements = processedTerm.elements.map(element => {
+        if (element.content && typeof element.content === 'string') {
+          let content = element.content;
+          content = content.replace(/\s{3,}/g, ' ');
+          content = content.replace(/^-\s+/gm, '* ');
+          content = content.replace(/^(\d+)\.\s+/gm, '$1. ');
+          content = content.replace(/\n\n\n+/g, '\n\n');
+          return { ...element, content };
+        }
+        return element;
+      });
+    }
+    return processedTerm;
+  });
+  
+  return formatObjectToJson(processedTerms);
+};
+
+/**
  * Specialized JSON formatter for vocabulary lists
  * 
  * @param {Object} vocabList - The vocabulary list object to format

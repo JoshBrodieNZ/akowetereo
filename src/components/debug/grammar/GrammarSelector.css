@@ -20,6 +20,30 @@
   font-size: 0.95rem;
 }
 
+.filter-options {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.checkbox-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-filter input[type="checkbox"] {
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+}
+
+.checkbox-filter span {
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
 .view-toggle {
   display: flex;
   margin-bottom: 1rem;

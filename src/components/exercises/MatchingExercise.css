@@ -4,7 +4,7 @@
 }
 
 .question-text {
-  margin-bottom: 30px;
+  margin-bottom: 20px;
   color: var(--text-color);
   font-size: 1.2rem;
 }
@@ -12,22 +12,21 @@
 .matching-container {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 30px;
   position: relative;
-  min-height: 300px;
+  min-height: 250px;
 }
 
 .items-column {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 25px;
   width: 45%;
   z-index: 5;
   position: relative;
 }
 
 .match-item {
-  padding: 15px;
+  padding: 12px;
   border-radius: var(--border-radius);
   background-color: white;
   border: 1px solid var(--medium-gray);
@@ -36,7 +35,7 @@
   text-align: center;
   position: relative;
   z-index: 2;
-  min-height: 20px;
+  min-height: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -96,13 +95,26 @@
 }
 
 @media (max-width: 768px) {
+  .question-text {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+  }
+  
   .matching-container {
     flex-direction: column;
-    gap: 40px;
+    gap: 20px;
+    min-height: auto;
   }
   
   .items-column {
     width: 100%;
+    gap: 12px;
+  }
+  
+  .match-item {
+    padding: 10px;
+    min-height: 40px;
+    font-size: 0.9rem;
   }
   
   .matching-lines {

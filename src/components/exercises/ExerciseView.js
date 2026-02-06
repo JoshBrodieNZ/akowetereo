@@ -270,34 +270,9 @@ const ExerciseView = ({
       {!hideTitle && (
         <div className="exercise-header">
           <h2>{exercise.title}</h2>
-          <div className="exercise-progress">
-            <div className="progress-text">
-              Question {currentQuestionIndex + 1} of {exercise.questions.length}
-            </div>
-            <div className="progress-bar">
-              <div 
-                className="progress-fill" 
-                style={{ width: `${((currentQuestionIndex + 1) / exercise.questions.length) * 100}%` }}
-              ></div>
-            </div>
-          </div>
         </div>
       )}
-      
-      {/* Always show progress when title is hidden */}
-      {hideTitle && (
-        <div className="exercise-progress-only">
-          <div className="progress-text">
-            Question {currentQuestionIndex + 1} of {exercise.questions.length}
-          </div>
-          <div className="progress-bar">
-            <div 
-              className="progress-fill" 
-              style={{ width: `${((currentQuestionIndex + 1) / exercise.questions.length) * 100}%` }}
-            ></div>
-          </div>
-        </div>
-      )}
+
       
       <div className="exercise-content card">
         {/* Show custom instructions if provided */}
@@ -317,6 +292,19 @@ const ExerciseView = ({
         {renderQuestion()}
         
         {/* No need for special handling anymore - all components handle their own buttons */}
+      </div>
+      
+      {/* Progress indicator moved to bottom */}
+      <div className="exercise-progress-bottom">
+        <div className="progress-text">
+          Question {currentQuestionIndex + 1} of {exercise.questions.length}
+        </div>
+        <div className="progress-bar">
+          <div 
+            className="progress-fill" 
+            style={{ width: `${((currentQuestionIndex + 1) / exercise.questions.length) * 100}%` }}
+          ></div>
+        </div>
       </div>
     </div>
   );

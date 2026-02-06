@@ -2,44 +2,20 @@
   margin-top: 1.5rem;
 }
 
-.editor-tabs {
-  display: flex;
-  margin-bottom: 1.5rem;
-  border-bottom: 1px solid var(--color-border);
+/* Editor sections */
+.grammar-term-editor.term-editor-container {
+  /* Removed scroll restrictions to use full page height */
+  padding-right: 0;
 }
 
-.tab-btn {
-  background: none;
-  border: none;
-  padding: 0.75rem 1.25rem;
-  font-weight: 500;
-  cursor: pointer;
-  position: relative;
-  color: var(--color-text-secondary);
-  transition: color 0.2s;
+.editor-section {
+  padding: 0.5rem 0;
 }
 
-.tab-btn:hover {
-  color: var(--color-text);
-}
-
-.tab-btn.active {
-  color: var(--primary-color);
-  font-weight: 600;
-}
-
-.tab-btn.active::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background-color: var(--primary-color);
-}
-
-.editor-tab {
-  padding: 1rem 0;
+.section-divider {
+  margin: 24px 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
 }
 
 .form-row {
@@ -174,20 +150,20 @@
   margin-top: 1rem;
 }
 
-/* Elements tab styles */
-.elements-tab .elements-header {
+/* Elements section styles */
+.elements-section .elements-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1.5rem;
 }
 
-.elements-tab .add-element-buttons {
+.elements-section .add-element-buttons {
   display: flex;
   gap: 0.5rem;
 }
 
-.elements-tab .add-btn {
+.elements-section .add-btn {
   background-color: var(--primary-color);
   color: white;
   border: none;
@@ -199,7 +175,7 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
-.elements-tab .add-btn:hover {
+.elements-section .add-btn:hover {
   background-color: var(--primary-dark);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
 }

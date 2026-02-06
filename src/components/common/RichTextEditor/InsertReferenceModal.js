@@ -16,9 +16,9 @@ import './InsertReferenceModal.css';
 const InsertReferenceModal = ({ isOpen, onClose, onInsert }) => {
   // Use hooks to access data
   const { glossaryData } = useGlossary();
-  const { lists: vocabularyLists } = useVocab();
+  const { lists: vocabularyLists, words: vocabularyWords } = useVocab();
 
-  // State for the reference type (ref or vocab)
+  // State for the reference type (ref, vocab, or word)
   const [referenceType, setReferenceType] = useState('ref');
 
   // State for the display text
@@ -56,15 +56,24 @@ const InsertReferenceModal = ({ isOpen, onClose, onInsert }) => {
           (term.maoriTerm && term.maoriTerm.toLowerCase().includes(query))
         )
         .sort((a, b) => a.term.localeCompare(b.term));
-    } else {
+    } else if (referenceType === 'vocab') {
       items = (vocabularyLists || [])
         .filter(list => !query || list.title.toLowerCase().includes(query))
         .sort((a, b) => a.title.localeCompare(b.title));
+    } else if (referenceType === 'word') {
+      items = (vocabularyWords || [])
+        .filter(word => 
+          !query || 
+          (word.maori && word.maori.toLowerCase().includes(query)) || 
+          (word.english && word.english.toLowerCase().includes(query))
+        )
+        // Sort by maori term length first (shorter first usually better for strict matches) then alphabetical
+        .sort((a, b) => a.maori.localeCompare(b.maori));
     }
 
     setFilteredItems(items);
     setSelectedItem(null); // Clear selection when list changes
-  }, [referenceType, searchQuery, glossaryData, vocabularyLists]);
+  }, [referenceType, searchQuery, glossaryData, vocabularyLists, vocabularyWords]);
 
   // Handle type change
   const handleTypeChange = (e) => {
@@ -77,9 +86,15 @@ const InsertReferenceModal = ({ isOpen, onClose, onInsert }) => {
   const handleItemSelect = (item) => {
     setSelectedItem(item);
 
-    // If no display text has been entered, use the item's term or title as default
+    // If no display text has been entered, use the item's term/title/maori as default
     if (!displayText) {
-      setDisplayText(referenceType === 'ref' ? item.term : item.title);
+      if (referenceType === 'ref') {
+        setDisplayText(item.term);
+      } else if (referenceType === 'vocab') {
+        setDisplayText(item.title);
+      } else if (referenceType === 'word') {
+        setDisplayText(item.maori);
+      }
     }
   };
 
@@ -98,12 +113,28 @@ const InsertReferenceModal = ({ isOpen, onClose, onInsert }) => {
     }
 
     // Create the reference format based on type
-    const referenceFormat = referenceType === 'ref'
-      ? `[[ref|${displayText}|${selectedItem.id}]]`
-      : `[[vocab|${displayText}|${selectedItem.id}]]`;
+    let referenceFormat = '';
+    
+    if (referenceType === 'ref') {
+      referenceFormat = `[[ref|${displayText}|${selectedItem.id}]]`;
+    } else if (referenceType === 'vocab') {
+      referenceFormat = `[[vocab|${displayText}|${selectedItem.id}]]`;
+    } else if (referenceType === 'word') {
+      referenceFormat = `[[word|${displayText}|${selectedItem.id}]]`;
+    }
 
     onInsert(referenceFormat);
     onClose();
+  };
+  
+  // Helper to get search label
+  const getSearchLabel = () => {
+    switch (referenceType) {
+      case 'ref': return 'Glossary Terms';
+      case 'vocab': return 'Vocabulary Lists';
+      case 'word': return 'Vocabulary Words';
+      default: return 'Items';
+    }
   };
 
   return (
@@ -135,7 +166,17 @@ const InsertReferenceModal = ({ isOpen, onClose, onInsert }) => {
                 checked={referenceType === 'vocab'}
                 onChange={handleTypeChange}
               />
-              Vocabulary List
+              Vocab List
+            </label>
+            <label className="radio-label">
+              <input
+                type="radio"
+                name="reference-type"
+                value="word"
+                checked={referenceType === 'word'}
+                onChange={handleTypeChange}
+              />
+              Vocab Word
             </label>
           </div>
         </div>
@@ -152,21 +193,21 @@ const InsertReferenceModal = ({ isOpen, onClose, onInsert }) => {
         </div>
 
         <div className="form-row search-row">
-          <label htmlFor="reference-search">Search {referenceType === 'ref' ? 'Terms' : 'Lists'}:</label>
+          <label htmlFor="reference-search">Search {getSearchLabel()}:</label>
           <input
             type="text"
             id="reference-search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={`Search ${referenceType === 'ref' ? 'glossary terms' : 'vocabulary lists'}`}
+            placeholder={`Search ${getSearchLabel().toLowerCase()}`}
           />
         </div>
 
         <div className="reference-list-container">
-          <label className="list-label">{referenceType === 'ref' ? 'Glossary Terms' : 'Vocabulary Lists'}:</label>
+          <label className="list-label">{getSearchLabel()}:</label>
           {filteredItems.length === 0 ? (
             <div className="no-items-message">
-              No {referenceType === 'ref' ? 'terms' : 'lists'} found
+              No items found
             </div>
           ) : (
             <div className="reference-list">
@@ -177,16 +218,24 @@ const InsertReferenceModal = ({ isOpen, onClose, onInsert }) => {
                   onClick={() => handleItemSelect(item)}
                 >
                   <div className="reference-item-title">
-                    {referenceType === 'ref' ? item.term : item.title}
+                    {referenceType === 'ref' ? item.term : 
+                     referenceType === 'vocab' ? item.title : 
+                     item.maori}
                   </div>
+                  
+                  {/* Subtitle logic */}
                   {referenceType === 'ref' && item.maoriTerm && (
                     <div className="reference-item-subtitle">{item.maoriTerm}</div>
                   )}
+                  {referenceType === 'word' && item.english && (
+                    <div className="reference-item-subtitle">{item.english}</div>
+                  )}
+                  
+                  {/* Description logic */}
                   <div className="reference-item-description">
-                    {referenceType === 'ref'
-                      ? item.shortDefinition || 'No description available'
-                      : item.description || 'No description available'
-                    }
+                    {referenceType === 'ref' && (item.shortDefinition || 'No description available')}
+                    {referenceType === 'vocab' && (item.description || 'No description available')}
+                    {referenceType === 'word' && (item.example ? `Ex: ${item.example}` : 'No example available')}
                   </div>
                 </div>
               ))}

@@ -5,7 +5,7 @@ import { isOldFormatTerm } from '../../../utils/migration/glossaryMigration';
 import './GrammarTermEditor.css';
 
 const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
-  const [activeTab, setActiveTab] = useState('basic');
+
   
   // Check if this is a new format term (with elements)
   const isNewFormat = !isOldFormatTerm(term);
@@ -133,10 +133,10 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
       .sort((a, b) => a.term.localeCompare(b.term));
   };
   
-  // Render the basic information tab (which now includes related terms)
-  const renderBasicTab = () => {
+  // Render the basic information section (which now includes related terms)
+  const renderBasicSection = () => {
     return (
-      <div className="editor-tab basic-tab">
+      <div className="editor-section basic-section">
         <div className="form-row">
           <div className="form-group">
             <label>Term ID</label>
@@ -284,10 +284,10 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
     );
   };
   
-  // Render the content elements tab (new format)
-  const renderElementsTab = () => {
+  // Render the content elements section (new format)
+  const renderElementsSection = () => {
     return (
-      <div className="editor-tab elements-tab">
+      <div className="editor-section elements-section">
         <div className="elements-header">
           <h4>Elements ({term.elements?.length || 0})</h4>
           <div className="add-element-buttons">
@@ -321,30 +321,16 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
     );
   };
   
-  // Determine which tabs to show based on format
-  // Remove the "Hierarchy & Relationships" tab as it's deprecated
-  const tabs = [
-    { id: 'basic', label: 'Basic Information' },
-    // Show elements tab only for new format terms
-    ...(isNewFormat ? [{ id: 'elements', label: 'Content Elements' }] : [])
-  ];
-  
   return (
-    <div className="grammar-term-editor">
-      <div className="editor-tabs">
-        {tabs.map(tab => (
-          <button 
-            key={tab.id}
-            className={`tab-btn ${activeTab === tab.id ? 'active' : ''}`}
-            onClick={() => setActiveTab(tab.id)}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+    <div className="grammar-term-editor term-editor-container">
+      {renderBasicSection()}
       
-      {activeTab === 'basic' && renderBasicTab()}
-      {activeTab === 'elements' && isNewFormat && renderElementsTab()}
+      {isNewFormat && (
+        <>
+          <hr className="section-divider" />
+          {renderElementsSection()}
+        </>
+      )}
     </div>
   );
 };

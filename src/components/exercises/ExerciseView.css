@@ -247,4 +247,20 @@
   .exercise-completed {
     padding: 20px;
   }
+  
+  .exercise-progress-bottom {
+    padding: 0 20px;
+  }
+}
+
+/* Progress indicator at bottom of exercise */
+.exercise-progress-bottom {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  padding: 0 30px;
+}
+
+.exercise-view.embedded .exercise-progress-bottom {
+  padding: 0;
+  margin-top: 15px;
 }

@@ -2,6 +2,7 @@ import React, { useMemo, useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import rehypeRaw from 'rehype-raw';
 import useGlossary from '../../hooks/useGlossary';
 import useVocabulary from '../../hooks/useVocabulary';
 import logger from '../../utils/logging/logger';
@@ -51,7 +52,8 @@ const MarkdownWithGlossary = ({ text }) => {
     });
 
     // Handle glossary/vocab/word links
-    const linkPattern = /\[\[(ref|vocab|word)\|(.*?)\|(.*?)\]\]/g;
+    // Support standard pipes |, escaped pipes \|, and HTML entity pipes &#124;
+    const linkPattern = /\[\[(ref|vocab|word)(?:\\?\||&#124;)(.*?)(?:\\?\||&#124;)(.*?)\]\]/g;
     processed = processed.replace(linkPattern, (match, type, display, id) => {
       // Create an identifier that includes both the type and ID
       return `[${display}](#${type}:${id})`;
@@ -194,10 +196,46 @@ const MarkdownWithGlossary = ({ text }) => {
       if (!showPopover) {
         // Calculate position before showing
         const rect = buttonRef.current.getBoundingClientRect();
-        setPopoverPos({
-          top: rect.top - 10,
-          left: rect.left + (rect.width / 2)
-        });
+        const popoverWidth = 300; // Match CSS width
+        const popoverHeight = 200; // Estimated height
+        const margin = 10;
+        
+        // Calculate viewport dimensions
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+        
+        // Calculate initial position (centered above button)
+        let top = rect.top - margin;
+        let left = rect.left + (rect.width / 2);
+        
+        // Adjust horizontal position to keep popover in viewport
+        const popoverLeftEdge = left - (popoverWidth / 2);
+        const popoverRightEdge = left + (popoverWidth / 2);
+        
+        if (popoverLeftEdge < margin) {
+          // Too far left, shift right
+          left = margin + (popoverWidth / 2);
+        } else if (popoverRightEdge > viewportWidth - margin) {
+          // Too far right, shift left
+          left = viewportWidth - margin - (popoverWidth / 2);
+        }
+        
+        // Check if there's enough space above
+        if (top - popoverHeight < margin) {
+          // Not enough space above, position below button instead
+          top = rect.bottom + margin;
+          setPopoverPos({
+            top: top,
+            left: left,
+            positionBelow: true
+          });
+        } else {
+          setPopoverPos({
+            top: top,
+            left: left,
+            positionBelow: false
+          });
+        }
       }
       
       setShowPopover(!showPopover);
@@ -205,12 +243,12 @@ const MarkdownWithGlossary = ({ text }) => {
     
     const popoverContent = showPopover && word ? (
       <div 
-        className="vocab-word-popover"
+        className={`vocab-word-popover ${popoverPos.positionBelow ? 'position-below' : ''}`}
         style={{
           position: 'fixed',
           top: `${popoverPos.top}px`,
           left: `${popoverPos.left}px`,
-          transform: 'translate(-50%, -100%)',
+          transform: popoverPos.positionBelow ? 'translate(-50%, 0)' : 'translate(-50%, -100%)',
           zIndex: 10000,
           margin: 0,
           bottom: 'auto'
@@ -318,6 +356,7 @@ const MarkdownWithGlossary = ({ text }) => {
     <div className="markdown-content">
       <ReactMarkdown 
         remarkPlugins={[remarkGfm]}
+        rehypePlugins={[rehypeRaw]}
         components={{
           // Custom link renderer for our special links
           a: CustomLink,

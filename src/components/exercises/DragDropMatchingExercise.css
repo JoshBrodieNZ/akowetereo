@@ -5,25 +5,21 @@
 }
 
 .question-text {
-  margin-bottom: 30px;
+  margin-bottom: 20px;
   color: var(--text-color);
   font-size: 1.2rem;
-}
-
-.matching-container {
-  margin-bottom: 30px;
 }
 
 .matching-columns {
   display: flex;
   flex-direction: column;
-  margin-bottom: 20px;
-  gap: 15px;
+  margin-bottom: 15px;
+  gap: 10px;
   width: 100%;
 }
 
 .match-item {
-  padding: 15px;
+  padding: 12px;
   border-radius: var(--border-radius);
   background-color: white;
   border: 1px solid var(--medium-gray);
@@ -32,7 +28,7 @@
   justify-content: center;
   position: relative;
   box-sizing: border-box;
-  min-height: 60px;
+  min-height: 50px;
   text-align: center;
 }
 
@@ -40,14 +36,14 @@
 .match-row {
   display: flex;
   width: 100%;
-  gap: 20px;
+  gap: 15px;
   align-items: stretch;
   justify-content: space-between;
 }
 
 .match-row .match-item {
   flex: 1;
-  max-width: calc(50% - 10px); /* Ensure both sides are equal width with gap in between */
+  max-width: calc(50% - 7.5px); /* Ensure both sides are equal width with gap in between */
 }
 
 /* Removed duplicate match-item styles */
@@ -122,8 +118,8 @@
 .answer-bank {
   background-color: var(--light-gray);
   border-radius: var(--border-radius);
-  padding: 15px;
-  margin-bottom: 30px;
+  padding: 12px;
+  margin-bottom: 20px;
   transition: all 0.2s ease;
 }
 
@@ -133,7 +129,7 @@
 }
 
 .answer-bank-title {
-  margin-bottom: 15px;
+  margin-bottom: 10px;
   color: var(--text-color);
   font-size: 1rem;
   text-align: center;
@@ -211,15 +207,25 @@
 
 @media (max-width: 768px) {
   /* Keep the two-column layout, but with adjusted styling for mobile */
+  .question-text {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+  }
+  
+  .matching-columns {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  
   .match-row {
     flex-direction: row; /* Keep as row */
-    gap: 8px; /* Smaller gap on mobile */
-    margin-bottom: 12px; /* Add some space between rows */
+    gap: 6px; /* Smaller gap on mobile */
+    margin-bottom: 8px; /* Add some space between rows */
   }
   
   .match-row .match-item {
-    max-width: calc(50% - 4px); /* Keep the 50% width with adjusted gap */
-    min-height: 45px; /* Slightly smaller height */
+    max-width: calc(50% - 3px); /* Keep the 50% width with adjusted gap */
+    min-height: 40px; /* Smaller height */
     padding: 8px 6px; /* Smaller padding */
     font-size: 0.9rem; /* Slightly smaller font */
     display: flex;
@@ -253,16 +259,17 @@
   }
   
   .answer-bank {
-    padding: 10px; /* Smaller padding */
+    padding: 8px; /* Smaller padding */
+    margin-bottom: 15px;
   }
 
   .answer-bank-title {
     font-size: 0.9rem;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
 
   .answer-items {
-    gap: 8px;
+    gap: 6px;
     justify-content: center;
   }
   

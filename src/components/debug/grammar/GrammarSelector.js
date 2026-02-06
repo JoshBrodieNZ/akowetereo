@@ -4,14 +4,23 @@ import './GrammarSelector.css';
 const GrammarSelector = ({ terms, selectedTermId, onSelectTerm, termsByLevel }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [viewMode, setViewMode] = useState('hierarchy'); // 'hierarchy' or 'list'
+  const [hideValidated, setHideValidated] = useState(false);
   
-  // Filter terms by search query
-  const filteredTerms = searchTerm
-    ? terms.filter(term => 
-        (term.term && term.term.toLowerCase().includes(searchTerm.toLowerCase())) || 
-        (term.maoriTerm && term.maoriTerm.toLowerCase().includes(searchTerm.toLowerCase()))
-      )
-    : terms;
+  // Filter terms by search query and validation status
+  const filteredTerms = terms.filter(term => {
+    // Filter by validation status
+    if (hideValidated && term.validated) {
+      return false;
+    }
+    
+    // Filter by search query
+    if (searchTerm) {
+      return (term.term && term.term.toLowerCase().includes(searchTerm.toLowerCase())) || 
+             (term.maoriTerm && term.maoriTerm.toLowerCase().includes(searchTerm.toLowerCase()));
+    }
+    
+    return true;
+  });
   
   // Render terms in hierarchical view
   const renderHierarchyView = () => {
@@ -24,11 +33,18 @@ const GrammarSelector = ({ terms, selectedTermId, onSelectTerm, termsByLevel }) 
             <h4>Level {level}</h4>
             <div className="terms-list">
               {termsByLevel[level]
-                .filter(term => 
-                  !searchTerm || 
-                  (term.term && term.term.toLowerCase().includes(searchTerm.toLowerCase())) || 
-                  (term.maoriTerm && term.maoriTerm.toLowerCase().includes(searchTerm.toLowerCase()))
-                )
+                .filter(term => {
+                  // Filter by validation status
+                  if (hideValidated && term.validated) {
+                    return false;
+                  }
+                  // Filter by search query
+                  if (searchTerm) {
+                    return (term.term && term.term.toLowerCase().includes(searchTerm.toLowerCase())) || 
+                           (term.maoriTerm && term.maoriTerm.toLowerCase().includes(searchTerm.toLowerCase()));
+                  }
+                  return true;
+                })
                 .sort((a, b) => a.term.localeCompare(b.term))
                 .map(term => (
                   <div 
@@ -44,11 +60,18 @@ const GrammarSelector = ({ terms, selectedTermId, onSelectTerm, termsByLevel }) 
                   </div>
                 ))
               }
-              {termsByLevel[level].filter(term => 
-                !searchTerm || 
-                (term.term && term.term.toLowerCase().includes(searchTerm.toLowerCase())) || 
-                (term.maoriTerm && term.maoriTerm.toLowerCase().includes(searchTerm.toLowerCase()))
-              ).length === 0 && (
+              {termsByLevel[level].filter(term => {
+                // Filter by validation status
+                if (hideValidated && term.validated) {
+                  return false;
+                }
+                // Filter by search query
+                if (searchTerm) {
+                  return (term.term && term.term.toLowerCase().includes(searchTerm.toLowerCase())) || 
+                         (term.maoriTerm && term.maoriTerm.toLowerCase().includes(searchTerm.toLowerCase()));
+                }
+                return true;
+              }).length === 0 && (
                 <div className="no-results">No terms match your search at this level</div>
               )}
             </div>
@@ -98,6 +121,17 @@ const GrammarSelector = ({ terms, selectedTermId, onSelectTerm, termsByLevel }) 
             onChange={(e) => setSearchTerm(e.target.value)}
             className="search-input"
           />
+        </div>
+        
+        <div className="filter-options">
+          <label className="checkbox-filter">
+            <input
+              type="checkbox"
+              checked={hideValidated}
+              onChange={(e) => setHideValidated(e.target.checked)}
+            />
+            <span>Hide Validated</span>
+          </label>
         </div>
         
         <div className="view-toggle">

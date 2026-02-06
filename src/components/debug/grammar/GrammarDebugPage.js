@@ -5,7 +5,7 @@ import { useGrammarTerms } from '../../../contexts/GrammarTermsContext';
 import GrammarSelector from './GrammarSelector';
 import GrammarTermEditor from './GrammarTermEditor';
 import Toast from '../../ui/Toast';
-import { formatGrammarTermToJson } from '../../../utils/debug/codeFormatter';
+import { formatGrammarTermToJson, formatAllGrammarTermsToJson } from '../../../utils/debug/codeFormatter';
 import { isOldFormatTerm, migrateGlossaryTerm } from '../../../utils/migration/glossaryMigration';
 import './GrammarDebugPage.css';
 
@@ -14,11 +14,12 @@ const GrammarDebugPage = () => {
   const { terms, addTerm, updateTerm, hasTemporaryChanges} = useGrammarTerms();
   const [selectedTermId, setSelectedTermId] = useState(null);
   const [editedTerm, setEditedTerm] = useState(null);
+  // Kept states for backward compatibility/safety, though mostly unused with the new instant-copy flow
   const [termExport, setTermExport] = useState('');
   const [showExport, setShowExport] = useState(false);
   const [showMigrationPrompt, setShowMigrationPrompt] = useState(false);
   const [showNewTermForm, setShowNewTermForm] = useState(false);
-  const [newTermTab, setNewTermTab] = useState('basic');
+
   const [newTerm, setNewTerm] = useState({
     id: '',
     term: '',
@@ -258,30 +259,7 @@ const GrammarDebugPage = () => {
     setShowExport(false);
   };
   
-  // Generate code export
-  const generateTermExport = (showWarnings = true) => {
-    if (!editedTerm) {
-      if (showWarnings) {
-        setToast({
-          show: true,
-          message: 'No term to export. Please select a term first.',
-          type: 'warning'
-        });
-      }
-      return;
-    }
-    
-    // Create a deep copy of the term to modify for export
-    const termForExport = JSON.parse(JSON.stringify(editedTerm));
-    
-    // Use the centralized formatting utility
-    const exportText = formatGrammarTermToJson(termForExport);
-    
-    setTermExport(exportText);
-    setShowExport(true);
-  };
-  
-  // Copy text to clipboard
+  // Copy text to clipboard helper
   const copyToClipboard = (text, successMessage) => {
     navigator.clipboard.writeText(text)
       .then(() => {
@@ -298,6 +276,31 @@ const GrammarDebugPage = () => {
           type: 'error'
         });
       });
+  };
+
+  // Combined generate and copy function
+  const handleGenerateAndCopy = (type = 'single') => {
+    let textToCopy = '';
+    let successMsg = '';
+
+    if (type === 'full') {
+      textToCopy = formatAllGrammarTermsToJson(terms);
+      successMsg = 'Full glossary JSON generated and copied to clipboard!';
+    } else {
+      if (!editedTerm) {
+         setToast({ show: true, message: 'No term selected.', type: 'warning' });
+         return;
+      }
+      // Create a deep copy to modify
+      const termForExport = JSON.parse(JSON.stringify(editedTerm));
+      
+      // If we're updating a single term in the full file, usually we just want that object 
+      // but formatted properly.
+      textToCopy = formatGrammarTermToJson(termForExport);
+      successMsg = 'Term JSON generated and copied to clipboard!';
+    }
+
+    copyToClipboard(textToCopy, successMsg);
   };
   
   return (
@@ -373,23 +376,9 @@ const GrammarDebugPage = () => {
               </div>
               
               <div className="new-term-form">
-                <div className="editor-tabs">
-                <button 
-                  className={`tab-btn ${newTermTab === 'basic' ? 'active' : ''}`}
-                  onClick={() => setNewTermTab('basic')}
-                >
-                  Basic Information
-                </button>
-                <button 
-                  className={`tab-btn ${newTermTab === 'elements' ? 'active' : ''}`}
-                  onClick={() => setNewTermTab('elements')}
-                >
-                  Content Elements
-                </button>
-              </div>
-                
-                {newTermTab === 'basic' ? (
-                  <div className="editor-tab basic-tab">
+                <div className="create-term-container">
+                  <div className="editor-section basic-section">
+                    <h4>Basic Information</h4>
                     <div className="form-group">
                       <label>Term ID</label>
                       <input
@@ -444,10 +433,12 @@ const GrammarDebugPage = () => {
                       </div>
                     </div>
                   </div>
-                ) : (
-                  <div className="editor-tab elements-tab">
+
+                  <hr className="section-divider" />
+
+                  <div className="editor-section elements-section">
                     <div className="elements-header">
-                      <h4>Elements ({newTerm.elements?.length || 0})</h4>
+                      <h4>Content Elements ({newTerm.elements?.length || 0})</h4>
                       <div className="add-element-buttons">
                         <button onClick={() => handleAddNewTermElement('text')} className="add-btn">Add Text</button>
                         <button onClick={() => handleAddNewTermElement('explanation')} className="add-btn">Add Explanation</button>
@@ -572,7 +563,7 @@ const GrammarDebugPage = () => {
                       </div>
                     )}
                   </div>
-                )}
+                </div>
                 
                 <div className="form-actions">
                   <button
@@ -593,23 +584,21 @@ const GrammarDebugPage = () => {
                     <span className="legacy-format-badge">Legacy Format</span>
                   )}
                 </h3>
-                <div className="action-buttons">
-                  {/* Removed manual migration button as we now automatically migrate */}
-                  <button 
-                    onClick={() => {
-                      // For the first click, just generate the export if needed
-                      if (!showExport) {
-                        generateTermExport(true);
-                      } else {
-                        // For subsequent clicks when export is already visible, copy it
-                        copyToClipboard(termExport, 'Grammar term JSON copied to clipboard!');
-                      }
-                    }}
-                    className="export-btn"
-                  >
-                    {showExport ? 'Copy JSON' : 'Generate JSON'}
-                  </button>
-                </div>
+                  <div className="action-buttons">
+                    <button 
+                      onClick={() => handleGenerateAndCopy('full')}
+                      className="export-btn secondary"
+                      style={{ marginRight: '8px' }}
+                    >
+                      Copy Full File JSON
+                    </button>
+                    <button 
+                      onClick={() => handleGenerateAndCopy('single')}
+                      className="export-btn"
+                    >
+                      Copy Term JSON
+                    </button>
+                  </div>
               </div>
               
               <GrammarTermEditor 
@@ -619,20 +608,6 @@ const GrammarDebugPage = () => {
                 allTerms={glossaryData}
               />
               
-              {showExport && (
-                <div className="export-container">
-                  <h3>Generated JSON</h3>
-                  <pre className="code-preview">
-                    {termExport}
-                  </pre>
-                  <button 
-                    onClick={() => copyToClipboard(termExport, 'Grammar term JSON copied to clipboard!')}
-                    className="copy-code-btn"
-                  >
-                    Copy JSON
-                  </button>
-                </div>
-              )}
             </>
           ) : (
             <div className="no-term-selected">

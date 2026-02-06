@@ -440,3 +440,18 @@
 .markdown-paragraph:last-child {
   margin-bottom: 0;
 }
+
+/* Mobile responsive popover styles */
+@media screen and (max-width: 768px) {
+  .vocab-word-popover {
+    width: calc(100vw - 20px);
+    max-width: 300px;
+  }
+}
+
+/* Popover positioned below button */
+.vocab-word-popover.position-below::after {
+  top: auto;
+  bottom: 100%;
+  border-color: transparent transparent white transparent;
+}
