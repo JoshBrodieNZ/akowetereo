@@ -312,7 +312,7 @@ const InteractiveSentenceEditor = ({ element, onChange }) => {
                    <input 
                      type="text" 
                      value={part.options ? part.options.join(',') : ''} 
-                     onChange={(e) => updatePartAtPath(currentPath, { options: e.target.value.split(',').map(s => s.trim()) })}
+                     onChange={(e) => updatePartAtPath(currentPath, { options: e.target.value.split(',') })}
                      placeholder="opt1, opt2"
                      className="part-content-input"
                    />

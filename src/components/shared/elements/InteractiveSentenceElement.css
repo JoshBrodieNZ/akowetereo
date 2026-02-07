@@ -11,23 +11,29 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
+/* ... existing ... */
 .sentence-display {
   font-size: 1.5rem;
   font-weight: 500;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: stretch; /* Stretch to allow aligning bottom content */
   justify-content: center;
-  gap: 0.25rem;
+  /* Use larger row-gap for vertical stacking */
+  gap: 1.5rem 0.5rem;
   line-height: 1.8;
   color: var(--color-text-dark, #333);
 }
 
 .static-text {
   padding: 0 2px;
+  display: inline-flex;
+  align-items: center;
+  /* Slot height: 1.5em (item) + 1.6rem (arrows) - 0.5rem (8px overlap) = 1.5em + 1.1rem */
+  min-height: calc(1.5em + 1.1rem); 
+  align-self: flex-end; /* align to bottom of group-content */
 }
 
-/* Slot Styling */
 /* Slot Styling */
 .slot-component {
   display: inline-flex;
@@ -35,9 +41,19 @@
   align-items: center;
   vertical-align: middle;
   margin: 0 0.25rem;
+  align-self: flex-end; /* align to bottom of group-content */
   position: relative;
   /* Add subtle perspective for 3D effect if desired later */
   perspective: 500px;
+}
+/* ... */
+.group-content {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch; /* Stretch children (groups) so they can align their contents */
+  flex-wrap: wrap;
+  justify-content: center;
+  flex-grow: 1; /* Allow it to grow to fill vertical space */
 }
 
 .slot-arrow {
@@ -110,6 +126,11 @@
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 25%, black 75%, transparent 100%);
 }
 
+.slot-container:active {
+  cursor: grabbing;
+  scroll-snap-type: none; /* Disable snap while dragging for smoothness */
+}
+
 /* When inside a group, push the top fade down slightly to clear the label 
    if the label overlaps (it shouldn't if flex works, but just in case) */
 .sentence-group .slot-container {
@@ -136,6 +157,7 @@
   border-radius: 4px;
   border: 1px solid rgba(0,0,0,0.05); /* Very subtle border */
   box-sizing: border-box;
+  user-select: none; /* Prevent text selection during drag/scroll */
   
   transform-origin: center center;
   transition: opacity 0.2s, transform 0.3s, background-color 0.2s, box-shadow 0.2s;
@@ -207,7 +229,17 @@
   width: 100%;
   border-top: 1px solid var(--color-border, #e0e0e0);
   padding-top: 1.25rem;
-  margin-top: 1.5rem; /* Increased space to clear ghosts */
+}
+
+.sentence-note {
+  font-size: 0.9rem;
+  color: var(--color-text-light, #666);
+  background-color: var(--color-background, #fff);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border-left: 4px solid var(--color-accent, #10b981);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 /* Group styling for Clauses/Phrases */
@@ -217,6 +249,7 @@
   position: relative;
   vertical-align: top;
   margin: 0 4px;
+  padding-top: 4px;
 }
 
 .sentence-group::before {
@@ -249,6 +282,54 @@
   background-color: var(--color-accent, #10b981);
 }
 
+/* Noun / Subject - Blue-ish/Cyan */
+.sentence-group.noun > .group-label,
+.sentence-group.subject > .group-label {
+  color: #0ea5e9; /* Sky 500 */
+}
+.sentence-group.noun::before,
+.sentence-group.subject::before {
+  background-color: #0ea5e9;
+}
+
+/* Verb / Predicate / Nucleus - Red/Rose */
+.sentence-group.verb > .group-label,
+.sentence-group.predicate > .group-label,
+.sentence-group.nucleus > .group-label {
+  color: #f43f5e; /* Rose 500 */
+}
+.sentence-group.verb::before,
+.sentence-group.predicate::before,
+.sentence-group.nucleus::before {
+  background-color: #f43f5e;
+}
+
+/* Preposition / Particle / Periphery - Amber/Orange */
+.sentence-group.preposition > .group-label,
+.sentence-group.particle > .group-label,
+.sentence-group.periphery > .group-label,
+.sentence-group.preposed-periphery > .group-label,
+.sentence-group.postposed-periphery > .group-label {
+  color: #f59e0b; /* Amber 500 */
+}
+.sentence-group.preposition::before,
+.sentence-group.particle::before,
+.sentence-group.periphery::before,
+.sentence-group.preposed-periphery::before,
+.sentence-group.postposed-periphery::before {
+  background-color: #f59e0b;
+}
+
+/* Adjective / Modifier - Purple */
+.sentence-group.adjective > .group-label,
+.sentence-group.modifier > .group-label {
+  color: #8b5cf6; /* Violet 500 */
+}
+.sentence-group.adjective::before,
+.sentence-group.modifier::before {
+  background-color: #8b5cf6;
+}
+
 
 .group-label {
   font-size: 0.65rem;
@@ -257,7 +338,7 @@
   text-align: center;
   padding: 2px 4px;
   margin-bottom: 4px;
-  line-height: 1;
+  line-height: 1.2;
   /* Make label prominent and opaque to cover anything behind it */
   background-color: var(--color-background-light, #f8f9fa); 
   z-index: 10;
@@ -265,20 +346,15 @@
   border-radius: 4px;
 }
 
-.sentence-group {
-  /* ... existing styles ... */
-  display: inline-flex;
-  flex-direction: column;
-  position: relative;
-  vertical-align: top;
-  margin: 0 4px;
-  padding-top: 4px; /* Give space for label */
-}
-
 .group-content {
   display: flex;
   flex-direction: row;
-  align-items: center;
+  align-items: stretch; /* Stretch children (groups) so they can align their contents */
   flex-wrap: wrap;
   justify-content: center;
+  margin-top: auto; /* Push content to bottom of group */
+  flex-grow: 1; /* Allow it to grow to fill vertical space */
 }
+
+
+

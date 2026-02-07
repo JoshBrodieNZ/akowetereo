@@ -32,7 +32,16 @@ export const StreamProvider = ({ children }) => {
     const fetchStreams = async () => {
       try {
         setIsLoading(true);
-        const response = await fetch('/data/streams.json');
+        // Quick fetch for version - duplicated logic or import? Imported logic would be better but let's keep it simple and consistent with index.js for now
+        // Actually, let's just use a timestamp for streams.json in this context to be safe as it's the entry point
+        const versionRes = await fetch(`/data/version.json?t=${Date.now()}`);
+        let version = Date.now();
+        if (versionRes.ok) {
+             const vData = await versionRes.json();
+             version = vData.version;
+        }
+        
+        const response = await fetch(`/data/streams.json?v=${version}`);
         if (response.ok) {
           const data = await response.json();
           setStreams(data);

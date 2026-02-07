@@ -297,30 +297,31 @@
 }
 
 /* Color coding for phrase parts */
-.preposed-periphery {
+/* Color coding for phrase parts */
+.phrase-part.preposed-periphery {
   background-color: rgba(33, 150, 243, 0.1);
   border-color: rgba(33, 150, 243, 0.3);
 }
 
-.preposed-periphery .part-label {
+.phrase-part.preposed-periphery .part-label {
   color: var(--secondary-color-dark);
 }
 
-.nucleus {
+.phrase-part.nucleus {
   background-color: rgba(76, 175, 80, 0.1);
   border-color: rgba(76, 175, 80, 0.3);
 }
 
-.nucleus .part-label {
+.phrase-part.nucleus .part-label {
   color: var(--primary-dark);
 }
 
-.postposed-periphery {
+.phrase-part.postposed-periphery {
   background-color: rgba(255, 193, 7, 0.1);
   border-color: rgba(255, 193, 7, 0.3);
 }
 
-.postposed-periphery .part-label {
+.phrase-part.postposed-periphery .part-label {
   color: #e6a700; /* Darker shade of accent color */
 }
 

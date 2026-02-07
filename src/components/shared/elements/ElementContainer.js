@@ -84,6 +84,7 @@ const ElementContainer = ({ element, contextClass = '', onOpenModal, lessonId, o
       return <InteractiveSentenceElement 
         parts={element.parts}
         translations={element.translations}
+        note={element.note}
         className={contextClass}
       />;
       

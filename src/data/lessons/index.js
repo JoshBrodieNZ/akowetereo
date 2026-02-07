@@ -14,10 +14,35 @@ export const lessonsData = [];
  * Replaces the need for a separate manifest.json
  * @returns {Promise<Array>}
  */
+// Helper to get version for cache busting
+let cachedVersion = null;
+const getVersion = async () => {
+    if (cachedVersion) return cachedVersion;
+    try {
+        // Always bust cache for version file itself
+        const res = await fetch(`/data/version.json?t=${Date.now()}`);
+        if (res.ok) {
+            const data = await res.json();
+            cachedVersion = data.version;
+            return data.version;
+        }
+    } catch (e) {
+        console.warn('Failed to load version info', e);
+    }
+    return Date.now().toString(); // Fallback to timestamp if version fails
+};
+
+/**
+ * Fetch lessons by iterating through streams and loading individual lesson files
+ * Replaces the need for a separate manifest.json
+ * @returns {Promise<Array>}
+ */
 export const fetchLessons = async () => {
   try {
-    // 1. Fetch streams first
-    const streamsResponse = await fetch('/data/streams.json');
+    const version = await getVersion();
+    
+    // 1. Fetch streams first with version param
+    const streamsResponse = await fetch(`/data/streams.json?v=${version}`);
     if (!streamsResponse.ok) {
       throw new Error(`Failed to load streams: ${streamsResponse.status}`);
     }
@@ -32,8 +57,8 @@ export const fetchLessons = async () => {
       
       if (stream.lessons && Array.isArray(stream.lessons)) {
         stream.lessons.forEach(lessonId => {
-          // fetch individual lesson file
-          const p = fetch(`/data/lessons/${courseId}/${lessonId}.json`)
+          // fetch individual lesson file with version param
+          const p = fetch(`/data/lessons/${courseId}/${lessonId}.json?v=${version}`)
             .then(res => {
               if (!res.ok) return null; // Skip missing files
               return res.json();
@@ -76,7 +101,8 @@ export const fetchLessons = async () => {
  */
 export const fetchLessonContent = async (courseId, lessonId) => {
   try {
-    const response = await fetch(`/data/lessons/${courseId}/${lessonId}.json`);
+    const version = await getVersion();
+    const response = await fetch(`/data/lessons/${courseId}/${lessonId}.json?v=${version}`);
     if (!response.ok) {
       throw new Error(`Failed to load lesson content: ${response.status}`);
     }

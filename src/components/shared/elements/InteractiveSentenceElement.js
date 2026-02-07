@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import MarkdownWithGlossary from '../../common/MarkdownWithGlossary';
 import './InteractiveSentenceElement.css';
 
 /**
@@ -8,9 +9,10 @@ import './InteractiveSentenceElement.css';
  * @param {Object} props
  * @param {Object[]} props.parts - Array of sentence parts (text or slot)
  * @param {Object} props.translations - Map of combined slot values to translations
+ * @param {string} [props.note] - Optional note to display below the sentence
  * @param {string} props.className - CSS class
  */
-const InteractiveSentenceElement = ({ parts, translations, className = '' }) => {
+const InteractiveSentenceElement = ({ parts, translations, note, className = '' }) => {
   // Recursive helper to extract initial slot values
   const getInitialSlotValues = (items) => {
     let values = {};
@@ -91,6 +93,12 @@ const InteractiveSentenceElement = ({ parts, translations, className = '' }) => 
       <div className="translation-display">
         {getTranslation()}
       </div>
+
+      {note && (
+        <div className="sentence-note">
+          <MarkdownWithGlossary text={note} />
+        </div>
+      )}
     </div>
   );
 };
@@ -209,6 +217,35 @@ const Slot = ({ id, options, value, onChange }) => {
     }
   }, [value, options]);
 
+  // Mouse Drag Logic for Desktop
+  const isDragging = useRef(false);
+  const startY = useRef(0);
+  const startScrollTop = useRef(0);
+
+  const handleMouseDown = (e) => {
+    isDragging.current = true;
+    startY.current = e.pageY;
+    if (containerRef.current) {
+        startScrollTop.current = containerRef.current.scrollTop;
+    }
+    // Change cursor to grabbing
+    e.currentTarget.style.cursor = 'grabbing';
+  };
+
+  const handleMouseMove = (e) => {
+    if (!isDragging.current || !containerRef.current) return;
+    
+    e.preventDefault();
+    const y = e.pageY;
+    const walk = (y - startY.current) * 1.5; // Scroll-fastness multiplier
+    containerRef.current.scrollTop = startScrollTop.current - walk;
+  };
+
+  const handleDragEnd = (e) => {
+    isDragging.current = false;
+    e.currentTarget.style.cursor = 'grab';
+  };
+
   return (
     <div className="slot-component">
        <div 
@@ -226,6 +263,10 @@ const Slot = ({ id, options, value, onChange }) => {
           className="slot-container" 
           ref={containerRef}
           onScroll={handleScroll}
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleDragEnd}
+          onMouseLeave={handleDragEnd}
         >
           {/* Top Spacer to allow first item to be centered */}
           <div className="slot-spacer" />
