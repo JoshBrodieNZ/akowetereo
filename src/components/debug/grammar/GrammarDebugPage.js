@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { glossaryData, getTermsByHierarchyLevel } from '../../../data/glossary';
+import { getTermsByHierarchyLevel } from '../../../data/glossary';
 import { useGrammarTerms } from '../../../contexts/GrammarTermsContext';
 import GrammarSelector from './GrammarSelector';
 import GrammarTermEditor from './GrammarTermEditor';
@@ -605,7 +605,7 @@ const GrammarDebugPage = () => {
                 key={selectedTermId} // Stable key prevents remounting when only content changes
                 term={editedTerm}
                 onTermChange={handleTermChange}
-                allTerms={glossaryData}
+                allTerms={terms}
               />
               
             </>

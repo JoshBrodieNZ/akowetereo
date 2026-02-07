@@ -12,7 +12,9 @@ const DragDropMatchingExercise = ({
   feedback,
   explanation,
   onNextClick,
-  isLastQuestion
+  isLastQuestion,
+  onRetry,
+  retryTrigger
 }) => {
   const [leftItems, setLeftItems] = useState([]);
   const [rightItems, setRightItems] = useState([]);
@@ -45,7 +47,7 @@ const DragDropMatchingExercise = ({
       setAnswerBank(shuffledRight); // Initial answer bank
       setMatches({});
     }
-  }, [question]);
+  }, [question, retryTrigger]);
   
   // Handle drag start from answer bank
   const handleDragStart = (item, sourceType, index) => {
@@ -334,26 +336,48 @@ const DragDropMatchingExercise = ({
       </div>
       
       {/* Single button structure with conditional styling and behavior */}
-      <div className={`button-wrapper ${showFeedback ? (isCorrect ? 'correct-feedback' : 'incorrect-feedback') : ''}`}>
-        {/* Feedback text - only visible when showFeedback is true */}
-        {showFeedback && (
-          <div className="feedback-text-wrapper">
-            <p className="feedback-text">{feedback}</p>
-            {explanation && <p className="feedback-explanation">{explanation}</p>}
-          </div>
-        )}
-        
-        {/* The button - same position, different function based on state */}
-        <button 
-          className="submit-btn primary-btn"
-          onClick={showFeedback ? onNextClick : handleSubmit}
-          disabled={!showFeedback && (!isComplete || disabled)}
-        >
-          {showFeedback 
-            ? (isLastQuestion ? 'Finish Exercise' : 'Next Question') 
-            : 'Check Answers'}
-        </button>
-      </div>
+      {(showFeedback || isComplete) && (
+        <div className={`button-wrapper ${showFeedback ? (isCorrect ? 'correct-feedback' : 'incorrect-feedback') : ''}`}>
+          {/* Feedback text - only visible when showFeedback is true */}
+          {showFeedback && (
+            <div className="feedback-text-wrapper">
+              <p className="feedback-text">{feedback}</p>
+              {explanation && <p className="feedback-explanation">{explanation}</p>}
+            </div>
+          )}
+          
+          {/* Button Logic */}
+          {showFeedback ? (
+            <div className="button-group" style={{ marginTop: 0 }}>
+              {/* Show Retry button if incorrect and handler provided */}
+              {!isCorrect && onRetry && (
+                <button 
+                  className="retry-btn" 
+                  onClick={onRetry}
+                >
+                  Retry
+                </button>
+              )}
+              
+              <button 
+                className="submit-btn primary-btn"
+                onClick={onNextClick}
+                style={{ margin: 0 }}
+              >
+                {!isCorrect ? 'Proceed' : (isLastQuestion ? 'Finish Exercise' : 'Next Question')}
+              </button>
+            </div>
+          ) : (
+            <button 
+              className="submit-btn primary-btn"
+              onClick={handleSubmit}
+              disabled={!isComplete || disabled}
+            >
+              Check Answers
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 };

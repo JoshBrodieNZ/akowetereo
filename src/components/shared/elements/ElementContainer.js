@@ -4,6 +4,7 @@ import ExampleElement from './ExampleElement';
 import NoteElement from './NoteElement';
 import ExplanationElement from './ExplanationElement';
 import ExerciseElement from './ExerciseElement';
+import InteractiveSentenceElement from './InteractiveSentenceElement';
 import './ElementStyles.css';
 
 /**
@@ -76,6 +77,14 @@ const ElementContainer = ({ element, contextClass = '', onOpenModal, lessonId, o
         lessonId={lessonId} // This will be passed from LessonDetail
         onComplete={onComplete} // This will be passed from LessonDetail
         onContinue={onContinue} // This will be passed from LessonDetail
+        onContinue={onContinue} // This will be passed from LessonDetail
+      />;
+
+    case 'interactive-sentence':
+      return <InteractiveSentenceElement 
+        parts={element.parts}
+        translations={element.translations}
+        className={contextClass}
       />;
       
     // Add cases for other element types here as they are implemented

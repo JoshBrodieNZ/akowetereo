@@ -26,6 +26,7 @@ const ExerciseView = ({
   exercise: embeddedExercise, 
   customInstructions, 
   onComplete, 
+  onSkip, /** New prop for skip functionality */
   embedMode = false,
   hideTitle = false
 }) => {
@@ -41,6 +42,7 @@ const ExerciseView = ({
   const [exerciseCompleted, setExerciseCompleted] = useState(false);
   const [showLessonCompleteModal, setShowLessonCompleteModal] = useState(false);
   const [answeredCorrectly, setAnsweredCorrectly] = useState([]);
+  const [retryCount, setRetryCount] = useState(0); /** Track retries to reset child components */
   
   // Use embedded exercise if provided, otherwise find by ID from params
   const exercise = embeddedExercise || exercisesData.find(ex => ex.id === exerciseId);
@@ -174,6 +176,16 @@ const ExerciseView = ({
     // Default navigation if modal is dismissed
     navigate('/lessons');
   };
+
+  /**
+   * Resets the current question's state for a retry 
+   */
+  const handleRetry = () => {
+    setShowFeedback(false);
+    setIsCorrect(false);
+    // Increment retry trigger to notify child components to reset
+    setRetryCount(prev => prev + 1);
+  };
   
   const renderQuestion = () => {
     const question = exercise.questions[currentQuestionIndex];
@@ -241,7 +253,10 @@ const ExerciseView = ({
       ) : null,
       explanation: !isCorrect && question.explanation ? question.explanation : null,
       onNextClick: handleNext,
-      isLastQuestion: currentQuestionIndex >= exercise.questions.length - 1
+      isLastQuestion: currentQuestionIndex >= exercise.questions.length - 1,
+      // New props for retry functionality
+      onRetry: handleRetry,
+      retryTrigger: retryCount
     });
   };
   
@@ -270,6 +285,22 @@ const ExerciseView = ({
       {!hideTitle && (
         <div className="exercise-header">
           <h2>{exercise.title}</h2>
+        </div>
+      )}
+
+      {/* Skip Button for embedded exercises */}
+      {embedMode && onSkip && (
+        <div className="exercise-actions-top">
+           <button 
+             className="skip-btn secondary-btn" 
+             onClick={() => {
+               // Skip just calls onSkip - completing the exercise without score
+               // and continuing the lesson flow
+               onSkip();
+             }}
+           >
+             Skip Exercise
+           </button>
         </div>
       )}
 

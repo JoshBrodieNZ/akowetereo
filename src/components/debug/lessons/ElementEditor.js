@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import RichTextEditor from '../../common/RichTextEditor/RichTextEditor';
 import ExampleEditor from './ExampleEditor';
+import InteractiveSentenceEditor from './InteractiveSentenceEditor';
 import './ElementEditor.css';
 
 /**
@@ -128,7 +129,15 @@ const ElementEditor = ({
             </div>
           </div>
         );
-        
+
+      case 'interactive-sentence':
+        return (
+          <InteractiveSentenceEditor
+            element={element}
+            onChange={onElementChange}
+          />
+        );
+      
       default:
         return (
           <div className="error-message">
@@ -151,6 +160,7 @@ const ElementEditor = ({
             <option value="explanation">Explanation</option>
             <option value="example">Example</option>
             <option value="note">Note</option>
+            <option value="interactive-sentence">Interactive Sentence</option>
             <option value="exercise-ref">Exercise Reference</option>
           </select>
         </div>

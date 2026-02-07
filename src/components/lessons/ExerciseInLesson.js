@@ -78,6 +78,7 @@ function ExerciseInLesson({ exerciseId, context, instructionOverride, onComplete
         exercise={exercise}
         customInstructions={instructionOverride}
         onComplete={handleExerciseComplete}
+        onSkip={onContinue}
         embedMode={true}
         hideTitle={true} /* Hide redundant title */
         key={`exercise-${exerciseId}-${hasShownExercise}`}
