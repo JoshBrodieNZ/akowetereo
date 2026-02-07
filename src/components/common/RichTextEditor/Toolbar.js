@@ -19,6 +19,7 @@ const Toolbar = ({ editor, toggleMarkdownMode, markdownMode, onInsertReference }
   const MenuButton = ({ icon, label, action, isActive = null }) => (
     <button
       type="button"
+      onMouseDown={(e) => e.preventDefault()}
       onClick={action}
       className={`menu-button ${isActive ? 'is-active' : ''}`}
       title={label}

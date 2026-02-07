@@ -455,3 +455,43 @@
   bottom: 100%;
   border-color: transparent transparent white transparent;
 }
+
+/* Resource button styles */
+.resource-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: transparent;
+  border: none;
+  border-bottom: 2px dashed #00bcd4; /* Cyan/Teal for resources */
+  padding: 0 1px;
+  color: #00bcd4;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  transition: all 0.2s ease;
+  line-height: inherit;
+}
+
+.resource-button:hover {
+  color: #00838f;
+  border-bottom-color: #00838f;
+  background-color: rgba(0, 188, 212, 0.1);
+}
+
+.resource-link-icon {
+  font-size: 0.8em;
+  opacity: 0.7;
+}
+
+.resource-button.disabled {
+  color: #999;
+  border-bottom-color: #ccc;
+  cursor: default;
+}
+
+.resource-button.disabled:hover {
+  background-color: transparent;
+  color: #999;
+}

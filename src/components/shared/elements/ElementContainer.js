@@ -77,7 +77,6 @@ const ElementContainer = ({ element, contextClass = '', onOpenModal, lessonId, o
         lessonId={lessonId} // This will be passed from LessonDetail
         onComplete={onComplete} // This will be passed from LessonDetail
         onContinue={onContinue} // This will be passed from LessonDetail
-        onContinue={onContinue} // This will be passed from LessonDetail
       />;
 
     case 'interactive-sentence':

@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import React, { useMemo, useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import ReactMarkdown from 'react-markdown';
@@ -5,6 +6,7 @@ import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import useGlossary from '../../hooks/useGlossary';
 import useVocabulary from '../../hooks/useVocabulary';
+import { useResources } from '../../contexts/ResourcesContext';
 import logger from '../../utils/logging/logger';
 import './MarkdownWithGlossary.css';
 
@@ -31,6 +33,10 @@ const MarkdownWithGlossary = ({ text }) => {
   // Get the vocabulary navigation hook
   const { navigateToVocabList, getVocabListById, getWordById } = useVocabulary();
   
+  // Get resources context
+  const { resources } = useResources();
+  const navigate = useNavigate();
+  
   /**
    * Pre-process the markdown text to transform custom link syntax into regular markdown links
    * with special data attributes that our custom renderer will use
@@ -51,9 +57,9 @@ const MarkdownWithGlossary = ({ text }) => {
       return `[${text}](#maori)`;
     });
 
-    // Handle glossary/vocab/word links
+    // Handle glossary/vocab/word/resource links
     // Support standard pipes |, escaped pipes \|, and HTML entity pipes &#124;
-    const linkPattern = /\[\[(ref|vocab|word)(?:\\?\||&#124;)(.*?)(?:\\?\||&#124;)(.*?)\]\]/g;
+    const linkPattern = /\[\[(ref|vocab|word|resource)(?:\\?\||&#124;)(.*?)(?:\\?\||&#124;)(.*?)\]\]/g;
     processed = processed.replace(linkPattern, (match, type, display, id) => {
       // Create an identifier that includes both the type and ID
       return `[${display}](#${type}:${id})`;
@@ -70,6 +76,43 @@ const MarkdownWithGlossary = ({ text }) => {
   if (!text || typeof text !== 'string') {
     return null;
   }
+  
+  /**
+   * ResourceButton - A specialized button component for resource references
+   */
+  const ResourceButton = ({ id, children }) => {
+    const resource = resources.find(r => r.id === id);
+    const itemExists = resource !== undefined;
+    const className = itemExists ? 'resource-button' : 'resource-button disabled';
+    
+    const handleClick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      if (!itemExists) {
+        logger.referenceWarning('resource', id);
+        return;
+      }
+      
+      // Navigate to resource detail page
+      navigate(`/resources/${id}`);
+    };
+    
+    return (
+      <button 
+        type="button" 
+        className={className} 
+        onClick={handleClick}
+        data-item-id={id}
+        data-link-type="resource"
+        title={resource ? resource.title : undefined}
+        aria-label={`View resource: ${children}`}
+      >
+        {children}
+        <span className="resource-link-icon" aria-hidden="true">{itemExists ? '📄' : '⚠️'}</span>
+      </button>
+    );
+  };
   
   /**
    * GlossaryTermButton - A specialized button component for glossary term references
@@ -339,6 +382,10 @@ const MarkdownWithGlossary = ({ text }) => {
 
       if (type === 'word' && id) {
         return <VocabWordButton id={id}>{children}</VocabWordButton>;
+      }
+      
+      if (type === 'resource' && id) {
+        return <ResourceButton id={id}>{children}</ResourceButton>;
       }
     }
     

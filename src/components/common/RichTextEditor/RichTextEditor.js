@@ -275,7 +275,8 @@ const RichTextEditor = ({
         bulletListMarker: '*', // Use asterisks for bullet lists
         linkify: false,      // DON'T auto-convert URLs to links - can cause issues
         breaks: true,        // Convert line breaks to <br>s
-        typographer: false   // DISABLE smartypants - causes HTML entity issues
+        typographer: false,  // DISABLE smartypants - causes HTML entity issues
+        gfm: true            // Enable GFM support for tables
       }),
     ],
     // Handle keyboard shortcuts including tab for indentation

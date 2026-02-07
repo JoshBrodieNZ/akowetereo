@@ -199,18 +199,18 @@
 /* Mobile Optimization */
 @media (max-width: 600px) {
   .interactive-sentence-container {
-    padding: 1rem;
-    gap: 0.5rem;
+    padding: 0.75rem;
+    gap: 0.25rem;
   }
   
   .sentence-display {
-    font-size: 1.25rem;
+    font-size: 1.1rem; /* Smaller font on mobile to fit more content */
     line-height: 2; /* Give more vertical breathing room for tumblers */
   }
   
   .slot-wrapper {
     /* Slightly taller on mobile for easier touch? */
-    min-width: 80px;
+    min-width: 60px; /* Reduced min-width to prevent overflow */
   }
 }
 

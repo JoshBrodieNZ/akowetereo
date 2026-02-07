@@ -29,6 +29,11 @@ const InteractiveSentenceElement = ({ parts, translations, note, className = '' 
   // Initialize state with the first option for each slot
   const [slotValues, setSlotValues] = useState(() => getInitialSlotValues(parts));
 
+  // Reset slot values when parts change (e.g. navigating to new slide with different sentence)
+  useEffect(() => {
+    setSlotValues(getInitialSlotValues(parts));
+  }, [parts]);
+
   const getTranslation = () => {
     // Generate key based on the full sentence content
     // Recursive helper to flatten the sentence structure
