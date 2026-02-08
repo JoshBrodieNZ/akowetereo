@@ -1,3 +1,5 @@
+import { getVersion } from '../../utils/version';
+
 // This file dynamically imports all glossary term modules and exports them as an array
 // It also includes stream-aware functions for navigating lessons within streams
 
@@ -60,7 +62,8 @@ export const glossaryData = [];
  */
 export const fetchGlossaryTerms = async () => {
   try {
-    const response = await fetch('/data/glossary.json');
+    const version = await getVersion();
+    const response = await fetch(`/data/glossary.json?v=${version}`);
     if (!response.ok) {
       throw new Error(`Failed to load glossary: ${response.status} ${response.statusText}`);
     }

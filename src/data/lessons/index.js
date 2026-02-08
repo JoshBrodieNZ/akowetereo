@@ -1,3 +1,6 @@
+import { getVersion } from '../../utils/version';
+import { fetchStreams } from '../streams';
+
 // This file dynamically imports all lesson modules and exports them as an array
 // It also includes stream-aware functions for navigating lessons within streams
 
@@ -11,27 +14,6 @@ export const lessonsData = [];
  */
 /**
  * Fetch lessons by iterating through streams and loading individual lesson files
- * Replaces the need for a separate manifest.json
- * @returns {Promise<Array>}
- */
-// Helper to get version for cache busting
-let cachedVersion = null;
-const getVersion = async () => {
-    if (cachedVersion) return cachedVersion;
-    try {
-        // Always bust cache for version file itself
-        const res = await fetch(`/data/version.json?t=${Date.now()}`);
-        if (res.ok) {
-            const data = await res.json();
-            cachedVersion = data.version;
-            return data.version;
-        }
-    } catch (e) {
-        console.warn('Failed to load version info', e);
-    }
-    return Date.now().toString(); // Fallback to timestamp if version fails
-};
-
 /**
  * Fetch lessons by iterating through streams and loading individual lesson files
  * Replaces the need for a separate manifest.json
@@ -41,12 +23,8 @@ export const fetchLessons = async () => {
   try {
     const version = await getVersion();
     
-    // 1. Fetch streams first with version param
-    const streamsResponse = await fetch(`/data/streams.json?v=${version}`);
-    if (!streamsResponse.ok) {
-      throw new Error(`Failed to load streams: ${streamsResponse.status}`);
-    }
-    const streams = await streamsResponse.json();
+    // 1. Fetch streams (using cached version from data/streams/index.js)
+    const streams = await fetchStreams();
     
     // 2. Collect all promises to fetch lesson headers
     const lessonPromises = [];

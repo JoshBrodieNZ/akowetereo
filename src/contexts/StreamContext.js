@@ -1,3 +1,4 @@
+import { fetchStreams } from '../data/streams';
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
 import { formatObjectToJson } from '../utils/debug/codeFormatter';
@@ -29,26 +30,11 @@ export const StreamProvider = ({ children }) => {
 
   // Fetch streams on mount
   useEffect(() => {
-    const fetchStreams = async () => {
+    const loadStreams = async () => {
       try {
         setIsLoading(true);
-        // Quick fetch for version - duplicated logic or import? Imported logic would be better but let's keep it simple and consistent with index.js for now
-        // Actually, let's just use a timestamp for streams.json in this context to be safe as it's the entry point
-        const versionRes = await fetch(`/data/version.json?t=${Date.now()}`);
-        let version = Date.now();
-        if (versionRes.ok) {
-             const vData = await versionRes.json();
-             version = vData.version;
-        }
-        
-        const response = await fetch(`/data/streams.json?v=${version}`);
-        if (response.ok) {
-          const data = await response.json();
-          setStreams(data);
-        } else {
-          console.error("Failed to fetch streams.json");
-          // Fallback could go here if we wanted to keep the JS file as backup
-        }
+        const data = await fetchStreams();
+        setStreams(data);
       } catch (error) {
         console.error("Error loading streams:", error);
       } finally {
@@ -56,7 +42,7 @@ export const StreamProvider = ({ children }) => {
       }
     };
 
-    fetchStreams();
+    loadStreams();
   }, []);
 
   // CRUD operations for streams
@@ -77,15 +63,13 @@ export const StreamProvider = ({ children }) => {
     setHasTemporaryChanges(true);
   };
 
+
   // Reset to original data (re-fetch)
   const resetStreams = async () => {
     try {
-      const response = await fetch('/data/streams.json');
-      if (response.ok) {
-        const data = await response.json();
-        setStreams(data);
-        setHasTemporaryChanges(false);
-      }
+      const data = await fetchStreams(true);
+      setStreams(data);
+      setHasTemporaryChanges(false);
     } catch (error) {
       console.error("Error resetting streams:", error);
     }

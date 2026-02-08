@@ -3,11 +3,13 @@ import Toast from '../ui/Toast';
 import './VocabListEditor.css';
 import './ValidationModal.css';
 
-const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplicateWordIds = [], wordSources = {} }) => {
+const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, onUpdateWord, onDeleteWord, duplicateWordIds = [], wordSources = {} }) => {
   const [toast, setToast] = useState({ show: false, message: '', type: 'info' });
   const [editingWordId, setEditingWordId] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [showAddForm, setShowAddForm] = useState(false);
+  const [addMode, setAddMode] = useState('create'); // 'create' or 'existing'
+  const [existingSearchTerm, setExistingSearchTerm] = useState('');
   const [reviewMode, setReviewMode] = useState(false);
   const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
   const [hideValidated, setHideValidated] = useState(false);
@@ -33,6 +35,18 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
     
     return matchesSearch;
   });
+
+  // Filter existing words for the "Add Existing" feature
+  const filteredExistingWords = (allWords || []).filter(word => {
+    // Exclude words already in the list
+    if (words.some(w => w.id === word.id)) return false;
+    
+    // Filter by search term
+    if (!existingSearchTerm) return false;
+    
+    return word.maori.toLowerCase().includes(existingSearchTerm.toLowerCase()) ||
+           word.english.toLowerCase().includes(existingSearchTerm.toLowerCase());
+  }).slice(0, 50);
 
   // Start editing a word
   const startEditing = (word) => {
@@ -380,7 +394,7 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
             className="add-word-btn"
             onClick={toggleAddForm}
           >
-            {showAddForm ? 'Cancel' : 'Add New Word'}
+            {showAddForm ? 'Cancel' : 'Add Word'}
           </button>
         </div>
       </div>
@@ -388,55 +402,145 @@ const VocabListEditor = ({ words, onAddWord, onUpdateWord, onDeleteWord, duplica
       {/* Add New Word Form */}
       {showAddForm && (
         <div className="add-word-form">
-          <h3>Add New Word</h3>
-          <div className="form-group">
-            <label>Māori</label>
-            <input
-              type="text"
-              value={newWord.maori}
-              onChange={(e) => handleNewWordChange('maori', e.target.value)}
-              placeholder="Māori word"
-            />
+          <div className="add-mode-tabs" style={{ display: 'flex', marginBottom: '15px', borderBottom: '1px solid #ddd' }}>
+            <button 
+              className={`tab-btn ${addMode === 'create' ? 'active' : ''}`}
+              onClick={() => setAddMode('create')}
+              style={{
+                padding: '10px 15px',
+                background: addMode === 'create' ? '#e6f7ff' : 'transparent',
+                border: 'none',
+                borderBottom: addMode === 'create' ? '2px solid #1890ff' : 'none',
+                fontWeight: addMode === 'create' ? 'bold' : 'normal',
+                cursor: 'pointer',
+                marginRight: '10px'
+              }}
+            >
+              Create New Word
+            </button>
+            <button 
+              className={`tab-btn ${addMode === 'existing' ? 'active' : ''}`}
+              onClick={() => setAddMode('existing')}
+              style={{
+                padding: '10px 15px',
+                background: addMode === 'existing' ? '#e6f7ff' : 'transparent',
+                border: 'none',
+                borderBottom: addMode === 'existing' ? '2px solid #1890ff' : 'none',
+                fontWeight: addMode === 'existing' ? 'bold' : 'normal',
+                cursor: 'pointer'
+              }}
+            >
+              Add Existing Word from Library
+            </button>
           </div>
-          <div className="form-group">
-            <label>English</label>
-            <input
-              type="text"
-              value={newWord.english}
-              onChange={(e) => handleNewWordChange('english', e.target.value)}
-              placeholder="English translation"
-            />
-          </div>
-          <div className="form-group">
-            <label>Example Sentence</label>
-            <input
-              type="text"
-              value={newWord.example}
-              onChange={(e) => handleNewWordChange('example', e.target.value)}
-              placeholder="Example sentence in Māori"
-            />
-          </div>
-          <div className="form-group">
-            <label>Example Translation</label>
-            <input
-              type="text"
-              value={newWord.exampleTranslation}
-              onChange={(e) => handleNewWordChange('exampleTranslation', e.target.value)}
-              placeholder="English translation of example"
-            />
-          </div>
-          <div className="form-group">
-            <label>Note (optional)</label>
-            <textarea
-              value={newWord.note}
-              onChange={(e) => handleNewWordChange('note', e.target.value)}
-              placeholder="Additional notes or contextual information"
-            />
-          </div>
-          <div className="form-actions">
-            <button onClick={handleAddNewWord} className="save-btn">Add Word</button>
-            <button onClick={toggleAddForm} className="cancel-btn">Cancel</button>
-          </div>
+
+          {addMode === 'create' ? (
+            <>
+              <h3>Add New Word</h3>
+              <div className="form-group">
+                <label>Māori</label>
+                <input
+                  type="text"
+                  value={newWord.maori}
+                  onChange={(e) => handleNewWordChange('maori', e.target.value)}
+                  placeholder="Māori word"
+                />
+              </div>
+              <div className="form-group">
+                <label>English</label>
+                <input
+                  type="text"
+                  value={newWord.english}
+                  onChange={(e) => handleNewWordChange('english', e.target.value)}
+                  placeholder="English translation"
+                />
+              </div>
+              <div className="form-group">
+                <label>Example Sentence</label>
+                <input
+                  type="text"
+                  value={newWord.example}
+                  onChange={(e) => handleNewWordChange('example', e.target.value)}
+                  placeholder="Example sentence in Māori"
+                />
+              </div>
+              <div className="form-group">
+                <label>Example Translation</label>
+                <input
+                  type="text"
+                  value={newWord.exampleTranslation}
+                  onChange={(e) => handleNewWordChange('exampleTranslation', e.target.value)}
+                  placeholder="English translation of example"
+                />
+              </div>
+              <div className="form-group">
+                <label>Note (optional)</label>
+                <textarea
+                  value={newWord.note}
+                  onChange={(e) => handleNewWordChange('note', e.target.value)}
+                  placeholder="Additional notes or contextual information"
+                />
+              </div>
+              <div className="form-actions">
+                <button onClick={handleAddNewWord} className="save-btn">Add Word</button>
+                <button onClick={toggleAddForm} className="cancel-btn">Cancel</button>
+              </div>
+            </>
+          ) : (
+            <>
+              <h3>Find Existing Word</h3>
+              <div className="form-group">
+                <label>Search Global Library</label>
+                <input
+                  type="text"
+                  value={existingSearchTerm}
+                  onChange={(e) => setExistingSearchTerm(e.target.value)}
+                  placeholder="Search for a word..."
+                  autoFocus
+                />
+                <div className="field-help">Search for words already in the system to add to this list.</div>
+              </div>
+
+              <div className="existing-words-results" style={{ maxHeight: '300px', overflowY: 'auto', border: '1px solid #eee', borderRadius: '4px', marginTop: '10px' }}>
+                {existingSearchTerm ? (
+                  filteredExistingWords.length > 0 ? (
+                    <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                      {filteredExistingWords.map(word => (
+                        <li key={word.id} style={{ padding: '10px', borderBottom: '1px solid #eee', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                          <div>
+                            <div style={{ fontWeight: 'bold' }}>{word.maori}</div>
+                            <div style={{ color: '#666', fontSize: '0.9em' }}>{word.english}</div>
+                            <div style={{ color: '#999', fontSize: '0.8em' }}>ID: {word.id}</div>
+                          </div>
+                          <button 
+                            onClick={() => onAddExistingWord(word)}
+                            style={{
+                              padding: '5px 10px',
+                              background: '#52c41a',
+                              color: 'white',
+                              border: 'none',
+                              borderRadius: '4px',
+                              cursor: 'pointer'
+                            }}
+                          >
+                            Add
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <div style={{ padding: '20px', textAlign: 'center', color: '#999' }}>No matching words found.</div>
+                  )
+                ) : (
+                  <div style={{ padding: '20px', textAlign: 'center', color: '#999' }}>Type to search for existing words...</div>
+                )}
+              </div>
+              
+              <div className="form-actions" style={{ marginTop: '15px' }}>
+                <button onClick={toggleAddForm} className="cancel-btn">Close</button>
+              </div>
+            </>
+          )}
         </div>
       )}
 

@@ -78,7 +78,7 @@ export const ResourcesProvider = ({ children }) => {
   // Reset resources re-fetches the data
   const resetResources = () => {
     setIsLoading(true);
-    fetchResources().then(data => {
+    fetchResources(true).then(data => {
       setResources(data);
       const uniqueCategories = [...new Set(data.map(r => r.category))].map(id => ({
         id,

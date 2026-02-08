@@ -348,7 +348,19 @@ const VocabDebugPage = () => {
   // Add a new word to the current list
   const handleAddWord = (newWord) => {
     // Generate an ID for the new word - typically prefixed with 'w-'
-    const baseId = 'w-' + newWord.maori.toLowerCase().replace(/[^a-z0-9]/g, '-');
+    let normalizedMaori = newWord.maori.toLowerCase();
+    
+    // Replace macrons with double vowels
+    const macronMap = {
+      'ā': 'aa', 'ē': 'ee', 'ī': 'ii', 'ō': 'oo', 'ū': 'uu'
+    };
+    
+    // Iterate through map and replace all occurrences
+    Object.keys(macronMap).forEach(macron => {
+       normalizedMaori = normalizedMaori.split(macron).join(macronMap[macron]);
+    });
+    
+    const baseId = 'w-' + normalizedMaori.replace(/[^a-z0-9]/g, '-');
     let newId = baseId;
 
     // Check if the ID already exists and append a number if needed
@@ -601,7 +613,42 @@ const VocabDebugPage = () => {
 
           <VocabListEditor
             words={wordsData}
+            allWords={words}
             onAddWord={handleAddWord}
+            onAddExistingWord={(word) => {
+              // Add existing word to the current list
+              if (selectedList && word) {
+                // Check if already in list
+                if (selectedList.wordIds.includes(word.id)) {
+                  setToast({
+                    show: true,
+                    message: 'Word is already in this list',
+                    type: 'warning'
+                  });
+                  return;
+                }
+
+                const updatedList = {
+                  ...selectedList,
+                  wordIds: [...selectedList.wordIds, word.id]
+                };
+                updateList(updatedList);
+                setSelectedList(updatedList);
+
+                // Update local state
+                const updatedWords = [...wordsData, word].sort((a, b) =>
+                  a.maori.localeCompare(b.maori)
+                );
+                setWordsData(updatedWords);
+                setShowJsonExport(false);
+
+                setToast({
+                  show: true,
+                  message: 'Existing word added to list',
+                  type: 'success'
+                });
+              }
+            }}
             onUpdateWord={handleUpdateWord}
             onDeleteWord={handleDeleteWord}
             duplicateWordIds={duplicateWordIds}
