@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
-import { fetchGlossaryTerms } from '../data/glossary';
+import { fetchGlossaryData } from '../data/glossary';
 
 /**
  * GrammarTermsContext
@@ -21,6 +21,7 @@ export const useGrammarTerms = () => useContext(GrammarTermsContext);
 export const GrammarTermsProvider = ({ children }) => {
   // Initialize with empty array
   const [terms, setTerms] = useState([]);
+  const [hierarchy, setHierarchy] = useState({});
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -30,30 +31,32 @@ export const GrammarTermsProvider = ({ children }) => {
   // Track if temporary changes have been made
   const [hasTemporaryChanges, setHasTemporaryChanges] = useState(false);
 
-  // Fetch terms on mount
+  // Fetch terms and hierarchy on mount
   useEffect(() => {
     let mounted = true;
 
-    const loadTerms = async () => {
+    const loadData = async () => {
       try {
         setIsLoading(true);
-        const data = await fetchGlossaryTerms();
+        // Use the new combined fetch function
+        const { terms: termsData, hierarchy: hierarchyData } = await fetchGlossaryData();
 
         if (mounted) {
-          setTerms(data);
-          originalTermsRef.current = JSON.parse(JSON.stringify(data)); // Deep copy to prevent ref mutation
+          setTerms(termsData);
+          setHierarchy(hierarchyData);
+          originalTermsRef.current = JSON.parse(JSON.stringify(termsData)); // Deep copy to prevent ref mutation
           setIsLoading(false);
         }
       } catch (err) {
         if (mounted) {
-          console.error("Failed to load grammar terms:", err);
+          console.error("Failed to load grammar data:", err);
           setError(err);
           setIsLoading(false);
         }
       }
     };
 
-    loadTerms();
+    loadData();
 
     return () => {
       mounted = false;
@@ -66,15 +69,51 @@ export const GrammarTermsProvider = ({ children }) => {
     setHasTemporaryChanges(true);
   };
 
-  const updateTerm = (updatedTerm) => {
+  const updateTerm = (updatedTerm, originalId = null) => {
+    // If originalId is provided, look for that. Otherwise assume ID hasn't changed.
+    const searchId = originalId || updatedTerm.id;
+    
     setTerms(prev =>
-      prev.map(term => term.id === updatedTerm.id ? updatedTerm : term)
+      prev.map(term => term.id === searchId ? updatedTerm : term)
     );
+    
+    // If the ID changed, we also need to update the hierarchy to reference the new ID
+    if (originalId && originalId !== updatedTerm.id) {
+       setHierarchy(prevHierarchy => {
+         const newHierarchy = { ...prevHierarchy };
+         let hierarchyChanged = false;
+         
+         // 1. Update keys (if the term is a parent)
+         if (newHierarchy[originalId]) {
+           newHierarchy[updatedTerm.id] = newHierarchy[originalId];
+           delete newHierarchy[originalId];
+           hierarchyChanged = true;
+         }
+         
+         // 2. Update values (if the term is a child)
+         for (const parentId in newHierarchy) {
+           if (newHierarchy[parentId].includes(originalId)) {
+             newHierarchy[parentId] = newHierarchy[parentId].map(id => 
+               id === originalId ? updatedTerm.id : id
+             );
+             hierarchyChanged = true;
+           }
+         }
+         
+         return hierarchyChanged ? newHierarchy : prevHierarchy;
+       });
+    }
+
     setHasTemporaryChanges(true);
   };
 
   const deleteTerm = (termId) => {
     setTerms(prev => prev.filter(term => term.id !== termId));
+    setHasTemporaryChanges(true);
+  };
+
+  const updateHierarchy = (newHierarchy) => {
+    setHierarchy(newHierarchy);
     setHasTemporaryChanges(true);
   };
 
@@ -86,7 +125,7 @@ export const GrammarTermsProvider = ({ children }) => {
       setHasTemporaryChanges(false);
     } else {
       // Fallback if cache empty (shouldn't happen if loaded)
-      fetchGlossaryTerms().then(data => {
+      fetchGlossaryData().then(({ terms: data }) => {
         setTerms(data);
         originalTermsRef.current = data;
         setHasTemporaryChanges(false);
@@ -137,11 +176,13 @@ export const GrammarTermsProvider = ({ children }) => {
   return (
     <GrammarTermsContext.Provider value={{
       terms,
+      hierarchy,
       isLoading,
       error,
       hasTemporaryChanges,
       addTerm,
       updateTerm,
+      updateHierarchy,
       deleteTerm,
       resetTerms,
       findTermById,

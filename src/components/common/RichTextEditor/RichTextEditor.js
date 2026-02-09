@@ -75,7 +75,7 @@ function escapeCustomLinks(markdown) {
   if (!markdown) return '';
   
   // Match the full custom link pattern [[type|...|...]]
-  return markdown.replace(/\[\[(ref|vocab|word).*?\]\]/g, (match) => {
+  return markdown.replace(/\[\[\s*(ref|vocab|word|resource).*?\]\]/g, (match) => {
     // First, unescape any existing escaped pipes to normalize
     // We handle both backslash escapes and HTML entities to be safe
     const unescaped = match

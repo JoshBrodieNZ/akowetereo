@@ -145,9 +145,19 @@
   background-color: var(--color-background);
 }
 
-/* Additional fields */
-.additional-fields {
-  margin-top: 1rem;
+
+.parent-select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: white;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.parent-select option {
+  padding: 0.5rem;
 }
 
 /* Elements section styles */

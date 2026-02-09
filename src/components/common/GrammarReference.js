@@ -1,13 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { findTermById, getHierarchyLevel, isParentTerm, getChildIds, termsHierarchy } from '../../data/glossary'; // Added missing imports
+import { findTermById, getHierarchyLevel, isParentTerm, getChildIds } from '../../data/glossary'; // Added missing imports
 import useGlossary from '../../hooks/useGlossary';
 import './GrammarReference.css';
 
 const GrammarReference = () => {
   const { termId } = useParams();
   const navigate = useNavigate();
-  const { openGlossary, closeGlossary, isOpen, activeTerm, isExpanded, glossaryData, searchTerms, hasTemporaryChanges } = useGlossary();
+  const { openGlossary, closeGlossary, isOpen, activeTerm, isExpanded, glossaryData, searchTerms, hasTemporaryChanges, termsHierarchy } = useGlossary();
   const [searchQuery, setSearchQuery] = useState('');
   const [collapsedSections, setCollapsedSections] = useState({});
   const [allExpanded, setAllExpanded] = useState(true);
@@ -100,7 +100,7 @@ const GrammarReference = () => {
     const standaloneTermsFromLevel = [];
     
     terms.forEach(term => {
-      const level = getHierarchyLevel(term.id);
+      const level = getHierarchyLevel(term.id, termsHierarchy);
       
       // Handle standalone terms separately
       if (level === -1) {
@@ -118,10 +118,21 @@ const GrammarReference = () => {
     
     // Get top-level terms (level 0 - these are the roots of our hierarchy like 'tumu', 'sentence-structure', 'punga')
     // Ensure we're only including terms that are explicitly defined as top-level in the hierarchy
-    const topLevelTerms = (termsByLevel[0] || []).filter(term => {
+    let topLevelTerms = (termsByLevel[0] || []).filter(term => {
       // Only include terms that are explicitly defined as parents in the hierarchy
-      return Object.keys(termsHierarchy).includes(term.id);
+      return termsHierarchy && Object.keys(termsHierarchy).includes(term.id);
     });
+    
+    // Sort top-level terms by the order of keys in the hierarchy object
+    if (termsHierarchy) {
+      const hierarchyKeys = Object.keys(termsHierarchy);
+      topLevelTerms.sort((a, b) => {
+        const indexA = hierarchyKeys.indexOf(a.id);
+        const indexB = hierarchyKeys.indexOf(b.id);
+        if (indexA !== -1 && indexB !== -1) return indexA - indexB;
+        return 0;
+      });
+    }
     
     // Get mid-level terms (level 1 - direct children of root categories)
     const midLevelTerms = termsByLevel[1] || [];
@@ -146,10 +157,17 @@ const GrammarReference = () => {
     const childTermsByParent = {};
     terms.forEach(term => {
       // Check if this term is a parent in the hierarchy
-      if (isParentTerm(term.id)) {
-        const childTermIds = getChildIds(term.id);
+      if (isParentTerm(term.id, termsHierarchy)) {
+        const childTermIds = getChildIds(term.id, termsHierarchy);
         if (childTermIds.length > 0) {
-          childTermsByParent[term.id] = terms.filter(t => childTermIds.includes(t.id));
+          // Filter AND sort children based on the order in childTermIds
+          const children = terms.filter(t => childTermIds.includes(t.id));
+          children.sort((a, b) => {
+             const indexA = childTermIds.indexOf(a.id);
+             const indexB = childTermIds.indexOf(b.id);
+             return indexA - indexB;
+          });
+          childTermsByParent[term.id] = children;
         }
       }
     });
@@ -165,7 +183,7 @@ const GrammarReference = () => {
       if (!parentId) return;
       
       // Make sure parent is a level 2 term
-      const parentLevel = getHierarchyLevel(parentId);
+      const parentLevel = getHierarchyLevel(parentId, termsHierarchy);
       if (parentLevel === 2) {
         if (!level4ByLevel3Parent[parentId]) {
           level4ByLevel3Parent[parentId] = [];
@@ -319,7 +337,7 @@ const GrammarReference = () => {
                   ) : null;
                 })()}
                 <p className="term-definition">{term.shortDefinition}</p>
-                <button className="read-more-btn">Read More</button>
+                <button className="read-more-btn">View Term</button>
               </div>
             ))}
           </div>
@@ -439,7 +457,7 @@ const GrammarReference = () => {
                             </div>
                           )}
                           
-                          <button className="read-more-btn">Read More</button>
+                          <button className="read-more-btn">View Term</button>
                         </div>
                       );
                     })}
@@ -468,7 +486,7 @@ const GrammarReference = () => {
                     <h3>{term.term}</h3>
                     {term.maoriTerm && <p className="maori-term">{term.maoriTerm}</p>}
                     <p className="term-definition">{term.shortDefinition}</p>
-                    <button className="read-more-btn">Read More</button>
+                    <button className="read-more-btn">View Term</button>
                   </div>
                 ))}
               </div>

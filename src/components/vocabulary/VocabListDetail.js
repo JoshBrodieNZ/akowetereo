@@ -20,6 +20,7 @@ const VocabListDetail = () => {
   const [wordCount, setWordCount] = useState(10);
   const [includeKnown, setIncludeKnown] = useState(false);
   const [viewMode, setViewMode] = useState('grid'); // 'grid' or 'list'
+  const [searchTerm, setSearchTerm] = useState('');
 
   // Use the context's list rather than imported function
   const vocabList = lists.find(list => list.id === listId);
@@ -61,6 +62,17 @@ const VocabListDetail = () => {
   const filteredWords = includeKnown
     ? listWords
     : listWords.filter(word => !knownWords.includes(word.id));
+
+  // Search functionality
+  
+  const filteredListWords = listWords.filter(word => {
+    if (!searchTerm) return true;
+    const lowerTerm = searchTerm.toLowerCase();
+    return (
+      word.maori.toLowerCase().includes(lowerTerm) ||
+      word.english.toLowerCase().includes(lowerTerm)
+    );
+  });
 
   // Start practice session with selected settings
   const startPractice = () => {
@@ -169,52 +181,69 @@ const VocabListDetail = () => {
       <div className="words-browser">
         <div className="browser-header">
           <h3>Browse Words</h3>
-          <div className="view-toggle">
-            <button
-              className={`toggle-btn ${viewMode === 'grid' ? 'active' : ''}`}
-              onClick={() => setViewMode('grid')}
-            >
-              Grid
-            </button>
-            <button
-              className={`toggle-btn ${viewMode === 'list' ? 'active' : ''}`}
-              onClick={() => setViewMode('list')}
-            >
-              List
-            </button>
+          <div className="browser-controls">
+            <div className="search-container">
+              <input
+                type="text"
+                placeholder="Search words..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="search-input"
+              />
+            </div>
+            <div className="view-toggle">
+              <button
+                className={`toggle-btn ${viewMode === 'grid' ? 'active' : ''}`}
+                onClick={() => setViewMode('grid')}
+              >
+                Grid
+              </button>
+              <button
+                className={`toggle-btn ${viewMode === 'list' ? 'active' : ''}`}
+                onClick={() => setViewMode('list')}
+              >
+                List
+              </button>
+            </div>
           </div>
         </div>
 
         <div className={`words-container ${viewMode}`}>
-          {listWords.map(word => {
-            const isKnown = knownWords.includes(word.id);
-            const isLearning = learningWords.includes(word.id);
+          {filteredListWords.length > 0 ? (
+            filteredListWords.map(word => {
+              const isKnown = knownWords.includes(word.id);
+              const isLearning = learningWords.includes(word.id);
 
-            return (
-              <div
-                key={word.id}
-                className={`word-card ${isKnown ? 'known' : ''} ${isLearning ? 'learning' : ''}`}
-              >
-                <div className="word-content">
-                  <h4 className="word-maori">{word.maori}</h4>
-                  <div className="word-english"><MarkdownWithGlossary text={word.english} /></div>
+              return (
+                <div
+                  key={word.id}
+                  className={`word-card ${isKnown ? 'known' : ''} ${isLearning ? 'learning' : ''}`}
+                >
+                  <div className="word-content">
+                    <h4 className="word-maori">{word.maori}</h4>
+                    <div className="word-english"><MarkdownWithGlossary text={word.english} /></div>
 
-                  {viewMode === 'list' && word.example && (
-                    <div className="word-example">
-                      <div className="example-text"><MarkdownWithGlossary text={`"${word.example}"`} /></div>
-                      <div className="example-translation"><MarkdownWithGlossary text={`"${word.exampleTranslation}"`} /></div>
-                      {word.note && word.note.trim() && (
-                        <div className="word-notes"><MarkdownWithGlossary text={word.note} /></div>
-                      )}
-                    </div>
-                  )}
+                    {viewMode === 'list' && word.example && (
+                      <div className="word-example">
+                        <div className="example-text"><MarkdownWithGlossary text={`"${word.example}"`} /></div>
+                        <div className="example-translation"><MarkdownWithGlossary text={`"${word.exampleTranslation}"`} /></div>
+                        {word.note && word.note.trim() && (
+                          <div className="word-notes"><MarkdownWithGlossary text={word.note} /></div>
+                        )}
+                      </div>
+                    )}
 
-                  {isKnown && <span className="status-badge known">Known</span>}
-                  {isLearning && <span className="status-badge learning">Learning</span>}
+                    {isKnown && <span className="status-badge known">Known</span>}
+                    {isLearning && <span className="status-badge learning">Learning</span>}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })
+          ) : (
+            <div className="no-words-found">
+              <p>No words match your search.</p>
+            </div>
+          )}
         </div>
       </div>
     </div>

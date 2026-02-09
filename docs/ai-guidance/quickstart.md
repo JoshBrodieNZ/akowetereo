@@ -173,7 +173,7 @@ text: `Use the [[vocab|list name|list-id]] syntax to link to vocabulary lists.`
 
 Example:
 ```javascript
-text: `In [[ref|te reo Māori|rerenga]], [[ref|verbal sentences|verbal-sentence]] typically follow a different pattern than English. 
+text: `In [[ref|te reo Māori|rerenga]], [[ref|verbal sentences|reremahi]] typically follow a different pattern than English. 
 
 Check out the [[vocab|Common Verbs|common-verbs]] vocabulary list to learn more.`
 ```

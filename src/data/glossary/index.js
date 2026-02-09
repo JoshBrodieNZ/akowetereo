@@ -4,63 +4,20 @@ import { getVersion } from '../../utils/version';
 // It also includes stream-aware functions for navigating lessons within streams
 
 // Hierarchy definitions
-export const termsHierarchy = {
-  // Root level categories (Level 0 - top of hierarchy) 
-  'tumu': ['tuingoa', 'tumahi', 'tuahua', 'tupatai'],
-  'sentence-constituents': ['aho', 'kianga', 'rerenga'],
-  'punga': ['puingoa', 'pumahi', 'puhono', 'puwahi', 'adverbial-particles', 'puhea', 'puriro'],
+// Hierarchy definitions
+// termsHierarchy is now fetched dynamically via fetchGlossaryHierarchy
+// and passed to helper functions as an argument.
 
-  // Level 1 categories (children of root terms)
-  'tuingoa': ['tuwahi', 'tukapi'],
-  'tumahi': ['tumahi-whiti', 'tumahi-poro', 'tumahi-ahua', 'tumahi-oti', 'verb-classification'],
-  'tuahua': [], // Has no child terms currently
-  'tupatai': [], // Has no child terms currently
-  'tukapi': ['tukapi-riro', 'demonstrative-pronouns'], // Has tukapi-riro as a child term
-
-  'kianga': ['kianga-tuingoa', 'kianga-tumahi', 'kianga-puhono', 'kianga-tuke', 'kianga-tuahua'],
-  'rerenga': [
-    'verbal-sentence', 'nominal-sentence', // Direct mappings
-    'reremama', 'rerepuhui', 'rerehaoho', 'rerehanga', 'rerepātai', 'rerewhakahau', 'rerepatai'
-  ],
-  'aho': ['aho-motuhake', 'aho-whakawhirinaki', 'predicate-subject-comment'],
-  'sentence-components': [],
-
-  // Children of punga (particles) - Level 1
-  'puingoa': ['pumau'],
-  'pumahi': ['ai'],
-  'puwahi': [],
-  'adverbial-particles': ['adverbial-manner', 'adverbial-directional', 'adverbial-emphatic'],
-  'adverbial-manner': ['ke', 'kau', 'noa', 'rawa', 'tonu'],
-  'adverbial-directional': ['mai', 'atu', 'ake', 'iho'],
-  'adverbial-emphatic': ['ano', 'hoki', 'koia', 'koa', 'rapea'],
-  'puhea': [],
-  'puhono': ['puriro'],
-  'puriro': [],
-
-  // Level 2 categories (grandchildren of root terms)
-  // Children of aho (level 1 under sentence-structure)
-  'aho-whakawhirinaki': ['aho-tuingoa', 'aho-tuke', 'aho-whakamahuki'],
-
-  // Children of puingoa (level 1 under punga)
-  'pumau': ['demonstrative-determiners', 'putohu'],
-
-  // Additional relationships based on term files
-  'verbal-sentence': [], // rerenga-mahi
-  'nominal-sentence': [], // rerenga-ingoa
-  'kianga-tuingoa': [], // Noun phrases
-  'kianga-tumahi': [], // Verb phrases
-  'kianga-puhono': [] // Prepositional phrases
-};
 
 // INITIAL EMPTY STATE
 // This will be populated by the Context via fetch
 export const glossaryData = [];
 
 /**
- * Fetch glossary terms from the JSON file
- * @returns {Promise<Array>}
+ * Fetch combined glossary data (terms and hierarchy) from the JSON file
+ * @returns {Promise<{terms: Array, hierarchy: Object}>}
  */
-export const fetchGlossaryTerms = async () => {
+export const fetchGlossaryData = async () => {
   try {
     const version = await getVersion();
     const response = await fetch(`/data/glossary.json?v=${version}`);
@@ -68,11 +25,40 @@ export const fetchGlossaryTerms = async () => {
       throw new Error(`Failed to load glossary: ${response.status} ${response.statusText}`);
     }
     const data = await response.json();
-    return data;
+    
+    // Support both old (array) and new (combined object) formats
+    if (Array.isArray(data)) {
+      // Legacy format: just terms in glossary.json, hierarchy via separate fetch (not handled here)
+      // We should probably warn or handle this if we encounter it, but for now duplicate logic below
+      return { terms: data, hierarchy: {} };
+    } else if (data.content && data.hierarchy) {
+      // New combined format
+      return { terms: data.content, hierarchy: data.hierarchy };
+    }
+    
+    return { terms: [], hierarchy: {} };
   } catch (error) {
-    console.error('Error fetching glossary terms:', error);
-    return [];
+    console.error('Error fetching glossary data:', error);
+    return { terms: [], hierarchy: {} };
   }
+};
+
+/**
+ * Fetch glossary terms from the JSON file (wrapper for backward compatibility)
+ * @returns {Promise<Array>}
+ */
+export const fetchGlossaryTerms = async () => {
+  const { terms } = await fetchGlossaryData();
+  return terms;
+};
+
+/**
+ * Fetch glossary hierarchy from the JSON file (wrapper for backward compatibility)
+ * @returns {Promise<Object>}
+ */
+export const fetchGlossaryHierarchy = async () => {
+  const { hierarchy } = await fetchGlossaryData();
+  return hierarchy;
 };
 
 /**
@@ -92,8 +78,8 @@ export const findTermById = (id, terms = glossaryData) => {
  * @param {string} termId - The term ID to check
  * @returns {boolean} - True if the term is a parent in the hierarchy
  */
-export const isParentTerm = (termId) => {
-  return !!termsHierarchy[termId] && termsHierarchy[termId].length > 0;
+export const isParentTerm = (termId, hierarchy = {}) => {
+  return !!hierarchy[termId] && hierarchy[termId].length > 0;
 };
 
 /**
@@ -101,9 +87,9 @@ export const isParentTerm = (termId) => {
  * @param {string} parentId - The parent term ID
  * @returns {Array} - Array of child term IDs
  */
-export const getChildIds = (parentId) => {
+export const getChildIds = (parentId, hierarchy = {}) => {
   if (!parentId) return [];
-  return termsHierarchy[parentId] || [];
+  return hierarchy[parentId] || [];
 };
 
 /**
@@ -112,8 +98,8 @@ export const getChildIds = (parentId) => {
  * @param {Array} [terms=glossaryData] - Terms list
  * @returns {Array} - Array of child term objects
  */
-export const getChildTerms = (parentId, terms = glossaryData) => {
-  const childIds = getChildIds(parentId);
+export const getChildTerms = (parentId, terms = glossaryData, hierarchy = {}) => {
+  const childIds = getChildIds(parentId, hierarchy);
   return terms.filter(term => childIds.includes(term.id));
 };
 
@@ -122,12 +108,12 @@ export const getChildTerms = (parentId, terms = glossaryData) => {
  * @param {string} childId - The child term ID
  * @returns {string|null} - Parent term ID or null if no parent
  */
-export const findParentId = (childId) => {
+export const findParentId = (childId, hierarchy = {}) => {
   if (!childId) return null;
   // First check if we need to map the ID (for terms with different import names vs IDs)
   const idToCheck = childId;
 
-  for (const [parentId, children] of Object.entries(termsHierarchy)) {
+  for (const [parentId, children] of Object.entries(hierarchy)) {
     if (children.includes(idToCheck)) {
       return parentId;
     }
@@ -141,8 +127,8 @@ export const findParentId = (childId) => {
  * @param {Array} [terms=glossaryData] - Terms list
  * @returns {Object|null} - The parent term object if found, null otherwise
  */
-export const getParentTerm = (childId, terms = glossaryData) => {
-  const parentId = findParentId(childId);
+export const getParentTerm = (childId, terms = glossaryData, hierarchy = {}) => {
+  const parentId = findParentId(childId, hierarchy);
   return parentId ? findTermById(parentId, terms) : null;
 };
 
@@ -151,7 +137,7 @@ export const getParentTerm = (childId, terms = glossaryData) => {
  * @param {string} termId - The term ID
  * @returns {Array} - Array of ancestor term IDs in order from top to bottom
  */
-export const getAncestorIds = (termId) => {
+export const getAncestorIds = (termId, hierarchy = {}) => {
   const result = [];
   let currentId = termId;
 
@@ -160,7 +146,7 @@ export const getAncestorIds = (termId) => {
   let depth = 0;
 
   while (depth < maxDepth) {
-    const parentId = findParentId(currentId);
+    const parentId = findParentId(currentId, hierarchy);
     if (!parentId) break;
 
     result.unshift(parentId); // Add to beginning of array
@@ -177,8 +163,8 @@ export const getAncestorIds = (termId) => {
  * @param {Array} [terms=glossaryData] - Terms list
  * @returns {Array} - Array of ancestor term objects in order from top to bottom
  */
-export const getAncestorPath = (termId, terms = glossaryData) => {
-  const ancestorIds = getAncestorIds(termId);
+export const getAncestorPath = (termId, terms = glossaryData, hierarchy = {}) => {
+  const ancestorIds = getAncestorIds(termId, hierarchy);
   return ancestorIds.map(id => findTermById(id, terms));
 };
 
@@ -188,17 +174,17 @@ export const getAncestorPath = (termId, terms = glossaryData) => {
  * @param {Array} [terms=glossaryData] - Terms list
  * @returns {Array} - Array of all descendant term objects
  */
-export const getAllDescendants = (parentId, terms = glossaryData) => {
-  if (!parentId || !termsHierarchy[parentId]) return [];
+export const getAllDescendants = (parentId, terms = glossaryData, hierarchy = {}) => {
+  if (!parentId || !hierarchy[parentId]) return [];
 
   // Get immediate children  
-  const childIds = termsHierarchy[parentId] || [];
+  const childIds = hierarchy[parentId] || [];
   const descendants = [...childIds];
 
   // Get descendants of each child recursively
   childIds.forEach(childId => {
     if (childId) {
-      const childDescendants = _getAllDescendantIds(childId);
+      const childDescendants = _getAllDescendantIds(childId, hierarchy);
       descendants.push(...childDescendants);
     }
   });
@@ -208,12 +194,12 @@ export const getAllDescendants = (parentId, terms = glossaryData) => {
 };
 
 // Helper for ID recursion
-const _getAllDescendantIds = (parentId) => {
-  if (!parentId || !termsHierarchy[parentId]) return [];
-  const childIds = termsHierarchy[parentId] || [];
+const _getAllDescendantIds = (parentId, hierarchy = {}) => {
+  if (!parentId || !hierarchy[parentId]) return [];
+  const childIds = hierarchy[parentId] || [];
   const allIds = [...childIds];
   childIds.forEach(id => {
-    allIds.push(..._getAllDescendantIds(id));
+    allIds.push(..._getAllDescendantIds(id, hierarchy));
   });
   return allIds;
 };
@@ -223,14 +209,14 @@ const _getAllDescendantIds = (parentId) => {
  * @param {string} termId - The term ID
  * @returns {number} - The hierarchy level (0 = root level with no parents)
  */
-export const getHierarchyLevel = (termId) => {
-  const isExplicitTopLevel = Object.keys(termsHierarchy).includes(termId);
+export const getHierarchyLevel = (termId, hierarchy = {}) => {
+  const isExplicitTopLevel = Object.keys(hierarchy).includes(termId);
 
-  if (!isExplicitTopLevel && !Object.values(termsHierarchy).flat().includes(termId)) {
+  if (!isExplicitTopLevel && !Object.values(hierarchy).flat().includes(termId)) {
     return -1; // Not in hierarchy at all (standalone term)
   }
 
-  return getAncestorIds(termId).length;
+  return getAncestorIds(termId, hierarchy).length;
 };
 
 /**
@@ -238,11 +224,11 @@ export const getHierarchyLevel = (termId) => {
  * @param {Array} [terms=glossaryData] - Terms list
  * @returns {Object} - Object with keys for each level containing arrays of terms
  */
-export const getTermsByHierarchyLevel = (terms = glossaryData) => {
+export const getTermsByHierarchyLevel = (terms = glossaryData, hierarchy = {}) => {
   const result = {};
 
   terms.forEach(term => {
-    const level = getHierarchyLevel(term.id);
+    const level = getHierarchyLevel(term.id, hierarchy);
     if (!result[level]) {
       result[level] = [];
     }
@@ -259,7 +245,7 @@ export const getTermsByHierarchyLevel = (terms = glossaryData) => {
  * @param {Array} [terms=glossaryData] - The terms list to search
  * @returns {Array} - Array of matching term objects, including relevant context terms
  */
-export const searchTerms = (query, terms = glossaryData) => {
+export const searchTerms = (query, terms = glossaryData, hierarchy = {}) => {
   if (!query) return [];
 
   // Convert to lowercase for case-insensitive matching
@@ -272,8 +258,11 @@ export const searchTerms = (query, terms = glossaryData) => {
 
   // Step 1: Find all direct matches, separating by priority
   terms.forEach(term => {
-    // Check for name match (highest priority)
-    if (term.term && term.term.toLowerCase().includes(lowerQuery)) {
+    // Check for name match or alias match (highest priority)
+    const nameMatch = term.term && term.term.toLowerCase().includes(lowerQuery);
+    const aliasMatch = term.aliases && Array.isArray(term.aliases) && term.aliases.some(alias => alias.toLowerCase().includes(lowerQuery));
+    
+    if (nameMatch || aliasMatch) {
       nameMatches.push(term);
     }
     // Check for content match if not already added as a name match
@@ -285,7 +274,7 @@ export const searchTerms = (query, terms = glossaryData) => {
   // Step 2: Add ancestors (parent terms and their parents) for context
   [...nameMatches, ...contentMatches].forEach(term => {
     // Get ancestor IDs from the hierarchy
-    const ancestorIds = getAncestorIds(term.id);
+    const ancestorIds = getAncestorIds(term.id, hierarchy);
 
     // Add all ancestors
     ancestorIds.forEach(ancestorId => {
@@ -296,7 +285,7 @@ export const searchTerms = (query, terms = glossaryData) => {
     });
 
     // Also add direct parent
-    const parentId = findParentId(term.id);
+    const parentId = findParentId(term.id, hierarchy);
     if (parentId) {
       const parent = findTermById(parentId, terms);
       if (parent) {
@@ -360,6 +349,13 @@ function isContentMatch(term, query) {
   // Check related terms (ids)
   if (term.relatedTerms && term.relatedTerms.length > 0) {
     if (term.relatedTerms.some(id => id.toLowerCase().includes(query))) {
+      return true;
+    }
+  }
+
+  // Check aliases
+  if (term.aliases && Array.isArray(term.aliases)) {
+    if (term.aliases.some(alias => alias.toLowerCase().includes(query))) {
       return true;
     }
   }

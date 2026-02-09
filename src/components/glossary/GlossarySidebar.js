@@ -17,11 +17,31 @@ const GlossarySidebar = () => {
     sidebarView,
     setSidebarView,
     findTermById,
-    hasTemporaryChanges
+    hasTemporaryChanges,
+    getListScrollPos,
+    setListScrollPos
   } = useGlossary();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [showCopyFeedback, setShowCopyFeedback] = useState(false);
+
+  // Refs for scroll position management
+  const contentRef = React.useRef(null);
+  const isRestoring = React.useRef(false);
+
+  // Restore scroll position when switching back to list view
+  React.useLayoutEffect(() => {
+    if (sidebarView === 'list' && contentRef.current) {
+      isRestoring.current = true;
+      contentRef.current.scrollTop = getListScrollPos();
+      // Small timeout to allow potential browser scroll events to settle
+      setTimeout(() => {
+        if (isRestoring.current) {
+          isRestoring.current = false;
+        }
+      }, 100);
+    }
+  }, [sidebarView, getListScrollPos]);
 
   // Helper function to highlight search matches in text
   const highlightMatch = useCallback((text, query) => {
@@ -104,6 +124,11 @@ const GlossarySidebar = () => {
   };
 
   const handleTermClick = (term) => {
+    // Save scroll position before navigating away if coming from list view
+    if (sidebarView === 'list' && contentRef.current) {
+      setListScrollPos(contentRef.current.scrollTop);
+    }
+
     setActiveTerm(term);
     setSearchQuery('');
     setSidebarView('detail');
@@ -212,6 +237,12 @@ const GlossarySidebar = () => {
     );
   };
 
+  const handleScroll = (e) => {
+    if (sidebarView === 'list' && !isRestoring.current) {
+      setListScrollPos(e.target.scrollTop);
+    }
+  };
+
   return (
     <div className={`glossary-sidebar ${isOpen ? 'open' : ''} ${isExpanded ? 'expanded' : ''}`}>
       {/* Removed the expand toggle button from here */}
@@ -260,7 +291,11 @@ const GlossarySidebar = () => {
         )}
       </div>
 
-      <div className="glossary-content">
+      <div 
+        className="glossary-content" 
+        ref={contentRef}
+        onScroll={handleScroll}
+      >
         {sidebarView === 'detail' && activeTerm && (
           <GlossaryTermDetail term={activeTerm} />
         )}

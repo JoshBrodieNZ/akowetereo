@@ -4,14 +4,15 @@ import { getTermsByHierarchyLevel } from '../../../data/glossary';
 import { useGrammarTerms } from '../../../contexts/GrammarTermsContext';
 import GrammarSelector from './GrammarSelector';
 import GrammarTermEditor from './GrammarTermEditor';
+import InteractiveSentenceEditor from '../lessons/InteractiveSentenceEditor';
 import Toast from '../../ui/Toast';
-import { formatGrammarTermToJson, formatAllGrammarTermsToJson } from '../../../utils/debug/codeFormatter';
+import { formatGrammarTermToJson, formatAllGrammarTermsToJson, formatCombinedGlossaryToJson, formatGrammarTermToMarkdown, formatFullHierarchyToMarkdown } from '../../../utils/debug/codeFormatter';
 import { isOldFormatTerm, migrateGlossaryTerm } from '../../../utils/migration/glossaryMigration';
 import './GrammarDebugPage.css';
 
 const GrammarDebugPage = () => {
   const navigate = useNavigate();
-  const { terms, addTerm, updateTerm, hasTemporaryChanges} = useGrammarTerms();
+  const { terms, hierarchy, addTerm, updateTerm, deleteTerm, updateHierarchy, hasTemporaryChanges} = useGrammarTerms();
   const [selectedTermId, setSelectedTermId] = useState(null);
   const [editedTerm, setEditedTerm] = useState(null);
   // Kept states for backward compatibility/safety, though mostly unused with the new instant-copy flow
@@ -134,6 +135,13 @@ const GrammarDebugPage = () => {
           explanation: 'Explain how this example demonstrates the concept.'
         };
         break;
+      case 'interactive-sentence':
+        newElement = {
+          ...newElement,
+          parts: [{ type: 'text', content: 'New Interactive Sentence' }],
+          translations: { 'New Interactive Sentence': 'Translation' }
+        };
+        break;
       default:
         break;
     }
@@ -253,9 +261,22 @@ const GrammarDebugPage = () => {
   
   // Handle changes to the edited term
   const handleTermChange = (updatedTerm) => {
+    // Check if ID is changing
+    const originalId = selectedTermId;
+    const newId = updatedTerm.id;
+
     setEditedTerm(updatedTerm);
-    // Update term in the context
-    updateTerm(updatedTerm);
+    
+    // Update term in the context, passing original ID so it knows which term to replace
+    // even if the new ID is different
+    updateTerm(updatedTerm, originalId);
+    
+    // If ID changed, update our selection state to match
+    if (originalId !== newId) {
+      setSelectedTermId(newId);
+      // Also update local storage if needed? No, that's just for persistence across reloads
+    }
+
     setShowExport(false);
   };
   
@@ -284,8 +305,18 @@ const GrammarDebugPage = () => {
     let successMsg = '';
 
     if (type === 'full') {
-      textToCopy = formatAllGrammarTermsToJson(terms);
-      successMsg = 'Full glossary JSON generated and copied to clipboard!';
+      textToCopy = formatCombinedGlossaryToJson(terms, hierarchy);
+      successMsg = 'Combined glossary JSON (hierarchy + content) generated and copied to clipboard!';
+    } else if (type === 'full-markdown') {
+      textToCopy = formatFullHierarchyToMarkdown(terms, hierarchy);
+      successMsg = 'Full glossary hierarchy (Markdown) generated and copied to clipboard!';
+    } else if (type === 'markdown') {
+      if (!editedTerm) {
+         setToast({ show: true, message: 'No term selected.', type: 'warning' });
+         return;
+      }
+      textToCopy = formatGrammarTermToMarkdown(editedTerm);
+      successMsg = 'Term Markdown generated and copied to clipboard!';
     } else {
       if (!editedTerm) {
          setToast({ show: true, message: 'No term selected.', type: 'warning' });
@@ -301,6 +332,173 @@ const GrammarDebugPage = () => {
     }
 
     copyToClipboard(textToCopy, successMsg);
+  };
+
+
+
+  const handleUpdateHierarchy = (newHierarchy) => {
+    updateHierarchy(newHierarchy);
+  };
+
+  const handleMoveTerm = (termId, direction) => {
+    // Helper to swap items in an array, handling invisible items
+    const swapInArray = (fullArray, itemId, direction) => {
+        console.log(`--- Reorder Debug: ${itemId} (${direction}) ---`);
+        console.log('Full Array (before):', fullArray);
+        
+        // 1. Get only the visible items (those that exist in terms)
+        const visibleItems = fullArray.filter(id => terms.some(t => t.id === id));
+        console.log('Visible Items:', visibleItems);
+        
+        const visibleIndex = visibleItems.indexOf(itemId);
+        console.log(`Visible Index of ${itemId}:`, visibleIndex);
+        
+        if (visibleIndex === -1) {
+            console.error('Item not found in visible items list!');
+            return fullArray; 
+        }
+        
+        let targetId = null;
+        if (direction === 'up') {
+            if (visibleIndex > 0) targetId = visibleItems[visibleIndex - 1];
+        } else {
+            if (visibleIndex < visibleItems.length - 1) targetId = visibleItems[visibleIndex + 1];
+        }
+        
+        console.log(`Target Swap ID: ${targetId || 'None (cannot move)'}`);
+        
+        if (!targetId) return fullArray; // Cannot move
+        
+        // 2. Find their real indices in the full array and swap
+        const realIndexA = fullArray.indexOf(itemId);
+        const realIndexB = fullArray.indexOf(targetId);
+        
+        console.log(`Real Indices - Source: ${realIndexA}, Target: ${realIndexB}`);
+        
+        const newArray = [...fullArray];
+        [newArray[realIndexA], newArray[realIndexB]] = [newArray[realIndexB], newArray[realIndexA]];
+        
+        console.log('Full Array (after swap):', newArray);
+        return newArray;
+    };
+
+    // 1. Find the parent array containing this termId (Children Reordering)
+    let parentIdFound = null;
+    let childrenArray = null;
+
+    // Check if it's a child of someone
+    for (const [parentId, children] of Object.entries(hierarchy)) {
+        if (children.includes(termId)) {
+            parentIdFound = parentId;
+            childrenArray = [...children]; // Copy
+            break;
+        }
+    }
+
+    if (parentIdFound) {
+      const newChildrenArray = swapInArray(childrenArray, termId, direction);
+      
+      // Update hierarchy with new children array
+      updateHierarchy({
+          ...hierarchy,
+          [parentIdFound]: newChildrenArray
+      });
+      return;
+    }
+    
+    // 2. If not found as a child, it might be a top-level root (Root Reordering)
+    if (Object.keys(hierarchy).includes(termId)) {
+        console.log(`--- Root Reorder Debug: ${termId} (${direction}) ---`);
+        
+        // A "key" in hierarchy is not necessarily a top-level root (it could be a nested parent).
+        // We must identify "True Roots": keys that are NOT present in any child array.
+        const allChildIds = new Set(Object.values(hierarchy).flat());
+        const allKeys = Object.keys(hierarchy);
+        
+        // Filter keys to find only those that are NOT children of anyone else
+        const trueRootKeys = allKeys.filter(key => !allChildIds.has(key));
+        console.log('True Root Keys:', trueRootKeys);
+        
+        // Now find visible roots among these true roots
+        const visibleRootKeys = trueRootKeys.filter(id => terms.some(t => t.id === id));
+        console.log('Visible Root Keys:', visibleRootKeys);
+        
+        const visibleIndex = visibleRootKeys.indexOf(termId);
+        
+        if (visibleIndex === -1) {
+             console.warn('Term is a hierarchy key but not a True Root or not visible. Cannot reorder as root.');
+             return;
+        }
+        
+        let targetId = null;
+        if (direction === 'up') {
+            if (visibleIndex > 0) targetId = visibleRootKeys[visibleIndex - 1];
+        } else {
+            if (visibleIndex < visibleRootKeys.length - 1) targetId = visibleRootKeys[visibleIndex + 1];
+        }
+        
+        console.log(`Target Swap ID (True Root): ${targetId || 'None'}`);
+        
+        if (!targetId) return;
+
+        // Perform the swap in the main key list (allKeys) to preserve object order
+        const indexA = allKeys.indexOf(termId);
+        const indexB = allKeys.indexOf(targetId);
+        
+        console.log(`Swapping indices in full hierarchy keys: ${indexA} <-> ${indexB}`);
+        
+        const newKeys = [...allKeys];
+        [newKeys[indexA], newKeys[indexB]] = [newKeys[indexB], newKeys[indexA]];
+        
+        // Reconstruct hierarchy object with new key order
+        const newHierarchy = {};
+        newKeys.forEach(key => {
+            newHierarchy[key] = hierarchy[key];
+        });
+        
+        updateHierarchy(newHierarchy);
+    }
+  };
+
+  const handleDeleteTerm = () => {
+    if (!editedTerm) return;
+    
+    if (window.confirm(`Are you sure you want to delete "${editedTerm.term}"? This cannot be undone.`)) {
+      // 1. Remove from hierarchy
+      const newHierarchy = { ...hierarchy };
+      let hierarchyChanged = false;
+      
+      // Remove as a key (parent)
+      if (newHierarchy[editedTerm.id]) {
+        delete newHierarchy[editedTerm.id];
+        hierarchyChanged = true;
+      }
+      
+      // Remove from any children arrays
+      for (const parentId in newHierarchy) {
+        if (newHierarchy[parentId].includes(editedTerm.id)) {
+          newHierarchy[parentId] = newHierarchy[parentId].filter(id => id !== editedTerm.id);
+          hierarchyChanged = true;
+        }
+      }
+      
+      if (hierarchyChanged) {
+        updateHierarchy(newHierarchy);
+      }
+      
+      // 2. Delete the term
+      deleteTerm(editedTerm.id);
+      
+      // 3. Reset selection
+      setSelectedTermId(null);
+      setEditedTerm(null);
+      
+      setToast({
+        show: true,
+        message: 'Term deleted successfully.',
+        type: 'success'
+      });
+    }
   };
   
   return (
@@ -356,7 +554,10 @@ const GrammarDebugPage = () => {
             terms={terms}
             selectedTermId={selectedTermId}
             onSelectTerm={handleTermSelect}
-            termsByLevel={getTermsByHierarchyLevel(terms)}
+            termsByLevel={getTermsByHierarchyLevel(terms, hierarchy)}
+            termsByLevel={getTermsByHierarchyLevel(terms, hierarchy)}
+            hierarchy={hierarchy}
+            onMoveTerm={handleMoveTerm}
           />
         </div>
         
@@ -444,6 +645,7 @@ const GrammarDebugPage = () => {
                         <button onClick={() => handleAddNewTermElement('explanation')} className="add-btn">Add Explanation</button>
                         <button onClick={() => handleAddNewTermElement('example')} className="add-btn">Add Example</button>
                         <button onClick={() => handleAddNewTermElement('note')} className="add-btn">Add Note</button>
+                        <button onClick={() => handleAddNewTermElement('interactive-sentence')} className="add-btn">Add Interactive Sentence</button>
                       </div>
                     </div>
                     
@@ -484,6 +686,15 @@ const GrammarDebugPage = () => {
                             </div>
                             
                             <div className="element-content-preview">
+                              {/* ... element editors ... */}
+                              
+                              {element.type === 'interactive-sentence' && (
+                                <InteractiveSentenceEditor 
+                                  element={element} 
+                                  onChange={(updated) => handleUpdateNewTermElement(index, updated)} 
+                                />
+                              )}
+
                               {element.type === 'text' && (
                                 <div className="content-preview">
                                   <label>Content:</label>
@@ -590,22 +801,56 @@ const GrammarDebugPage = () => {
                       className="export-btn secondary"
                       style={{ marginRight: '8px' }}
                     >
-                      Copy Full File JSON
+                      Copy Glossary JSON
                     </button>
+
+                    <button 
+                      onClick={() => handleGenerateAndCopy('full-markdown')}
+                      className="export-btn secondary"
+                      style={{ marginRight: '8px' }}
+                      title="Copy full glossary structure as markdown"
+                    >
+                      Copy Glossary Markdown
+                    </button>
+
                     <button 
                       onClick={() => handleGenerateAndCopy('single')}
                       className="export-btn"
+                      style={{ marginRight: '8px' }}
                     >
                       Copy Term JSON
+                    </button>
+                    <button 
+                      onClick={() => handleGenerateAndCopy('markdown')}
+                      className="export-btn secondary"
+                      style={{ marginRight: '8px' }}
+                      title="Copy content as markdown for Google Docs"
+                    >
+                      Copy Markdown
+                    </button>
+                    <button 
+                      onClick={handleDeleteTerm}
+                      className="delete-term-btn"
+                    >
+                      Delete Term
                     </button>
                   </div>
               </div>
               
               <GrammarTermEditor 
-                key={selectedTermId} // Stable key prevents remounting when only content changes
+                // Use a key that doesn't change when we edit the term's ID
+                // We use selectedTermId which we update only when switching terms, 
+                // OR we could use a dedicated "session" ID for the current edit session.
+                // However, we recently updated handleTermChange to update selectedTermId on ID change.
+                // To fix the focus loss, we need to NOT remount when ID changes.
+                // Let's use a ref-tracking approach or just use a constant key when editing?
+                // Better approach: separate "viewing" ID from "editing" data.
+                key="term-editor" 
                 term={editedTerm}
                 onTermChange={handleTermChange}
                 allTerms={terms}
+                hierarchy={hierarchy}
+                onHierarchyChange={handleUpdateHierarchy}
               />
               
             </>

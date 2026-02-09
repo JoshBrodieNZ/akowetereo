@@ -4,7 +4,7 @@ import ElementEditor from './elements/ElementEditor';
 import { isOldFormatTerm } from '../../../utils/migration/glossaryMigration';
 import './GrammarTermEditor.css';
 
-const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
+const GrammarTermEditor = ({ term, onTermChange, allTerms, hierarchy, onHierarchyChange }) => {
 
   
   // Check if this is a new format term (with elements)
@@ -133,6 +133,55 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
       .sort((a, b) => a.term.localeCompare(b.term));
   };
   
+  // Find current parent ID
+  const getCurrentParentId = () => {
+    if (!hierarchy) return '';
+    
+    // Look for parent who has this term as a child
+    for (const [parentId, children] of Object.entries(hierarchy)) {
+      if (children.includes(term.id)) {
+        return parentId;
+      }
+    }
+    return '';
+  };
+  
+  // Handle parent change
+  const handleParentChange = (newParentId) => {
+    const currentParentId = getCurrentParentId();
+    
+    // Create copy of hierarchy
+    const newHierarchy = JSON.parse(JSON.stringify(hierarchy || {}));
+    
+    // Remove from old parent if exists
+    if (currentParentId) {
+      if (newHierarchy[currentParentId]) {
+        newHierarchy[currentParentId] = newHierarchy[currentParentId].filter(id => id !== term.id);
+        
+        // Clean up empty arrays if you want, or keep them
+        if (newHierarchy[currentParentId].length === 0) {
+           // delete newHierarchy[currentParentId]; // Optional: remove key if empty
+        }
+      }
+    }
+    
+    // Add to new parent if selected
+    if (newParentId) {
+      if (!newHierarchy[newParentId]) {
+        newHierarchy[newParentId] = [];
+      }
+      
+      // Avoid duplicates
+      if (!newHierarchy[newParentId].includes(term.id)) {
+        newHierarchy[newParentId].push(term.id);
+      }
+    }
+    
+    if (onHierarchyChange) {
+      onHierarchyChange(newHierarchy);
+    }
+  };
+  
   // Render the basic information section (which now includes related terms)
   const renderBasicSection = () => {
     return (
@@ -212,6 +261,26 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
           </div>
         </div>
         
+        {/* Parent Term Selection */}
+        <div className="form-group">
+          <label>Parent Term (Hierarchy)</label>
+          <select
+            value={getCurrentParentId()}
+            onChange={(e) => handleParentChange(e.target.value)}
+            className="parent-select"
+          >
+            <option value="">(No Parent - Top Level or Standalone)</option>
+            {getAvailableTerms().map(t => (
+              <option key={t.id} value={t.id}>
+                {t.term}{t.maoriTerm ? ` (${t.maoriTerm})` : ''}
+              </option>
+            ))}
+          </select>
+          <div className="field-help">
+            Setting a parent organizes this term under another term in the glossary tree.
+          </div>
+        </div>
+
         {/* Related Terms section moved from separate tab to basic info */}
         <div className="related-terms-section">
           <h4>Related Terms</h4>
@@ -295,6 +364,7 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms }) => {
             <button onClick={() => handleAddElement('explanation')} className="add-btn">Add Explanation</button>
             <button onClick={() => handleAddElement('example')} className="add-btn">Add Example</button>
             <button onClick={() => handleAddElement('note')} className="add-btn">Add Note</button>
+            <button onClick={() => handleAddElement('interactive-sentence')} className="add-btn">Add Interactive Sentence</button>
           </div>
         </div>
         

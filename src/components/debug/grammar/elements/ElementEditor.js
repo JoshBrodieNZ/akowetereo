@@ -2,6 +2,7 @@ import TextElementEditor from './TextElementEditor';
 import ExampleElementEditor from './ExampleElementEditor';
 import NoteElementEditor from './NoteElementEditor';
 import ExplanationElementEditor from './ExplanationElementEditor';
+import InteractiveSentenceElementEditor from './InteractiveSentenceElementEditor';
 import './ElementEditor.css';
 
 /**
@@ -34,6 +35,11 @@ const ElementEditor = ({ element, index, onUpdate, onRemove, onMoveUp, onMoveDow
         maori: element.maori || element.sentence || '',
         english: element.english || element.translation || '',
         explanation: element.explanation || ''
+      },
+      'interactive-sentence': {
+        type: 'interactive-sentence',
+        parts: element.parts || [],
+        translations: element.translations || {}
       }
     };
     
@@ -73,6 +79,13 @@ const ElementEditor = ({ element, index, onUpdate, onRemove, onMoveUp, onMoveDow
             onChange={handleElementChange} 
           />
         );
+      case 'interactive-sentence':
+        return (
+          <InteractiveSentenceElementEditor 
+            element={element} 
+            onChange={handleElementChange} 
+          />
+        );
       default:
         return (
           <div className="error-message">
@@ -95,6 +108,7 @@ const ElementEditor = ({ element, index, onUpdate, onRemove, onMoveUp, onMoveDow
             <option value="explanation">Explanation</option>
             <option value="example">Example</option>
             <option value="note">Note</option>
+            <option value="interactive-sentence">Interactive Sentence</option>
           </select>
         </div>
         

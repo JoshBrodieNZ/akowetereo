@@ -228,6 +228,21 @@
   cursor: pointer;
 }
 
+.delete-term-btn {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.delete-term-btn:hover {
+  background-color: #bd2130;
+}
+
 .element-content-preview {
   padding: 1rem;
 }

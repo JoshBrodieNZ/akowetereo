@@ -1,4 +1,4 @@
-import React, { createContext, useState, useCallback } from 'react';
+import React, { createContext, useState, useCallback, useRef } from 'react';
 import { findTermById as findTerm } from '../data/glossary';
 import { useSettings } from './settings/SettingsContext';
 import { useGrammarTerms } from './GrammarTermsContext';
@@ -30,7 +30,7 @@ export const GlossaryContext = createContext();
  */
 export const GlossaryProvider = ({ children }) => {
   const { settings } = useSettings();
-  const { terms, findTermById: findContextTerm, searchTerms: searchContextTerms, hasTemporaryChanges, isLoading } = useGrammarTerms();
+  const { terms, hierarchy, findTermById: findContextTerm, searchTerms: searchContextTerms, hasTemporaryChanges, isLoading } = useGrammarTerms();
 
   // Controls whether the glossary sidebar is visible
   const [isOpen, setIsOpen] = useState(false);
@@ -43,6 +43,15 @@ export const GlossaryProvider = ({ children }) => {
 
   // Current view mode in the sidebar: 'detail', 'list', or 'search'
   const [sidebarView, setSidebarView] = useState('detail');
+
+  // Store list scroll position to persist across unmounts/navigation
+  const listScrollPosRef = useRef(0);
+
+  const getListScrollPos = useCallback(() => listScrollPosRef.current, []);
+  
+  const setListScrollPos = useCallback((pos) => {
+    listScrollPosRef.current = pos;
+  }, []);
 
   /**
    * Find a grammar term by its unique identifier
@@ -115,6 +124,7 @@ export const GlossaryProvider = ({ children }) => {
       isExpanded,
       activeTerm,
       glossaryData: terms, // Use terms from the context
+      termsHierarchy: hierarchy, // Use hierarchy from context
       isLoading, // Expose loading state
       sidebarView,
       setSidebarView,
@@ -124,7 +134,9 @@ export const GlossaryProvider = ({ children }) => {
       setActiveTerm,
       findTermById,
       searchTerms,
-      hasTemporaryChanges // Add the temporary changes flag
+      hasTemporaryChanges, // Add the temporary changes flag
+      getListScrollPos, // Expose scroll position getters/setters
+      setListScrollPos
     }}>
       {children}
     </GlossaryContext.Provider>

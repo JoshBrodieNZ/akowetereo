@@ -82,6 +82,15 @@ const InteractiveSentenceElement = ({ parts, translations, note, className = '' 
       );
     }
     
+    if (part.annotation) {
+      return (
+        <span key={index} className="text-part-container">
+          <span className="text-content">{part.content}</span>
+          <span className="text-annotation">{part.annotation}</span>
+        </span>
+      );
+    }
+    
     return (
       <span key={index} className="static-text">
         {part.content}

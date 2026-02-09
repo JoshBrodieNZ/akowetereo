@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import React, { useMemo, useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import ReactMarkdown from 'react-markdown';
@@ -9,6 +9,7 @@ import useVocabulary from '../../hooks/useVocabulary';
 import { useResources } from '../../contexts/ResourcesContext';
 import logger from '../../utils/logging/logger';
 import './MarkdownWithGlossary.css';
+import './MarkdownWithGlossary_Headings.css'; // Add new styles
 
 /* Add this to MarkdownWithGlossary.css */
 /* 
@@ -36,6 +37,7 @@ const MarkdownWithGlossary = ({ text }) => {
   // Get resources context
   const { resources } = useResources();
   const navigate = useNavigate();
+  const location = useLocation();
   
   /**
    * Pre-process the markdown text to transform custom link syntax into regular markdown links
@@ -59,10 +61,12 @@ const MarkdownWithGlossary = ({ text }) => {
 
     // Handle glossary/vocab/word/resource links
     // Support standard pipes |, escaped pipes \|, and HTML entity pipes &#124;
-    const linkPattern = /\[\[(ref|vocab|word|resource)(?:\\?\||&#124;)(.*?)(?:\\?\||&#124;)(.*?)\]\]/g;
+    // Also allow optional whitespace around components for better robustness
+    // Robustly handle escaped brackets (\[ or \\\[) or standard brackets ([[)
+    const linkPattern = /(?:\[\[|\\\[\\\[|\\\[)\s*(ref|vocab|word|resource)\s*(?:\\?\||&#124;)\s*(.*?)\s*(?:\\?\||&#124;)\s*(.*?)\s*(?:\]\]|\\\]\\\]|\\\])/g;
     processed = processed.replace(linkPattern, (match, type, display, id) => {
       // Create an identifier that includes both the type and ID
-      return `[${display}](#${type}:${id})`;
+      return `[${display}](#${type}:${id.trim()})`;
     });
 
     return processed;
@@ -71,7 +75,102 @@ const MarkdownWithGlossary = ({ text }) => {
   // Process the text to transform custom links
   // Using useMemo to avoid reprocessing the text on every render
   const processedText = useMemo(() => processCustomLinks(text), [text]);
+
+  /**
+   * Helper to extract text content from React children
+   * Used to generate IDs for headings
+   */
+  const extractText = (children) => {
+    if (!children) return '';
+    if (typeof children === 'string') return children;
+    if (Array.isArray(children)) return children.map(extractText).join('');
+    if (typeof children === 'object' && children.props && children.props.children) {
+      return extractText(children.props.children);
+    }
+    return '';
+  };
+
+  /**
+   * Generate a URL-friendly ID from heading text
+   */
+  const generateHeadingId = (children) => {
+    const text = extractText(children);
+    return text
+      .toLowerCase()
+      .trim()
+      .replace(/\s+/g, '-')
+      .replace(/[^\w-]/g, '')
+      .replace(/-+/g, '-');
+  };
+
+  /**
+   * Heading Renderer
+   * Renders headings with ID and anchor link
+   */
+  const HeadingRenderer = ({ level, children, ...props }) => {
+    // Only add anchors to h2, h3, h4
+    const showAnchor = level >= 2 && level <= 4;
+    const id = generateHeadingId(children);
+    const Tag = `h${level}`;
+
+    // Construct a link that preserves the current route but adds a query param
+    // We use a query param 'section' because HashRouter doesn't support nested hashes (e.g. #/route#anchor)
+    const linkUrl = `#${location.pathname}?section=${id}`;
+
+    const handleLinkClick = (e) => {
+      e.preventDefault();
+      
+      // Update URL with query param without full reload
+      navigate(
+        { pathname: location.pathname, search: `?section=${id}` },
+        { replace: false }
+      );
+      
+      // Manually trigger scroll
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+
+    if (!showAnchor) {
+      return <Tag {...props}>{children}</Tag>;
+    }
+
+    return (
+      <Tag id={id} className={`markdown-heading heading-level-${level}`} {...props}>
+        {children}
+        <a 
+          href={linkUrl}
+          onClick={handleLinkClick} 
+          className="heading-anchor" 
+          aria-label="Link to this section"
+          title="Link to this section"
+        >
+          #
+        </a>
+      </Tag>
+    );
+  };
   
+  // Handle scroll to section based on query param
+  useEffect(() => {
+    const searchParams = new URLSearchParams(location.search);
+    const sectionId = searchParams.get('section');
+    
+    if (sectionId) {
+      // Use a timeout to allow layout to settle
+      const timer = setTimeout(() => {
+        const element = document.getElementById(sectionId);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 300); // Slightly longer delay to ensure content loading
+      
+      return () => clearTimeout(timer);
+    }
+  }, [processedText, location.search]);
+
   // If no text, return null
   if (!text || typeof text !== 'string') {
     return null;
@@ -407,6 +506,14 @@ const MarkdownWithGlossary = ({ text }) => {
         components={{
           // Custom link renderer for our special links
           a: CustomLink,
+          
+          // Custom heading renderers
+          h1: (props) => <HeadingRenderer level={1} {...props} />,
+          h2: (props) => <HeadingRenderer level={2} {...props} />,
+          h3: (props) => <HeadingRenderer level={3} {...props} />,
+          h4: (props) => <HeadingRenderer level={4} {...props} />,
+          h5: (props) => <HeadingRenderer level={5} {...props} />,
+          h6: (props) => <HeadingRenderer level={6} {...props} />,
           
           // Table components extracted to follow React patterns
           table: ({node, ...props}) => (

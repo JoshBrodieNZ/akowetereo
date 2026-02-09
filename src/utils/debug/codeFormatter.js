@@ -379,3 +379,185 @@ export const formatVocabWordsMapToJson = (wordsMap) => {
   
   return formatObjectToJson(sortedMap);
 };
+
+/**
+ * Formats the combined glossary structure (hierarchy + content) to JSON
+ * 
+ * @param {Array} terms - The terms array
+ * @param {Object} hierarchy - The hierarchy object
+ * @returns {string} Formatted JSON string
+ */
+export const formatCombinedGlossaryToJson = (terms, hierarchy) => {
+  if (!terms || !hierarchy) return '{}';
+  
+  // Format the terms content first (using existing logic to clean properties)
+  const content = JSON.parse(formatAllGrammarTermsToJson(terms));
+  
+  return formatObjectToJson({
+    hierarchy,
+    content
+  });
+};
+
+/**
+ * Escapes pipes in custom link syntax [[type|display|id]] to explicit \|
+ * This is crucial for Markdown tables where pipes are cell delimiters.
+ */
+const escapeCustomMarkdownLinks = (text) => {
+  if (!text) return '';
+  
+  // Match the full custom link pattern [[type|...|...]]
+  return text.replace(/\[\[\s*(ref|vocab|word|resource).*?\]\]/g, (match) => {
+    // First, unescape any existing escaped pipes to normalize
+    const unescaped = match
+      .replace(/\\\|/g, '|')
+      .replace(/&#124;/g, '|');
+      
+    // Then, escape all pipes to backslash format
+    return unescaped.replace(/\|/g, '\\|');
+  });
+};
+
+/**
+ * Formats a grammar term into a Markdown string for documentation purposes
+ * 
+ * @param {Object} term - The grammar term object to format
+ * @param {number} headerLevel - The heading level for the term title (default: 1)
+ * @returns {string} Formatted Markdown string
+ */
+export const formatGrammarTermToMarkdown = (term, headerLevel = 1) => {
+  if (!term) return '';
+  
+  // Ensure header level is valid (1-6)
+  const hLevel = Math.min(Math.max(1, headerLevel), 6);
+  const heading = '#'.repeat(hLevel);
+  
+  let md = `${heading} ${term.term}`;
+  if (term.maoriTerm) {
+    md += ` (${term.maoriTerm})`;
+  }
+  md += '\n\n';
+  
+  if (term.shortDefinition) {
+    md += `**Definition:** ${escapeCustomMarkdownLinks(term.shortDefinition)}\n\n`;
+  }
+  
+  // Handle Legacy Format
+  if (term.longDefinition && !term.elements) {
+    md += escapeCustomMarkdownLinks(term.longDefinition);
+    return md;
+  }
+  
+  // Handle New Elements Format
+  if (term.elements && Array.isArray(term.elements)) {
+    term.elements.forEach(element => {
+      switch (element.type) {
+        case 'text':
+          md += `${escapeCustomMarkdownLinks(element.content)}\n\n`;
+          break;
+          
+        case 'explanation':
+          if (element.title) {
+            // Sub-sections should be 2 levels deeper than the main term title
+            // e.g. Term is H1, Explanation Title is H3
+            const subHeadingLevel = Math.min(hLevel + 2, 6);
+            md += `${'#'.repeat(subHeadingLevel)} ${escapeCustomMarkdownLinks(element.title)}\n\n`;
+          }
+          md += `${escapeCustomMarkdownLinks(element.content)}\n\n`;
+          break;
+          
+        case 'note':
+          md += `> **Note:**\n> ${escapeCustomMarkdownLinks(element.content).replace(/\n/g, '\n> ')}\n\n`;
+          break;
+          
+        case 'example':
+          md += `> **Example:**\n`;
+          const maoriText = element.maori || element.sentence || element.text;
+          const englishText = element.english || element.translation || element.meaning;
+          
+          if (maoriText) md += `> *${escapeCustomMarkdownLinks(maoriText)}*\n`;
+          if (englishText) md += `> ${escapeCustomMarkdownLinks(englishText)}\n`;
+          if (element.explanation) md += `> \n> ${escapeCustomMarkdownLinks(element.explanation)}\n`;
+          
+          // Placeholder for breakdown if it exists
+          if (element.breakdown) {
+             md += `> \n> *[Interactive Component: Sentence Analyzer]*\n`;
+          }
+          md += '\n';
+          break;
+          
+        case 'interactive-sentence':
+        case 'interactive-grammar':
+        case 'interactive-graph':
+        case 'interactive-exercise':
+          md += `\n---
+**[Interactive Component: ${element.type}]**
+
+*This section contains interactive content that cannot be rendered in static markdown.*
+
+`;
+          if (element.sentence) md += `**Sentence:** ${escapeCustomMarkdownLinks(element.sentence)}\n`;
+          if (element.translation) md += `**Translation:** ${escapeCustomMarkdownLinks(element.translation)}\n`;
+          if (element.question) md += `**Question:** ${escapeCustomMarkdownLinks(element.question)}\n`;
+          
+          md += '---\n\n';
+          break;
+          
+        default:
+          // Fallback for unknown types
+          md += `\n*[Unknown Element Type: ${element.type}]*\n\n`;
+      }
+    });
+  }
+  
+  return md;
+};
+
+/**
+ * Formats the entire grammar hierarchy into a single Markdown document
+ * preserving the structure through heading levels.
+ * 
+ * @param {Array} terms - All grammar terms
+ * @param {Object} hierarchy - The hierarchy structure
+ * @returns {string} Combined Markdown string
+ */
+export const formatFullHierarchyToMarkdown = (terms, hierarchy) => {
+  if (!terms || !hierarchy) return '';
+  
+  let fullMarkdown = '# Full Grammar Glossary\n\n';
+  
+  // 1. Identify "True Roots" (keys not present as children in any other array)
+  const allChildIds = new Set(Object.values(hierarchy).flat());
+  const allKeys = Object.keys(hierarchy);
+  
+  // Roots are keys that are not children of any other key
+  // We also include terms that might be "orphans" (no parent, not in hierarchy as key) 
+  // but usually we care about the structured content.
+  const trueRootKeys = allKeys.filter(key => !allChildIds.has(key));
+  
+  // Recursive function to process nodes
+  const processNode = (termId, level) => {
+    const term = terms.find(t => t.id === termId);
+    if (!term) return '';
+    
+    // Format the current term
+    let output = formatGrammarTermToMarkdown(term, level);
+    output += '\n---\n\n'; // Separator between sections
+    
+    // Check if it has children
+    if (hierarchy[termId] && hierarchy[termId].length > 0) {
+      hierarchy[termId].forEach(childId => {
+        output += processNode(childId, level + 1);
+      });
+    }
+    
+    return output;
+  };
+  
+  // Process each root
+  trueRootKeys.forEach(rootId => {
+    fullMarkdown += processNode(rootId, 1); // Start roots at H1
+  });
+  
+  return fullMarkdown;
+};

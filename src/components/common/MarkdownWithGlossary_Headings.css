@@ -1,0 +1,48 @@
+/* Heading anchors */
+.markdown-heading {
+  position: relative;
+  scroll-margin-top: 20px; /* Offset for sticky headers if any */
+}
+
+/* Ensure headings have consistent sizing within markdown content */
+.markdown-content h1.markdown-heading { font-size: 2em; }
+.markdown-content h2.markdown-heading { font-size: 1.5em; }
+.markdown-content h3.markdown-heading { font-size: 1.25em; }
+.markdown-content h4.markdown-heading { font-size: 1em; }
+
+.heading-anchor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+  color: var(--primary-color, #4CAF50);
+  text-decoration: none;
+  opacity: 0;
+  transition: all 0.2s ease;
+  font-size: 0.7em;
+  vertical-align: middle;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background-color: transparent;
+}
+
+/* Show anchor on hover or focus */
+.markdown-heading:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.6;
+}
+
+.heading-anchor:hover {
+  opacity: 1 !important;
+  text-decoration: none;
+  background-color: var(--primary-color, #4CAF50);
+  color: white !important;
+}
+
+/* Make sure anchors are accessible on mobile (always visible or easier to tap) */
+@media screen and (max-width: 768px) {
+  .heading-anchor {
+    opacity: 0.8; /* Always visible on mobile */
+  }
+}

@@ -284,15 +284,28 @@ const InteractiveSentenceEditor = ({ element, onChange }) => {
           </div>
           
           {part.type === 'text' && (
-            <div className="form-group">
-                <input 
-                  type="text" 
-                  value={part.content || ''} 
-                  onChange={(e) => updatePartAtPath(currentPath, { content: e.target.value })}
-                  placeholder="Text content"
-                  className="part-content-input"
-                />
-            </div>
+            <>
+              <div className="form-group">
+                  <label style={{fontSize: '0.75rem', color: '#666'}}>Content:</label>
+                  <input 
+                    type="text" 
+                    value={part.content || ''} 
+                    onChange={(e) => updatePartAtPath(currentPath, { content: e.target.value })}
+                    placeholder="Text content"
+                    className="part-content-input"
+                  />
+              </div>
+              <div className="form-group">
+                  <label style={{fontSize: '0.75rem', color: '#666'}}>Annotation (opt):</label>
+                  <input 
+                    type="text" 
+                    value={part.annotation || ''} 
+                    onChange={(e) => updatePartAtPath(currentPath, { annotation: e.target.value })}
+                    placeholder="Small text below"
+                    className="part-content-input"
+                  />
+              </div>
+            </>
           )}
           
           {part.type === 'slot' && (
