@@ -1,0 +1,26 @@
+.stub-element {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: #fff8e1;
+  border: 1px dashed #ffb300;
+  border-radius: 6px;
+  color: #856404;
+  margin: 1rem 0;
+}
+
+.stub-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.stub-content {
+  flex: 1;
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+.stub-content p:last-child {
+  margin-bottom: 0;
+}

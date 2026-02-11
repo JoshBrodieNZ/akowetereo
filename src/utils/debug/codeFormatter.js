@@ -161,8 +161,9 @@ export const formatGrammarTermToJsCode = (term) => {
   } else if (processedTerm.elements) {
     // New format with elements - format each element's content
     processedTerm.elements = processedTerm.elements.map(element => {
-      if (element.content && typeof element.content === 'string') {
-        // Format content fields in text, explanation, and note elements
+      if (element.content && typeof element.content === 'string' && 
+          (element.type === 'text' || element.type === 'explanation' || element.type === 'note' || element.type === 'stub')) {
+        // Format content fields in text, explanation, note, and stub elements
         let content = element.content;
         
         // 1. Replace triple spaces (used for line breaks)
@@ -464,6 +465,10 @@ export const formatGrammarTermToMarkdown = (term, headerLevel = 1) => {
             md += `${'#'.repeat(subHeadingLevel)} ${escapeCustomMarkdownLinks(element.title)}\n\n`;
           }
           md += `${escapeCustomMarkdownLinks(element.content)}\n\n`;
+          break;
+          
+        case 'stub':
+          md += `> **Stub:**\n> *${escapeCustomMarkdownLinks(element.content).replace(/\n/g, '\n> ')}*\n\n`;
           break;
           
         case 'note':

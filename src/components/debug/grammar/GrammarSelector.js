@@ -74,7 +74,7 @@ const GrammarSelector = ({ terms, selectedTermId, onSelectTerm, termsByLevel, hi
       return (
         <div key={term.id} className="hierarchy-node">
           <div 
-            className={`term-item level-${currentLevel} ${selectedTermId === term.id ? 'selected' : ''}`}
+            className={`term-item level-${currentLevel} ${selectedTermId === term.id ? 'selected' : ''} ${term.validated ? 'validated' : ''}`}
             onClick={() => onSelectTerm(term.id)}
             style={{ paddingLeft: `${currentLevel * 1.2}rem` }}
           >
@@ -185,7 +185,7 @@ const GrammarSelector = ({ terms, selectedTermId, onSelectTerm, termsByLevel, hi
                       .map(term => (
                          <div 
                            key={term.id}
-                           className={`term-item level-0 ${selectedTermId === term.id ? 'selected' : ''}`}
+                           className={`term-item level-0 ${selectedTermId === term.id ? 'selected' : ''} ${term.validated ? 'validated' : ''}`}
                            onClick={() => onSelectTerm(term.id)}
                          >
                            <div className="term-content-wrapper">

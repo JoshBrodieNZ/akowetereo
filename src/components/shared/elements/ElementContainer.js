@@ -5,6 +5,7 @@ import NoteElement from './NoteElement';
 import ExplanationElement from './ExplanationElement';
 import ExerciseElement from './ExerciseElement';
 import InteractiveSentenceElement from './InteractiveSentenceElement';
+import StubElement from './StubElement';
 import './ElementStyles.css';
 
 /**
@@ -86,6 +87,9 @@ const ElementContainer = ({ element, contextClass = '', onOpenModal, lessonId, o
         note={element.note}
         className={contextClass}
       />;
+
+    case 'stub':
+      return <StubElement content={element.content} />;
       
     // Add cases for other element types here as they are implemented
     default:

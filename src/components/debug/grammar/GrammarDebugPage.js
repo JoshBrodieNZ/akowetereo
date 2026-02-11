@@ -120,6 +120,9 @@ const GrammarDebugPage = () => {
       case 'text':
         newElement.content = '## New Text Content\n\nAdd your content here.';
         break;
+      case 'stub':
+        newElement.content = 'This section is under construction.';
+        break;
       case 'explanation':
         newElement.content = 'Add explanation content here.';
         newElement.title = '';
@@ -643,6 +646,7 @@ const GrammarDebugPage = () => {
                       <div className="add-element-buttons">
                         <button onClick={() => handleAddNewTermElement('text')} className="add-btn">Add Text</button>
                         <button onClick={() => handleAddNewTermElement('explanation')} className="add-btn">Add Explanation</button>
+                        <button onClick={() => handleAddNewTermElement('stub')} className="add-btn">Add Stub</button>
                         <button onClick={() => handleAddNewTermElement('example')} className="add-btn">Add Example</button>
                         <button onClick={() => handleAddNewTermElement('note')} className="add-btn">Add Note</button>
                         <button onClick={() => handleAddNewTermElement('interactive-sentence')} className="add-btn">Add Interactive Sentence</button>
@@ -702,6 +706,17 @@ const GrammarDebugPage = () => {
                                     value={element.content}
                                     onChange={(e) => handleUpdateNewTermElement(index, {...element, content: e.target.value})}
                                     rows={4}
+                                  />
+                                </div>
+                              )}
+
+                              {element.type === 'stub' && (
+                                <div className="content-preview">
+                                  <label>Content:</label>
+                                  <textarea
+                                    value={element.content}
+                                    onChange={(e) => handleUpdateNewTermElement(index, {...element, content: e.target.value})}
+                                    rows={2}
                                   />
                                 </div>
                               )}

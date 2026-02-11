@@ -131,8 +131,28 @@
   box-shadow: 0 2px 8px rgba(var(--primary-rgb), 0.3);
 }
 
+
 .term-item.selected:hover {
   background-color: var(--primary-hover);
+}
+
+.term-item.validated {
+  background-color: #dcfce7;
+  border-color: #4ade80;
+}
+
+.term-item.validated:hover {
+  background-color: #bbf7d0;
+  border-color: #22c55e;
+}
+
+.term-item.validated.selected {
+  /* Keep primary color but add a green indicator */
+  background-color: var(--primary-color) !important;
+  color: white !important;
+  border-color: var(--primary-color) !important;
+  /* Add a distinct green strip on the left inside the padding area using box-shadow */
+  box-shadow: inset 6px 0 0 0 #4ade80; 
 }
 
 

@@ -40,7 +40,8 @@ const ElementEditor = ({ element, index, onUpdate, onRemove, onMoveUp, onMoveDow
         type: 'interactive-sentence',
         parts: element.parts || [],
         translations: element.translations || {}
-      }
+      },
+      stub: { type: 'stub', content: element.content || 'This section is under construction.' }
     };
     
     // Create new element with the new type template but preserve any shared content
@@ -56,6 +57,13 @@ const ElementEditor = ({ element, index, onUpdate, onRemove, onMoveUp, onMoveDow
           <TextElementEditor 
             element={element} 
             onChange={handleElementChange} 
+          />
+        );
+      case 'stub':
+        return (
+          <TextElementEditor 
+            element={element}
+            onChange={handleElementChange}
           />
         );
       case 'example':
@@ -105,6 +113,7 @@ const ElementEditor = ({ element, index, onUpdate, onRemove, onMoveUp, onMoveDow
             onChange={(e) => handleTypeChange(e.target.value)}
           >
             <option value="text">Text</option>
+            <option value="stub">Stub</option>
             <option value="explanation">Explanation</option>
             <option value="example">Example</option>
             <option value="note">Note</option>
