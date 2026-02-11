@@ -44,6 +44,9 @@ export const GlossaryProvider = ({ children }) => {
   // Current view mode in the sidebar: 'detail', 'list', or 'search'
   const [sidebarView, setSidebarView] = useState('detail');
 
+  // History of visited terms for navigation
+  const [history, setHistory] = useState([]);
+
   // Store list scroll position to persist across unmounts/navigation
   const listScrollPosRef = useRef(0);
 
@@ -78,6 +81,12 @@ export const GlossaryProvider = ({ children }) => {
   const openGlossary = useCallback((termId) => {
     const term = findTermById(termId);
     if (term) {
+      // If the sidebar is already open and we're switching to a different term, save the current term to history
+      // This ensures we only build history when navigating *within* the glossary, not when opening it fresh
+      if (isOpen && activeTerm && activeTerm.id !== term.id) {
+        setHistory(prev => [...prev, activeTerm]);
+      }
+
       setActiveTerm(term);
       setSidebarView('detail'); // Always show detail view when opening a specific term
       setIsOpen(true);
@@ -87,7 +96,24 @@ export const GlossaryProvider = ({ children }) => {
         setIsExpanded(true);
       }
     }
-  }, [findTermById, settings.autoExpandSidebar]);
+  }, [findTermById, settings.autoExpandSidebar, activeTerm, isOpen]);
+
+  /**
+   * Navigate back to the previous term in history
+   */
+  const goBack = useCallback(() => {
+    setHistory(prevHistory => {
+      if (prevHistory.length === 0) return prevHistory;
+      
+      const newHistory = [...prevHistory];
+      const previousTerm = newHistory.pop();
+      
+      setActiveTerm(previousTerm);
+      // Ensure we are in detail view
+      setSidebarView('detail');
+      return newHistory;
+    });
+  }, []);
 
   /**
    * Closes the glossary sidebar
@@ -96,6 +122,8 @@ export const GlossaryProvider = ({ children }) => {
   const closeGlossary = useCallback(() => {
     setIsOpen(false);
     setIsExpanded(false); // Reset expanded state when closing
+    setHistory([]); // Clear history when closing
+    setActiveTerm(null); // Clear active term so next open is fresh
   }, []);
 
   /**
@@ -136,7 +164,9 @@ export const GlossaryProvider = ({ children }) => {
       searchTerms,
       hasTemporaryChanges, // Add the temporary changes flag
       getListScrollPos, // Expose scroll position getters/setters
-      setListScrollPos
+      setListScrollPos,
+      history,      // History stack
+      goBack        // Back function
     }}>
       {children}
     </GlossaryContext.Provider>

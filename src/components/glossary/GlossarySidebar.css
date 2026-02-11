@@ -126,6 +126,28 @@
   gap: 10px;
 }
 
+.history-back-btn {
+  padding: 0 12px;
+  background-color: var(--light-gray);
+  border: 1px solid var(--medium-gray);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1;
+  font-weight: bold;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-color);
+  height: 38px; /* Match input height roughly */
+}
+
+.history-back-btn:hover {
+  background-color: var(--medium-gray);
+  color: var(--primary-color);
+}
+
 .temporary-data-notice {
   flex-basis: 100%;
   margin-top: 10px;

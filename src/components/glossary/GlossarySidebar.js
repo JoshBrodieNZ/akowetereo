@@ -19,7 +19,9 @@ const GlossarySidebar = () => {
     findTermById,
     hasTemporaryChanges,
     getListScrollPos,
-    setListScrollPos
+    setListScrollPos,
+    history,
+    goBack
   } = useGlossary();
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -271,6 +273,15 @@ const GlossarySidebar = () => {
       </div>
 
       <div className="glossary-search">
+        {history.length > 0 && sidebarView === 'detail' && (
+          <button 
+            className="history-back-btn" 
+            onClick={goBack}
+            title="Go back to previous term"
+          >
+            ←
+          </button>
+        )}
         <input
           type="text"
           placeholder="Search terms..."
