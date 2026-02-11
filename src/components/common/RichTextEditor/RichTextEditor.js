@@ -124,6 +124,9 @@ const RichTextEditor = ({
   const [markdownMode, setMarkdownMode] = useState(false);
   const [editorKey, setEditorKey] = useState(0); // Key to force re-initialization
   
+  // Ref to access editor instance inside handlers
+  const editorRef = useRef(null);
+  
   // Create refs for cursor position handling
   const textareaRef = useRef(null);
   const cursorPositionRef = useRef(null);
@@ -279,6 +282,9 @@ const RichTextEditor = ({
         gfm: true            // Enable GFM support for tables
       }),
     ],
+    onCreate: ({ editor }) => {
+      editorRef.current = editor;
+    },
     // Handle keyboard shortcuts including tab for indentation
     editorProps: {
       handleKeyDown: (view, event) => {
@@ -287,11 +293,24 @@ const RichTextEditor = ({
           // Prevent the default tab behavior
           event.preventDefault();
           
+          const editor = editorRef.current;
+          
+          // Check if we are inside a list - if so, delegate to standard list commands
+          if (editor && (editor.isActive('bulletList') || editor.isActive('orderedList'))) {
+            if (event.shiftKey) {
+              editor.chain().focus().liftListItem('listItem').run();
+            } else {
+              editor.chain().focus().sinkListItem('listItem').run();
+            }
+            return true;
+          }
+          
+          // Fallback for non-list content (e.g. code blocks, paragraphs)
           if (event.shiftKey) {
-            // Unindent with Shift+Tab
+            // Unindent with Shift+Tab (simple delete selection for now)
             view.dispatch(view.state.tr.deleteSelection());
           } else {
-            // Indent with Tab
+            // Indent with Tab (insert spaces)
             view.dispatch(view.state.tr.insertText('  '));
           }
           return true; // We handled this event completely
