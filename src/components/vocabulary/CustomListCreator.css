@@ -1,0 +1,209 @@
+.custom-list-creator {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.creator-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.creator-header h2 {
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.creator-layout {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Left Column: Word Selection */
+.word-selection-panel {
+  background: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  padding: 20px;
+}
+
+.filter-bar {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+}
+
+.words-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+  max-height: 600px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.word-select-card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+}
+
+.word-select-card:hover {
+  border-color: var(--primary-color);
+  background-color: var(--light-bg);
+}
+
+.word-select-card.selected {
+  background-color: var(--primary-light);
+  border-color: var(--primary-color);
+}
+
+.word-checkbox {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.word-content {
+  flex: 1;
+}
+
+.maori-word {
+  display: block;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.english-word {
+  display: block;
+  font-size: 0.9em;
+  color: var(--text-secondary);
+}
+
+.english-word p {
+  margin: 0;
+  padding: 0;
+}
+
+/* Right Column: List Details */
+.list-details-panel {
+  background: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  padding: 20px;
+  position: sticky;
+  top: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.selected-count {
+  margin: 20px 0;
+  padding: 10px;
+  background-color: var(--light-bg);
+  border-radius: var(--border-radius);
+  text-align: center;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+.create-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.create-btn {
+  padding: 12px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.create-btn:hover {
+  background-color: var(--primary-dark);
+}
+
+.create-btn:disabled {
+  background-color: var(--dark-gray);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.cancel-btn {
+  padding: 12px;
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.cancel-btn:hover {
+  background-color: var(--light-bg);
+  color: var(--text-color);
+}
+
+@media (max-width: 900px) {
+  .creator-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas: 
+      "details"
+      "words";
+  }
+  
+  .list-details-panel {
+    grid-area: details;
+    position: static;
+  }
+  
+  .word-selection-panel {
+    grid-area: words;
+  }
+}

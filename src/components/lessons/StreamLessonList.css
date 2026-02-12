@@ -454,13 +454,14 @@
     text-align: center;
   }
 }
-.action-buttons {
+.stream-lesson-list .action-buttons {
   display: flex;
   flex-direction: column;
   gap: 5px;
   align-items: center;
   width: 100%;
 }
+
 
 .restart-btn {
   background: none;

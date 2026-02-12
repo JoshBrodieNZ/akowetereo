@@ -27,7 +27,7 @@ import './MarkdownWithGlossary_Headings.css'; // Add new styles
  * Enhanced Markdown component with support for both glossary and vocabulary links
  * using a custom plugin approach rather than DOM manipulation
  */
-const MarkdownWithGlossary = ({ text }) => {
+const MarkdownWithGlossary = ({ text, showLinks = true }) => {
   // Get the glossary context
   const { openGlossary, findTermById } = useGlossary();
   
@@ -109,7 +109,7 @@ const MarkdownWithGlossary = ({ text }) => {
    */
   const HeadingRenderer = ({ level, children, ...props }) => {
     // Only add anchors to h2, h3, h4
-    const showAnchor = level >= 2 && level <= 4;
+    const showAnchor = showLinks && level >= 2 && level <= 4;
     const id = generateHeadingId(children);
     const Tag = `h${level}`;
 
@@ -471,6 +471,11 @@ const MarkdownWithGlossary = ({ text }) => {
       const type = parts[0];
       const id = parts.slice(1).join(':');
       
+      // If links are disabled, just return text
+      if (!showLinks && (type === 'ref' || type === 'vocab' || type === 'word' || type === 'resource')) {
+         return <span>{children}</span>;
+      }
+
       if (type === 'ref' && id) {
         return <GlossaryTermButton id={id}>{children}</GlossaryTermButton>;
       }
@@ -491,10 +496,12 @@ const MarkdownWithGlossary = ({ text }) => {
     // External links (http://, https://, //)
     const isExternal = href && (href.startsWith('http') || href.startsWith('//'));
     if (isExternal) {
+      if (!showLinks) return <span>{children}</span>;
       return <ExternalLink href={href}>{children}</ExternalLink>;
     }
     
     // Default internal links
+    if (!showLinks) return <span>{children}</span>;
     return <a href={href}>{children}</a>;
   };
 

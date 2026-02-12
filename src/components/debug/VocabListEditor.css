@@ -253,9 +253,7 @@
   background-color: rgba(40, 167, 69, 0.1) !important;
 }
 
-.unvalidated-word {
-  /* No special background, just the default */
-}
+
 
 /* Make sure duplicate warning takes precedence for background */
 .duplicate-word.validated-word {
@@ -319,6 +317,7 @@
   line-height: 1.4;
   display: -webkit-box;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   max-width: 100%;
 }
@@ -372,6 +371,12 @@
 
 .editing-row:hover {
   background-color: #e6f3ff; /* Slightly darker than the normal editing background */
+}
+
+/* Ensure markdown paragraphs don't add extra spacing in the table */
+.words-table td p {
+  margin: 0;
+  padding: 0;
 }
 
 .no-words-message {

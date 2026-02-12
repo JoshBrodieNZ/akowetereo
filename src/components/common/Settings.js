@@ -29,8 +29,13 @@ const Settings = () => {
     const success = importProgress(importCode);
     
     if (success) {
-      setMessage({ text: 'Progress imported successfully!', type: 'success' });
+      setMessage({ text: 'Progress imported successfully! Reloading application...', type: 'success' });
       setImportCode('');
+      
+      // Reload the page to ensure all contexts (especially VocabContext) pick up the new data
+      setTimeout(() => {
+        window.location.reload();
+      }, 1500);
     } else {
       setMessage({ text: 'Invalid import code. Please try again.', type: 'error' });
     }
@@ -41,8 +46,10 @@ const Settings = () => {
   const handleResetProgress = () => {
     if (window.confirm('Are you sure you want to reset all progress? This cannot be undone.')) {
       resetProgress();
-      setMessage({ text: 'Progress has been reset.', type: 'success' });
-      setTimeout(() => setMessage({ text: '', type: '' }), 5000);
+      setMessage({ text: 'Progress has been reset (including custom lists). Reloading...', type: 'success' });
+      setTimeout(() => {
+        window.location.reload();
+      }, 1500);
     }
   };
   

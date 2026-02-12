@@ -84,6 +84,13 @@ const VocabularyDashboard = () => {
             </Link>
           );
         })}
+        <Link to="/vocabulary/custom/new" className="vocab-list-card create-custom-card">
+          <div className="create-custom-content">
+            <div className="plus-icon">+</div>
+            <h3>Create Custom List</h3>
+            <p>Build your own vocabulary list from the dictionary</p>
+          </div>
+        </Link>
       </div>
       
       <div className="vocabulary-tips">

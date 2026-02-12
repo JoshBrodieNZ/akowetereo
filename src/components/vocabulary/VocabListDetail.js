@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
 // import { getVocabListStats } from '../../data/vocabulary'; // Deprecated
@@ -10,7 +10,14 @@ const VocabListDetail = () => {
   const { listId } = useParams();
   const navigate = useNavigate();
   const { progress, setLastWordList } = useContext(ProgressContext);
-  const { lists, getWordsForList, hasTemporaryChanges } = useVocab();
+  const { lists, getWordsForList, hasTemporaryChanges, deleteList } = useVocab();
+
+  const handleDelete = () => {
+    if (window.confirm('Are you sure you want to delete this custom list? This cannot be undone.')) {
+      deleteList(listId);
+      navigate('/vocabulary');
+    }
+  };
 
   // Safely handle potential missing vocabularyProgress for existing users
   const vocabularyProgress = progress?.vocabularyProgress || {};
@@ -24,6 +31,13 @@ const VocabListDetail = () => {
 
   // Use the context's list rather than imported function
   const vocabList = lists.find(list => list.id === listId);
+
+  // Set this list as the last worked on list when viewing
+  useEffect(() => {
+    if (listId) {
+      setLastWordList(listId);
+    }
+  }, [listId, setLastWordList]);
 
   if (!vocabList) {
     return (
@@ -89,9 +103,23 @@ const VocabListDetail = () => {
   return (
     <div className="vocab-list-detail">
       <div className="list-header">
-        <Link to="/vocabulary" className="back-link">
-          ← Back to Vocabulary
-        </Link>
+        <div className="header-top-row">
+          <Link to="/vocabulary" className="back-link">
+            ← Back to Vocabulary
+          </Link>
+          
+          {vocabList.isCustom && (
+            <div className="custom-list-actions">
+              <Link to={`/vocabulary/custom/edit/${listId}`} className="action-btn-small edit-btn">
+                Edit List
+              </Link>
+              <button onClick={handleDelete} className="action-btn-small delete-btn">
+                Delete
+              </button>
+            </div>
+          )}
+        </div>
+        
         <h2 className="list-title">{vocabList.title}</h2>
         <p className="list-description">{vocabList.description}</p>
       </div>

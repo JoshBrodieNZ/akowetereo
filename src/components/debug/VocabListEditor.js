@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import Toast from '../ui/Toast';
+import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
 import './VocabListEditor.css';
 import './ValidationModal.css';
 
@@ -685,12 +686,18 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
                       )}
                     </td>
                     <td title={word.maori}>{word.maori}</td>
-                    <td title={word.english}>{word.english}</td>
-                    <td className="example-cell" title={word.example || ''}>{word.example || '-'}</td>
-                    <td className="example-cell" title={word.exampleTranslation || ''}>{word.exampleTranslation || '-'}</td>
+                    <td title={word.english}>
+                      {word.english ? <MarkdownWithGlossary text={word.english} showLinks={false} /> : '-'}
+                    </td>
+                    <td className="example-cell" title={word.example || ''}>
+                      {word.example ? <MarkdownWithGlossary text={word.example} showLinks={false} /> : '-'}
+                    </td>
+                    <td className="example-cell" title={word.exampleTranslation || ''}>
+                      {word.exampleTranslation ? <MarkdownWithGlossary text={word.exampleTranslation} showLinks={false} /> : '-'}
+                    </td>
                     <td className="note-cell" title={word.note || ''}>
                       <div className="note-content">
-                        {word.note || '-'}
+                        {word.note ? <MarkdownWithGlossary text={word.note} showLinks={false} /> : '-'}
                       </div>
                     </td>
                     <td className="actions-cell">

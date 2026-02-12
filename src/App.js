@@ -40,6 +40,7 @@ import LessonDetail from './components/lessons/LessonDetail';
 import ExerciseView from './components/exercises/ExerciseView';
 import Settings from './components/common/Settings';
 import VocabularyDashboard from './components/vocabulary/VocabularyDashboard';
+import CustomListCreator from './components/vocabulary/CustomListCreator';
 import GrammarReference from './components/common/GrammarReference';
 import VocabListDetail from './components/vocabulary/VocabListDetail';
 import FlashcardSession from './components/vocabulary/FlashcardSession';
@@ -82,6 +83,8 @@ const AppContent = () => {
             <Route path="/streams/:streamId/wrap-up" element={<StreamWrapUp />} />
             <Route path="/exercises/:exerciseId" element={<ExerciseView />} />
             <Route path="/vocabulary" element={<VocabularyDashboard />} />
+            <Route path="/vocabulary/custom/new" element={<CustomListCreator />} />
+            <Route path="/vocabulary/custom/edit/:listId" element={<CustomListCreator />} />
             <Route path="/vocabulary/:listId" element={<VocabListDetail />} />
             <Route path="/vocabulary/:listId/practice" element={<FlashcardSession />} />
             <Route path="/grammar" element={<GrammarReference />} />

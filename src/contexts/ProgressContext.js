@@ -236,22 +236,32 @@ export const ProgressProvider = ({ children }) => {
    * This is typically used with a confirmation dialog to prevent accidental data loss
    */
   const resetProgress = () => {
+    localStorage.removeItem('custom_vocab_lists');
     setProgress(defaultProgress);
   };
 
   /**
-   * Exports the user's progress as a base64-encoded string
+   * Exports the user's progress and custom lists as a base64-encoded string
    * This allows users to save their progress and import it on another device
    * 
    * @returns {string} Base64-encoded progress data
    */
   const exportProgress = () => {
-    const progressString = JSON.stringify(progress);
+    // Include custom vocabulary lists in the export
+    const customVocabLists = JSON.parse(localStorage.getItem('custom_vocab_lists') || '[]');
+    
+    // Create export object with both progress and content
+    const exportData = { 
+      ...progress, 
+      customVocabLists 
+    };
+    
+    const progressString = JSON.stringify(exportData);
     return btoa(progressString);
   };
 
   /**
-   * Imports progress from a base64-encoded string
+   * Imports progress and custom lists from a base64-encoded string
    * Validates the input to prevent corruption of progress data
    * 
    * @param {string} base64String - Base64-encoded progress data
@@ -260,8 +270,16 @@ export const ProgressProvider = ({ children }) => {
   const importProgress = (base64String) => {
     try {
       const progressString = atob(base64String);
-      const importedProgress = JSON.parse(progressString);
-      setProgress(importedProgress);
+      const importedData = JSON.parse(progressString);
+      
+      // Handle custom vocabulary lists if present
+      if (importedData.customVocabLists) {
+        localStorage.setItem('custom_vocab_lists', JSON.stringify(importedData.customVocabLists));
+        // Remove from progress object to keep state clean
+        delete importedData.customVocabLists;
+      }
+      
+      setProgress(importedData);
       return true;
     } catch (error) {
       console.error('Failed to import progress:', error);

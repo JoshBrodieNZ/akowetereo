@@ -558,7 +558,6 @@ const GrammarDebugPage = () => {
             selectedTermId={selectedTermId}
             onSelectTerm={handleTermSelect}
             termsByLevel={getTermsByHierarchyLevel(terms, hierarchy)}
-            termsByLevel={getTermsByHierarchyLevel(terms, hierarchy)}
             hierarchy={hierarchy}
             onMoveTerm={handleMoveTerm}
           />

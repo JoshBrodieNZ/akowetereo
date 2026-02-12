@@ -141,7 +141,7 @@
   font-weight: normal;
 }
 
-.action-buttons {
+.grammar-debug-page .action-buttons {
   display: flex;
   gap: 0.75rem;
 }

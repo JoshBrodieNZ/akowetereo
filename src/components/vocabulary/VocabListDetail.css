@@ -8,9 +8,54 @@
   margin-bottom: 30px;
 }
 
+.header-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.custom-list-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.action-btn-small {
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  transition: background-color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edit-btn {
+  background-color: var(--light-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+}
+
+.edit-btn:hover {
+  background-color: #e5e7eb;
+  border-color: #d1d5db;
+}
+
+.delete-btn {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.delete-btn:hover {
+  background-color: #fecaca;
+}
+
 .back-link {
   display: inline-block;
-  margin-bottom: 15px;
   color: var(--primary-color);
   text-decoration: none;
   font-weight: 500;

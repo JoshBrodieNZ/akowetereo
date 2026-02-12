@@ -33,6 +33,8 @@ export const VocabProvider = ({ children }) => {
   // Track if temporary changes have been made
   const [hasTemporaryChanges, setHasTemporaryChanges] = useState(false);
 
+  const CUSTOM_LISTS_KEY = 'custom_vocab_lists';
+
   // Fetch data on mount
   useEffect(() => {
     let mounted = true;
@@ -48,17 +50,19 @@ export const VocabProvider = ({ children }) => {
         ]);
 
         // Convert words map to array for internal state, adding ID if needed
-        // The JSON export is a map { id: { ...data } }
         const wordsArray = Object.entries(wordsMap).map(([id, wordData]) => ({
           id,
           ...wordData
         }));
 
+        // Load custom lists
+        const storedCustomLists = JSON.parse(localStorage.getItem(CUSTOM_LISTS_KEY) || '[]');
+
         if (mounted) {
-          setLists(listsData);
+          setLists([...listsData, ...storedCustomLists]);
           setWords(wordsArray);
 
-          // Deep copy for reset reference
+          // Deep copy for reset reference - only store static data
           originalListsRef.current = JSON.parse(JSON.stringify(listsData));
           originalWordsRef.current = JSON.parse(JSON.stringify(wordsArray));
 
@@ -86,16 +90,46 @@ export const VocabProvider = ({ children }) => {
     setHasTemporaryChanges(true);
   };
 
+  const addCustomList = (newList) => {
+    // Add to state
+    setLists(prev => [...prev, newList]);
+    
+    // Save to localStorage
+    const storedCustomLists = JSON.parse(localStorage.getItem(CUSTOM_LISTS_KEY) || '[]');
+    const updatedCustomLists = [...storedCustomLists, newList];
+    localStorage.setItem(CUSTOM_LISTS_KEY, JSON.stringify(updatedCustomLists));
+  };
+
   const updateList = (updatedList) => {
     setLists(prev =>
       prev.map(list => list.id === updatedList.id ? updatedList : list)
     );
-    setHasTemporaryChanges(true);
+    
+    // Check if it's a custom list
+    const storedCustomLists = JSON.parse(localStorage.getItem(CUSTOM_LISTS_KEY) || '[]');
+    const isCustom = storedCustomLists.some(l => l.id === updatedList.id);
+    
+    if (isCustom) {
+      const updatedCustomLists = storedCustomLists.map(l => l.id === updatedList.id ? updatedList : l);
+      localStorage.setItem(CUSTOM_LISTS_KEY, JSON.stringify(updatedCustomLists));
+    } else {
+      setHasTemporaryChanges(true);
+    }
   };
 
   const deleteList = (listId) => {
     setLists(prev => prev.filter(list => list.id !== listId));
-    setHasTemporaryChanges(true);
+    
+    // Check if it's a custom list
+    const storedCustomLists = JSON.parse(localStorage.getItem(CUSTOM_LISTS_KEY) || '[]');
+    const isCustom = storedCustomLists.some(l => l.id === listId);
+    
+    if (isCustom) {
+      const updatedCustomLists = storedCustomLists.filter(l => l.id !== listId);
+      localStorage.setItem(CUSTOM_LISTS_KEY, JSON.stringify(updatedCustomLists));
+    } else {
+      setHasTemporaryChanges(true);
+    }
   };
 
   // CRUD operations for words
@@ -115,20 +149,36 @@ export const VocabProvider = ({ children }) => {
     setWords(prev => prev.filter(word => word.id !== wordId));
 
     // Also remove the word from any lists that contain it
-    setLists(prev =>
-      prev.map(list => ({
+    setLists(prev => {
+      const newLists = prev.map(list => ({
         ...list,
         wordIds: list.wordIds.filter(id => id !== wordId)
-      }))
-    );
+      }));
+      
+      // We should technically update localStorage for custom lists here too if a word is deleted
+      // simplified: if a custom list is modified, update it.
+      const storedCustomLists = JSON.parse(localStorage.getItem(CUSTOM_LISTS_KEY) || '[]');
+      const updatedCustomLists = storedCustomLists.map(list => ({
+        ...list,
+        wordIds: list.wordIds.filter(id => id !== wordId)
+      }));
+      if (JSON.stringify(storedCustomLists) !== JSON.stringify(updatedCustomLists)) {
+          localStorage.setItem(CUSTOM_LISTS_KEY, JSON.stringify(updatedCustomLists));
+      }
 
-    setHasTemporaryChanges(true);
+      return newLists;
+    });
+
+    setHasTemporaryChanges(true); // Word deletion is always a "code change"
   };
 
   // Reset to original data
   const resetVocab = () => {
     if (originalListsRef.current.length > 0) {
-      setLists(JSON.parse(JSON.stringify(originalListsRef.current)));
+      // Restore static + reload custom
+      const storedCustomLists = JSON.parse(localStorage.getItem(CUSTOM_LISTS_KEY) || '[]');
+      setLists([...JSON.parse(JSON.stringify(originalListsRef.current)), ...storedCustomLists]);
+      
       setWords(JSON.parse(JSON.stringify(originalWordsRef.current)));
       setHasTemporaryChanges(false);
     } else {
@@ -139,7 +189,10 @@ export const VocabProvider = ({ children }) => {
             id,
             ...wordData
           }));
-          setLists(listsData);
+          
+          const storedCustomLists = JSON.parse(localStorage.getItem(CUSTOM_LISTS_KEY) || '[]');
+          setLists([...listsData, ...storedCustomLists]);
+          
           setWords(wordsArray);
           originalListsRef.current = listsData;
           originalWordsRef.current = wordsArray;
@@ -229,6 +282,7 @@ export const VocabProvider = ({ children }) => {
       error,
       hasTemporaryChanges,
       addList,
+      addCustomList,
       updateList,
       deleteList,
       addWord,
