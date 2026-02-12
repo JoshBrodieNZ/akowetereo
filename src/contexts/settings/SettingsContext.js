@@ -17,7 +17,8 @@ const initialSettings = {
   vocabListDefault: {
     flashcardCount: 10,
     includeKnownWords: false,
-    shuffleWords: true
+    shuffleWords: true,
+    showTypeLabelOnUnrevealedCard: false
   },
   
   // System settings

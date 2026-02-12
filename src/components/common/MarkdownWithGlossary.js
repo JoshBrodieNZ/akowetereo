@@ -559,4 +559,5 @@ const MarkdownWithGlossary = ({ text, showLinks = true }) => {
 // Table styles are now defined in the CSS file
 // This follows React's approach to styling instead of directly manipulating the DOM
 
-export default MarkdownWithGlossary;
+// Wrap with React.memo to prevent unnecessary re-renders when text prop hasn't changed
+export default React.memo(MarkdownWithGlossary);

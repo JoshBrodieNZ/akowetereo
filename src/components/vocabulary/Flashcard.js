@@ -1,26 +1,61 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import useGlossary from '../../hooks/useGlossary';
 import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
+import { useSettings } from '../../contexts/settings/SettingsContext';
 import './Flashcard.css';
 
-const Flashcard = ({ word, isRevealed, onReveal }) => {
+const Flashcard = ({ word, isRevealed, onReveal, glossaryMap }) => {
   const { openGlossary } = useGlossary();
+  const { settings } = useSettings();
   const [notesExpanded, setNotesExpanded] = useState(false);
+  const [activeVariantIndex, setActiveVariantIndex] = useState(0);
+  
+  const variants = word.variants || [word];
+  const activeWord = variants[activeVariantIndex] || variants[0];
+  const hasMultiple = variants.length > 1;
+  const showTabs = hasMultiple || (variants.length === 1 && activeWord.type);
+
+  // Reset variant index when base word changes
+  useEffect(() => {
+    setActiveVariantIndex(0);
+  }, [word.id]);
   
   const toggleNotes = (e) => {
     e.stopPropagation();
     setNotesExpanded(prev => !prev);
   };
   
-  // Determine if this word has notes
-  const hasNotes = isRevealed && ((word.notes && word.notes.trim()) || (word.note && word.note.trim()));
+  // Helper to get display label
+  const getTypeLabel = (type) => {
+    if (!type || !glossaryMap) return type;
+    
+    let entry = glossaryMap[type];
+    if (!entry && type.startsWith('w-')) {
+        entry = glossaryMap[type.substring(2)];
+    }
+    
+    if (!entry) return type;
+    return entry.label || entry.term || type;
+  };
+
+  // Determine if active variant has notes
+  const hasNotes = isRevealed && ((activeWord.notes && activeWord.notes.trim()) || (activeWord.note && activeWord.note.trim()));
   
   return (
     <div className={`flashcard ${isRevealed ? 'revealed' : ''}`}>
       <div className="flashcard-inner">
         <div className="flashcard-front">
+          {showTabs && settings.vocabListDefault.showTypeLabelOnUnrevealedCard && (
+             <div className="flashcard-tabs-front">
+               {variants.map((v, i) => (
+                 <span key={v.id} className="tab-pill">
+                   {getTypeLabel(v.type) || i+1}
+                 </span>
+               ))}
+             </div>
+          )}
           <div className="word-container">
-            <h3 className="word-maori">{word.maori}</h3>
+            <h3 className="word-maori">{activeWord.maori}</h3>
           </div>
           
           <button 
@@ -32,21 +67,44 @@ const Flashcard = ({ word, isRevealed, onReveal }) => {
         </div>
         
         <div className="flashcard-back">
+           {showTabs && (
+            <div className="flashcard-tabs">
+               {variants.map((v, i) => (
+                 hasMultiple ? (
+                   <button 
+                     key={v.id} 
+                     className={`tab-btn ${i === activeVariantIndex ? 'active' : ''}`}
+                     onClick={(e) => {
+                       e.stopPropagation(); 
+                       setActiveVariantIndex(i);
+                     }}
+                   >
+                     {getTypeLabel(v.type) || i+1}
+                   </button>
+                 ) : (
+                   <span key={v.id} className="tab-label-flashcard">
+                     {getTypeLabel(v.type)}
+                   </span>
+                 )
+               ))}
+            </div>
+          )}
+
           <div className="word-container">
-            <h3 className="word-maori">{word.maori}</h3>
+            <h3 className="word-maori">{activeWord.maori}</h3>
           </div>
           
           <div className={`word-content ${isRevealed ? 'visible' : 'hidden'} ${hasNotes && notesExpanded ? 'content-hidden' : ''}`}>
             <div className="word-english">
-              <MarkdownWithGlossary text={word.english} />
+              <MarkdownWithGlossary text={activeWord.english} />
             </div>
             
             <div className="word-example">
               <div className="example-banner">EXAMPLE</div>
-              {word.example ? (
+              {activeWord.example ? (
                 <>
-                  <div className="example-text"><MarkdownWithGlossary text={word.example} /></div>
-                  <div className="example-translation"><MarkdownWithGlossary text={word.exampleTranslation} /></div>
+                  <div className="example-text"><MarkdownWithGlossary text={activeWord.example} /></div>
+                  <div className="example-translation"><MarkdownWithGlossary text={activeWord.exampleTranslation} /></div>
                 </>
               ) : (
                 <div className="example-placeholder">
@@ -55,11 +113,11 @@ const Flashcard = ({ word, isRevealed, onReveal }) => {
               )}
             </div>
             
-            {word.relatedGlossaryTerms && word.relatedGlossaryTerms.length > 0 && (
+            {activeWord.relatedGlossaryTerms && activeWord.relatedGlossaryTerms.length > 0 && (
               <div className="related-terms">
                 <p className="related-label">Related grammar:</p>
                 <div className="term-buttons">
-                  {word.relatedGlossaryTerms.map(termId => (
+                  {activeWord.relatedGlossaryTerms.map(termId => (
                     <button
                       key={termId}
                       className="glossary-btn"
@@ -81,7 +139,7 @@ const Flashcard = ({ word, isRevealed, onReveal }) => {
                 <div className="notes-expand-icon">{notesExpanded ? '−' : '+'}</div>
               </div>
               <div className={`notes-content ${notesExpanded ? 'visible' : 'hidden'}`}>
-                <MarkdownWithGlossary text={word.notes || word.note} />
+                <MarkdownWithGlossary text={activeWord.notes || activeWord.note} />
               </div>
             </div>
           )}

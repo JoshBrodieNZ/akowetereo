@@ -1,16 +1,129 @@
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, useRef } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
 // import { getVocabListStats } from '../../data/vocabulary'; // Deprecated
 import { ProgressContext } from '../../contexts/ProgressContext';
 import { useVocab } from '../../contexts/VocabContext';
+import { fetchGlossaryTerms } from '../../data/glossary';
+import useGlossary from '../../hooks/useGlossary';
 import './VocabListDetail.css';
+
+const WordCardGroup = ({ words, viewMode, knownWords, learningWords, glossaryMap }) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const prevGroupIdRef = useRef(null);
+  const { openGlossary } = useGlossary();
+  
+  // Only reset index when we switch to a completely different word group
+  const currentGroupId = words[0]?.id;
+  useEffect(() => {
+    if (prevGroupIdRef.current !== currentGroupId) {
+      setActiveIndex(0);
+      prevGroupIdRef.current = currentGroupId;
+    }
+  }, [currentGroupId]);
+
+  if (!words || words.length === 0) return null;
+
+  const activeWord = words[activeIndex] || words[0];
+  const isKnown = knownWords.includes(activeWord.id);
+  const isLearning = learningWords.includes(activeWord.id);
+  const hasMultiple = words.length > 1;
+
+  // Helper to get display label
+  const getTypeLabel = (type) => {
+    if (!type || !glossaryMap) return type;
+    
+    let entry = glossaryMap[type];
+    if (!entry && type.startsWith('w-')) {
+        entry = glossaryMap[type.substring(2)];
+    }
+    
+    if (!entry) return type;
+    return entry.label || entry.term || type;
+  };
+
+  return (
+    <div className={`word-card ${isKnown ? 'known' : ''} ${isLearning ? 'learning' : ''} ${hasMultiple ? 'multi-entry' : ''}`}>
+      {hasMultiple && (
+        <div className="word-card-tabs">
+          {words.map((word, index) => (
+            hasMultiple ? (
+              <button
+                key={word.id}
+                className={`tab-btn ${index === activeIndex ? 'active' : ''}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setActiveIndex(index);
+                }}
+                title={getTypeLabel(word.type) || `Definition ${index + 1}`}
+              >
+                {getTypeLabel(word.type) || index + 1}
+              </button>
+            ) : (
+              <span key={word.id} className="tab-label">
+                {getTypeLabel(word.type)}
+              </span>
+            )
+          ))}
+        </div>
+      )}
+      
+      <div className="word-content">
+        <div className="word-header-row">
+          <h4 className="word-maori">
+            {activeWord.maori}
+          </h4>
+          {activeWord.type && (
+            <div 
+              className="word-type-badge clickable"
+              onClick={() => {
+                const glossaryId = activeWord.type.startsWith('w-') 
+                  ? activeWord.type.substring(2) 
+                  : activeWord.type;
+                openGlossary(glossaryId);
+              }}
+              title={`View ${getTypeLabel(activeWord.type)} in glossary`}
+            >
+              {getTypeLabel(activeWord.type)}
+            </div>
+          )}
+        </div>
+        <div className="word-english"><MarkdownWithGlossary text={activeWord.english} /></div>
+
+        {viewMode === 'list' && activeWord.example && (
+          <div className="word-example">
+            <div className="example-text"><MarkdownWithGlossary text={`"${activeWord.example}"`} /></div>
+            <div className="example-translation"><MarkdownWithGlossary text={`"${activeWord.exampleTranslation}"`} /></div>
+            {activeWord.note && activeWord.note.trim() && (
+              <div className="word-notes"><MarkdownWithGlossary text={activeWord.note} /></div>
+            )}
+          </div>
+        )}
+
+        {isKnown && <span className="status-badge known">Known</span>}
+        {isLearning && <span className="status-badge learning">Learning</span>}
+      </div>
+    </div>
+  );
+};
 
 const VocabListDetail = () => {
   const { listId } = useParams();
   const navigate = useNavigate();
   const { progress, setLastWordList } = useContext(ProgressContext);
-  const { lists, getWordsForList, hasTemporaryChanges, deleteList } = useVocab();
+  const { lists, words, hasTemporaryChanges, deleteList } = useVocab();
+
+  const [glossaryMap, setGlossaryMap] = useState({});
+
+  useEffect(() => {
+    fetchGlossaryTerms().then(terms => {
+      const map = {};
+      if (terms) {
+        terms.forEach(t => map[t.id] = t);
+      }
+      setGlossaryMap(map);
+    });
+  }, []);
 
   const handleDelete = () => {
     if (window.confirm('Are you sure you want to delete this custom list? This cannot be undone.')) {
@@ -37,25 +150,24 @@ const VocabListDetail = () => {
     if (listId) {
       setLastWordList(listId);
     }
-  }, [listId, setLastWordList]);
+  }, [listId]);
 
-  if (!vocabList) {
-    return (
-      <div className="vocab-list-not-found">
-        <h2>Vocabulary List Not Found</h2>
-        <p>The vocabulary list you're looking for doesn't exist.</p>
-        <Link to="/vocabulary" className="primary-btn">
-          Back to Vocabulary
-        </Link>
-      </div>
-    );
-  }
 
-  // Get all words for this list using the context's function
-  const rawListWords = vocabList ? getWordsForList(listId) || [] : [];
+  // Get all words for this list - Memoized to prevent render loops
+  const rawListWords = React.useMemo(() => {
+    if (!vocabList || !vocabList.wordIds) return [];
+    const result = [];
+    vocabList.wordIds.forEach(targetId => {
+        const matches = words.filter(w => w.originalId === targetId || w.id === targetId);
+        matches.forEach(m => {
+            if (!result.some(r => r.id === m.id)) result.push(m);
+        });
+    });
+    return result;
+  }, [vocabList, words]);
 
   // Filter out unvalidated words (unless in debug mode - but user said hidden from main interface)
-  const listWords = rawListWords.filter(word => word.validated === true);
+  const listWords = React.useMemo(() => rawListWords.filter(word => word.validated === true), [rawListWords]);
 
   // Calculate stats
   const totalWords = listWords.length;
@@ -73,20 +185,20 @@ const VocabListDetail = () => {
   };
 
   // Get filtered words based on known status
-  const filteredWords = includeKnown
+  const filteredWords = React.useMemo(() => includeKnown
     ? listWords
-    : listWords.filter(word => !knownWords.includes(word.id));
+    : listWords.filter(word => !knownWords.includes(word.id)), [includeKnown, listWords, knownWords]);
 
   // Search functionality
   
-  const filteredListWords = listWords.filter(word => {
+  const filteredListWords = React.useMemo(() => listWords.filter(word => {
     if (!searchTerm) return true;
     const lowerTerm = searchTerm.toLowerCase();
     return (
       word.maori.toLowerCase().includes(lowerTerm) ||
       word.english.toLowerCase().includes(lowerTerm)
     );
-  });
+  }), [listWords, searchTerm]);
 
   // Start practice session with selected settings
   const startPractice = () => {
@@ -99,6 +211,29 @@ const VocabListDetail = () => {
 
   // Check if practice is possible
   const canPractice = filteredWords.length > 0;
+
+  // Group words logic to combine multiple entries for the same word
+  const groupedWords = React.useMemo(() => {
+    const groups = {};
+    filteredListWords.forEach(word => {
+        const key = word.originalId || word.id;
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(word);
+    });
+    return Object.values(groups);
+  }, [filteredListWords]);
+
+  if (!vocabList) {
+    return (
+      <div className="vocab-list-not-found">
+        <h2>Vocabulary List Not Found</h2>
+        <p>The vocabulary list you're looking for doesn't exist.</p>
+        <Link to="/vocabulary" className="primary-btn">
+          Back to Vocabulary
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="vocab-list-detail">
@@ -237,36 +372,17 @@ const VocabListDetail = () => {
         </div>
 
         <div className={`words-container ${viewMode}`}>
-          {filteredListWords.length > 0 ? (
-            filteredListWords.map(word => {
-              const isKnown = knownWords.includes(word.id);
-              const isLearning = learningWords.includes(word.id);
-
-              return (
-                <div
-                  key={word.id}
-                  className={`word-card ${isKnown ? 'known' : ''} ${isLearning ? 'learning' : ''}`}
-                >
-                  <div className="word-content">
-                    <h4 className="word-maori">{word.maori}</h4>
-                    <div className="word-english"><MarkdownWithGlossary text={word.english} /></div>
-
-                    {viewMode === 'list' && word.example && (
-                      <div className="word-example">
-                        <div className="example-text"><MarkdownWithGlossary text={`"${word.example}"`} /></div>
-                        <div className="example-translation"><MarkdownWithGlossary text={`"${word.exampleTranslation}"`} /></div>
-                        {word.note && word.note.trim() && (
-                          <div className="word-notes"><MarkdownWithGlossary text={word.note} /></div>
-                        )}
-                      </div>
-                    )}
-
-                    {isKnown && <span className="status-badge known">Known</span>}
-                    {isLearning && <span className="status-badge learning">Learning</span>}
-                  </div>
-                </div>
-              );
-            })
+          {groupedWords.length > 0 ? (
+            groupedWords.map(group => (
+              <WordCardGroup 
+                key={group[0].id} 
+                words={group} 
+                viewMode={viewMode}
+                knownWords={knownWords}
+                learningWords={learningWords}
+                glossaryMap={glossaryMap}
+              />
+            ))
           ) : (
             <div className="no-words-found">
               <p>No words match your search.</p>

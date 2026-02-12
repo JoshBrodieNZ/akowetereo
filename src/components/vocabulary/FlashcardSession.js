@@ -7,9 +7,25 @@ import SessionCompleteSummary from './SessionCompleteSummary';
 import LoadingSpinner from '../ui/LoadingSpinner';
 import './FlashcardSession.css';
 
+import { fetchGlossaryTerms } from '../../data/glossary'; // Add import
+
 const FlashcardSession = () => {
   const { listId } = useParams();
-  const navigate = useNavigate();
+  const navigate = useNavigate(); // ... rest of hooks
+
+  const [glossaryMap, setGlossaryMap] = useState({}); // New state
+
+  // Fetch glossary map
+  useEffect(() => {
+    fetchGlossaryTerms().then(terms => {
+      const map = {};
+      if (terms) {
+        terms.forEach(t => map[t.id] = t);
+      }
+      setGlossaryMap(map);
+    });
+  }, []);
+
   const location = useLocation();
   const { progress, markWordAsKnown, markWordAsLearning, setLastWordList } = useContext(ProgressContext);
   const { lists, isLoading, getWordsForList } = useVocab();
@@ -50,15 +66,32 @@ const FlashcardSession = () => {
     // Logic to select words for practice
     // 1. Get all words for this list
     const rawListWords = getWordsForList(listId);
-    const allListWords = rawListWords.filter(word => word.validated === true);
+    const validatedWords = rawListWords.filter(word => word.validated === true);
+    
+    // Group words by originalId
+    const groups = {};
+    validatedWords.forEach(w => {
+      const k = w.originalId || w.id;
+      if (!groups[k]) groups[k] = [];
+      groups[k].push(w);
+    });
+    
+    // Create word group objects
+    const allListWords = Object.values(groups).map(group => ({
+      ...group[0],
+      variants: group,
+      id: group[0].originalId || group[0].id
+    }));
 
     // 2. Filter based on known status if needed
     let eligibleWords = allListWords;
     if (!includeKnown && progress.vocabularyProgress) {
-      eligibleWords = allListWords.filter(word => {
-        // Check if word is known in progress
-        const isKnown = progress.vocabularyProgress[word.id]?.status === 'known';
-        return !isKnown;
+      eligibleWords = allListWords.filter(wordGroup => {
+        // Check if ALL variants are known
+        const allKnown = wordGroup.variants.every(v => 
+          progress.vocabularyProgress[v.id]?.status === 'known'
+        );
+        return !allKnown;
       });
     }
 
@@ -95,13 +128,13 @@ const FlashcardSession = () => {
 
     // Update progress based on user response
     if (knew) {
-      markWordAsKnown(currentWord.id);
+      currentWord.variants.forEach(v => markWordAsKnown(v.id));
       setSessionStats(prev => ({
         ...prev,
         knownCount: prev.knownCount + 1
       }));
     } else {
-      markWordAsLearning(currentWord.id);
+      currentWord.variants.forEach(v => markWordAsLearning(v.id));
       setSessionStats(prev => ({
         ...prev,
         learningCount: prev.learningCount + 1
@@ -203,6 +236,7 @@ const FlashcardSession = () => {
             isRevealed={isRevealed}
             onReveal={handleReveal}
             key={currentWord.id} /* This ensures a fresh component for each word */
+            glossaryMap={glossaryMap}
           />
         )}
 

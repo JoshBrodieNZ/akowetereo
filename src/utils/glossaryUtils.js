@@ -20,9 +20,9 @@ export const normalizeGlossaryTermId = (id) => {
   // For example, "w-korero" might map to a grammar term about verbs
   const mappings = {
     // Map vocabulary IDs to relevant grammar concepts
-    'w-korero': 'tumahi', // Word -> Verb
-    'w-haere': 'tumahi', // Word -> Verb
-    'w-kai': 'tumahi', // Word -> Verb
+    'w-korero': 'tuumahi', // Word -> Verb
+    'w-haere': 'tuumahi', // Word -> Verb
+    'w-kai': 'tuumahi', // Word -> Verb
     'w-te': 'punga', // Word -> Particle
     'w-i': 'verb-marker', // Matches the verb-marker glossary term
     'w-ki': 'verb-marker', // Directional particle

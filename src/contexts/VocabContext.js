@@ -50,10 +50,28 @@ export const VocabProvider = ({ children }) => {
         ]);
 
         // Convert words map to array for internal state, adding ID if needed
-        const wordsArray = Object.entries(wordsMap).map(([id, wordData]) => ({
-          id,
-          ...wordData
-        }));
+        // Handle both single objects and arrays of objects
+        const wordsArray = [];
+        Object.entries(wordsMap).forEach(([key, value]) => {
+          if (Array.isArray(value)) {
+            value.forEach((wordData, index) => {
+              // First item keeps the original ID for backward compatibility
+              // Subsequent items get a suffixed ID
+              const id = index === 0 ? key : `${key}_${index}`;
+              wordsArray.push({
+                id,
+                originalId: key, // Track origin for grouping/export
+                ...wordData
+              });
+            });
+          } else {
+            wordsArray.push({
+              id: key,
+              originalId: key,
+              ...value
+            });
+          }
+        });
 
         // Load custom lists
         const storedCustomLists = JSON.parse(localStorage.getItem(CUSTOM_LISTS_KEY) || '[]');
@@ -204,11 +222,26 @@ export const VocabProvider = ({ children }) => {
   // Helper function to get words for a specific list
   const getWordsForList = (listId) => {
     const list = lists.find(l => l.id === listId);
-    if (!list) return [];
+    if (!list || !list.wordIds) return [];
 
-    return list.wordIds
-      .map(wordId => words.find(word => word.id === wordId))
-      .filter(Boolean); // Filter out any undefined values
+    const listWords = [];
+    
+    // Find all matching word objects for each ID in the list
+    list.wordIds.forEach(targetId => {
+      // Find all words that have this targetId as their originalId (or id directly)
+      const matches = words.filter(word => 
+        word.originalId === targetId || word.id === targetId
+      );
+      
+      matches.forEach(match => {
+        // Avoid duplicates
+        if (!listWords.some(existing => existing.id === match.id)) {
+          listWords.push(match);
+        }
+      });
+    });
+
+    return listWords;
   };
 
   // Helper function to find a word by ID
@@ -247,22 +280,43 @@ export const VocabProvider = ({ children }) => {
   const generateWordsCode = (wordsList) => {
     if (!wordsList || wordsList.length === 0) return '';
 
-    // Convert array of words to object structure required by the formatObjectToJsCode utility
-    const wordsObj = wordsList.reduce((acc, word) => {
-      const { id, ...wordWithoutId } = word;
-      // Create a clean copy with all fields explicitly included
+    // Group words by their originalId
+    const groups = {};
+    
+    wordsList.forEach(word => {
+      const key = word.originalId || word.id;
+      
+      if (!groups[key]) groups[key] = [];
+      
+      const { id, originalId, ...wordContent } = word;
+      
       const cleanWordData = {
-        maori: wordWithoutId.maori || '',
-        english: wordWithoutId.english || '',
-        example: wordWithoutId.example || '',
-        exampleTranslation: wordWithoutId.exampleTranslation || '',
-        note: wordWithoutId.note || '',
-        validated: wordWithoutId.validated || false
+        maori: wordContent.maori || '',
+        english: wordContent.english || '',
+        example: wordContent.example || '',
+        exampleTranslation: wordContent.exampleTranslation || '',
+        note: wordContent.note || '',
+        validated: wordContent.validated || false
       };
 
-      acc[id] = cleanWordData;
-      return acc;
-    }, {});
+      if (wordContent.type) {
+        cleanWordData.type = wordContent.type;
+      }
+
+      groups[key].push(cleanWordData);
+    });
+
+    // Convert to object map
+    const wordsObj = {};
+    Object.keys(groups).forEach(key => {
+      const group = groups[key];
+      // Store as object if single item, otherwise array
+      if (group.length === 1) {
+        wordsObj[key] = group[0];
+      } else {
+        wordsObj[key] = group;
+      }
+    });
 
     return formatVocabWordsMapToJson(wordsObj);
   };

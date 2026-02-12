@@ -21,8 +21,8 @@ This is regular text, but {{this is marked as Māori text}}. You can use it inli
 
 | Term | Explanation |
 |------|-------------|
-| [[ref|Verb|tumahi]] | A word that describes an action |
-| [[ref|Noun|tuingoa]] | A word that names a person, place, or thing |
+| [[ref|Verb|tuumahi]] | A word that describes an action |
+| [[ref|Noun|tuuingoa]] | A word that names a person, place, or thing |
 | [[ref|Adjective|tuahua]] | A word that describes a noun |
 
 ## Word Link Test
@@ -44,7 +44,7 @@ function test() {
 
 ## List Test
 
-* Item 1 with [[ref|term|tumahi]]
+* Item 1 with [[ref|term|tuumahi]]
 * Item 2 with [[vocab|vocabulary|vocab-colors]]
 * Item 3 with regular text
   `;

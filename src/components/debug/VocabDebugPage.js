@@ -569,7 +569,7 @@ const VocabDebugPage = () => {
           </div>
         ) : (
           <div className="lists-grid">
-            {lists.map(list => (
+            {lists.filter(list => !list.isCustom).map(list => (
               <div
                 key={list.id}
                 className={`list-item ${selectedListId === list.id ? 'selected' : ''}`}

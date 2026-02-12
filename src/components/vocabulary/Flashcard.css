@@ -438,3 +438,80 @@
   color: var(--primary-color);
   text-decoration: underline;
 }
+
+/* Flashcard tabs */
+.flashcard-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.flashcard-tabs .tab-btn {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.flashcard-tabs .tab-btn.active {
+  background: #2a9235;
+  color: white;
+  border-color: #2a9235;
+  box-shadow: 0 2px 4px rgba(42, 146, 53, 0.2);
+}
+
+.flashcard-tabs .tab-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.8);
+  transform: translateY(-1px);
+}
+
+.flashcard-tabs-front {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 20px; /* Space above word */
+}
+
+.tab-pill {
+  background: rgba(0, 0, 0, 0.05);
+  color: #666;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.tab-pill.active {
+  background: #e8f5e9;
+  color: #2a9235;
+  border-color: #2a9235;
+}
+
+.word-type-badge-flashcard {
+  display: inline-block;
+  background-color: #f0f0f0;
+  color: #555;
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-top: 8px;
+  border: 1px solid #ddd;
+}
+
+.tab-label-flashcard {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: #555;
+  font-weight: 500;
+}
+

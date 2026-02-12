@@ -527,3 +527,86 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Word card tabs for multiple definitions */
+.word-card-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.word-card-tabs .tab-btn {
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.word-card-tabs .tab-btn:hover {
+  background: rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+.word-card-tabs .tab-btn.active {
+  background: var(--primary-color, #2a9235);
+  color: white;
+  border-color: var(--primary-color, #2a9235);
+  box-shadow: 0 2px 4px rgba(42, 146, 53, 0.2);
+}
+
+.word-card-tabs .tab-label {
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: #666;
+  font-weight: 500;
+}
+
+.word-card.multi-entry {
+  /* Additional styling for cards with multiple entries if needed */
+}
+
+.word-type-badge {
+  display: inline-flex;
+  align-items: center;
+  background-color: #f0f0f0;
+  color: #555;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: 8px;
+  border: 1px solid #ddd;
+  transition: all 0.2s;
+}
+
+.word-type-badge.clickable {
+  cursor: pointer;
+}
+
+.word-type-badge.clickable:hover {
+  background-color: #e0e0e0;
+  border-color: var(--primary-color, #2a9235);
+  color: var(--primary-color, #2a9235);
+  transform: translateY(-1px);
+  text-decoration: underline;
+}
+
+.word-header-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.word-header-row .word-maori {
+  margin: 0;
+}

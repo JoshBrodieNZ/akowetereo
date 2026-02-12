@@ -163,6 +163,28 @@ const Settings = () => {
             </p>
           </div>
           
+          <div className="setting-option">
+            <label className="toggle-label">
+              <span>Show Part of Speech Hint on Unrevealed Flashcards</span>
+              <div className="toggle-switch">
+                <input 
+                  type="checkbox" 
+                  checked={settings.vocabListDefault.showTypeLabelOnUnrevealedCard} 
+                  onChange={() => updateSetting('vocabListDefault', {
+                    ...settings.vocabListDefault,
+                    showTypeLabelOnUnrevealedCard: !settings.vocabListDefault.showTypeLabelOnUnrevealedCard
+                  })}
+                />
+                <span className="toggle-slider"></span>
+              </div>
+            </label>
+            <p className="setting-description">
+              {settings.vocabListDefault.showTypeLabelOnUnrevealedCard
+                ? "Part of speech hints (e.g., 'Noun', 'Verb') are shown on the front of flashcards before revealing." 
+                : "Part of speech hints are only shown after revealing the flashcard."}
+            </p>
+          </div>
+          
           {/* Other learning options removed as they're already features in the vocab section by default */}
         </div>
       )}
