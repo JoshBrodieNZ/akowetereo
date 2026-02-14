@@ -89,7 +89,7 @@ export const GlossaryProvider = ({ children }) => {
 
       setActiveTerm(term);
       setSidebarView('detail'); // Always show detail view when opening a specific term
-      setIsOpen(true);
+      setIsOpen(true); // Always open the sidebar, even if it's the same term
 
       // Auto-expand sidebar if setting is enabled
       if (settings.autoExpandSidebar) {
@@ -123,7 +123,7 @@ export const GlossaryProvider = ({ children }) => {
     setIsOpen(false);
     setIsExpanded(false); // Reset expanded state when closing
     setHistory([]); // Clear history when closing
-    setActiveTerm(null); // Clear active term so next open is fresh
+    // Don't clear activeTerm - keep it so the same term can be reopened
   }, []);
 
   /**

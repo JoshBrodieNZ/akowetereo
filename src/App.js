@@ -22,6 +22,7 @@ import { LessonProvider } from './contexts/LessonContext';
 import { GrammarTermsProvider } from './contexts/GrammarTermsContext';
 import { ExerciseProvider } from './contexts/ExerciseContext';
 import { StreamProvider } from './contexts/StreamContext';
+import { CitationProvider } from './contexts/CitationContext';
 import useGlossary from './hooks/useGlossary';
 
 // Scroll management
@@ -135,7 +136,9 @@ function App() {
                 <LessonProvider>
                   <StreamProvider>
                     <ExerciseProvider>
-                      <AppContent />
+                      <CitationProvider>
+                        <AppContent />
+                      </CitationProvider>
                     </ExerciseProvider>
                   </StreamProvider>
                 </LessonProvider>

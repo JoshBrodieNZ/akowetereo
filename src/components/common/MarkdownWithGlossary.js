@@ -1,5 +1,5 @@
 import { useNavigate, useLocation } from 'react-router-dom';
-import React, { useMemo, useState, useRef, useEffect } from 'react';
+import React, { useMemo, useState, useRef, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -7,6 +7,7 @@ import rehypeRaw from 'rehype-raw';
 import useGlossary from '../../hooks/useGlossary';
 import useVocabulary from '../../hooks/useVocabulary';
 import { useResources } from '../../contexts/ResourcesContext';
+import { useCitations } from '../../contexts/CitationContext';
 import logger from '../../utils/logging/logger';
 import './MarkdownWithGlossary.css';
 import './MarkdownWithGlossary_Headings.css'; // Add new styles
@@ -39,6 +40,10 @@ const MarkdownWithGlossary = ({ text, showLinks = true }) => {
   const navigate = useNavigate();
   const location = useLocation();
   
+  // Use citation context for shared citation tracking across all MarkdownWithGlossary instances
+  const { registerCitation, getCitations, citationCount } = useCitations();
+  
+  
   /**
    * Pre-process the markdown text to transform custom link syntax into regular markdown links
    * with special data attributes that our custom renderer will use
@@ -59,11 +64,11 @@ const MarkdownWithGlossary = ({ text, showLinks = true }) => {
       return `[${text}](#maori)`;
     });
 
-    // Handle glossary/vocab/word/resource links
+    // Handle glossary/vocab/word/resource/cite links
     // Support standard pipes |, escaped pipes \|, and HTML entity pipes &#124;
     // Also allow optional whitespace around components for better robustness
     // Robustly handle escaped brackets (\[ or \\\[) or standard brackets ([[)
-    const linkPattern = /(?:\[\[|\\\[\\\[|\\\[)\s*(ref|vocab|word|resource)\s*(?:\\?\||&#124;)\s*(.*?)\s*(?:\\?\||&#124;)\s*(.*?)\s*(?:\]\]|\\\]\\\]|\\\])/g;
+    const linkPattern = /(?:\[\[|\\\[\\\[|\\\[)\s*(ref|vocab|word|resource|cite)\s*(?:\\?\||&#124;)\s*(.*?)\s*(?:\\?\||&#124;)\s*(.*?)\s*(?:\]\]|\\\]\\\]|\\\])/g;
     processed = processed.replace(linkPattern, (match, type, display, id) => {
       // Create an identifier that includes both the type and ID
       return `[${display}](#${type}:${id.trim()})`;
@@ -490,6 +495,40 @@ const MarkdownWithGlossary = ({ text, showLinks = true }) => {
       
       if (type === 'resource' && id) {
         return <ResourceButton id={id}>{children}</ResourceButton>;
+      }
+      
+      if (type === 'cite' && id) {
+        // For citations, children is the page number, id is the resource ID
+        const pageNumber = children;
+        const resourceId = id;
+        const resource = resources.find(r => r.id === resourceId);
+        
+        if (!resource) {
+          return <span className="citation-missing" title={`Resource not found: ${resourceId}`}>[?]</span>;
+        }
+        
+        // Create superscript citation
+        // Register this citation and get its sequential number
+        const citationNumber = registerCitation(pageNumber, resourceId);
+        
+        return (
+          <sup className="citation">
+            <a 
+              href={`#footnote-${citationNumber}`}
+              className="citation-link"
+              title={`${resource.title}, p. ${pageNumber}`}
+              onClick={(e) => {
+                e.preventDefault();
+                const footnoteEl = document.getElementById(`footnote-${citationNumber}`);
+                if (footnoteEl) {
+                  footnoteEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+              }}
+            >
+              [{citationNumber}]
+            </a>
+          </sup>
+        );
       }
     }
     

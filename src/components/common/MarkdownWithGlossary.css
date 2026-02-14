@@ -495,3 +495,90 @@
   background-color: transparent;
   color: #999;
 }
+
+/* Citation styles */
+.citation {
+  font-size: 0.75em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+  top: -0.5em;
+}
+
+.citation-link {
+  color: #1976d2;
+  text-decoration: none;
+  padding: 0 2px;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+
+.citation-link:hover {
+  background-color: rgba(25, 118, 210, 0.1);
+  text-decoration: none;
+}
+
+.citation-missing {
+  color: #d32f2f;
+  font-weight: bold;
+  cursor: help;
+}
+
+/* Footnotes section styles */
+.footnotes-section {
+  margin-top: 3em;
+  padding-top: 1.5em;
+  border-top: 2px solid #e0e0e0;
+}
+
+.footnotes-divider {
+  display: none; /* Hidden since we use border-top on the section */
+}
+
+.footnotes-heading {
+  font-size: 1.2em;
+  font-weight: 600;
+  margin-bottom: 1em;
+  color: #333;
+}
+
+.footnotes-list {
+  list-style-position: outside;
+  padding-left: 2em;
+  margin: 0;
+}
+
+.footnote-item {
+  margin-bottom: 0.8em;
+  line-height: 1.6;
+  font-size: 0.9em;
+  color: #555;
+}
+
+.footnote-author {
+  font-weight: 500;
+}
+
+.footnote-title {
+  color: #333;
+}
+
+.footnote-page {
+  color: #666;
+}
+
+.footnote-link {
+  color: #1976d2;
+  text-decoration: none;
+  border-bottom: 1px dotted #1976d2;
+}
+
+.footnote-link:hover {
+  color: #1565c0;
+  border-bottom-style: solid;
+}
+
+.footnote-missing {
+  color: #d32f2f;
+  font-style: italic;
+}

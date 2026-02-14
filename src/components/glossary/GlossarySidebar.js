@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import useGlossary from '../../hooks/useGlossary';
 import GlossaryTermDetail from './GlossaryTermDetail';
+import Footnotes from '../common/Footnotes';
 import './GlossarySidebar.css';
 
 const GlossarySidebar = () => {
@@ -314,6 +315,9 @@ const GlossarySidebar = () => {
         {sidebarView === 'list' && renderTermsList()}
 
         {sidebarView === 'search' && renderSearchResults()}
+        
+        {/* Show footnotes for any citations in the glossary content */}
+        {sidebarView === 'detail' && <Footnotes />}
       </div>
 
       {sidebarView !== 'detail' && activeTerm && (

@@ -114,8 +114,7 @@ const GrammarReference = () => {
       termsByLevel[level].push(term);
     });
     
-    console.log('Terms with level -1 (standalone):', standaloneTermsFromLevel.map(t => t.id));
-    
+
     // Get top-level terms (level 0 - these are the roots of our hierarchy like 'tumu', 'sentence-structure', 'punga')
     // Ensure we're only including terms that are explicitly defined as top-level in the hierarchy
     let topLevelTerms = (termsByLevel[0] || []).filter(term => {
@@ -150,8 +149,6 @@ const GrammarReference = () => {
     // These are terms that are not explicitly part of the hierarchy
     const standaloneTerms = standaloneTermsFromLevel;
     
-    console.log('Final standalone terms:', standaloneTerms.map(t => t.id));
-    console.log('Top level terms:', topLevelTerms.map(t => t.id));
     
     // Create a map of parent IDs to their child terms using the centralized hierarchy
     const childTermsByParent = {};
@@ -346,11 +343,14 @@ const GrammarReference = () => {
         /* Hierarchical structure for normal browsing */
         <div className="grammar-reference-container">
           {/* Top-level hierarchy terms */}
-          {topLevelTerms.map((topLevelTerm) => (
+          {topLevelTerms.map((topLevelTerm) => {
+            const hasChildren = (childTermsByParent[topLevelTerm.id] || []).length > 0;
+            
+            return (
             <div key={topLevelTerm.id} className="term-category-section top-level-category">
               <div 
                 className="parent-term-header top-level-header"
-                onClick={() => toggleSection(topLevelTerm.id)}
+                onClick={hasChildren ? () => toggleSection(topLevelTerm.id) : undefined}
               >
                 <div className="header-content">
                   <h3>{topLevelTerm.term}{topLevelTerm.maoriTerm ? ` (${topLevelTerm.maoriTerm})` : ''}</h3>
@@ -358,13 +358,15 @@ const GrammarReference = () => {
                   {topLevelTerm.validated !== true && <div className="unvalidated-label">Placeholder</div>}
                 </div>
                 <div className="header-controls">
-                  <button 
-                    className="collapse-toggle-btn"
-                    onClick={(e) => toggleSection(topLevelTerm.id, e)}
-                    aria-label={collapsedSections[topLevelTerm.id] ? 'Expand section' : 'Collapse section'}
-                  >
-                    {collapsedSections[topLevelTerm.id] ? '+' : '-'}
-                  </button>
+                  {hasChildren && (
+                    <button 
+                      className="collapse-toggle-btn"
+                      onClick={(e) => toggleSection(topLevelTerm.id, e)}
+                      aria-label={collapsedSections[topLevelTerm.id] ? 'Expand section' : 'Collapse section'}
+                    >
+                      {collapsedSections[topLevelTerm.id] ? '+' : '-'}
+                    </button>
+                  )}
                   <button 
                     className="view-term-btn"
                     onClick={(e) => handleOpenGlossary(topLevelTerm.id, e)}
@@ -374,14 +376,18 @@ const GrammarReference = () => {
                 </div>
               </div>
               
+              {hasChildren && (
               <div className={`category-content ${collapsedSections[topLevelTerm.id] ? 'collapsed' : ''}` }>
               
               {/* Mid-level (Level 2) children */}
-              {(childTermsByParent[topLevelTerm.id] || []).map((midLevelTerm) => (
+              {(childTermsByParent[topLevelTerm.id] || []).map((midLevelTerm) => {
+                const hasMidLevelChildren = (childTermsByParent[midLevelTerm.id] || []).length > 0;
+                
+                return (
                 <div key={midLevelTerm.id} className="term-category-section mid-level-category">
                   <div 
                     className="parent-term-header mid-level-header"
-                    onClick={() => toggleSection(midLevelTerm.id)}
+                    onClick={hasMidLevelChildren ? () => toggleSection(midLevelTerm.id) : undefined}
                   >
                     <div className="header-content">
                       <div className="mid-level-breadcrumb">
@@ -393,13 +399,15 @@ const GrammarReference = () => {
                       {midLevelTerm.validated !== true && <div className="unvalidated-label">Placeholder</div>}
                     </div>
                     <div className="header-controls">
-                      <button 
-                        className="collapse-toggle-btn mid-level-toggle"
-                        onClick={(e) => toggleSection(midLevelTerm.id, e)}
-                        aria-label={collapsedSections[midLevelTerm.id] ? 'Expand section' : 'Collapse section'}
-                      >
-                        {collapsedSections[midLevelTerm.id] ? '+' : '-'}
-                      </button>
+                      {hasMidLevelChildren && (
+                        <button 
+                          className="collapse-toggle-btn mid-level-toggle"
+                          onClick={(e) => toggleSection(midLevelTerm.id, e)}
+                          aria-label={collapsedSections[midLevelTerm.id] ? 'Expand section' : 'Collapse section'}
+                        >
+                          {collapsedSections[midLevelTerm.id] ? '+' : '-'}
+                        </button>
+                      )}
                       <button 
                         className="view-term-btn mid-level-btn"
                         onClick={(e) => handleOpenGlossary(midLevelTerm.id, e)}
@@ -409,6 +417,7 @@ const GrammarReference = () => {
                     </div>
                   </div>
                   
+                  {hasMidLevelChildren && (
                   <div className={`category-content ${collapsedSections[midLevelTerm.id] ? 'collapsed' : ''}` }>
                   
                   {/* Leaf-level (Level 3) children */}
@@ -462,12 +471,16 @@ const GrammarReference = () => {
                       );
                     })}
                   </div>
-                  </div> {/* Close mid-level category-content */}
+                  </div>
+                  )}
                 </div>
-              ))}
-              </div> {/* Close top-level category-content */}
+              );
+              })}
+              </div> 
+              )}
             </div>
-          ))}
+          );
+          })}
           
           {/* Standalone terms */}
           {sortedStandaloneTerms.length > 0 && (

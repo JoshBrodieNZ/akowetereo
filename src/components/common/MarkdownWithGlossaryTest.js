@@ -1,5 +1,6 @@
 import React from 'react';
 import MarkdownWithGlossary from './MarkdownWithGlossary';
+import Footnotes from './Footnotes';
 
 /**
  * Test component for the new MarkdownWithGlossary implementation
@@ -47,6 +48,12 @@ function test() {
 * Item 1 with [[ref|term|tuumahi]]
 * Item 2 with [[vocab|vocabulary|vocab-colors]]
 * Item 3 with regular text
+
+## Citation Test
+
+This is a sentence with a citation.[[cite|45|resource-9781775502036]] You can also have multiple citations in one sentence.[[cite|67|resource-9781775502036]][[cite|123|resource-9780473208738]]
+
+Here's a citation to a non-existent resource.[[cite|99|nonexistent-resource]]
   `;
 
   return (
@@ -67,6 +74,9 @@ function test() {
       <div className="test-card" style={{ padding: '20px', border: '1px solid #ddd', borderRadius: '8px', marginTop: '20px' }}>
         <MarkdownWithGlossary text={testContent} />
       </div>
+      
+      {/* Footnotes section */}
+      <Footnotes />
       
       <div style={{ marginTop: '20px', padding: '10px', backgroundColor: '#f5f5f5', borderRadius: '4px' }}>
         <h3>Original Markdown Source:</h3>
