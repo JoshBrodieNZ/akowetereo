@@ -15,8 +15,19 @@ export const CitationProvider = ({ children }) => {
   }, []);
   
   // Function to register a citation and get its number
-  const registerCitation = useCallback((pageNumber, resourceId) => {
-    const resource = resources.find(r => r.id === resourceId);
+  const registerCitation = useCallback((pageNumber, resourceIdOrAlias) => {
+    console.log('registerCitation called with:', { pageNumber, resourceIdOrAlias });
+    console.log('Available resources:', resources.map(r => ({ id: r.id, alias: r.alias })));
+    
+    // Find resource by ID or alias
+    const resource = resources.find(r => 
+      r.id === resourceIdOrAlias || r.alias === resourceIdOrAlias
+    );
+    
+    console.log('Found resource:', resource);
+    
+    // Get the actual resource ID (in case an alias was used)
+    const resourceId = resource?.id || resourceIdOrAlias;
     
     // Check if this exact citation already exists
     const existingIndex = citationsRef.current.findIndex(
@@ -31,6 +42,8 @@ export const CitationProvider = ({ children }) => {
     const newCitation = { pageNumber, resourceId, resource };
     citationsRef.current.push(newCitation);
     const citationNumber = citationsRef.current.length;
+    
+    console.log('Registered citation:', newCitation);
     
     // Trigger re-render to show footnotes
     setCitationCount(citationNumber);

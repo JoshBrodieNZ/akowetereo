@@ -172,7 +172,6 @@
 .example-box h4 {
   margin-bottom: 6px; /* Reduced from 10px */
   color: var(--text-color);
-  font-size: 1.1em;
   font-weight: 500;
   border-bottom: 1px solid var(--light-gray);
   padding-bottom: 4px; /* Reduced from 6px */

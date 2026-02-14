@@ -498,25 +498,28 @@ const MarkdownWithGlossary = ({ text, showLinks = true }) => {
       }
       
       if (type === 'cite' && id) {
-        // For citations, children is the page number, id is the resource ID
+        // For citations, children is the page number, id is the resource ID or alias
         const pageNumber = children;
-        const resourceId = id;
-        const resource = resources.find(r => r.id === resourceId);
+        const resourceIdOrAlias = id;
         
-        if (!resource) {
-          return <span className="citation-missing" title={`Resource not found: ${resourceId}`}>[?]</span>;
-        }
-        
-        // Create superscript citation
         // Register this citation and get its sequential number
-        const citationNumber = registerCitation(pageNumber, resourceId);
+        // registerCitation will handle finding the resource by ID or alias
+        const citationNumber = registerCitation(pageNumber, resourceIdOrAlias);
+        
+        // Get the registered citation to access the resource for the title
+        const citations = getCitations();
+        const citation = citations[citationNumber - 1];
+        
+        if (!citation || !citation.resource) {
+          return <span className="citation-missing" title={`Resource not found: ${resourceIdOrAlias}`}>[?]</span>;
+        }
         
         return (
           <sup className="citation">
             <a 
               href={`#footnote-${citationNumber}`}
               className="citation-link"
-              title={`${resource.title}, p. ${pageNumber}`}
+              title={`${citation.resource.title}, p. ${pageNumber}`}
               onClick={(e) => {
                 e.preventDefault();
                 const footnoteEl = document.getElementById(`footnote-${citationNumber}`);

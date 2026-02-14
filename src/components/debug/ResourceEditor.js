@@ -363,6 +363,7 @@ const ResourceEditor = () => {
             <thead>
               <tr>
                 <th>Title</th>
+                <th>Author</th>
                 <th>Category</th>
                 <th>URL</th>
                 <th>Actions</th>
@@ -372,6 +373,7 @@ const ResourceEditor = () => {
               {resources.map(resource => (
                 <tr key={resource.id}>
                   <td>{resource.title}</td>
+                  <td>{resource.author || '-'}</td>
                   <td>{resource.category}</td>
                   <td>
                     <a href={resource.url} target="_blank" rel="noopener noreferrer">
