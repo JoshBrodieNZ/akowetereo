@@ -337,10 +337,6 @@
   color: var(--color-accent, #10b981);
 }
 
-.sentence-group.phrase {
-  margin-top: 0.5rem; /* Stack visually */
-}
-
 .sentence-group.phrase::before {
   background-color: var(--color-accent, #10b981);
 }

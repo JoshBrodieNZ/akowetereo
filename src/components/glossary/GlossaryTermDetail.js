@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import useGlossary from '../../hooks/useGlossary';
+import { useDebug } from '../../contexts/DebugContext';
 import MarkdownWithGlossary from '../common/MarkdownWithGlossary';
 import { getChildTerms, getAncestorPath, isParentTerm } from '../../data/glossary';
 import SentenceAnalyzerModal from '../lessons/SentenceAnalyzerModal';
@@ -33,7 +35,9 @@ const normalizeMarkdownText = (text) => {
 };
 
 const GlossaryTermDetail = ({ term }) => {
-  const { openGlossary, terms } = useGlossary(); // Get terms from context
+  const { openGlossary, closeGlossary, terms } = useGlossary(); // Get terms from context
+  const isDebugMode = useDebug();
+  const navigate = useNavigate();
 
   // Add state for the analyzer modal
   const [analyzerModalOpen, setAnalyzerModalOpen] = useState(false);
@@ -147,32 +151,47 @@ const GlossaryTermDetail = ({ term }) => {
       </div>
       <div className="term-subheader-actions">
         <p className="term-maori-name">{displayTerm.maoriTerm}</p>
-        <button 
-          className="term-copy-link-btn"
-          onClick={() => {
-            // Construct the correct URL for this specific term
-            const baseUrl = window.location.href.split('#')[0]; // Base URL without hash
-            const termUrl = `${baseUrl}#/grammar/${displayTerm.id}`;
-            
-            navigator.clipboard.writeText(termUrl).then(() => {
-              // Just use a simple alert or toast if we had one, for now button text feedback
-              // But since we can't easily add state for just this button inside map without component extraction
-              // We'll rely on the existing sidebar feedback mechanism or add local state if needed
-              // Adding local state for feedback:
-              const btn = document.activeElement;
-              if (btn) {
-                const originalText = btn.innerText;
-                btn.innerText = "Copied!";
-                setTimeout(() => {
-                  btn.innerText = originalText;
-                }, 2000);
-              }
-            });
-          }}
-          title="Copy direct link to this term"
-        >
-          Copy Link
-        </button>
+        <div className="term-action-buttons">
+          <button 
+            className="term-copy-link-btn"
+            onClick={() => {
+              // Construct the correct URL for this specific term
+              const baseUrl = window.location.href.split('#')[0]; // Base URL without hash
+              const termUrl = `${baseUrl}#/grammar/${displayTerm.id}`;
+              
+              navigator.clipboard.writeText(termUrl).then(() => {
+                // Just use a simple alert or toast if we had one, for now button text feedback
+                // But since we can't easily add state for just this button inside map without component extraction
+                // We'll rely on the existing sidebar feedback mechanism or add local state if needed
+                // Adding local state for feedback:
+                const btn = document.activeElement;
+                if (btn) {
+                  const originalText = btn.innerText;
+                  btn.innerText = "Copied!";
+                  setTimeout(() => {
+                    btn.innerText = originalText;
+                  }, 2000);
+                }
+              });
+            }}
+            title="Copy direct link to this term"
+          >
+            Copy Link
+          </button>
+          {isDebugMode && (
+            <button
+              className="term-edit-btn"
+              onClick={() => {
+                // Close the sidebar and navigate to debug grammar editor
+                closeGlossary();
+                navigate(`/debug/grammar?term=${displayTerm.id}`);
+              }}
+              title="Edit this term in debug editor"
+            >
+              Edit
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Show ancestor path if this term has one */}

@@ -54,7 +54,13 @@
   font-size: 1.1rem;
 }
 
-.term-copy-link-btn {
+.term-action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.term-copy-link-btn,
+.term-edit-btn {
   background: none;
   border: 1px solid var(--medium-gray);
   color: var(--secondary-color);
@@ -65,9 +71,18 @@
   transition: all 0.2s ease;
 }
 
-.term-copy-link-btn:hover {
+.term-copy-link-btn:hover,
+.term-edit-btn:hover {
   background-color: var(--light-gray);
   border-color: var(--secondary-color);
+}
+
+.term-edit-btn {
+  color: var(--primary-color);
+}
+
+.term-edit-btn:hover {
+  border-color: var(--primary-color);
 }
 
 .term-short-definition {
@@ -376,7 +391,7 @@
 .glossary-term-detail .markdown-content h3,
 .glossary-term-detail .markdown-content h4 {
   font-size: 1.1em;
-  margin-top: 0.8em;
+  margin-top: 1.5em;
   margin-bottom: 0.4em;
   font-weight: 600;
   color: var(--primary-dark, #2E7D32);

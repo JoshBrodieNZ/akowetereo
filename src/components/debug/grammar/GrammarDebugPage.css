@@ -165,15 +165,34 @@
   background-color: var(--primary-color);
   color: white;
   border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
   cursor: pointer;
   font-weight: 500;
-  transition: background-color 0.2s;
+  font-size: 0.9rem;
+  transition: all 0.2s;
 }
 
 .export-btn:hover {
   background-color: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.export-btn.secondary {
+  background-color: #6c757d;
+}
+
+.export-btn.secondary:hover {
+  background-color: #5a6268;
+}
+
+.export-btn.preview {
+  background-color: #17a2b8;
+}
+
+.export-btn.preview:hover {
+  background-color: #138496;
 }
 
 /* New term form styles */
@@ -238,15 +257,18 @@
   background-color: #dc3545;
   color: white;
   border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
   cursor: pointer;
   font-weight: 500;
-  transition: background-color 0.2s;
+  font-size: 0.9rem;
+  transition: all 0.2s;
 }
 
 .delete-term-btn:hover {
   background-color: #bd2130;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(220, 53, 69, 0.3);
 }
 
 .element-content-preview {

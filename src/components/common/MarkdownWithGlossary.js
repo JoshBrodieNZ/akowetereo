@@ -112,7 +112,7 @@ const MarkdownWithGlossary = ({ text, showLinks = true }) => {
    * Heading Renderer
    * Renders headings with ID and anchor link
    */
-  const HeadingRenderer = ({ level, children, ...props }) => {
+  const HeadingRenderer = ({ level, children, node, ...props }) => {
     // Only add anchors to h2, h3, h4
     const showAnchor = showLinks && level >= 2 && level <= 4;
     const id = generateHeadingId(children);

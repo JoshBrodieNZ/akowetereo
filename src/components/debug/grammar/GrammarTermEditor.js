@@ -358,18 +358,23 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms, hierarchy, onHierarch
   
   // Render the content elements section (new format)
   const renderElementsSection = () => {
+    // Helper to render add element buttons
+    const renderAddElementButtons = () => (
+      <div className="add-element-buttons">
+        <button onClick={() => handleAddElement('text')} className="add-btn">Add Text</button>
+        <button onClick={() => handleAddElement('explanation')} className="add-btn">Add Explanation</button>
+        <button onClick={() => handleAddElement('stub')} className="add-btn">Add Stub</button>
+        <button onClick={() => handleAddElement('example')} className="add-btn">Add Example</button>
+        <button onClick={() => handleAddElement('note')} className="add-btn">Add Note</button>
+        <button onClick={() => handleAddElement('interactive-sentence')} className="add-btn">Add Interactive Sentence</button>
+      </div>
+    );
+
     return (
       <div className="editor-section elements-section">
         <div className="elements-header">
           <h4>Elements ({term.elements?.length || 0})</h4>
-          <div className="add-element-buttons">
-            <button onClick={() => handleAddElement('text')} className="add-btn">Add Text</button>
-            <button onClick={() => handleAddElement('explanation')} className="add-btn">Add Explanation</button>
-            <button onClick={() => handleAddElement('stub')} className="add-btn">Add Stub</button>
-            <button onClick={() => handleAddElement('example')} className="add-btn">Add Example</button>
-            <button onClick={() => handleAddElement('note')} className="add-btn">Add Note</button>
-            <button onClick={() => handleAddElement('interactive-sentence')} className="add-btn">Add Interactive Sentence</button>
-          </div>
+          {renderAddElementButtons()}
         </div>
         
         {(term.elements || []).length === 0 ? (
@@ -377,19 +382,26 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms, hierarchy, onHierarch
             <p>No content elements yet. Use the buttons above to add content elements.</p>
           </div>
         ) : (
-          <div className="elements-list">
-            {(term.elements || []).map((element, index) => (
-              <ElementEditor 
-                key={index}
-                element={element}
-                index={index}
-                onUpdate={handleUpdateElement}
-                onRemove={handleRemoveElement}
-                onMoveUp={index > 0 ? () => handleMoveElement(index, 'up') : null}
-                onMoveDown={index < (term.elements || []).length - 1 ? () => handleMoveElement(index, 'down') : null}
-              />
-            ))}
-          </div>
+          <>
+            <div className="elements-list">
+              {(term.elements || []).map((element, index) => (
+                <ElementEditor 
+                  key={index}
+                  element={element}
+                  index={index}
+                  onUpdate={handleUpdateElement}
+                  onRemove={handleRemoveElement}
+                  onMoveUp={index > 0 ? () => handleMoveElement(index, 'up') : null}
+                  onMoveDown={index < (term.elements || []).length - 1 ? () => handleMoveElement(index, 'down') : null}
+                />
+              ))}
+            </div>
+            
+            {/* Duplicate buttons at bottom for convenience */}
+            <div className="elements-footer">
+              {renderAddElementButtons()}
+            </div>
+          </>
         )}
       </div>
     );

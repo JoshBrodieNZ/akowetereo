@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { getTermsByHierarchyLevel } from '../../../data/glossary';
 import { useGrammarTerms } from '../../../contexts/GrammarTermsContext';
+import useGlossary from '../../../hooks/useGlossary';
 import GrammarSelector from './GrammarSelector';
 import GrammarTermEditor from './GrammarTermEditor';
 import InteractiveSentenceEditor from '../lessons/InteractiveSentenceEditor';
@@ -12,6 +13,7 @@ import './GrammarDebugPage.css';
 
 const GrammarDebugPage = () => {
   const navigate = useNavigate();
+  const { openGlossary } = useGlossary();
   const { terms, hierarchy, addTerm, updateTerm, deleteTerm, updateHierarchy, hasTemporaryChanges} = useGrammarTerms();
   const [selectedTermId, setSelectedTermId] = useState(null);
   const [editedTerm, setEditedTerm] = useState(null);
@@ -35,10 +37,36 @@ const GrammarDebugPage = () => {
     ]
   });
   const [toast, setToast] = useState({ show: false, message: '', type: 'info' });
+  const location = useLocation();
+  
+  // Auto-select term from URL query parameter
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const termId = params.get('term');
+    
+    if (termId && terms.length > 0) {
+      // Avoid re-selecting if we're already on this term
+      if (selectedTermId === termId) {
+        return;
+      }
+
+      // Check if the term exists
+      const termExists = terms.find(t => t.id === termId);
+      if (termExists) {
+        handleTermSelect(termId, false); // Pass false to avoid updating URL again
+      }
+    }
+  }, [location.search, terms, selectedTermId]);
   
   // Handle term selection
-  const handleTermSelect = (termId) => {
+  const handleTermSelect = (termId, updateUrl = true) => {
     setSelectedTermId(termId);
+    
+    // Update URL to match selected term
+    if (updateUrl) {
+      // Use replace to avoid filling history stack for every selection
+      navigate(`?term=${termId}`, { replace: true });
+    }
     
     // Find the selected term and create a deep copy
     const term = terms.find(term => term.id === termId);
@@ -337,6 +365,14 @@ const GrammarDebugPage = () => {
     copyToClipboard(textToCopy, successMsg);
   };
 
+  // Handle preview in glossary sidebar
+  const handlePreview = () => {
+    if (!editedTerm) {
+      setToast({ show: true, message: 'No term selected.', type: 'warning' });
+      return;
+    }
+    openGlossary(editedTerm.id);
+  };
 
 
   const handleUpdateHierarchy = (newHierarchy) => {
@@ -810,6 +846,15 @@ const GrammarDebugPage = () => {
                   )}
                 </h3>
                   <div className="action-buttons">
+                    <button 
+                      onClick={handlePreview}
+                      className="export-btn preview"
+                      style={{ marginRight: '8px' }}
+                      title="Preview this term in the glossary sidebar"
+                    >
+                      Preview
+                    </button>
+
                     <button 
                       onClick={() => handleGenerateAndCopy('full')}
                       className="export-btn secondary"

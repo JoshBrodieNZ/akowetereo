@@ -155,9 +155,9 @@
   border-left: 4px solid var(--info-color);
 }
 
+/* Override padding for lessons to be tighter */
 .example-box {
-  border-left: 4px solid var(--accent-color);
-  padding: 8px; /* Further reduce padding */
+  padding: 8px;
 }
 
 .note-box {
@@ -174,7 +174,6 @@
   color: var(--text-color);
   font-weight: 500;
   border-bottom: 1px solid var(--light-gray);
-  padding-bottom: 4px; /* Reduced from 6px */
 }
 
 .simple-example {
