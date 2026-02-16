@@ -148,13 +148,33 @@ const GlossarySidebar = () => {
       <div className="glossary-terms-list">
         <h3>Te Reo Māori Grammar Terms</h3>
         <ul>
-          {glossaryData.map(term => (
-            <li key={term.id} onClick={() => handleTermClick(term)} className={term.validated !== true ? 'unvalidated-term' : ''}>
-              <div className="term-title">{term.term}</div>
-              <div className="term-maori">{term.maoriTerm}</div>
-              {term.validated !== true && <div className="unvalidated-label">Placeholder</div>}
-            </li>
-          ))}
+          {glossaryData.map(term => {
+            const hasStub = term.elements?.some(e => e.type === 'stub');
+            const hasResearch = term.elements?.some(e => e.type === 'research');
+            const isUnvalidated = term.validated !== true;
+            
+            let itemClass = '';
+            if (hasResearch) itemClass = 'research-term';
+            else if (hasStub) itemClass = 'stub-term';
+            else if (isUnvalidated) itemClass = 'unvalidated-term';
+            
+            return (
+              <li key={term.id} onClick={() => handleTermClick(term)} className={itemClass}>
+                <div className="term-title">{term.term}</div>
+                <div className="term-maori">{term.maoriTerm}</div>
+                {(() => {
+                  const badges = [];
+                  if (hasResearch) badges.push(<div key="research" className="research-label">Research</div>);
+                  if (hasStub) badges.push(<div key="stub" className="stub-label">Stub</div>);
+                  if (isUnvalidated) badges.push(<div key="placeholder" className="unvalidated-label">Placeholder</div>);
+
+                  if (badges.length > 0) return <div className="badge-container">{badges}</div>;
+                  return null;
+                })()}
+              </li>
+            );
+          })}
+
         </ul>
       </div>
     );
@@ -186,11 +206,21 @@ const GlossarySidebar = () => {
 
         {/* Main results section */}
         <ul className="search-results-list">
-          {highPriorityTerms.map(term => (
+          {highPriorityTerms.map(term => {
+            const hasStub = term.elements?.some(e => e.type === 'stub');
+            const hasResearch = term.elements?.some(e => e.type === 'research');
+            const isUnvalidated = term.validated !== true;
+
+            let itemClass = '';
+            if (hasResearch) itemClass = 'research-term';
+            else if (hasStub) itemClass = 'stub-term';
+            else if (isUnvalidated) itemClass = 'unvalidated-term';
+
+            return (
             <li
               key={term.id}
               onClick={() => handleTermClick(term)}
-              className={`search-result-item ${term.validated !== true ? 'unvalidated-term' : ''}`}
+              className={`search-result-item ${itemClass}`}
             >
               <div className="result-header">
                 <div className="term-title">
@@ -214,9 +244,20 @@ const GlossarySidebar = () => {
                 {term.shortDefinition ? highlightMatch(term.shortDefinition, searchQuery) : ''}
               </div>
 
-              {term.validated !== true && <div className="unvalidated-label">Placeholder</div>}
+
+              
+              {(() => {
+                const badges = [];
+                if (hasResearch) badges.push(<div key="research" className="research-label">Research</div>);
+                if (hasStub) badges.push(<div key="stub" className="stub-label">Stub</div>);
+                if (isUnvalidated) badges.push(<div key="placeholder" className="unvalidated-label">Placeholder</div>);
+
+                if (badges.length > 0) return <div className="badge-container">{badges}</div>;
+                return null;
+              })()}
             </li>
-          ))}
+            );
+          })}
         </ul>
 
         {/* Show any remaining terms (likely context terms) in a simplified format */}

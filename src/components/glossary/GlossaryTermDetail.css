@@ -33,6 +33,24 @@
   border-radius: 12px;
 }
 
+.stub-term-badge {
+  background-color: #757575;
+  color: white;
+  padding: 4px 8px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  border-radius: 12px;
+}
+
+.research-term-badge {
+  background-color: #9c27b0;
+  color: white;
+  padding: 4px 8px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  border-radius: 12px;
+}
+
 /* Larger heading in expanded view */
 .expanded .term-header {
   font-size: 1.8rem;

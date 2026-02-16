@@ -38,14 +38,15 @@ const InteractiveSentenceElement = ({ parts, translations, note, className = '' 
     // Generate key based on the full sentence content
     // Recursive helper to flatten the sentence structure
     const buildKey = (items) => {
-      return items.map(p => {
+      const parts = items.map(p => {
         if (p.type === 'slot') {
-          return slotValues[p.id] || '';
+          return (slotValues[p.id] || '').trim();
         } else if (p.type === 'group' && p.parts) {
           return buildKey(p.parts);
         }
-        return p.content || '';
-      }).join('');
+        return (p.content || '').trim();
+      });
+      return parts.filter(s => s && s.length > 0).join(' ');
     };
     
     const key = buildKey(parts);
@@ -85,7 +86,7 @@ const InteractiveSentenceElement = ({ parts, translations, note, className = '' 
     if (part.annotation) {
       return (
         <span key={index} className="text-part-container">
-          <span className="text-content">{part.content}</span>
+          <span className="text-content">{part.content?.trim()}</span>
           <span className="text-annotation">{part.annotation}</span>
         </span>
       );
@@ -93,7 +94,7 @@ const InteractiveSentenceElement = ({ parts, translations, note, className = '' 
     
     return (
       <span key={index} className="static-text">
-        {part.content}
+        {part.content?.trim()}
       </span>
     );
   };

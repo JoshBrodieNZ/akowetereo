@@ -147,7 +147,7 @@ export const formatGrammarTermToJsCode = (term) => {
     let longDef = processedTerm.longDefinition;
     
     // 1. Replace triple spaces (used for line breaks)
-    longDef = longDef.replace(/\s{3,}/g, ' ');
+    longDef = longDef.replace(/[ \t]{3,}/g, ' ');
     
     // 2. Normalize list formatting
     longDef = longDef.replace(/^-\s+/gm, '* ');
@@ -167,7 +167,7 @@ export const formatGrammarTermToJsCode = (term) => {
         let content = element.content;
         
         // 1. Replace triple spaces (used for line breaks)
-        content = content.replace(/\s{3,}/g, ' ');
+        content = content.replace(/[ \t]{3,}/g, ' ');
         
         // 2. Normalize list formatting
         content = content.replace(/^-\s+/gm, '* ');
@@ -276,7 +276,7 @@ export const formatGrammarTermToJson = (term) => {
   if (processedTerm.longDefinition && !processedTerm.elements) {
     // Old format with longDefinition - normalize formatting
     let longDef = processedTerm.longDefinition;
-    longDef = longDef.replace(/\s{3,}/g, ' ');
+    longDef = longDef.replace(/[ \t]{3,}/g, ' ');
     longDef = longDef.replace(/^-\s+/gm, '* ');
     longDef = longDef.replace(/^(\d+)\.\s+/gm, '$1. ');
     longDef = longDef.replace(/\n\n\n+/g, '\n\n');
@@ -286,7 +286,7 @@ export const formatGrammarTermToJson = (term) => {
     processedTerm.elements = processedTerm.elements.map(element => {
       if (element.content && typeof element.content === 'string') {
         let content = element.content;
-        content = content.replace(/\s{3,}/g, ' ');
+        content = content.replace(/[ \t]{3,}/g, ' ');
         content = content.replace(/^-\s+/gm, '* ');
         content = content.replace(/^(\d+)\.\s+/gm, '$1. ');
         content = content.replace(/\n\n\n+/g, '\n\n');
@@ -325,7 +325,7 @@ export const formatAllGrammarTermsToJson = (terms) => {
     // Handle markdown formatting normalization
     if (processedTerm.longDefinition && !processedTerm.elements) {
       let longDef = processedTerm.longDefinition;
-      longDef = longDef.replace(/\s{3,}/g, ' ');
+      longDef = longDef.replace(/[ \t]{3,}/g, ' ');
       longDef = longDef.replace(/^-\s+/gm, '* ');
       longDef = longDef.replace(/^(\d+)\.\s+/gm, '$1. ');
       longDef = longDef.replace(/\n\n\n+/g, '\n\n');
@@ -334,7 +334,7 @@ export const formatAllGrammarTermsToJson = (terms) => {
       processedTerm.elements = processedTerm.elements.map(element => {
         if (element.content && typeof element.content === 'string') {
           let content = element.content;
-          content = content.replace(/\s{3,}/g, ' ');
+          content = content.replace(/[ \t]{3,}/g, ' ');
           content = content.replace(/^-\s+/gm, '* ');
           content = content.replace(/^(\d+)\.\s+/gm, '$1. ');
           content = content.replace(/\n\n\n+/g, '\n\n');
@@ -473,6 +473,10 @@ export const formatGrammarTermToMarkdown = (term, headerLevel = 1) => {
           
         case 'note':
           md += `> **Note:**\n> ${escapeCustomMarkdownLinks(element.content).replace(/\n/g, '\n> ')}\n\n`;
+          break;
+
+        case 'research':
+          md += `> **Research Required:**\n> ${escapeCustomMarkdownLinks(element.content).replace(/\n/g, '\n> ')}\n> \n> [Submit Clarification / Issue](https://github.com/JoshBrodieNZ/akowetereo_data/issues)\n\n`;
           break;
           
         case 'example':

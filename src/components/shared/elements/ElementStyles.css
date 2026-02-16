@@ -98,3 +98,52 @@
 .glossary-element .note-box {
   background-color: var(--color-highlight-background-light);
 }
+
+/* Research Element */
+.research-box {
+  background-color: var(--color-background-light);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  border-left: 4px solid #9c27b0; /* Purple accent */
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.research-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  color: #7b1fa2; /* Darker purple for text */
+  font-weight: 600;
+}
+
+.research-icon {
+  margin-right: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.research-content {
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+.research-footer {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.research-action-link {
+  color: #7b1fa2;
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 0.2s;
+}
+
+.research-action-link:hover {
+  text-decoration: underline;
+  opacity: 0.8;
+}

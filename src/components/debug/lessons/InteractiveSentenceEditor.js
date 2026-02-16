@@ -170,10 +170,10 @@ const InteractiveSentenceEditor = ({ element, onChange }) => {
     // Recursive key generation for default key
     const buildKey = (currentParts) => {
         return currentParts.map(p => {
-            if (p.type === 'slot') return p.options[0] || '';
+            if (p.type === 'slot') return (p.options[0] || '').trim();
             if (p.type === 'group') return buildKey(p.parts || []);
-            return p.content || '';
-        }).join('');
+            return (p.content || '').trim();
+        }).filter(s => s.length > 0).join(' ');
     };
     return buildKey(parts);
   };
@@ -227,14 +227,12 @@ const InteractiveSentenceEditor = ({ element, onChange }) => {
       let prefixes = [];
       
       if (firstPart.type === 'text') {
-        const content = firstPart.content || '';
+        const content = (firstPart.content || '').trim();
         prefixes = [content];
       } else if (firstPart.type === 'slot') {
-         prefixes = firstPart.options || [];
+         prefixes = (firstPart.options || []).map(o => o.trim());
       } else if (firstPart.type === 'group') {
          // Recursively generate permutations for the group's content
-         // This is tricky: a group represents a sequence of its parts. 
-         // So we need to generate all permutations of the group's internal parts first.
          prefixes = generatePermutations(firstPart.parts || []);
       }
 
@@ -242,11 +240,14 @@ const InteractiveSentenceEditor = ({ element, onChange }) => {
       const results = [];
       prefixes.forEach(prefix => {
         restPermutations.forEach(suffix => {
-           results.push(prefix + suffix);
+           // Join with space, ensuring no double spaces or trailing/leading spaces
+           const combined = [prefix, suffix].filter(s => s && s.length > 0).join(' ');
+           results.push(combined);
         });
       });
       
-      return results;
+      // Filter unique results to keep list clean
+      return [...new Set(results)];
     };
 
     const allKeys = generatePermutations(parts);

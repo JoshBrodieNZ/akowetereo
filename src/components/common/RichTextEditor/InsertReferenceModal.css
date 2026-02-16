@@ -29,6 +29,7 @@
 .radio-group {
   display: flex;
   gap: 16px;
+  flex-wrap: wrap;
 }
 
 .radio-label {

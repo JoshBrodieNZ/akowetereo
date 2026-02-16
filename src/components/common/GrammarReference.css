@@ -444,25 +444,60 @@
   font-size: 0.65rem;
   font-weight: bold;
   border-radius: 10px;
-  z-index: 1;
-  position: absolute;
-  right: 10px;
-  top: 10px;
+}
+
+.grammar-reference-card.stub-term {
+  border-right: 4px solid #757575;
+  position: relative;
+}
+
+.grammar-reference-card.research-term {
+  border-right: 4px solid #9c27b0;
+  position: relative;
 }
 
 /* Parent header labels */
-.parent-term-header .unvalidated-label {
-  background-color: #ff9800;
+.parent-term-header .unvalidated-label,
+.parent-term-header .stub-label,
+.parent-term-header .research-label {
+  display: inline-block;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  margin-right: 5px;
+}
+
+.stub-label {
+  background-color: #757575;
   color: white;
   padding: 3px 6px;
   font-size: 0.65rem;
   font-weight: bold;
   border-radius: 10px;
-  z-index: 1;
+}
+
+.research-label {
+  background-color: #9c27b0;
+  color: white;
+  padding: 3px 6px;
+  font-size: 0.65rem;
+  font-weight: bold;
+  border-radius: 10px;
+}
+
+.badge-container {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: flex;
+  gap: 5px;
+  z-index: 2;
+}
+
+.grammar-reference-card .badge-container .unvalidated-label,
+.grammar-reference-card .badge-container .stub-label,
+.grammar-reference-card .badge-container .research-label {
   position: static;
-  display: inline-block;
-  margin-top: 5px;
-  margin-bottom: 5px;
+  margin: 0;
 }
 
 .child-term-card h5 {
@@ -575,7 +610,7 @@
 }
 
 .with-expanded-sidebar .grammar-reference-card {
-  /*width: calc(50% - 5px); /* 2 columns with gap considered */
+  width: 100%;
   box-sizing: border-box;
   margin: 0;
 }
@@ -745,12 +780,7 @@
 }
 
 /* Responsive adjustments */
-@media (min-width: 1500px) {
-  /* On larger screens, allow 3 columns */
-  .with-expanded-sidebar .grammar-reference-card {
-    width: calc(33.33% - 7px);
-  }
-}
+
 
 @media (max-width: 1200px) {
   .grammar-reference-page.with-expanded-sidebar {

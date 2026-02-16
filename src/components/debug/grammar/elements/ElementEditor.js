@@ -3,6 +3,7 @@ import ExampleElementEditor from './ExampleElementEditor';
 import NoteElementEditor from './NoteElementEditor';
 import ExplanationElementEditor from './ExplanationElementEditor';
 import InteractiveSentenceElementEditor from './InteractiveSentenceElementEditor';
+import ResearchElementEditor from './ResearchElementEditor';
 import './ElementEditor.css';
 
 /**
@@ -41,6 +42,7 @@ const ElementEditor = ({ element, index, onUpdate, onRemove, onMoveUp, onMoveDow
         parts: element.parts || [],
         translations: element.translations || {}
       },
+      research: { type: 'research', content: element.content || '' },
       stub: { type: 'stub', content: element.content || 'This section is under construction.' }
     };
     
@@ -94,6 +96,13 @@ const ElementEditor = ({ element, index, onUpdate, onRemove, onMoveUp, onMoveDow
             onChange={handleElementChange} 
           />
         );
+      case 'research':
+        return (
+          <ResearchElementEditor 
+            element={element}
+            onChange={handleElementChange}
+          />
+        );
       default:
         return (
           <div className="error-message">
@@ -117,6 +126,7 @@ const ElementEditor = ({ element, index, onUpdate, onRemove, onMoveUp, onMoveDow
             <option value="explanation">Explanation</option>
             <option value="example">Example</option>
             <option value="note">Note</option>
+            <option value="research">Research Note</option>
             <option value="interactive-sentence">Interactive Sentence</option>
           </select>
         </div>

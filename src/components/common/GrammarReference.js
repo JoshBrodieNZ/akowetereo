@@ -257,6 +257,38 @@ const GrammarReference = () => {
   
   // Component render
   
+  // Helper to determine term class based on status
+  const getTermClass = (term) => {
+    const hasStub = term.elements?.some(e => e.type === 'stub');
+    const hasResearch = term.elements?.some(e => e.type === 'research');
+    const isUnvalidated = term.validated !== true;
+    
+    if (hasResearch) return 'research-term';
+    if (hasStub) return 'stub-term';
+    if (isUnvalidated) return 'unvalidated-term';
+    return '';
+  };
+
+  // Helper to render badges
+  const renderBadges = (term, isHeader = false) => {
+    const hasStub = term.elements?.some(e => e.type === 'stub');
+    const hasResearch = term.elements?.some(e => e.type === 'research');
+    const isUnvalidated = term.validated !== true;
+    
+    const badges = [];
+    if (hasResearch) badges.push(<div key="research" className="research-label">Research</div>);
+    if (hasStub) badges.push(<div key="stub" className="stub-label">Stub</div>);
+    if (isUnvalidated) badges.push(<div key="placeholder" className="unvalidated-label">Placeholder</div>);
+
+    if (badges.length === 0) return null;
+    
+    if (isHeader) {
+      return <>{badges}</>;
+    }
+    
+    return <div className="badge-container">{badges}</div>;
+  };
+
   return (
     <div className={`grammar-reference-page ${isOpen && isExpanded ? 'with-expanded-sidebar' : ''}`}>
       <h2>Grammar Reference</h2>
@@ -308,12 +340,10 @@ const GrammarReference = () => {
             {flatResults.map((term) => (
               <div 
                 key={term.id} 
-                className={`grammar-reference-card card search-result-card ${term.validated !== true ? 'unvalidated-term' : ''}`}
+                className={`grammar-reference-card card search-result-card ${getTermClass(term)}`}
                 onClick={() => handleOpenGlossary(term.id)}
               >
-                {term.validated !== true && (
-                  <div className="unvalidated-label">Placeholder</div>
-                )}
+                {renderBadges(term)}
                 <h4>{term.term}</h4>
                 {term.maoriTerm && <p className="maori-term">{term.maoriTerm}</p>}
                 {/* Show parent term if available in the hierarchy */}
@@ -355,7 +385,7 @@ const GrammarReference = () => {
                 <div className="header-content">
                   <h3>{topLevelTerm.term}{topLevelTerm.maoriTerm ? ` (${topLevelTerm.maoriTerm})` : ''}</h3>
                   <p>{topLevelTerm.shortDefinition}</p>
-                  {topLevelTerm.validated !== true && <div className="unvalidated-label">Placeholder</div>}
+                  {renderBadges(topLevelTerm, true)}
                 </div>
                 <div className="header-controls">
                   {hasChildren && (
@@ -396,7 +426,7 @@ const GrammarReference = () => {
                       </div>
                       <h4>{midLevelTerm.term}{midLevelTerm.maoriTerm ? ` (${midLevelTerm.maoriTerm})` : ''}</h4>
                       <p>{midLevelTerm.shortDefinition}</p>
-                      {midLevelTerm.validated !== true && <div className="unvalidated-label">Placeholder</div>}
+                      {renderBadges(midLevelTerm, true)}
                     </div>
                     <div className="header-controls">
                       {hasMidLevelChildren && (
@@ -430,12 +460,10 @@ const GrammarReference = () => {
                       return (
                         <div 
                           key={leafTerm.id} 
-                          className={`grammar-reference-card card child-term-card ${leafTerm.validated !== true ? 'unvalidated-term' : ''} ${hasLevel4Children ? 'has-level4-children' : ''}`} 
+                          className={`grammar-reference-card card child-term-card ${getTermClass(leafTerm)} ${hasLevel4Children ? 'has-level4-children' : ''}`} 
                           onClick={() => handleOpenGlossary(leafTerm.id)}
                         >
-                          {leafTerm.validated !== true && (
-                            <div className="unvalidated-label">Placeholder</div>
-                          )}
+                          {renderBadges(leafTerm)}
                           <div className="leaf-level-breadcrumb">
                             <span className="breadcrumb-parent">{midLevelTerm.term}</span>
                             <span className="breadcrumb-separator">›</span>
@@ -490,12 +518,10 @@ const GrammarReference = () => {
                 {sortedStandaloneTerms.map((term) => (
                   <div 
                     key={term.id} 
-                    className={`grammar-reference-card standalone-term-card ${term.validated !== true ? 'unvalidated-term' : ''}`} 
+                    className={`grammar-reference-card standalone-term-card ${getTermClass(term)}`} 
                     onClick={() => handleOpenGlossary(term.id)}
                   >
-                    {term.validated !== true && (
-                      <div className="unvalidated-label">Placeholder</div>
-                    )}
+                    {renderBadges(term)}
                     <h3>{term.term}</h3>
                     {term.maoriTerm && <p className="maori-term">{term.maoriTerm}</p>}
                     <p className="term-definition">{term.shortDefinition}</p>

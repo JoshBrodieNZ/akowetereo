@@ -341,42 +341,56 @@
   background-color: var(--color-accent, #10b981);
 }
 
-/* Noun / Subject - Blue-ish/Cyan */
+/* Nominal Group - Blue-ish/Cyan */
 .sentence-group.noun > .group-label,
-.sentence-group.subject > .group-label {
+.sentence-group.subject > .group-label,
+.sentence-group.patient > .group-label,
+.sentence-group.agent > .group-label,
+.sentence-group.noun-phrase > .group-label {
   color: #0ea5e9; /* Sky 500 */
 }
 .sentence-group.noun::before,
-.sentence-group.subject::before {
+.sentence-group.subject::before,
+.sentence-group.patient::before,
+.sentence-group.agent::before,
+.sentence-group.noun-phrase::before {
   background-color: #0ea5e9;
 }
 
-/* Verb / Predicate / Nucleus - Red/Rose */
+/* Verbal Group - Red/Rose */
 .sentence-group.verb > .group-label,
 .sentence-group.predicate > .group-label,
-.sentence-group.nucleus > .group-label {
+.sentence-group.nucleus > .group-label,
+.sentence-group.verbal-particle > .group-label,
+.sentence-group.verb-phrase > .group-label {
   color: #f43f5e; /* Rose 500 */
 }
 .sentence-group.verb::before,
 .sentence-group.predicate::before,
-.sentence-group.nucleus::before {
+.sentence-group.nucleus::before,
+.sentence-group.verbal-particle::before,
+.sentence-group.verb-phrase::before {
   background-color: #f43f5e;
 }
 
-/* Preposition / Particle / Periphery - Amber/Orange */
-.sentence-group.preposition > .group-label,
-.sentence-group.particle > .group-label,
-.sentence-group.periphery > .group-label,
+/* Prepositional / Periphery Group - Amber/Orange */
+.sentence-group.prepositional-phrase > .group-label,
 .sentence-group.preposed-periphery > .group-label,
 .sentence-group.postposed-periphery > .group-label {
   color: #f59e0b; /* Amber 500 */
 }
-.sentence-group.preposition::before,
-.sentence-group.particle::before,
-.sentence-group.periphery::before,
+.sentence-group.prepositional-phrase::before,
 .sentence-group.preposed-periphery::before,
 .sentence-group.postposed-periphery::before {
   background-color: #f59e0b;
+}
+
+/* Comment - Green */
+.sentence-group.comment > .group-label {
+  color: #10b981; /* Emerald 500 */
+}
+.sentence-group.comment::before {
+  background-color: #10b981;
 }
 
 /* Adjective / Modifier - Purple */

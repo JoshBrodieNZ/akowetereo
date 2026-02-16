@@ -225,9 +225,6 @@
 }
 
 .unvalidated-label {
-  position: absolute;
-  right: 10px;
-  top: 10px;
   background-color: #ff9800;
   color: white;
   padding: 3px 6px;
@@ -410,4 +407,48 @@
   .expand-collapse-btn {
     display: none;
   }
+}
+
+.stub-label {
+  background-color: #757575;
+  color: white;
+  padding: 3px 6px;
+  font-size: 0.65rem;
+  font-weight: bold;
+  border-radius: 10px;
+}
+
+.badge-container {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: flex;
+  gap: 5px;
+  z-index: 2;
+}
+
+.badge-container .unvalidated-label,
+.badge-container .stub-label,
+.badge-container .research-label {
+  position: static;
+  margin: 0;
+}
+
+.research-label {
+  background-color: #9c27b0;
+  color: white;
+  padding: 3px 6px;
+  font-size: 0.65rem;
+  font-weight: bold;
+  border-radius: 10px;
+}
+
+.glossary-terms-list li.stub-term,
+.search-result-item.stub-term {
+  border-left: 3px solid #757575;
+}
+
+.glossary-terms-list li.research-term,
+.search-result-item.research-term {
+  border-left: 3px solid #9c27b0;
 }

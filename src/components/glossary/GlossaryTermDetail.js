@@ -145,9 +145,19 @@ const GlossaryTermDetail = ({ term }) => {
     <div className="glossary-term-detail">
       <div className="term-header-container">
         <h3 className="term-header">{displayTerm.term}</h3>
-        {displayTerm.validated !== true && (
-          <div className="unvalidated-term-badge">Placeholder Content</div>
-        )}
+        {(() => {
+          const hasStub = displayTerm.elements?.some(e => e.type === 'stub');
+          const hasResearch = displayTerm.elements?.some(e => e.type === 'research');
+          const isUnvalidated = displayTerm.validated !== true;
+
+          return (
+            <>
+              {hasResearch && <div className="research-term-badge">Research</div>}
+              {hasStub && <div className="stub-term-badge">Stub</div>}
+              {isUnvalidated && <div className="unvalidated-term-badge">Placeholder Content</div>}
+            </>
+          );
+        })()}
       </div>
       <div className="term-subheader-actions">
         <p className="term-maori-name">{displayTerm.maoriTerm}</p>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import useGlossary from '../../../hooks/useGlossary';
 import { useVocab } from '../../../contexts/VocabContext';
+import { useResources } from '../../../contexts/ResourcesContext';
 import Modal from '../Modal';
 import './InsertReferenceModal.css';
 
@@ -17,6 +18,7 @@ const InsertReferenceModal = ({ isOpen, onClose, onInsert }) => {
   // Use hooks to access data
   const { glossaryData } = useGlossary();
   const { lists: vocabularyLists, words: vocabularyWords } = useVocab();
+  const { resources } = useResources();
 
   // State for the reference type (ref, vocab, or word)
   const [referenceType, setReferenceType] = useState('ref');
@@ -69,11 +71,19 @@ const InsertReferenceModal = ({ isOpen, onClose, onInsert }) => {
         )
         // Sort by maori term length first (shorter first usually better for strict matches) then alphabetical
         .sort((a, b) => a.maori.localeCompare(b.maori));
+    } else if (referenceType === 'resource' || referenceType === 'citation') {
+      items = (resources || [])
+        .filter(resource => 
+          !query || 
+          (resource.title && resource.title.toLowerCase().includes(query)) || 
+          (resource.author && resource.author.toLowerCase().includes(query))
+        )
+        .sort((a, b) => a.title.localeCompare(b.title));
     }
 
     setFilteredItems(items);
     setSelectedItem(null); // Clear selection when list changes
-  }, [referenceType, searchQuery, glossaryData, vocabularyLists, vocabularyWords]);
+  }, [referenceType, searchQuery, glossaryData, vocabularyLists, vocabularyWords, resources]);
 
   // Handle type change
   const handleTypeChange = (e) => {
@@ -94,6 +104,11 @@ const InsertReferenceModal = ({ isOpen, onClose, onInsert }) => {
         setDisplayText(item.title);
       } else if (referenceType === 'word') {
         setDisplayText(item.maori);
+      } else if (referenceType === 'resource') {
+        setDisplayText(item.title);
+      } else if (referenceType === 'citation') {
+        // For citation, we don't auto-fill display text as it should be page number
+        // checking if there is a way to hint this
       }
     }
   };
@@ -121,6 +136,10 @@ const InsertReferenceModal = ({ isOpen, onClose, onInsert }) => {
       referenceFormat = `[[vocab|${displayText}|${selectedItem.id}]]`;
     } else if (referenceType === 'word') {
       referenceFormat = `[[word|${displayText}|${selectedItem.id}]]`;
+    } else if (referenceType === 'resource') {
+      referenceFormat = `[[resource|${displayText}|${selectedItem.id}]]`;
+    } else if (referenceType === 'citation') {
+      referenceFormat = `[[cite|${displayText}|${selectedItem.id}]]`;
     }
 
     onInsert(referenceFormat);
@@ -133,6 +152,8 @@ const InsertReferenceModal = ({ isOpen, onClose, onInsert }) => {
       case 'ref': return 'Glossary Terms';
       case 'vocab': return 'Vocabulary Lists';
       case 'word': return 'Vocabulary Words';
+      case 'resource': return 'Resources';
+      case 'citation': return 'Resources for Citation';
       default: return 'Items';
     }
   };
@@ -178,17 +199,37 @@ const InsertReferenceModal = ({ isOpen, onClose, onInsert }) => {
               />
               Vocab Word
             </label>
+            <label className="radio-label">
+              <input
+                type="radio"
+                name="reference-type"
+                value="resource"
+                checked={referenceType === 'resource'}
+                onChange={handleTypeChange}
+              />
+              Resource
+            </label>
+            <label className="radio-label">
+              <input
+                type="radio"
+                name="reference-type"
+                value="citation"
+                checked={referenceType === 'citation'}
+                onChange={handleTypeChange}
+              />
+              Citation
+            </label>
           </div>
         </div>
 
         <div className="form-row">
-          <label htmlFor="display-text">Display Text:</label>
+          <label htmlFor="display-text">{referenceType === 'citation' ? 'Page Number(s):' : 'Display Text:'}</label>
           <input
             type="text"
             id="display-text"
             value={displayText}
             onChange={(e) => setDisplayText(e.target.value)}
-            placeholder="Text to display for the reference"
+            placeholder={referenceType === 'citation' ? "e.g. 45" : "Text to display for the reference"}
           />
         </div>
 
@@ -220,7 +261,8 @@ const InsertReferenceModal = ({ isOpen, onClose, onInsert }) => {
                   <div className="reference-item-title">
                     {referenceType === 'ref' ? item.term : 
                      referenceType === 'vocab' ? item.title : 
-                     item.maori}
+                     referenceType === 'word' ? item.maori :
+                     item.title}
                   </div>
                   
                   {/* Subtitle logic */}
@@ -236,6 +278,9 @@ const InsertReferenceModal = ({ isOpen, onClose, onInsert }) => {
                     {referenceType === 'ref' && (item.shortDefinition || 'No description available')}
                     {referenceType === 'vocab' && (item.description || 'No description available')}
                     {referenceType === 'word' && (item.example ? `Ex: ${item.example}` : 'No example available')}
+                    {(referenceType === 'resource' || referenceType === 'citation') && (
+                      <>{item.author || 'Unknown Author'} {item.year ? `(${item.year})` : ''}</>
+                    )}
                   </div>
                 </div>
               ))}

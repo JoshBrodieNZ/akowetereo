@@ -47,6 +47,9 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms, hierarchy, onHierarch
       case 'note':
         newElement.content = 'Add a note here.';
         break;
+      case 'research':
+        newElement.content = 'Describe the area needing further research or clarification.';
+        break;
       case 'example':
         newElement = {
           ...newElement,
@@ -366,6 +369,7 @@ const GrammarTermEditor = ({ term, onTermChange, allTerms, hierarchy, onHierarch
         <button onClick={() => handleAddElement('stub')} className="add-btn">Add Stub</button>
         <button onClick={() => handleAddElement('example')} className="add-btn">Add Example</button>
         <button onClick={() => handleAddElement('note')} className="add-btn">Add Note</button>
+        <button onClick={() => handleAddElement('research')} className="add-btn">Add Research</button>
         <button onClick={() => handleAddElement('interactive-sentence')} className="add-btn">Add Interactive Sentence</button>
       </div>
     );

@@ -272,7 +272,7 @@ const RichTextEditor = ({
       TableCell,
       TableHeader,
       Markdown.configure({
-        html: false,          // Allow HTML in markdown
+        html: true,          // Allow HTML in markdown
         tightLists: true,    // Render lists in tight mode
         tightListClass: '',  // No extra class for tight lists
         bulletListMarker: '*', // Use asterisks for bullet lists
