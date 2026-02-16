@@ -70,13 +70,13 @@ import ResourceEditor from './components/debug/ResourceEditor';
 const AppContent = () => {
   // Access glossary state to adjust main content area when sidebar is open
   const { isOpen, isExpanded } = useGlossary();
-  
+
   return (
     <Router>
       <ScrollToTop />
       <div className="app">
         <Header />
-        <main className={`main-content ${isOpen && isExpanded ? 'with-expanded-sidebar' : ''}`}>
+        <main className={`main-content ${isOpen ? (isExpanded ? 'with-expanded-sidebar' : 'with-compact-sidebar') : ''}`}>
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/lessons" element={<StreamLessonList />} />

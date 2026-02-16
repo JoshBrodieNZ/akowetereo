@@ -7,10 +7,17 @@
 
 /* Reflow when sidebar is expanded */
 .grammar-reference-page.with-expanded-sidebar {
-  width: 100%; /* Use full width of the container */
+  width: 100%;
+  /* Use full width of the container */
   max-width: none;
   margin-right: 0;
   margin-left: 0;
+}
+
+/* Also reflow when compact sidebar affects the parent container */
+.main-content.with-compact-sidebar .grammar-reference-page {
+  max-width: none;
+  width: 100%;
 }
 
 .grammar-reference-page h2 {
@@ -33,12 +40,12 @@
   .grammar-controls-row {
     gap: 10px;
   }
-  
+
   .toggle-all-btn {
     padding: 8px 12px;
     font-size: 0.85rem;
   }
-  
+
   .grammar-reference-search input {
     padding: 8px 15px;
   }
@@ -48,7 +55,8 @@
 .grammar-controls {
   display: flex;
   justify-content: flex-end;
-  flex-shrink: 0; /* Prevent button from shrinking */
+  flex-shrink: 0;
+  /* Prevent button from shrinking */
 }
 
 .toggle-all-btn {
@@ -59,7 +67,8 @@
   cursor: pointer;
   font-size: 0.9rem;
   transition: background-color 0.2s;
-  white-space: nowrap; /* Prevent text from wrapping */
+  white-space: nowrap;
+  /* Prevent text from wrapping */
 }
 
 .toggle-all-btn:hover {
@@ -104,9 +113,11 @@
 }
 
 .grammar-reference-search {
-  flex-grow: 1; /* Take up available space */
+  flex-grow: 1;
+  /* Take up available space */
   display: flex;
-  justify-content: flex-start; /* Align to left */
+  justify-content: flex-start;
+  /* Align to left */
 }
 
 /* Hide controls row when sidebar is expanded */
@@ -138,17 +149,20 @@
 
 /* Term category section styles */
 .term-category-section {
-  margin-bottom: 25px; /* Reduced from 40px */
+  margin-bottom: 25px;
+  /* Reduced from 40px */
 }
 
 @media (max-width: 768px) {
   .term-category-section {
-    margin-bottom: 15px; /* Even smaller on mobile */
+    margin-bottom: 15px;
+    /* Even smaller on mobile */
   }
 }
 
 .top-level-category {
-  margin-bottom: 20px; /* Reduced from 40px */
+  margin-bottom: 20px;
+  /* Reduced from 40px */
   border: 1px solid var(--light-gray);
   border-radius: var(--border-radius);
   overflow: hidden;
@@ -156,7 +170,8 @@
 
 @media (max-width: 768px) {
   .top-level-category {
-    margin-bottom: 15px; /* Even smaller on mobile */
+    margin-bottom: 15px;
+    /* Even smaller on mobile */
   }
 }
 
@@ -169,24 +184,31 @@
 
 @media (min-width: 769px) {
   .mid-level-category {
-    margin: 0 0 15px 20px; /* Reduced from 20px bottom */
+    margin: 0 0 15px 20px;
+    /* Reduced from 20px bottom */
   }
 }
 
 @media (max-width: 768px) {
   .mid-level-category {
-    margin: 0 0 10px 0; /* Even smaller on mobile */
+    margin: 0 0 10px 0;
+    /* Even smaller on mobile */
   }
 }
 
 .parent-term-header {
-  padding: 12px 16px 12px 50px; /* Added left padding for toggle button */
+  padding: 12px 16px 12px 50px;
+  /* Added left padding for toggle button */
   cursor: pointer;
   transition: background-color 0.2s;
   position: relative;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  flex-wrap: wrap;
+  /* Allow wrapping on small screens */
+  gap: 10px;
+  /* Add space between wrapped items */
 }
 
 /* Adjust unvalidated label position for parent header */
@@ -201,13 +223,16 @@
 
 @media (max-width: 768px) {
   .parent-term-header {
-    padding: 10px 12px; /* Even smaller on mobile */
+    padding: 10px 12px;
+    /* Even smaller on mobile */
   }
 }
 
 .header-content {
   flex: 1;
   position: relative;
+  min-width: 160px;
+  /* Ensure content has enough width before wrapping */
 }
 
 /* Removed the hover indicator line */
@@ -215,17 +240,23 @@
 .header-controls {
   display: flex;
   align-items: center;
-  z-index: 1; /* Ensure controls are above the clickable area */
+  z-index: 1;
+  /* Ensure controls are above the clickable area */
   /* Remove the gap since we don't need it anymore with the toggle on the left */
+  margin-left: auto;
+  /* ensure alignment to right when wrapped */
 }
 
 /* Collapse toggle button */
 .collapse-toggle-btn {
   width: 28px;
   height: 28px;
-  min-width: 28px; /* Prevent shrinking */
-  max-width: 28px; /* Ensure exact width */
-  max-height: 28px; /* Ensure exact height */
+  min-width: 28px;
+  /* Prevent shrinking */
+  max-width: 28px;
+  /* Ensure exact width */
+  max-height: 28px;
+  /* Ensure exact height */
   border-radius: 50%;
   border: 1px solid var(--medium-gray);
   background-color: white;
@@ -236,10 +267,13 @@
   font-weight: bold;
   font-size: 1.2rem;
   line-height: 1;
-  padding: 0; /* Remove any padding */
-  box-sizing: border-box; /* Include border in dimensions */
+  padding: 0;
+  /* Remove any padding */
+  box-sizing: border-box;
+  /* Include border in dimensions */
   transition: background-color 0.2s ease;
-  z-index: 2; /* Ensure button is clickable */
+  z-index: 2;
+  /* Ensure button is clickable */
   /* Position the button at the left */
   position: absolute;
   left: 12px;
@@ -286,7 +320,8 @@
   border-radius: 0 var(--border-radius) var(--border-radius) 0;
 }
 
-.mid-level-breadcrumb, .leaf-level-breadcrumb {
+.mid-level-breadcrumb,
+.leaf-level-breadcrumb {
   font-size: 0.8rem;
   margin-bottom: 5px;
   color: var(--dark-gray);
@@ -315,20 +350,25 @@
 .top-level-header h3 {
   color: var(--primary-dark);
   margin-top: 0;
-  margin-bottom: 4px; /* Reduced from 5px */
+  margin-bottom: 4px;
+  /* Reduced from 5px */
 }
 
 .mid-level-header h4 {
   color: var(--secondary-color-dark);
   margin-top: 0;
-  margin-bottom: 4px; /* Reduced from 5px */
-  font-size: 1.2rem; /* Slightly smaller */
+  margin-bottom: 4px;
+  /* Reduced from 5px */
+  font-size: 1.2rem;
+  /* Slightly smaller */
 }
 
 .parent-term-header p {
-  margin-bottom: 8px; /* Reduced from 10px */
+  margin-bottom: 8px;
+  /* Reduced from 10px */
   max-width: 80%;
-  line-height: 1.3; /* More compact line height */
+  line-height: 1.3;
+  /* More compact line height */
 }
 
 .view-term-btn {
@@ -338,10 +378,13 @@
   font-size: 0.9rem;
   cursor: pointer;
   transition: background-color 0.2s, transform 0.1s ease;
-  position: relative; /* Changed from absolute to relative */
-  right: auto; /* Remove absolute positioning */
+  position: relative;
+  /* Changed from absolute to relative */
+  right: auto;
+  /* Remove absolute positioning */
   top: auto;
-  z-index: 2; /* Ensure button is above other elements */
+  z-index: 2;
+  /* Ensure button is above other elements */
 }
 
 /* Add subtle hover effect that's different from the parent header hover */
@@ -352,7 +395,8 @@
 .top-level-header .view-term-btn {
   background-color: var(--primary-color);
   color: white;
-  margin-left: auto; /* Push button to the right */
+  margin-left: auto;
+  /* Push button to the right */
 }
 
 .mid-level-header .view-term-btn {
@@ -360,7 +404,8 @@
   color: white;
   font-size: 0.85rem;
   padding: 6px 12px;
-  margin-left: auto; /* Push button to the right */
+  margin-left: auto;
+  /* Push button to the right */
 }
 
 .child-term-card {
@@ -398,7 +443,8 @@
 
 .standalone-term-card {
   border-left: 3px solid var(--secondary-color);
-  background-color: rgba(33, 150, 243, 0.05); /* Very light blue background */
+  background-color: rgba(33, 150, 243, 0.05);
+  /* Very light blue background */
 }
 
 .standalone-terms-grid {
@@ -567,7 +613,8 @@
 
 .child-terms-grid {
   padding-left: 0;
-  gap: 10px; /* Adjusted from default 15px - this is the key change we're keeping */
+  gap: 10px;
+  /* Adjusted from default 15px - this is the key change we're keeping */
 }
 
 @media (min-width: 769px) {
@@ -578,20 +625,24 @@
 
 @media (max-width: 768px) {
   .child-terms-grid {
-    gap: 8px; /* Even tighter on mobile */
+    gap: 8px;
+    /* Even tighter on mobile */
   }
 }
 
 .grammar-reference-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px; /* Increased to ensure enough space between cards */
-  margin-bottom: 20px; /* Add bottom margin to ensure space after the grid */
+  gap: 20px;
+  /* Increased to ensure enough space between cards */
+  margin-bottom: 20px;
+  /* Add bottom margin to ensure space after the grid */
 }
 
 @media (max-width: 768px) {
   .grammar-reference-grid {
-    gap: 10px; /* Even smaller on mobile */
+    gap: 10px;
+    /* Even smaller on mobile */
   }
 }
 
@@ -616,7 +667,8 @@
 }
 
 .grammar-reference-card {
-  padding: 15px; /* Reduced from 20px */
+  padding: 15px;
+  /* Reduced from 20px */
   border-radius: var(--border-radius);
   background-color: white;
   box-shadow: var(--box-shadow);
@@ -624,22 +676,27 @@
   display: flex;
   flex-direction: column;
   cursor: pointer;
-  position: relative; /* Establish positioning context for badges */
-  height: auto; /* Allow card height to grow as needed */
-  min-height: 150px; /* Set a minimum height for consistency */
+  position: relative;
+  /* Establish positioning context for badges */
+  height: auto;
+  /* Allow card height to grow as needed */
+  min-height: 150px;
+  /* Set a minimum height for consistency */
 }
 
 
 @media (max-width: 768px) {
   .grammar-reference-card {
-    padding: 12px; /* Even smaller on mobile */
+    padding: 12px;
+    /* Even smaller on mobile */
   }
 }
 
 /* Make cards more compact when sidebar is expanded */
 .with-expanded-sidebar .grammar-reference-card {
   padding: 8px 10px;
-  height: 100%; /* Fill the grid cell for consistent heights */
+  height: 100%;
+  /* Fill the grid cell for consistent heights */
   display: flex;
   flex-direction: column;
 }
@@ -674,13 +731,15 @@
   color: var(--dark-gray);
   font-style: italic;
   margin-top: 0;
-  margin-bottom: 10px; /* Reduced from 15px */
+  margin-bottom: 10px;
+  /* Reduced from 15px */
   font-size: 0.9rem;
 }
 
 @media (max-width: 768px) {
   .maori-term {
-    margin-bottom: 8px; /* Even smaller on mobile */
+    margin-bottom: 8px;
+    /* Even smaller on mobile */
   }
 }
 
@@ -692,9 +751,11 @@
 
 .term-definition {
   flex-grow: 1;
-  margin-bottom: 12px; /* Reduced from 15px */
+  margin-bottom: 12px;
+  /* Reduced from 15px */
   color: var(--text-color);
-  line-height: 1.4; /* Reduced from 1.5 */
+  line-height: 1.4;
+  /* Reduced from 1.5 */
   overflow-wrap: break-word;
   word-wrap: break-word;
   hyphens: auto;
@@ -726,14 +787,16 @@
   font-size: 0.9rem;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
-  margin-top: auto; /* Push the button to the bottom of the flex container */
+  margin-top: auto;
+  /* Push the button to the bottom of the flex container */
 }
 
 /* Smaller button when sidebar is expanded */
 .with-expanded-sidebar .read-more-btn {
   padding: 5px 10px;
   font-size: 0.8rem;
-  margin-top: auto; /* Push to bottom of flex container */
+  margin-top: auto;
+  /* Push to bottom of flex container */
 }
 
 .grammar-reference-card:hover .read-more-btn {
@@ -745,12 +808,14 @@
 .grammar-reference-container {
   display: flex;
   flex-direction: column;
-  gap: 20px; /* Reduced from 30px */
+  gap: 20px;
+  /* Reduced from 30px */
 }
 
 @media (max-width: 768px) {
   .grammar-reference-container {
-    gap: 15px; /* Even smaller on mobile */
+    gap: 15px;
+    /* Even smaller on mobile */
   }
 }
 
@@ -784,13 +849,15 @@
 
 @media (max-width: 1200px) {
   .grammar-reference-page.with-expanded-sidebar {
-    max-width: 23%; /* Adjust for larger sidebar (75% width) */
+    max-width: 100%;
+    /* Full width for overlay behavior */
   }
 }
 
 @media (max-width: 992px) {
   .grammar-reference-page.with-expanded-sidebar {
-    max-width: 18%; /* Adjust for even larger sidebar (80% width) */
+    max-width: 100%;
+    /* Full width for overlay behavior */
   }
 }
 
@@ -798,32 +865,33 @@
   .grammar-reference-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .grammar-reference-page.with-expanded-sidebar {
     max-width: 100%;
     padding-right: 20px;
     padding-left: 20px;
     /* Don't hide content when sidebar is open on mobile */
-    opacity: 0.3; /* Dim the background but still show it */
-    pointer-events: none; /* Prevent interaction with the main content when sidebar is open */
+    /* opacity: 0.3; - Removed per user request */
+    /* pointer-events: none; - Removed per user request */
   }
-  
+
   /* Force single column on mobile */
   .with-expanded-sidebar .grammar-reference-card {
     width: 100%;
   }
-  
+
   /* Reduce padding for mobile */
   .parent-term-header {
-    padding: 10px 12px 10px 40px; /* Adjusted left padding for toggle button */
+    padding: 10px 12px 10px 40px;
+    /* Adjusted left padding for toggle button */
   }
-  
+
   /* Adjust view term buttons for mobile */
   .view-term-btn {
     padding: 4px 8px;
     font-size: 0.8rem;
   }
-  
+
   /* Improved visibility of collapse toggle on mobile */
   .collapse-toggle-btn {
     width: 24px;
@@ -832,26 +900,28 @@
     max-width: 24px;
     max-height: 24px;
     font-size: 1rem;
-    left: 8px; /* Adjusted position for mobile */
+    left: 8px;
+    /* Adjusted position for mobile */
   }
-  
+
   /* Make headers more compact on mobile */
   .parent-term-header h3 {
     font-size: 1.2rem;
     margin-bottom: 3px;
   }
-  
+
   .parent-term-header h4 {
     font-size: 1.1rem;
     margin-bottom: 3px;
   }
-  
+
   /* Fix breadcrumb positioning on mobile */
-  .mid-level-breadcrumb, .leaf-level-breadcrumb {
+  .mid-level-breadcrumb,
+  .leaf-level-breadcrumb {
     display: inline-block;
     margin-bottom: 3px;
   }
-  
+
   /* Adjust view term buttons */
   .view-term-btn {
     top: 10px;
@@ -859,56 +929,56 @@
     padding: 5px 10px;
     font-size: 0.8rem;
   }
-  
+
   /* Remove duplicate styles for collapse toggle */
-  
+
   /* Ensure full width for description on mobile */
   .parent-term-header p {
     max-width: 95%;
     font-size: 0.9rem;
     margin-right: 25px;
   }
-  
+
   /* Comprehensive spacing adjustments for mobile */
   .term-category-section {
     margin-bottom: 15px;
   }
-  
+
   /* Reduce vertical whitespace between elements */
   .grammar-reference-page h2 {
     margin-bottom: 8px;
   }
-  
+
   .grammar-reference-intro {
     margin-bottom: 15px;
   }
-  
+
   /* Responsive layout for controls row on mobile */
   .grammar-controls-row {
     flex-direction: column;
     gap: 10px;
     margin-bottom: 20px;
   }
-  
+
   .grammar-reference-search {
     width: 100%;
   }
-  
+
   .grammar-controls {
     width: 100%;
     justify-content: center;
   }
-  
+
   .toggle-all-btn {
     width: 100%;
     padding: 8px 0;
   }
-  
+
   .standalone-terms-header {
     margin-bottom: 10px;
     padding-bottom: 5px;
   }
-  
+
   /* Reduced padding in reference cards on mobile */
   .grammar-reference-card {
     padding: 12px;

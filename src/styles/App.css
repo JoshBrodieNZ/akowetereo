@@ -16,10 +16,23 @@
 
 /* Class to adjust main content when glossary is expanded */
 .main-content.with-expanded-sidebar {
-  width: 28%; /* Exact available space (100% - 72%) */
-  margin-right: 0;
+  margin-right: 70%;
+  /* Sidebar takes 70% */
   margin-left: 0;
-  max-width: none; /* Override the max-width */
+  width: auto;
+  /* Let content fill remaining space */
+  max-width: none;
+}
+
+/* Class to adjust main content when glossary is compact (but open) */
+.main-content.with-compact-sidebar {
+  margin-right: 400px;
+  /* Shift content left by sidebar width (400px) */
+  margin-left: 0;
+  /* Align left */
+  width: auto;
+  /* Let it flow naturally */
+  max-width: none;
 }
 
 /* Animation for page transitions */
@@ -46,28 +59,45 @@
 }
 
 /* Responsive adjustments */
+/* Responsive adjustments */
 @media (max-width: 1200px) {
+  .main-content {
+    padding: 10px;
+  }
+
   .main-content.with-expanded-sidebar {
-    max-width: 23%; /* Adjust for larger sidebar (75% width) */
+    width: auto;
+    /* Allow content to fit in remaining space */
+    max-width: none;
+    padding-right: 10px;
+    margin-right: 75%;
+    /* Sidebar takes 75% */
+    margin-left: 0;
+  }
+
+  /* Compact sidebar */
+  .main-content.with-compact-sidebar {
+    margin-right: 400px;
+    margin-left: 0;
+    width: auto;
   }
 }
 
 @media (max-width: 992px) {
   .main-content.with-expanded-sidebar {
-    max-width: 18%; /* Adjust for even larger sidebar (80% width) */
+    margin-right: 80%;
+    /* Sidebar takes 80% */
   }
 }
 
+/* Mobile specific overrides */
 @media (max-width: 768px) {
-  .main-content {
-    padding: 10px;
-  }
-  
-  .main-content.with-expanded-sidebar {
-    max-width: 100%;
-    padding-right: 10px;
-    /* Don't hide content when sidebar is open on mobile */
-    opacity: 0.3; /* Dim the background but still show it */
-    pointer-events: none; /* Prevent interaction with the main content when sidebar is open */
+
+  /* Both expanded and compact sidebars act as overlays on mobile */
+  .main-content.with-expanded-sidebar,
+  .main-content.with-compact-sidebar {
+    margin-right: 0;
+    width: 100%;
+    /* No opacity or pointer-events changes per user preference */
   }
 }
