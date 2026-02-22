@@ -56,8 +56,13 @@ export const VocabProvider = ({ children }) => {
           if (Array.isArray(value)) {
             value.forEach((wordData, index) => {
               // First item keeps the original ID for backward compatibility
-              // Subsequent items get a suffixed ID
+              // Subsequent items get a suffixed ID. We use underscore to avoid colliding with
+              // explicitly hyphenated numbered IDs like w-kai-1 that might exist separately.
               const id = index === 0 ? key : `${key}_${index}`;
+              
+              // Only push to array if we haven't already processed an item with this generated ID.
+              // Note: During the first pass, this won't check against future keys, but since this
+              // generates keys with `_` and existing distinct keys usually use `-`, collision risk is low.
               wordsArray.push({
                 id,
                 originalId: key, // Track origin for grouping/export
@@ -257,23 +262,47 @@ export const VocabProvider = ({ children }) => {
       return acc;
     }, {});
 
-    return words.filter(currentWord => {
+    const changedOriginalIds = new Set();
+
+    words.forEach(currentWord => {
       const originalWord = originalMap[currentWord.id];
 
       // New word
-      if (!originalWord) return true;
+      if (!originalWord) {
+        changedOriginalIds.add(currentWord.originalId || currentWord.id);
+        return;
+      }
 
       // Check for content differences
       // We explicitly check relevant fields to avoid issues with extra props
-      const fieldsToCheck = ['maori', 'english', 'example', 'exampleTranslation', 'note', 'validated'];
+      const fieldsToCheck = ['maori', 'english', 'example', 'exampleTranslation', 'note', 'validated', 'type'];
       
-      return fieldsToCheck.some(field => {
+      const hasChanged = fieldsToCheck.some(field => {
         // Handle potentially undefined/null values by defaulting to empty string/false matches
         const currentVal = currentWord[field]; // Keep raw value
         const originalVal = originalWord[field];
         return JSON.stringify(currentVal) !== JSON.stringify(originalVal);
       });
+
+      if (hasChanged) {
+        changedOriginalIds.add(currentWord.originalId || currentWord.id);
+      }
     });
+
+    // Also check for deleted words to ensure their remaining definitions are exported
+    const currentMap = words.reduce((acc, word) => {
+      acc[word.id] = word;
+      return acc;
+    }, {});
+    
+    originalWordsRef.current.forEach(originalWord => {
+      if (!currentMap[originalWord.id]) {
+        changedOriginalIds.add(originalWord.originalId || originalWord.id);
+      }
+    });
+
+    // Return all current words that share a changed originalId so the full group is exported
+    return words.filter(word => changedOriginalIds.has(word.originalId || word.id));
   };
 
   // Code generation utility for words

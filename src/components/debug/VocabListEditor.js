@@ -19,7 +19,8 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
     english: '',
     example: '',
     exampleTranslation: '',
-    note: ''
+    note: '',
+    type: ''
   });
   
   // Word being edited (separate state to avoid modifying the original until save)
@@ -139,7 +140,8 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
       english: '',
       example: '',
       exampleTranslation: '',
-      note: ''
+      note: '',
+      type: ''
     });
     
     setShowAddForm(false);
@@ -475,6 +477,15 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
                 />
               </div>
               <div className="form-group">
+                <label>Type (optional)</label>
+                <input
+                  type="text"
+                  value={newWord.type || ''}
+                  onChange={(e) => handleNewWordChange('type', e.target.value)}
+                  placeholder="e.g. tuumahi, tuuingoa"
+                />
+              </div>
+              <div className="form-group">
                 <label>Note (optional)</label>
                 <textarea
                   value={newWord.note}
@@ -553,11 +564,40 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
               <h3>Validate Vocabulary Entry</h3>
               <div className="validation-progress">
                 Word {currentReviewIndex + 1} of {words.length}
+                {(() => {
+                  const editingOriginalId = editingWord.originalId || editingWord.id;
+                  const definitionsGroup = allWords.filter(w => (w.originalId || w.id) === editingOriginalId);
+                  if (definitionsGroup.length > 1) {
+                    const currentDefIndex = definitionsGroup.findIndex(w => w.id === editingWord.id);
+                    return <span style={{ marginLeft: '10px', fontSize: '0.9em', opacity: 0.8 }}>(Definition {currentDefIndex + 1} of {definitionsGroup.length})</span>;
+                  }
+                  return null;
+                })()}
               </div>
             </div>
             
             <div className="validation-modal-body">
               <div className="validation-form">
+                {(() => {
+                  const editingOriginalId = editingWord.originalId || editingWord.id;
+                  const otherDefs = allWords.filter(w => (w.originalId || w.id) === editingOriginalId && w.id !== editingWord.id);
+                  if (otherDefs.length > 0) {
+                    return (
+                      <div className="other-definitions-context" style={{ marginBottom: '15px', padding: '10px', backgroundColor: '#e6f7ff', borderRadius: '4px', border: '1px solid #91d5ff' }}>
+                        <h4 style={{ margin: '0 0 8px 0', fontSize: '0.9em', color: '#0050b3' }}>Context: Other Definitions for this Word</h4>
+                        <ul style={{ margin: '0', paddingLeft: '20px', fontSize: '0.85em', color: '#0050b3' }}>
+                          {otherDefs.map(def => (
+                            <li key={def.id}>
+                              <strong>{def.english}</strong> {def.validated ? ' (Validated)' : ''}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    );
+                  }
+                  return null;
+                })()}
+                
                 <div className="form-group">
                   <label>Māori Term</label>
                   <textarea
@@ -595,6 +635,18 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
                     onChange={(e) => handleEditChange('exampleTranslation', e.target.value, e)}
                     className="edit-textarea translation-textarea"
                     rows="2"
+                  />
+                </div>
+                
+                <div className="form-group">
+                  <label>Type (optional)</label>
+                  <input
+                    type="text"
+                    value={editingWord.type || ''}
+                    onChange={(e) => handleEditChange('type', e.target.value, e)}
+                    placeholder="e.g. tuumahi, tuuingoa"
+                    className="edit-input type-input"
+                    style={{ padding: '8px', border: '1px solid #ccc', borderRadius: '4px', width: '100%', boxSizing: 'border-box' }}
                   />
                 </div>
                 
@@ -661,6 +713,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
               <th>English</th>
               <th>Example</th>
               <th>Example Translation</th>
+              <th>Type</th>
               <th>Note</th>
               <th>Actions</th>
             </tr>
@@ -685,7 +738,18 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
                         </div>
                       )}
                     </td>
-                    <td title={word.maori}>{word.maori}</td>
+                    <td title={word.maori}>
+                      <div>{word.maori}</div>
+                      {(() => {
+                        const originalId = word.originalId || word.id;
+                        const defGroup = allWords.filter(w => (w.originalId || w.id) === originalId);
+                        if (defGroup.length > 1) {
+                          const idx = defGroup.findIndex(w => w.id === word.id);
+                          return <div style={{ fontSize: '0.8em', color: '#666', marginTop: '4px' }}>Def {idx + 1} of {defGroup.length}</div>;
+                        }
+                        return null;
+                      })()}
+                    </td>
                     <td title={word.english}>
                       {word.english ? <MarkdownWithGlossary text={word.english} showLinks={false} /> : '-'}
                     </td>
@@ -694,6 +758,9 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
                     </td>
                     <td className="example-cell" title={word.exampleTranslation || ''}>
                       {word.exampleTranslation ? <MarkdownWithGlossary text={word.exampleTranslation} showLinks={false} /> : '-'}
+                    </td>
+                    <td className="type-cell" title={word.type || ''}>
+                      {word.type ? <MarkdownWithGlossary text={word.type} showLinks={false} /> : '-'}
                     </td>
                     <td className="note-cell" title={word.note || ''}>
                       <div className="note-content">
@@ -704,6 +771,19 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
                       <div className="actions-wrapper">
                         <button onClick={() => startReviewFromWord(word.id)} className="action-btn review-btn" title="Start validation review from this word">Start Review</button>
                         <button onClick={() => startEditing(word)} className="action-btn edit-btn">Edit</button>
+                        <button onClick={() => {
+                          setNewWord({
+                            maori: word.maori,
+                            english: '',
+                            example: '',
+                            exampleTranslation: '',
+                            note: '',
+                            type: ''
+                          });
+                          setAddMode('create');
+                          setShowAddForm(true);
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }} className="action-btn add-def-btn" title="Add another definition for this word">+ Def</button>
                         <button onClick={() => handleDelete(word.id)} className="action-btn delete-btn">Delete</button>
                       </div>
                     </td>
@@ -754,6 +834,15 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
                       </td>
                       <td>
                         <textarea
+                          value={editingWord.type || ''}
+                          onChange={(e) => handleEditChange('type', e.target.value, e)}
+                          placeholder="tuumahi"
+                          className="edit-textarea type-textarea"
+                          rows="1"
+                        />
+                      </td>
+                      <td>
+                        <textarea
                           value={editingWord.note || ''}
                           onChange={(e) => handleEditChange('note', e.target.value, e)}
                           placeholder="Optional notes"
@@ -775,7 +864,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
             
             {filteredWords.length === 0 && (
               <tr>
-                <td colSpan="7" className="no-words-message">
+                <td colSpan="8" className="no-words-message">
                   {searchTerm ? 'No words match your search' : 'No words in this list'}
                 </td>
               </tr>

@@ -69,6 +69,25 @@ const VocabDebugPage = () => {
     setListEntryExport('');
 
     setSelectedListId(listId);
+
+    if (listId === 'all-words') {
+      const allWordsList = {
+        id: 'all-words',
+        title: 'All Words',
+        description: 'Complete vocabulary database',
+        category: 'global database',
+        wordIds: words.map(w => w.id)
+      };
+      setSelectedList(allWordsList);
+      setShowNewListForm(false);
+      
+      const sortedWords = [...words].sort((a, b) => {
+        return a.maori.localeCompare(b.maori);
+      });
+      setWordsData(sortedWords);
+      return;
+    }
+
     const list = lists.find(list => list.id === listId);
     setSelectedList(list);
     setShowNewListForm(false);
@@ -366,13 +385,14 @@ const VocabDebugPage = () => {
     // Check if the ID already exists and append a number if needed
     let counter = 1;
     while (getWordById(newId)) {
-      newId = `${baseId}-${counter}`;
+      newId = `${baseId}_${counter}`;
       counter++;
     }
 
     // Add the new word with its ID
     const wordWithId = {
       id: newId,
+      originalId: baseId,
       ...newWord
     };
 
@@ -380,12 +400,18 @@ const VocabDebugPage = () => {
     addWord(wordWithId);
 
     // Update the selected list to include this word ID
-    if (selectedList) {
+    if (selectedList && selectedListId !== 'all-words') {
       const updatedList = {
         ...selectedList,
         wordIds: [...selectedList.wordIds, newId]
       };
       updateList(updatedList);
+      setSelectedList(updatedList);
+    } else if (selectedList && selectedListId === 'all-words') {
+      const updatedList = {
+        ...selectedList,
+        wordIds: [...selectedList.wordIds, newId]
+      };
       setSelectedList(updatedList);
     }
 
@@ -445,12 +471,18 @@ const VocabDebugPage = () => {
     deleteWord(wordId);
 
     // Update the selected list to remove this word ID
-    if (selectedList) {
+    if (selectedList && selectedListId !== 'all-words') {
       const updatedList = {
         ...selectedList,
         wordIds: selectedList.wordIds.filter(id => id !== wordId)
       };
       updateList(updatedList);
+      setSelectedList(updatedList);
+    } else if (selectedList && selectedListId === 'all-words') {
+      const updatedList = {
+        ...selectedList,
+        wordIds: selectedList.wordIds.filter(id => id !== wordId)
+      };
       setSelectedList(updatedList);
     }
 
@@ -569,6 +601,15 @@ const VocabDebugPage = () => {
           </div>
         ) : (
           <div className="lists-grid">
+            <div
+              className={`list-item ${selectedListId === 'all-words' ? 'selected' : ''}`}
+              onClick={() => handleListSelect('all-words')}
+              style={{ backgroundColor: selectedListId === 'all-words' ? '#e6f7ff' : '#fafafa', border: selectedListId === 'all-words' ? '2px solid #1890ff' : '1px solid #d9d9d9' }}
+            >
+              <h4>All Words</h4>
+              <p>{words.length} words</p>
+              <span className="category-tag">global database</span>
+            </div>
             {lists.filter(list => !list.isCustom).map(list => (
               <div
                 key={list.id}
@@ -595,12 +636,14 @@ const VocabDebugPage = () => {
               >
                 Copy Words JSON
               </button>
-              <button
-                onClick={handleCopyList}
-                className="export-btn"
-              >
-                Copy List JSON
-              </button>
+              {selectedListId !== 'all-words' && (
+                <button
+                  onClick={handleCopyList}
+                  className="export-btn"
+                >
+                  Copy List JSON
+                </button>
+              )}
               <button
                 onClick={handleExportChangesOnly}
                 className="export-btn secondary"
