@@ -89,7 +89,7 @@ const FlashcardSession = () => {
       eligibleWords = allListWords.filter(wordGroup => {
         // Check if ALL variants are known
         const allKnown = wordGroup.variants.every(v => 
-          progress.vocabularyProgress[v.id]?.status === 'known'
+          progress.vocabularyProgress.knownWords?.includes(v.id)
         );
         return !allKnown;
       });
