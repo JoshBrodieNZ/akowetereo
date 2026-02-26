@@ -22,19 +22,19 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
     note: '',
     type: ''
   });
-  
+
   // Word being edited (separate state to avoid modifying the original until save)
   const [editingWord, setEditingWord] = useState(null);
 
   // Filter words based on search term and validation status
   const filteredWords = words.filter(word => {
-    const matchesSearch = word.maori.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      word.english.toLowerCase().includes(searchTerm.toLowerCase());
-      
+    const matchesSearch = (word.maori || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (word.english || '').toLowerCase().includes(searchTerm.toLowerCase());
+
     if (hideValidated && word.validated) {
       return false;
     }
-    
+
     return matchesSearch;
   });
 
@@ -42,12 +42,12 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
   const filteredExistingWords = (allWords || []).filter(word => {
     // Exclude words already in the list
     if (words.some(w => w.id === word.id)) return false;
-    
+
     // Filter by search term
     if (!existingSearchTerm) return false;
-    
-    return word.maori.toLowerCase().includes(existingSearchTerm.toLowerCase()) ||
-           word.english.toLowerCase().includes(existingSearchTerm.toLowerCase());
+
+    return (word.maori || '').toLowerCase().includes(existingSearchTerm.toLowerCase()) ||
+      (word.english || '').toLowerCase().includes(existingSearchTerm.toLowerCase());
   }).slice(0, 50);
 
   // Start editing a word
@@ -55,7 +55,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
     setEditingWordId(word.id);
     setEditingWord({ ...word });
     setShowAddForm(false);
-    
+
     // Allow DOM to update before adjusting text areas
     setTimeout(() => {
       // Get all textareas for this row and adjust their heights
@@ -92,20 +92,20 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
   // Auto-resize textarea based on content
   const autoResizeTextarea = (textarea) => {
     if (!textarea) return;
-    
+
     // Reset height first to get accurate scrollHeight
     textarea.style.height = 'auto';
     // Set height based on content
     textarea.style.height = (textarea.scrollHeight + 2) + 'px';
   };
-  
+
   // Handle changes to the edited word
   const handleEditChange = (field, value, event) => {
     setEditingWord(prev => ({
       ...prev,
       [field]: value
     }));
-    
+
     // Auto-resize the textarea when content changes
     if (event && event.target) {
       autoResizeTextarea(event.target);
@@ -133,7 +133,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
     }
 
     onAddWord(newWord);
-    
+
     // Reset form
     setNewWord({
       maori: '',
@@ -143,7 +143,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
       note: '',
       type: ''
     });
-    
+
     setShowAddForm(false);
   };
 
@@ -154,10 +154,10 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
     setEditingWord(null);
     setReviewMode(false);
   };
-  
+
   // Textareas refs for the modal
   const modalTextareasRef = useRef([]);
-  
+
   // Function to adjust textarea heights in the modal
   const adjustModalTextareas = () => {
     if (modalTextareasRef.current) {
@@ -172,7 +172,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
       }, 0);
     }
   };
-  
+
   // Start the review mode
   const startReviewMode = (startingIndex = null) => {
     if (words.length === 0) {
@@ -183,29 +183,29 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
       });
       return;
     }
-    
+
     setReviewMode(true);
     setShowAddForm(false);
-    
+
     let indexToUse = 0;
 
     // Use provided starting index if valid (checking null explicitly as 0 is falsy)
     if (startingIndex !== null && typeof startingIndex === 'number' && startingIndex >= 0 && startingIndex < words.length) {
-       indexToUse = startingIndex;
+      indexToUse = startingIndex;
     } else {
-       // Otherwise try to find the first unvalidated word
-       const firstUnvalidatedIndex = words.findIndex(word => !word.validated);
-       if (firstUnvalidatedIndex !== -1) {
-         indexToUse = firstUnvalidatedIndex;
-       }
+      // Otherwise try to find the first unvalidated word
+      const firstUnvalidatedIndex = words.findIndex(word => !word.validated);
+      if (firstUnvalidatedIndex !== -1) {
+        indexToUse = firstUnvalidatedIndex;
+      }
     }
-    
+
     setCurrentReviewIndex(indexToUse);
-    
+
     // Set the current word to edit
     setEditingWord({ ...words[indexToUse] });
     setEditingWordId(words[indexToUse].id);
-    
+
     // Adjust modal textarea heights after rendering
     adjustModalTextareas();
   };
@@ -217,7 +217,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
       startReviewMode(index);
     }
   };
-  
+
   // Move to next word in review mode
   const reviewNextWord = () => {
     // Save current word with validation
@@ -228,17 +228,17 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
         validated: true
       };
       onUpdateWord(updatedWord);
-      
+
       // Update the words array in state to reflect changes
-      const updatedWords = words.map(word => 
+      const updatedWords = words.map(word =>
         word.id === updatedWord.id ? updatedWord : word
       );
-      
+
       // Find the next unvalidated word
       let nextIndex = (currentReviewIndex + 1) % updatedWords.length;
       const startIndex = nextIndex;
       let foundUnvalidated = false;
-      
+
       // Check potential next words until we find an unvalidated one or loop back
       do {
         if (!updatedWords[nextIndex].validated) {
@@ -247,7 +247,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
         }
         nextIndex = (nextIndex + 1) % updatedWords.length;
       } while (nextIndex !== startIndex);
-      
+
       // If no unvalidated words found (and we looped back)
       if (!foundUnvalidated) {
         setToast({
@@ -260,16 +260,16 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
         setEditingWord(null);
         return;
       }
-      
+
       setCurrentReviewIndex(nextIndex);
       setEditingWord({ ...updatedWords[nextIndex] });
       setEditingWordId(updatedWords[nextIndex].id);
-      
+
       // Adjust modal textarea heights after rendering
       adjustModalTextareas();
     }
   };
-  
+
   // Skip current word without validation
   const skipWord = () => {
     // Save current word without validation
@@ -280,17 +280,17 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
         validated: editingWord.validated || false // Maintain existing status
       };
       onUpdateWord(updatedWord);
-      
+
       // Update the words array in state to reflect changes
-      const updatedWords = words.map(word => 
+      const updatedWords = words.map(word =>
         word.id === updatedWord.id ? updatedWord : word
       );
-      
+
       // Find the next unvalidated word
       let nextIndex = (currentReviewIndex + 1) % updatedWords.length;
       const startIndex = nextIndex;
       let foundUnvalidated = false;
-      
+
       // Check potential next words until we find an unvalidated one or loop back
       do {
         if (!updatedWords[nextIndex].validated) {
@@ -299,7 +299,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
         }
         nextIndex = (nextIndex + 1) % updatedWords.length;
       } while (nextIndex !== startIndex);
-      
+
       // If no unvalidated words found (meaning all words are validated)
       if (!foundUnvalidated) {
         setToast({
@@ -312,16 +312,16 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
         setEditingWord(null);
         return;
       }
-      
+
       setCurrentReviewIndex(nextIndex);
       setEditingWord({ ...updatedWords[nextIndex] });
       setEditingWordId(updatedWords[nextIndex].id);
-      
+
       // Adjust modal textarea heights after rendering
       adjustModalTextareas();
     }
   };
-  
+
   // Exit review mode
   const exitReviewMode = () => {
     // Save current word if needed
@@ -333,7 +333,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
       };
       onUpdateWord(updatedWord);
     }
-    
+
     setReviewMode(false);
     setEditingWordId(null);
     setEditingWord(null);
@@ -358,9 +358,9 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
   return (
     <div className="vocab-list-editor">
       {toast.show && (
-        <Toast 
-          message={toast.message} 
-          type={toast.type} 
+        <Toast
+          message={toast.message}
+          type={toast.type}
           onClose={() => setToast({ ...toast, show: false })}
         />
       )}
@@ -374,7 +374,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
             className="search-input"
           />
         </div>
-        
+
         <div className="filter-controls">
           <label className="checkbox-label">
             <input
@@ -387,13 +387,13 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
         </div>
 
         <div className="editor-actions">
-          <button 
+          <button
             className="review-words-btn"
             onClick={startReviewMode}
           >
             Review & Validate Words
           </button>
-          <button 
+          <button
             className="add-word-btn"
             onClick={toggleAddForm}
           >
@@ -406,7 +406,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
       {showAddForm && (
         <div className="add-word-form">
           <div className="add-mode-tabs" style={{ display: 'flex', marginBottom: '15px', borderBottom: '1px solid #ddd' }}>
-            <button 
+            <button
               className={`tab-btn ${addMode === 'create' ? 'active' : ''}`}
               onClick={() => setAddMode('create')}
               style={{
@@ -421,7 +421,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
             >
               Create New Word
             </button>
-            <button 
+            <button
               className={`tab-btn ${addMode === 'existing' ? 'active' : ''}`}
               onClick={() => setAddMode('existing')}
               style={{
@@ -524,7 +524,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
                             <div style={{ color: '#666', fontSize: '0.9em' }}>{word.english}</div>
                             <div style={{ color: '#999', fontSize: '0.8em' }}>ID: {word.id}</div>
                           </div>
-                          <button 
+                          <button
                             onClick={() => onAddExistingWord(word)}
                             style={{
                               padding: '5px 10px',
@@ -547,7 +547,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
                   <div style={{ padding: '20px', textAlign: 'center', color: '#999' }}>Type to search for existing words...</div>
                 )}
               </div>
-              
+
               <div className="form-actions" style={{ marginTop: '15px' }}>
                 <button onClick={toggleAddForm} className="cancel-btn">Close</button>
               </div>
@@ -575,7 +575,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
                 })()}
               </div>
             </div>
-            
+
             <div className="validation-modal-body">
               <div className="validation-form">
                 {(() => {
@@ -597,7 +597,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
                   }
                   return null;
                 })()}
-                
+
                 <div className="form-group">
                   <label>Māori Term</label>
                   <textarea
@@ -607,7 +607,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
                     rows="1"
                   />
                 </div>
-                
+
                 <div className="form-group">
                   <label>English Translation</label>
                   <textarea
@@ -617,7 +617,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
                     rows="1"
                   />
                 </div>
-                
+
                 <div className="form-group">
                   <label>Example Sentence</label>
                   <textarea
@@ -627,7 +627,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
                     rows="2"
                   />
                 </div>
-                
+
                 <div className="form-group">
                   <label>Example Translation</label>
                   <textarea
@@ -637,7 +637,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
                     rows="2"
                   />
                 </div>
-                
+
                 <div className="form-group">
                   <label>Type (optional)</label>
                   <input
@@ -649,7 +649,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
                     style={{ padding: '8px', border: '1px solid #ccc', borderRadius: '4px', width: '100%', boxSizing: 'border-box' }}
                   />
                 </div>
-                
+
                 <div className="form-group">
                   <label>Note (optional)</label>
                   <textarea
@@ -660,7 +660,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
                     rows="3"
                   />
                 </div>
-                
+
                 {duplicateWordIds.includes(editingWord.id) && (
                   <div className="validation-warning">
                     <strong>Warning:</strong> This word ID is defined in multiple vocabulary files.
@@ -674,21 +674,21 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
                 )}
               </div>
             </div>
-            
+
             <div className="validation-modal-footer">
-              <button 
+              <button
                 className="validate-btn"
                 onClick={reviewNextWord}
               >
                 Validate & Next
               </button>
-              <button 
+              <button
                 className="skip-btn"
                 onClick={skipWord}
               >
                 Save & Skip
               </button>
-              <button 
+              <button
                 className="exit-review-btn"
                 onClick={exitReviewMode}
               >
@@ -698,7 +698,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
           </div>
         </div>
       )}
-      
+
       {/* Words Table */}
       <div className="words-table-container">
         <div className="table-info">
@@ -721,7 +721,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
           <tbody>
             {/* Using index in key to ensure uniqueness even with duplicate IDs */}
             {filteredWords.map((word, index) => (
-              <tr 
+              <tr
                 key={`${word.id}-${index}`}
                 className={`${duplicateWordIds.includes(word.id) ? 'duplicate-word' : ''} ${editingWordId === word.id ? 'editing-row' : ''} ${word.validated ? 'validated-word' : 'unvalidated-word'}
                 `}
@@ -861,7 +861,7 @@ const VocabListEditor = ({ words, allWords = [], onAddWord, onAddExistingWord, o
                 )}
               </tr>
             ))}
-            
+
             {filteredWords.length === 0 && (
               <tr>
                 <td colSpan="8" className="no-words-message">
