@@ -7,7 +7,7 @@ import GrammarSelector from './GrammarSelector';
 import GrammarTermEditor from './GrammarTermEditor';
 import InteractiveSentenceEditor from '../lessons/InteractiveSentenceEditor';
 import Toast from '../../ui/Toast';
-import { formatGrammarTermToJson, formatAllGrammarTermsToJson, formatCombinedGlossaryToJson, formatGrammarTermToMarkdown, formatFullHierarchyToMarkdown } from '../../../utils/debug/codeFormatter';
+import { formatGrammarTermToJson, formatCombinedGlossaryToJson, formatGrammarTermToMarkdown, formatFullHierarchyToMarkdown } from '../../../utils/debug/codeFormatter';
 import { isOldFormatTerm, migrateGlossaryTerm } from '../../../utils/migration/glossaryMigration';
 import './GrammarDebugPage.css';
 
@@ -18,9 +18,6 @@ const GrammarDebugPage = () => {
   const [selectedTermId, setSelectedTermId] = useState(null);
   const [editedTerm, setEditedTerm] = useState(null);
   // Kept states for backward compatibility/safety, though mostly unused with the new instant-copy flow
-  const [termExport, setTermExport] = useState('');
-  const [showExport, setShowExport] = useState(false);
-  const [showMigrationPrompt, setShowMigrationPrompt] = useState(false);
   const [showNewTermForm, setShowNewTermForm] = useState(false);
 
   const [newTerm, setNewTerm] = useState({
@@ -56,6 +53,7 @@ const GrammarDebugPage = () => {
         handleTermSelect(termId, false); // Pass false to avoid updating URL again
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.search, terms, selectedTermId]);
   
   // Handle term selection
@@ -88,8 +86,6 @@ const GrammarDebugPage = () => {
         // New format or already migrated
         setEditedTerm(termCopy);
       }
-      setShowMigrationPrompt(false);
-      setShowExport(false);
     }
   };
   
@@ -276,8 +272,6 @@ const GrammarDebugPage = () => {
       // Set the new term as selected
       setSelectedTermId(createdTerm.id);
       setEditedTerm(createdTerm);
-      setShowExport(false);
-      setShowMigrationPrompt(false);
       
       // Clean up any saved selection
       localStorage.removeItem('lastSelectedTermId');
@@ -307,8 +301,6 @@ const GrammarDebugPage = () => {
       setSelectedTermId(newId);
       // Also update local storage if needed? No, that's just for persistence across reloads
     }
-
-    setShowExport(false);
   };
   
   // Copy text to clipboard helper

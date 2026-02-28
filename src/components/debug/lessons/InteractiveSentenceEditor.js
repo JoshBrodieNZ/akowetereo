@@ -27,12 +27,7 @@ const InteractiveSentenceEditor = ({ element, onChange }) => {
     onChange({ ...element, parts, translations: newTranslations });
   };
 
-  const addPart = (type) => {
-    const newPart = type === 'slot' 
-      ? { type: 'slot', id: `slot-${Date.now()}`, options: ['option1'] }
-      : { type: 'text', content: '' };
-    updateParts([...parts, newPart]);
-  };
+
 
   // Recursive update helper
   const updateNestedPart = (currentParts, path, updates) => {
@@ -96,43 +91,7 @@ const InteractiveSentenceEditor = ({ element, onChange }) => {
     updateParts(newParts);
   };
   
-  const addPartToPath = (path, type) => {
-     // If path is empty, add to root
-     if (path.length === 0) {
-       addPart(type);
-       return;
-     }
 
-     const addRecursive = (currentParts, currentPath) => {
-        const index = currentPath[0];
-        // If we reached the target group
-        if (currentPath.length === 0) {
-             const newPart = type === 'slot' 
-              ? { type: 'slot', id: `slot-${Date.now()}`, options: ['option1'] }
-              : type === 'group' 
-                ? { type: 'group', label: 'New Group', kind: 'phrase', parts: [] }
-                : { type: 'text', content: '' };
-             return [...currentParts, newPart];
-        }
-        
-        const newParts = [...currentParts];
-        const targetPart = newParts[index];
-        if (targetPart.type === 'group') {
-            // If the path points to this group, we want to add inside it
-            // Wait, path logic is tricky. 
-            // Let's assume path points TO the group we want to append to.
-            // Actually, let's simplify. We will pass a specialized add function to the recursive renderer.
-             newParts[index] = {
-               ...targetPart,
-               parts: addRecursive(targetPart.parts, currentPath.slice(1))
-             };
-        }
-        return newParts;
-     };
-     // Logic above is slightly flawed for generic path. 
-     // Let's stick to: path identifies the GROUP's internal array location??
-     // Easier: path identifies the group itself. We append to its parts. 
-  };
   
   // Revised recursive update helper for adding to a group
   const appendToGroup = (currentParts, groupPath, type) => {

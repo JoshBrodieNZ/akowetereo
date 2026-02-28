@@ -5,7 +5,7 @@
 // 3. Import and add to glossaryData array in src/data/glossary/index.js
 // 4. Add to glossaryTermsMap in LessonDetail.js to enable automatic linking
 
-export default {
+const template = {
   // Unique identifier for this term - should match filename for consistency
   id: 'term-id',
   
@@ -64,3 +64,5 @@ export default {
   // Related terms - use term IDs that match the ids of other glossary terms
   relatedTerms: ['related-term-1', 'related-term-2']
 };
+
+export default template;

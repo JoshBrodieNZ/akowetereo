@@ -12,7 +12,7 @@ import './StreamLessonList.css';
  * to the grammar reference, featuring nested levels of grouping.
  */
 const StreamLessonList = () => {
-  const { progress, resetLessonProgress, getLessonProgress } = useContext(ProgressContext);
+  const { progress, resetLessonProgress } = useContext(ProgressContext);
   const { findLessonById, hasTemporaryChanges } = useLessons();
   const { streams } = useStreams();
   const [expandedStreams, setExpandedStreams] = useState({});

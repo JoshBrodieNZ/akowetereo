@@ -5,7 +5,7 @@
 // 3. Import and add to glossaryData array in src/data/glossary/index.js
 // 4. Update the termsHierarchy in src/data/glossary/index.js if needed
 
-export default {
+const template = {
   // Unique identifier for this term - should match filename for consistency
   id: 'term-id',
   
@@ -108,3 +108,5 @@ export default {
   // Related terms - use term IDs that match the ids of other glossary terms
   relatedTerms: ['related-term-1', 'related-term-2']
 };
+
+export default template;

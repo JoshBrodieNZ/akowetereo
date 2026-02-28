@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import RichTextEditor from '../../common/RichTextEditor';
 import ElementEditor from './elements/ElementEditor';
 import { isOldFormatTerm } from '../../../utils/migration/glossaryMigration';

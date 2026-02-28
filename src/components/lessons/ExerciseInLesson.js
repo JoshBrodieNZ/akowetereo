@@ -16,13 +16,13 @@ import './ExerciseInLesson.css';
 function ExerciseInLesson({ exerciseId, context, instructionOverride, onComplete, onContinue }) {
   const { getExerciseInLessonStatus } = useProgress();
   const { exercises } = useExercises();
-  const [completed, setCompleted] = useState(false);
+
   const [hasShownExercise, setHasShownExercise] = useState(false);
   
   // Check if this exercise was previously completed
   useEffect(() => {
     // Reset state when exercise changes
-    setCompleted(false);
+
     setHasShownExercise(false);
     
     // Check if this exercise is already completed
@@ -32,7 +32,7 @@ function ExerciseInLesson({ exerciseId, context, instructionOverride, onComplete
         console.log('ExerciseInLesson: Exercise already completed:', exerciseId);
       }
     }
-  }, [exerciseId, getExerciseInLessonStatus, setCompleted]);
+  }, [exerciseId, getExerciseInLessonStatus]);
   
   // Get the exercise data from context
   const exercise = exercises.find(ex => ex.id === exerciseId);
@@ -50,7 +50,7 @@ function ExerciseInLesson({ exerciseId, context, instructionOverride, onComplete
     console.log(`ExerciseInLesson: Exercise completed with score: ${numericScore} (${typeof numericScore})`);
     
     // Mark as completed
-    setCompleted(true);
+
     setHasShownExercise(true);
     
     // Call the parent's onComplete with JUST the score - parent will add context

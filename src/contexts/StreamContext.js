@@ -93,6 +93,7 @@ export const StreamProvider = ({ children }) => {
   return (
     <StreamContext.Provider value={{
       streams,
+      isLoading,
       hasTemporaryChanges,
       addStream,
       updateStream,

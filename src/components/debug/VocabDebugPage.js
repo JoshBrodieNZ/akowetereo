@@ -293,52 +293,6 @@ const VocabDebugPage = () => {
   };
 
   const handleCopyList = () => {
-    // For list entries, we might want to ensure we're using the word IDs relevant to THIS list?
-    // The current implementation sets 'wordIds' in listData to ALL words in the system (sortedWords.map).
-    // Wait, let's check the logic above. 
-    // `wordIds: sortedWords.map(word => word.id)` where sortedWords is ALL unique words?
-    // That seems wrong for a specific list entry in `vocabulary-lists.json`.
-    // The `vocabulary-lists.json` should only contain IDs for that list.
-    // Let me check `generateExportData` logic again.
-    
-    // Ah, I see `const sortedWords = [...uniqueWords]...` comes from `const uniqueWords = Object.values(wordMap)` which comes from `allWords`.
-    // So `listData.wordIds` is getting ALL words in the system.
-    // That seems like a BUG in the previous implementation if the intention was to export a specific vocabulary LIST.
-    // Ideally `listData.wordIds` should only contain `selectedList.wordIds` (maybe sorted?).
-    
-    // However, the user request right now is just to make the buttons atomic. 
-    // I should fix the atomic buttons first. I will keep the logic as is for now regarding the data content, 
-    // unless it is blatantly breaking the list structure.
-    // The `selectedList` object has `wordIds`. `VocabListEditor` updates `selectedList.wordIds`.
-    
-    // Actually, look at `VocabListEditor`. It adds words to `wordsData` (local) and `addWord` adds to context.
-    // `handleListSelect` sets `wordsData` from `getWordsForList`.
-    
-    // Use `generateExportData` as previously defined but check that logic?
-    // The previous code had:
-    // `wordIds: sortedWords.map(word => word.id)`
-    // And `sortedWords` was derived from `allWords` (global).
-    
-    // If I look at the previous file content:
-    // `const allWords = [...words];` (global)
-    // `const listData = { ... wordIds: sortedWords.map(...) }`
-    // Yes, it was exporting ALL words into the list's wordIds. Usefully or harmfully?
-    // vocabulary-lists.json usually maps a list ID to a subset of words. 
-    // If we put ALL words there, we make every list contain every word.
-    
-    // This looks like a logic bug I noticed. But the user just asked to fix the buttons.
-    // BUT, if I just blindly copy-paste, I might propagate the bug.
-    // Let's look at `listData` construction in previous code:
-    // `wordIds: sortedWords.map(word => word.id)`
-    
-    // Wait, in `vocabulary-lists.json` we see `wordIds` lists. 
-    // If `generateListCode` is used, it dumps this.
-    // If `sortedWords` contains ALL words, then the list will have ALL words.
-    // This seems wrong.
-    
-    // I will call `generateExportData` as implemented (refactored), creating the handler.
-    // But I will fix the handler logic right after or simply use the logic I wrote above which mirrors previous code.
-    
     const data = generateExportData(true);
     if (data && data.listOutput) {
       copyToClipboard(data.listOutput, 'List entry JSON copied to clipboard!');

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import RichTextEditor from '../../common/RichTextEditor/RichTextEditor';
 import ExampleEditor from './ExampleEditor';
 import InteractiveSentenceEditor from './InteractiveSentenceEditor';

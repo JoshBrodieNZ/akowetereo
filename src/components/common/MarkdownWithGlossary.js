@@ -1,5 +1,5 @@
 import { useNavigate, useLocation } from 'react-router-dom';
-import React, { useMemo, useState, useRef, useEffect, useCallback } from 'react';
+import React, { useMemo, useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -41,7 +41,7 @@ const MarkdownWithGlossary = ({ text, showLinks = true }) => {
   const location = useLocation();
   
   // Use citation context for shared citation tracking across all MarkdownWithGlossary instances
-  const { registerCitation, getCitations, citationCount } = useCitations();
+  const { registerCitation, getCitations } = useCitations();
   
   
   /**
@@ -349,7 +349,6 @@ const MarkdownWithGlossary = ({ text, showLinks = true }) => {
         
         // Calculate viewport dimensions
         const viewportWidth = window.innerWidth;
-        const viewportHeight = window.innerHeight;
         
         // Calculate initial position (centered above button)
         let top = rect.top - margin;

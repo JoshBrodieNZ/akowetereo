@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useRef, useState, useCallback, useEffect } from 'react';
+import React, { createContext, useContext, useRef, useState, useCallback } from 'react';
 import { useResources } from './ResourcesContext';
 
 const CitationContext = createContext();

@@ -26,7 +26,6 @@ const GlossarySidebar = () => {
   } = useGlossary();
 
   const [searchQuery, setSearchQuery] = useState('');
-  const [showCopyFeedback, setShowCopyFeedback] = useState(false);
 
   // Refs for scroll position management
   const contentRef = React.useRef(null);
@@ -87,13 +86,6 @@ const GlossarySidebar = () => {
       setSearchQuery('');
     }
   }, [isOpen]);
-
-  const handleCopyLink = () => {
-    navigator.clipboard.writeText(window.location.href).then(() => {
-      setShowCopyFeedback(true);
-      setTimeout(() => setShowCopyFeedback(false), 2000);
-    });
-  };
 
   // If glossary is not open, don't render anything
   if (!isOpen) return null;
