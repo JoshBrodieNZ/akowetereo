@@ -22,6 +22,7 @@ import { LessonProvider } from './contexts/LessonContext';
 import { GrammarTermsProvider } from './contexts/GrammarTermsContext';
 import { ExerciseProvider } from './contexts/ExerciseContext';
 import { StreamProvider } from './contexts/StreamContext';
+import { ModuleProvider } from './contexts/ModuleContext';
 import { CitationProvider } from './contexts/CitationContext';
 import useGlossary from './hooks/useGlossary';
 
@@ -35,8 +36,8 @@ import GlossarySidebar from './components/glossary/GlossarySidebar';
 import Header from './components/common/Header';
 import Footer from './components/common/Footer';
 import Dashboard from './components/common/Dashboard';
-import StreamLessonList from './components/lessons/StreamLessonList';
-import StreamWrapUp from './components/lessons/StreamWrapUp';
+import ModuleLessonList from './components/lessons/ModuleLessonList';
+import ModuleWrapUp from './components/lessons/ModuleWrapUp';
 import LessonDetail from './components/lessons/LessonDetail';
 import ExerciseView from './components/exercises/ExerciseView';
 import Settings from './components/common/Settings';
@@ -52,7 +53,7 @@ import Help from './components/help/Help';
 import VocabDebugPage from './components/debug/VocabDebugPage';
 import DebugDashboard from './components/debug/dashboard/DebugDashboard';
 import LessonDebugPage from './components/debug/lessons/LessonDebugPage';
-import StreamDebugPage from './components/debug/streams/StreamDebugPage';
+import ModuleDebugPage from './components/debug/streams/ModuleDebugPage';
 import GrammarDebugPage from './components/debug/grammar/GrammarDebugPage';
 import ExerciseDebugPage from './components/debug/exercises/ExerciseDebugPage';
 import MarkdownWithGlossaryTest from './components/common/MarkdownWithGlossaryTest';
@@ -79,9 +80,9 @@ const AppContent = () => {
         <main className={`main-content ${isOpen ? (isExpanded ? 'with-expanded-sidebar' : 'with-compact-sidebar') : ''}`}>
           <Routes>
             <Route path="/" element={<Dashboard />} />
-            <Route path="/lessons" element={<StreamLessonList />} />
+            <Route path="/lessons" element={<ModuleLessonList />} />
             <Route path="/lessons/:lessonId" element={<LessonDetail />} />
-            <Route path="/streams/:streamId/wrap-up" element={<StreamWrapUp />} />
+            <Route path="/modules/:moduleId/wrap-up" element={<ModuleWrapUp />} />
             <Route path="/exercises/:exerciseId" element={<ExerciseView />} />
             <Route path="/vocabulary" element={<VocabularyDashboard />} />
             <Route path="/vocabulary/custom/new" element={<CustomListCreator />} />
@@ -102,7 +103,7 @@ const AppContent = () => {
                 <Route path="/debug" element={<DebugDashboard />} />
                 <Route path="/debug/vocabulary" element={<VocabDebugPage />} />
                 <Route path="/debug/lessons" element={<LessonDebugPage />} />
-                <Route path="/debug/streams" element={<StreamDebugPage />} />
+                <Route path="/debug/modules" element={<ModuleDebugPage />} />
                 <Route path="/debug/grammar" element={<GrammarDebugPage />} />
                 <Route path="/debug/exercises" element={<ExerciseDebugPage />} />
                 <Route path="/debug/markdown-test" element={<MarkdownWithGlossaryTest />} />
@@ -134,13 +135,15 @@ function App() {
             <ResourcesProvider>
               <VocabProvider>
                 <LessonProvider>
-                  <StreamProvider>
-                    <ExerciseProvider>
-                      <CitationProvider>
-                        <AppContent />
-                      </CitationProvider>
-                    </ExerciseProvider>
-                  </StreamProvider>
+                  <ModuleProvider>
+                    <StreamProvider>
+                      <ExerciseProvider>
+                        <CitationProvider>
+                          <AppContent />
+                        </CitationProvider>
+                      </ExerciseProvider>
+                    </StreamProvider>
+                  </ModuleProvider>
                 </LessonProvider>
               </VocabProvider>
             </ResourcesProvider>

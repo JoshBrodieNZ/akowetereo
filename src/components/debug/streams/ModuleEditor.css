@@ -1,17 +1,17 @@
-.stream-editor {
+.module-editor {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-.stream-properties {
+.module-properties {
   background-color: white;
   border-radius: var(--border-radius);
   padding: 20px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
-.stream-properties h3 {
+.module-properties h3 {
   margin-top: 0;
   margin-bottom: 15px;
   color: var(--primary-color);
@@ -54,7 +54,7 @@
   margin-top: 5px;
 }
 
-.stream-content-sections {
+.module-content-sections {
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -97,7 +97,7 @@
 }
 
 /* Lessons section styling */
-.stream-lessons h4 {
+.module-lessons h4 {
   margin-top: 0;
   margin-bottom: 15px;
   color: var(--primary-color);
@@ -115,7 +115,7 @@
   margin-bottom: 30px;
 }
 
-.stream-lesson-item,
+.module-lesson-item,
 .available-lesson-item {
   display: flex;
   justify-content: space-between;
@@ -245,7 +245,7 @@
 }
 
 @media (max-width: 768px) {
-  .stream-lesson-item,
+  .module-lesson-item,
   .available-lesson-item {
     flex-direction: column;
     align-items: flex-start;

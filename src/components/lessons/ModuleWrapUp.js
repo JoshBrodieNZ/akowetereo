@@ -1,90 +1,94 @@
 import React, { useContext, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { ProgressContext } from '../../contexts/ProgressContext';
-import { useStreams } from '../../contexts/StreamContext';
+import { useModules } from '../../contexts/ModuleContext';
 import { useLessons } from '../../contexts/LessonContext';
-import './StreamWrapUp.css';
+import { useStreams } from '../../contexts/StreamContext';
+import './ModuleWrapUp.css';
 
 /**
- * StreamWrapUp component
+ * ModuleWrapUp component
  * 
- * This component displays a summary and wrap-up page for a lesson stream.
+ * This component displays a summary and wrap-up page for a lesson module.
  * It shows key points learned, completion status, and navigation options.
  */
-const StreamWrapUp = () => {
-  const { streamId } = useParams();
+const ModuleWrapUp = () => {
+  const { moduleId } = useParams();
   const navigate = useNavigate();
-  const { progress, completeStream } = useContext(ProgressContext);
-  const { streams, findStreamById } = useStreams();
+  const { progress, completeModule } = useContext(ProgressContext);
+  const { modules, findModuleById } = useModules();
   const { findLessonById } = useLessons();
+  const { activeStream } = useStreams();
   
-  // Find the current stream
-  const stream = findStreamById(streamId);
+  // Find the current module
+  const module = findModuleById(moduleId);
   
-  // Find the next stream if available
-  const currentStreamIndex = streams.findIndex(s => s.id === streamId);
-  const nextStream = (currentStreamIndex !== -1 && currentStreamIndex < streams.length - 1)
-    ? streams[currentStreamIndex + 1]
-    : null;
+  // Find the next module if available (within active stream)
+  let nextModule = null;
+  if (activeStream && activeStream.modules) {
+    const currentIndex = activeStream.modules.indexOf(moduleId);
+    if (currentIndex !== -1 && currentIndex < activeStream.modules.length - 1) {
+      const nextModuleId = activeStream.modules[currentIndex + 1];
+      nextModule = findModuleById(nextModuleId);
+    }
+  }
   
-  // Get first lesson of next stream
-  const firstLessonOfNextStream = nextStream && nextStream.lessons.length > 0
-    ? findLessonById(nextStream.lessons[0]) 
+  // Get first lesson of next module
+  const firstLessonOfNextModule = nextModule && nextModule.lessons.length > 0
+    ? findLessonById(nextModule.lessons[0]) 
     : null;
     
-  // Mark the stream as complete if all lessons are completed
+  // Mark the module as complete if all lessons are completed
   useEffect(() => {
-    if (stream && stream.lessons.length > 0) {
-      const allLessonsCompleted = stream.lessons.every(lessonId => 
+    if (module && module.lessons.length > 0) {
+      const allLessonsCompleted = module.lessons.every(lessonId => 
         progress.completedLessons.includes(lessonId)
       );
       
       if (allLessonsCompleted) {
-        console.log(`Marking stream ${stream.id} as completed - all lessons are done`);
-        completeStream(stream.id);
-      } else {
-        console.log(`Stream ${stream.id} not fully completed:`, {
-          totalLessons: stream.lessons.length,
-          completedLessons: stream.lessons.filter(id => progress.completedLessons.includes(id)).length
-        });
+        console.log(`Marking module ${module.id} as completed - all lessons are done`);
+        completeModule(module.id);
       }
     }
-  }, [stream, progress.completedLessons, completeStream]);
+  }, [module, progress.completedLessons, completeModule]);
   
-  if (!stream || !stream.wrapUpContent) {
+  if (!module || !module.wrapUpContent) {
     return (
       <div className="stream-wrap-up-error">
-        <h2>Stream Not Found</h2>
-        <p>The lesson stream you're looking for doesn't exist or is missing wrap-up content.</p>
+        <h2>Module Not Found</h2>
+        <p>The lesson module you're looking for doesn't exist or is missing wrap-up content.</p>
         <Link to="/lessons" className="primary-btn">Back to Lessons</Link>
       </div>
     );
   }
   
-  const { title, summary, keyPoints, nextSteps } = stream.wrapUpContent;
+  const { title, summary, keyPoints, nextSteps } = module.wrapUpContent;
   
-  // Calculate stream completion
-  const lessonCount = stream.lessons.length;
-  const completedCount = stream.lessons.filter(id => progress.completedLessons.includes(id)).length;
+  // Calculate module completion
+  const lessonCount = module.lessons.length;
+  const completedCount = module.lessons.filter(id => progress.completedLessons.includes(id)).length;
   const completionPercentage = Math.round((completedCount / lessonCount) * 100);
-  const isStreamCompleted = completedCount === lessonCount;
+  const isModuleCompleted = completedCount === lessonCount;
   
-  // Handle navigation to next stream
-  const handleContinueToNextStream = () => {
-    if (firstLessonOfNextStream) {
-      navigate(`/lessons/${firstLessonOfNextStream.id}`);
-    } else if (nextStream) {
-      navigate(`/streams/${nextStream.id}/wrap-up`);
+  // Handle navigation to next module
+  const handleContinueToNextModule = () => {
+    if (firstLessonOfNextModule) {
+      navigate(`/lessons/${firstLessonOfNextModule.id}`);
+    } else if (nextModule) {
+      navigate(`/modules/${nextModule.id}/wrap-up`);
     }
   };
   
   return (
-    <div className="stream-wrap-up">
-      <h2>{title}</h2>
+    <div className="module-wrap-up">
+      <div className="page-header wrap-up-header">
+        <Link to="/lessons" className="back-link">← Back to Lessons</Link>
+        <h2>{title}</h2>
+      </div>
       
       <div className="wrap-up-card card">
-        {/* Stream completion status */}
-        <div className="stream-completion-status">
+        {/* Module completion status */}
+        <div className="module-completion-status">
           <div className="completion-indicator">
             <div className="completion-circle">
               <div className="completion-value">{completionPercentage}%</div>
@@ -102,11 +106,11 @@ const StreamWrapUp = () => {
             </div>
           </div>
           <div className="completion-details">
-            <h3>Stream Progress</h3>
+            <h3>Module Progress</h3>
             <p className="completion-stats">
               <strong>{completedCount}</strong> of <strong>{lessonCount}</strong> lessons completed
             </p>
-            {!isStreamCompleted && (
+            {!isModuleCompleted && (
               <Link to="/lessons" className="remaining-lessons-link">
                 View remaining lessons
               </Link>
@@ -114,8 +118,8 @@ const StreamWrapUp = () => {
           </div>
         </div>
         
-        {/* Stream summary */}
-        <div className="stream-summary">
+        {/* Module summary */}
+        <div className="module-summary">
           <h3>Summary</h3>
           <p>{summary}</p>
         </div>
@@ -138,12 +142,12 @@ const StreamWrapUp = () => {
         
         {/* Navigation options */}
         <div className="wrap-up-navigation">
-          {nextStream && firstLessonOfNextStream ? (
+          {nextModule && firstLessonOfNextModule ? (
             <button 
-              onClick={handleContinueToNextStream}
+              onClick={handleContinueToNextModule}
               className="continue-btn primary-btn"
             >
-              Continue to {nextStream.title}
+              Continue to {nextModule.title}
             </button>
           ) : (
             <Link to="/lessons" className="lessons-btn primary-btn">
@@ -160,4 +164,4 @@ const StreamWrapUp = () => {
   );
 };
 
-export default StreamWrapUp;
+export default ModuleWrapUp;

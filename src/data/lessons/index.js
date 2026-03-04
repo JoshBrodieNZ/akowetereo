@@ -1,5 +1,5 @@
 import { getVersion } from '../../utils/version';
-import { fetchStreams } from '../streams';
+import { fetchModules } from '../modules';
 
 // This file dynamically imports all lesson modules and exports them as an array
 // It also includes stream-aware functions for navigating lessons within streams
@@ -13,9 +13,7 @@ export const lessonsData = [];
  * @returns {Promise<Array>}
  */
 /**
- * Fetch lessons by iterating through streams and loading individual lesson files
-/**
- * Fetch lessons by iterating through streams and loading individual lesson files
+ * Fetch lessons by iterating through modules and loading individual lesson files
  * Replaces the need for a separate manifest.json
  * @returns {Promise<Array>}
  */
@@ -23,18 +21,18 @@ export const fetchLessons = async () => {
   try {
     const version = await getVersion();
     
-    // 1. Fetch streams (using cached version from data/streams/index.js)
-    const streams = await fetchStreams();
+    // 1. Fetch modules (using cached version from data/modules/index.js)
+    const modules = await fetchModules();
     
     // 2. Collect all promises to fetch lesson headers
     const lessonPromises = [];
     
-    streams.forEach(stream => {
-      // Use the stream ID as the folder name (convention)
-      const courseId = stream.id;
+    modules.forEach(module => {
+      // Use the module ID as the folder name (convention)
+      const courseId = module.id;
       
-      if (stream.lessons && Array.isArray(stream.lessons)) {
-        stream.lessons.forEach(lessonId => {
+      if (module.lessons && Array.isArray(module.lessons)) {
+        module.lessons.forEach(lessonId => {
           // fetch individual lesson file with version param
           const p = fetch(`/data/lessons/${courseId}/${lessonId}.json?v=${version}`)
             .then(res => {

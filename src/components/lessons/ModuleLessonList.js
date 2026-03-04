@@ -1,130 +1,153 @@
-import React, { useState, useContext, useEffect, useCallback } from 'react';
+import React, { useState, useContext, useEffect, useCallback, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ProgressContext } from '../../contexts/ProgressContext';
 import { useLessons } from '../../contexts/LessonContext';
+import { useModules } from '../../contexts/ModuleContext';
 import { useStreams } from '../../contexts/StreamContext';
-import './StreamLessonList.css';
+import './ModuleLessonList.css';
 
 /**
- * StreamLessonList Component
+ * ModuleLessonList Component
  * 
- * Displays lessons organized in streams (e.g., by level) with a UI similar
- * to the grammar reference, featuring nested levels of grouping.
+ * Displays lessons organized in modules with a UI similar
+ * to the grammar reference.
  */
-const StreamLessonList = () => {
+const ModuleLessonList = () => {
   const { progress, resetLessonProgress } = useContext(ProgressContext);
   const { findLessonById, hasTemporaryChanges } = useLessons();
-  const { streams } = useStreams();
-  const [expandedStreams, setExpandedStreams] = useState({});
+  const { modules } = useModules();
+  const { streams, activeStream, selectStream } = useStreams();
+  const [expandedModules, setExpandedModules] = useState({});
   const navigate = useNavigate();
   
+  // Filter modules based on the active stream
+  const activeStreamModules = useMemo(() => {
+    return activeStream 
+      ? activeStream.modules.map(modId => modules.find(m => m.id === modId)).filter(Boolean)
+      : [];
+  }, [activeStream, modules]);
+
   // Helper: Calculate completion percentage
-  const calculateStreamCompletion = useCallback((stream, completedLessons) => {
-    if (!stream || !stream.lessons || !stream.lessons.length) return 0;
-    const completedCount = stream.lessons.filter(id => completedLessons.includes(id)).length;
-    return Math.round((completedCount / stream.lessons.length) * 100);
+  const calculateModuleCompletion = useCallback((module, completedLessons) => {
+    if (!module || !module.lessons || !module.lessons.length) return 0;
+    const completedCount = module.lessons.filter(id => completedLessons.includes(id)).length;
+    return Math.round((completedCount / module.lessons.length) * 100);
   }, []);
 
-  // Helper: Check if stream is fully completed
-  const isStreamCompleted = useCallback((stream, completedLessons) => {
-    if (!stream || !stream.lessons || !stream.lessons.length) return false;
-    return stream.lessons.every(id => completedLessons.includes(id));
+  // Helper: Check if module is fully completed
+  const isModuleCompleted = useCallback((module, completedLessons) => {
+    if (!module || !module.lessons || !module.lessons.length) return false;
+    return module.lessons.every(id => completedLessons.includes(id));
   }, []);
 
-  // Check if all lessons in a stream are unimplemented (coming soon)
-  const streamOnlyHasComingSoonLessons = useCallback((stream) => {
-    // If there are no lessons, it's not a coming soon stream
-    if (!stream.lessons || stream.lessons.length === 0) return false;
+  // Check if all lessons in a module are unimplemented (coming soon)
+  const moduleOnlyHasComingSoonLessons = useCallback((module) => {
+    // If there are no lessons, it's not a coming soon module
+    if (!module.lessons || module.lessons.length === 0) return false;
     
-    // Check if all lessons in the stream don't exist in lessonsData
-    return stream.lessons.every(lessonId => !findLessonById(lessonId));
+    // Check if all lessons in the module don't exist in lessonsData
+    return module.lessons.every(lessonId => !findLessonById(lessonId));
   }, [findLessonById]);
   
   // Initialize expanded state
   useEffect(() => {
-    if (!streams.length) return;
+    if (!activeStreamModules.length) return;
 
-    // Initialize expanded state - collapse completed streams and coming-soon-only streams
-    // Only set specific keys if not already set (to preserve user interaction if streams reload)
-    setExpandedStreams(prev => {
+    // Initialize expanded state - collapse completed modules and coming-soon-only modules
+    setExpandedModules(prev => {
       const next = { ...prev };
-      streams.forEach(stream => {
-        if (next[stream.id] === undefined) {
-             const completed = isStreamCompleted(stream, progress.completedLessons);
-             const onlyComingSoon = streamOnlyHasComingSoonLessons(stream);
-             next[stream.id] = !(completed || onlyComingSoon);
+      activeStreamModules.forEach(module => {
+        if (next[module.id] === undefined) {
+             const completed = isModuleCompleted(module, progress.completedLessons);
+             const onlyComingSoon = moduleOnlyHasComingSoonLessons(module);
+             next[module.id] = !(completed || onlyComingSoon);
         }
       });
       return next;
     });
-  }, [streams, progress.completedLessons, streamOnlyHasComingSoonLessons, isStreamCompleted]);
+  }, [activeStreamModules, progress.completedLessons, moduleOnlyHasComingSoonLessons, isModuleCompleted]);
   
-  // Toggle a stream's expanded state
-  const toggleStream = (streamId, event) => {
+  // Toggle a module's expanded state
+  const toggleModule = (moduleId, event) => {
     if (event) event.stopPropagation();
     
-    setExpandedStreams(prev => ({
+    setExpandedModules(prev => ({
       ...prev,
-      [streamId]: !prev[streamId]
+      [moduleId]: !prev[moduleId]
     }));
   };
   
-  // Expand all streams
-  const expandAllStreams = () => {
+  // Expand all modules
+  const expandAllModules = () => {
     const expandedState = {};
-    streams.forEach(stream => {
-      expandedState[stream.id] = true;
+    activeStreamModules.forEach(module => {
+      expandedState[module.id] = true;
     });
-    setExpandedStreams(expandedState);
+    setExpandedModules(expandedState);
   };
   
-  // Collapse all streams
-  const collapseAllStreams = () => {
+  // Collapse all modules
+  const collapseAllModules = () => {
     const collapsedState = {};
-    streams.forEach(stream => {
-      collapsedState[stream.id] = false;
+    activeStreamModules.forEach(module => {
+      collapsedState[module.id] = false;
     });
-    setExpandedStreams(collapsedState);
+    setExpandedModules(collapsedState);
   };
   
   // Check if a lesson is available (unlocked)
-  const isLessonAvailable = (lessonId, streamIndex, lessonIndex) => {
+  const isLessonAvailable = (lessonId, moduleIndex, lessonIndex) => {
     // If all lessons are unlocked, everything is available
     if (progress.unlockAllLessons) return true;
     
-    // First lesson in first stream is always available
-    if (streamIndex === 0 && lessonIndex === 0) return true;
+    // First lesson in first module is always available
+    if (moduleIndex === 0 && lessonIndex === 0) return true;
     
-    // Check if previous lesson in same stream is completed
+    // Check if previous lesson in same module is completed
     if (lessonIndex > 0) {
-      const prevLessonId = streams[streamIndex].lessons[lessonIndex - 1];
+      const prevLessonId = activeStreamModules[moduleIndex].lessons[lessonIndex - 1];
       if (progress.completedLessons.includes(prevLessonId)) return true;
     }
     
-    // First lesson of a stream is available if the previous stream is completed
-    if (lessonIndex === 0 && streamIndex > 0) {
-      const prevStream = streams[streamIndex - 1];
-      return isStreamCompleted(prevStream, progress.completedLessons);
+    // First lesson of a module is available if the previous module is completed
+    if (lessonIndex === 0 && moduleIndex > 0) {
+      const prevModule = activeStreamModules[moduleIndex - 1];
+      return isModuleCompleted(prevModule, progress.completedLessons);
     }
     
     return false;
   };
   
-  // Calculate if a stream has unavailable lessons that haven't been created yet
-  const streamHasUnimplementedLessons = (stream) => {
-    // Check if any of the lessons in the stream don't exist in lessonsData
-    return stream.lessons.some(lessonId => !findLessonById(lessonId));
+  // Calculate if a module has unavailable lessons that haven't been created yet
+  const moduleHasUnimplementedLessons = (module) => {
+    // Check if any of the lessons in the module don't exist in lessonsData
+    return module.lessons.some(lessonId => !findLessonById(lessonId));
   };
 
-  // Calculate how many streams are expanded
-  const expandedCount = Object.values(expandedStreams).filter(Boolean).length;
-  const allExpanded = streams.length > 0 && expandedCount === streams.length;
+  // Calculate how many modules are expanded
+  const expandedCount = Object.values(expandedModules).filter(Boolean).length;
+  const allExpanded = activeStreamModules.length > 0 && expandedCount === activeStreamModules.length;
   
   return (
-    <div className="stream-lesson-list">
-      <h2>Te Reo Māori Grammar Lessons</h2>
+    <div className="module-lesson-list">
+      <div className="stream-tabs">
+        {streams.map(stream => (
+          <button 
+            key={stream.id}
+            className={`stream-tab ${activeStream?.id === stream.id ? 'active' : ''}`}
+            onClick={() => selectStream(stream.id)}
+          >
+            {stream.title}
+          </button>
+        ))}
+      </div>
+
+      <div className="page-header">
+        <h2>{activeStream?.title || 'Grammar Lessons'}</h2>
+      </div>
+
       <p className="lesson-intro">
-        Lessons are organized into streams by level. Complete all lessons in a stream to proceed to the wrap-up and unlock the next level.
+        {activeStream?.description}
         {progress.unlockAllLessons && " All lessons are currently unlocked for your convenience."}
       </p>
       
@@ -137,47 +160,48 @@ const StreamLessonList = () => {
         </div>
       )}
       
-      <div className="stream-controls">
+      <div className="module-controls">
         <button 
           className="toggle-all-btn"
-          onClick={allExpanded ? collapseAllStreams : expandAllStreams}
+          onClick={allExpanded ? collapseAllModules : expandAllModules}
         >
           {allExpanded ? 'Collapse All' : 'Expand All'}
         </button>
       </div>
       
-      <div className="streams-container">
-        {streams.map((stream, streamIndex) => {
-          const isExpanded = expandedStreams[stream.id] || false;
-          const completion = calculateStreamCompletion(stream, progress.completedLessons);
-          const isCompleted = isStreamCompleted(stream, progress.completedLessons);
+      <div className="modules-container">
+        {activeStreamModules.map((module, moduleIndex) => {
+          const isExpanded = expandedModules[module.id] || false;
+          const completion = calculateModuleCompletion(module, progress.completedLessons);
+          const isCompleted = isModuleCompleted(module, progress.completedLessons);
           
-          // Check if this stream is available (previous stream completed or first stream)
-          const isStreamAvailable = 
+          // Check if this module is available (previous module completed or first module)
+          const isModuleAvailable = 
             progress.unlockAllLessons || 
-            streamIndex === 0 || 
-            (streamIndex > 0 && (
-              isStreamCompleted(streams[streamIndex - 1], progress.completedLessons) || 
-              progress.completedStreams?.includes(streams[streamIndex - 1].id)
+            moduleIndex === 0 || 
+            (moduleIndex > 0 && (
+              isModuleCompleted(activeStreamModules[moduleIndex - 1], progress.completedLessons) || 
+              progress.completedModules?.includes(activeStreamModules[moduleIndex - 1].id) ||
+              progress.completedStreams?.includes(activeStreamModules[moduleIndex - 1].id) // Backwards compatibility
             ));
           
           return (
             <div 
-              key={stream.id} 
-              className={`stream-section ${isCompleted ? 'completed' : ''} ${!isStreamAvailable ? 'locked' : ''}`}
+              key={module.id} 
+              className={`module-section ${isCompleted ? 'completed' : ''} ${!isModuleAvailable ? 'locked' : ''}`}
             >
               <div 
-                className="stream-header"
-                onClick={() => toggleStream(stream.id)}
+                className="module-header"
+                onClick={() => toggleModule(module.id)}
               >
-                <div className="stream-heading">
-                  <div className="stream-title-row">
-                    <h3>{stream.title}</h3>
-                    {isCompleted && <span className="stream-completed-badge">✓</span>}
-                    {!isStreamAvailable && <span className="stream-locked-badge">🔒</span>}
-                    {streamHasUnimplementedLessons(stream) && <span className="coming-soon-badge">Coming Soon</span>}
+                <div className="module-heading">
+                  <div className="module-title-row">
+                    <h3>{module.title}</h3>
+                    {isCompleted && <span className="module-completed-badge">✓</span>}
+                    {!isModuleAvailable && <span className="module-locked-badge">🔒</span>}
+                    {moduleHasUnimplementedLessons(module) && <span className="coming-soon-badge">Coming Soon</span>}
                   </div>
-                  <div className="stream-progress">
+                  <div className="module-progress">
                     <div className="progress-bar">
                       <div 
                         className="progress-fill"
@@ -187,11 +211,11 @@ const StreamLessonList = () => {
                     <span className="progress-text">{completion}% Complete</span>
                   </div>
                 </div>
-                <div className="stream-controls">
+                <div className="module-controls">
                   <button 
                     className="collapse-toggle"
-                    onClick={(e) => toggleStream(stream.id, e)}
-                    aria-label={isExpanded ? 'Collapse stream' : 'Expand stream'}
+                    onClick={(e) => toggleModule(module.id, e)}
+                    aria-label={isExpanded ? 'Collapse module' : 'Expand module'}
                   >
                     {isExpanded ? '−' : '+'}
                   </button>
@@ -199,11 +223,11 @@ const StreamLessonList = () => {
               </div>
               
               {isExpanded && (
-                <div className="stream-lessons">
-                  <p className="stream-description">{stream.description}</p>
+                <div className="module-lessons">
+                  <p className="module-description">{module.description}</p>
                   
                   <div className="lessons-list">
-                    {stream.lessons.map((lessonId, lessonIndex) => {
+                    {module.lessons.map((lessonId, lessonIndex) => {
                       const lesson = findLessonById(lessonId);
                       
                       // If lesson doesn't exist, show a coming soon placeholder
@@ -226,7 +250,7 @@ const StreamLessonList = () => {
                       }
                       
                       const isCompleted = progress.completedLessons.includes(lessonId);
-                      const isAvailable = isStreamAvailable && isLessonAvailable(lessonId, streamIndex, lessonIndex);
+                      const isAvailable = isModuleAvailable && isLessonAvailable(lessonId, moduleIndex, lessonIndex);
                       
                       return (
                         <div 
@@ -279,8 +303,6 @@ const StreamLessonList = () => {
                                         e.stopPropagation();
                                         if (window.confirm('Are you sure you want to restart this lesson from the beginning?')) {
                                           resetLessonProgress(lessonId);
-                                          // Optional: Navigate immediately or let user click Start
-                                          // navigate(`/lessons/${lessonId}`);
                                         }
                                       }}
                                     >
@@ -310,14 +332,14 @@ const StreamLessonList = () => {
                       );
                     })}
                     
-                    {/* Stream wrap-up link - only show when stream is completed */}
+                    {/* Module wrap-up link - only show when module is completed */}
                     {isCompleted && (
-                      <div className="stream-wrap-up-link">
+                      <div className="module-wrap-up-link">
                         <Link 
-                          to={`/streams/${stream.id}/wrap-up`} 
-                          className="wrap-up-button completed-stream"
+                          to={`/modules/${module.id}/wrap-up`} 
+                          className="wrap-up-button completed-module"
                         >
-                          Review Stream Summary
+                          Review Module Summary
                         </Link>
                       </div>
                     )}
@@ -332,4 +354,4 @@ const StreamLessonList = () => {
   );
 };
 
-export default StreamLessonList;
+export default ModuleLessonList;

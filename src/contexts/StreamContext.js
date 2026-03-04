@@ -1,18 +1,14 @@
 import { fetchStreams } from '../data/streams';
-import React, { createContext, useContext, useState, useEffect } from 'react';
-
-import { formatObjectToJson } from '../utils/debug/codeFormatter';
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
+import { ProgressContext } from './ProgressContext';
 
 /**
  * StreamContext
  * 
- * This context provides access to stream data with support for temporary changes.
- * It handles state management for stream editing, including:
- * - Local state caching for streams
- * - Tracking whether temporary changes have been made
- * - CRUD operations for streams
- * - Reset functionality to restore original data
- * - Code generation utilities for exporting edited content
+ * This context provides access to the new Stream entity, which is a collection of modules.
+ * It handles:
+ * - Loading streams from streams.json
+ * - Providing access to the active stream based on progress context
  */
 const StreamContext = createContext();
 
@@ -21,88 +17,47 @@ export default StreamContext;
 export const useStreams = () => useContext(StreamContext);
 
 export const StreamProvider = ({ children }) => {
-  // Initialize with empty array
+  const { progress, selectStream } = useContext(ProgressContext);
   const [streams, setStreams] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  
-  // Track if temporary changes have been made
-  const [hasTemporaryChanges, setHasTemporaryChanges] = useState(false);
 
-  // Fetch streams on mount
+  // Load streams on mount
   useEffect(() => {
+    let mounted = true;
     const loadStreams = async () => {
       try {
         setIsLoading(true);
         const data = await fetchStreams();
-        setStreams(data);
+        if (mounted) {
+          setStreams(data);
+        }
       } catch (error) {
         console.error("Error loading streams:", error);
       } finally {
-        setIsLoading(false);
+        if (mounted) setIsLoading(false);
       }
     };
 
     loadStreams();
+    return () => { mounted = false; };
   }, []);
 
-  // CRUD operations for streams
-  const addStream = (newStream) => {
-    setStreams(prev => [...prev, newStream]);
-    setHasTemporaryChanges(true);
-  };
+  const activeStreamId = progress.activeStreamId;
+  const activeStream = useMemo(() => 
+    streams.find(s => s.id === activeStreamId),
+    [streams, activeStreamId]
+  );
 
-  const updateStream = (updatedStream) => {
-    setStreams(prev => 
-      prev.map(stream => stream.id === updatedStream.id ? updatedStream : stream)
-    );
-    setHasTemporaryChanges(true);
-  };
-
-  const deleteStream = (streamId) => {
-    setStreams(prev => prev.filter(stream => stream.id !== streamId));
-    setHasTemporaryChanges(true);
-  };
-
-
-  // Reset to original data (re-fetch)
-  const resetStreams = async () => {
-    try {
-      const data = await fetchStreams(true);
-      setStreams(data);
-      setHasTemporaryChanges(false);
-    } catch (error) {
-      console.error("Error resetting streams:", error);
-    }
-  };
-
-  // Helper function to find a stream by ID
-  const findStreamById = (streamId) => {
-    return streams.find(stream => stream.id === streamId);
-  };
-
-  // Helper function to find a stream by lesson ID
-  const findStreamByLessonId = (lessonId) => {
-    return streams.find(stream => stream && stream.lessons && stream.lessons.includes(lessonId));
-  };
-
-  // Generate code for streams
-  const generateStreamsCode = () => {
-    return formatObjectToJson(streams);
-  };
+  const contextValue = useMemo(() => ({
+    streams,
+    activeStream,
+    activeStreamId,
+    selectStream,
+    isLoading
+  }), [streams, activeStream, activeStreamId, selectStream, isLoading]);
 
   return (
-    <StreamContext.Provider value={{
-      streams,
-      isLoading,
-      hasTemporaryChanges,
-      addStream,
-      updateStream,
-      deleteStream,
-      resetStreams,
-      findStreamById,
-      findStreamByLessonId,
-      generateStreamsCode
-    }}>
+    <StreamContext.Provider value={contextValue}>
       {children}
     </StreamContext.Provider>
   );

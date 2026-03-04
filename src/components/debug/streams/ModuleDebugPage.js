@@ -1,90 +1,90 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLessons } from '../../../contexts/LessonContext';
-import { useStreams } from '../../../contexts/StreamContext';
-import StreamEditor from './StreamEditor';
-import StreamSelector from './StreamSelector';
+import { useModules } from '../../../contexts/ModuleContext';
+import ModuleEditor from './ModuleEditor';
+import ModuleSelector from './ModuleSelector';
 import Toast from '../../ui/Toast';
-import './StreamDebugPage.css';
+import './ModuleDebugPage.css';
 
-const StreamDebugPage = () => {
+const ModuleDebugPage = () => {
   const navigate = useNavigate();
-  const { streams, addStream, updateStream, hasTemporaryChanges, generateStreamsCode } = useStreams();
+  const { modules, addModule, updateModule, hasTemporaryChanges, generateModulesCode } = useModules();
   const { lessons } = useLessons();
-  const [selectedStreamId, setSelectedStreamId] = useState(null);
-  const [editedStream, setEditedStream] = useState(null);
-  const [streamExport, setStreamExport] = useState('');
+  const [selectedModuleId, setSelectedModuleId] = useState(null);
+  const [editedModule, setEditedModule] = useState(null);
+  const [moduleExport, setModuleExport] = useState('');
   const [showExport, setShowExport] = useState(false);
   const [toast, setToast] = useState({ show: false, message: '', type: 'info' });
   
-  // Handle stream selection
-  const handleStreamSelect = (streamId) => {
-    setSelectedStreamId(streamId);
+  // Handle module selection
+  const handleModuleSelect = (moduleId) => {
+    setSelectedModuleId(moduleId);
     
-    // Find the selected stream and create a deep copy to edit
-    const stream = streams.find(stream => stream.id === streamId);
-    if (stream) {
-      setEditedStream(JSON.parse(JSON.stringify(stream)));
+    // Find the selected module and create a deep copy to edit
+    const module = modules.find(module => module.id === moduleId);
+    if (module) {
+      setEditedModule(JSON.parse(JSON.stringify(module)));
       setShowExport(false);
     }
   };
   
-  // Create a new empty stream
-  const handleCreateNewStream = () => {
-    // Generate a new stream ID based on the current date/time
+  // Create a new empty module
+  const handleCreateNewModule = () => {
+    // Generate a new module ID based on the current date/time
     const currentTime = new Date();
-    const newStreamId = `stream-new-${currentTime.getTime()}`;
+    const newModuleId = `module-new-${currentTime.getTime()}`;
     
-    // Create an empty stream with the required fields
-    const newStream = {
-      id: newStreamId,
-      title: 'New Stream',
-      description: 'Description of this new stream',
+    // Create an empty module with the required fields
+    const newModule = {
+      id: newModuleId,
+      title: 'New Module',
+      description: 'Description of this new module',
       level: 1,
       lessons: [],
       wrapUpContent: {
-        title: 'Stream Complete!',
-        summary: 'You\'ve completed this stream!',
+        title: 'Module Complete!',
+        summary: 'You\'ve completed this module!',
         keyPoints: [
           'Key point 1',
           'Key point 2',
           'Key point 3'
         ],
-        nextSteps: 'Continue to the next stream to learn more.'
+        nextSteps: 'Continue to the next module to learn more.'
       }
     };
     
-    // Add the stream to the context
-    addStream(newStream);
+    // Add the module to the context
+    addModule(newModule);
     
-    // Set the new stream as the current edited stream
-    setSelectedStreamId(newStreamId);
-    setEditedStream(newStream);
+    // Set the new module as the current edited module
+    setSelectedModuleId(newModuleId);
+    setEditedModule(newModule);
     setShowExport(false);
     
     // Show a toast message to confirm creation
     setToast({
       show: true,
-      message: 'New stream created. Edit the content and copy the code when finished.',
+      message: 'New module created. Edit the content and copy the code when finished.',
       type: 'success'
     });
   };
   
-  // Handle changes to the edited stream
-  const handleStreamChange = (updatedStream) => {
-    setEditedStream(updatedStream);
-    // Update the stream in the context
-    updateStream(updatedStream);
+  // Handle changes to the edited module
+  const handleModuleChange = (updatedModule) => {
+    setEditedModule(updatedModule);
+    // Update the module in the context
+    updateModule(updatedModule);
     setShowExport(false);
   };
   
   // Generate code export
-  const generateStreamExport = (showWarnings = true) => {
-    if (!editedStream) {
+  const generateModuleExport = (showWarnings = true) => {
+    if (!editedModule) {
       if (showWarnings) {
         setToast({
           show: true,
-          message: 'No stream to export. Please select a stream first.',
+          message: 'No module to export. Please select a module first.',
           type: 'warning'
         });
       }
@@ -92,9 +92,9 @@ const StreamDebugPage = () => {
     }
     
     // Use the context's code generation utility
-    const exportText = generateStreamsCode();
+    const exportText = generateModulesCode();
     
-    setStreamExport(exportText);
+    setModuleExport(exportText);
     setShowExport(true);
   };
   
@@ -118,7 +118,7 @@ const StreamDebugPage = () => {
   };
   
   return (
-    <div className="stream-debug-page">
+    <div className="module-debug-page">
       {toast.show && (
         <Toast 
           message={toast.message} 
@@ -127,8 +127,8 @@ const StreamDebugPage = () => {
         />
       )}
       
-      <div className="stream-debug-header">
-        <h2 className="page-title">Stream Editor</h2>
+      <div className="module-debug-header">
+        <h2 className="page-title">Module Editor</h2>
         <button 
           className="back-to-dashboard"
           onClick={() => navigate('/debug')}
@@ -140,7 +140,7 @@ const StreamDebugPage = () => {
       <div className="debug-warning">
         <p><strong>Note:</strong> This tool is for development purposes only. Changes made here 
         will not be saved to the application. You must copy the exported code and manually update 
-        the streams.js file in the codebase.</p>
+        the modules.json file in the codebase.</p>
       </div>
       
       {hasTemporaryChanges && (
@@ -152,55 +152,55 @@ const StreamDebugPage = () => {
         </div>
       )}
       
-      <div className="stream-selector-container">
+      <div className="module-selector-container">
         <div className="selector-header">
-          <h3>Streams</h3>
+          <h3>Modules</h3>
           <button 
-            className="create-stream-btn"
-            onClick={handleCreateNewStream}
+            className="create-module-btn"
+            onClick={handleCreateNewModule}
           >
-            Create New Stream
+            Create New Module
           </button>
         </div>
         
-        <StreamSelector 
-          streams={streams}
-          selectedStreamId={selectedStreamId}
-          onStreamSelect={handleStreamSelect}
+        <ModuleSelector 
+          modules={modules} 
+          selectedModuleId={selectedModuleId}
+          onModuleSelect={handleModuleSelect}
         />
       </div>
       
-      {editedStream && (
+      {editedModule && (
         <>
-          <div className="stream-actions">
-            <h3>Editing: {editedStream.title}</h3>
+          <div className="module-actions">
+            <h3>Editing: {editedModule.title}</h3>
             <button 
               onClick={() => {
                 // For the first click, just generate the export if needed
                 if (!showExport) {
-                  generateStreamExport(true);
+                  generateModuleExport(true);
                 } else {
                   // For subsequent clicks when export is already visible, copy it
-                  copyToClipboard(streamExport, 'Stream JSON copied to clipboard!');
+                  copyToClipboard(moduleExport, 'Module JSON copied to clipboard!');
                 }
               }}
               className="export-btn"
             >
-              {showExport ? 'Copy streams JSON' : 'Generate streams JSON'}
+              {showExport ? 'Copy modules JSON' : 'Generate modules JSON'}
             </button>
           </div>
           
-          <StreamEditor 
-            stream={editedStream}
+          <ModuleEditor 
+            module={editedModule}
             allLessons={lessons}
-            onStreamChange={handleStreamChange}
+            onModuleChange={handleModuleChange}
           />
           
           {/* Hidden textarea for copy operation */}
           <div className="hidden-export-content" style={{ display: 'none' }}>
             <textarea 
-              id="streamExportArea"
-              value={streamExport}
+              id="moduleExportArea"
+              value={moduleExport}
               readOnly
             />
           </div>
@@ -210,4 +210,4 @@ const StreamDebugPage = () => {
   );
 };
 
-export default StreamDebugPage;
+export default ModuleDebugPage;

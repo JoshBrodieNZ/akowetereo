@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect } from 'react';
+import React, { createContext, useState, useEffect, useCallback } from 'react';
 
 /**
  * ProgressContext
@@ -32,13 +32,15 @@ export const ProgressProvider = ({ children }) => {
   const defaultProgress = {
     completedLessons: [],
     completedExercises: [],
-    completedStreams: [], // Track completed streams
+    completedModules: [], // Track completed modules
+    completedStreams: [], // Track completed streams (legacy, same as modules)
     lessonExercises: {}, // Track embedded exercises completed within lessons
     currentLesson: null,
     currentSlide: 0, // Track current slide in current lesson
     lessonProgress: {}, // Track progress per lesson
     lastAccessed: Date.now(),
     unlockAllLessons: false, // Add default value for unlockAllLessons
+    activeStreamId: 'grammar-stream', // Default to grammar-stream
     vocabularyProgress: {
       knownWords: [], // Array of word IDs that are "known"
       learningWords: [], // Array of word IDs currently being learned
@@ -55,10 +57,12 @@ export const ProgressProvider = ({ children }) => {
   // Ensure progress has all the required properties to prevent undefined errors
   if (!progress.completedLessons) progress.completedLessons = [];
   if (!progress.completedExercises) progress.completedExercises = [];
+  if (!progress.completedModules) progress.completedModules = [];
   if (!progress.completedStreams) progress.completedStreams = [];
   if (!progress.lessonExercises) progress.lessonExercises = {};
   if (!progress.lessonProgress) progress.lessonProgress = {};
   if (!progress.currentSlide) progress.currentSlide = 0;
+  if (!progress.activeStreamId) progress.activeStreamId = 'grammar-stream';
 
   /**
    * Load saved progress from localStorage when the component mounts
@@ -383,23 +387,33 @@ export const ProgressProvider = ({ children }) => {
   };
   
   /**
-   * Marks a stream as completed in the user's progress
-   * Only adds the stream if it's not already marked as complete
+   * Marks a module as completed in the user's progress
    * 
-   * @param {string} streamId - ID of the stream to mark as completed
+   * @param {string} moduleId - ID of the module to mark as completed
    */
-  const completeStream = (streamId) => {
+  const completeModule = (moduleId) => {
     setProgress(prev => {
       // Only add if not already in the array
-      if (!prev.completedStreams.includes(streamId)) {
+      if (!prev.completedModules?.includes(moduleId)) {
         return {
           ...prev,
-          completedStreams: [...(prev.completedStreams || []), streamId],
+          completedModules: [...(prev.completedModules || []), moduleId],
+          completedStreams: [...(prev.completedStreams || []), moduleId], // Support legacy
           lastAccessed: Date.now(),
         };
       }
       return prev;
     });
+  };
+
+  /**
+   * Marks a stream as completed in the user's progress
+   * 
+   * @param {string} streamId - ID of the stream to mark as completed
+   */
+  const completeStream = (streamId) => {
+    // Alias to completeModule since modules are the old streams
+    completeModule(streamId);
   };
 
   /**
@@ -477,6 +491,19 @@ export const ProgressProvider = ({ children }) => {
     });
   };
 
+  /**
+   * Selection of the active stream (Focus Path)
+   * 
+   * @param {string} streamId - ID of the stream to select
+   */
+  const selectStream = useCallback((streamId) => {
+    setProgress(prev => ({
+      ...prev,
+      activeStreamId: streamId,
+      lastAccessed: Date.now()
+    }));
+  }, []);
+
   return (
     <ProgressContext.Provider value={{
       progress,
@@ -484,6 +511,7 @@ export const ProgressProvider = ({ children }) => {
       completeExercise,
       completeExerciseInLesson,
       getExerciseInLessonStatus,
+      completeModule,
       completeStream,
       setCurrentLesson,
       setCurrentSlide,
@@ -495,7 +523,8 @@ export const ProgressProvider = ({ children }) => {
       markWordAsLearning,
       setLastWordList,
       getLessonProgress,
-      resetLessonProgress
+      resetLessonProgress,
+      selectStream
     }}>
       {children}
     </ProgressContext.Provider>

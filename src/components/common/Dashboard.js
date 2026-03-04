@@ -4,12 +4,14 @@ import { ProgressContext } from '../../contexts/ProgressContext';
 import { useLessons } from '../../contexts/LessonContext';
 import { useVocab } from '../../contexts/VocabContext';
 import { useStreams } from '../../contexts/StreamContext';
+import { useModules } from '../../contexts/ModuleContext';
 import './Dashboard.css';
 
 const Dashboard = () => {
   const { progress } = useContext(ProgressContext);
   const { lessons, findNextLesson } = useLessons();
-  const { streams } = useStreams();
+  const { streams, activeStream } = useStreams();
+  const { modules } = useModules();
   const { lists } = useVocab();
   const totalLessons = lessons.length;
   
@@ -38,16 +40,23 @@ const Dashboard = () => {
         primary: true
       };
     }
-  } else if (streams.length > 0 && streams[0].lessons && streams[0].lessons.length > 0) {
-    // No history, start with first lesson of first stream
-    const firstLessonId = streams[0].lessons[0];
-    const firstLesson = lessons.find(l => l.id === firstLessonId);
-    if (firstLesson) {
-      lessonAction = {
-        text: "Start Lessons",
-        link: `/lessons/${firstLesson.id}`,
-        primary: true
-      };
+  } else if (activeStream && activeStream.modules && activeStream.modules.length > 0) {
+    // If no progress, find the first lesson of the first module in the active stream
+    const firstModuleId = activeStream.modules[0];
+    const firstModule = modules.find(m => m.id === firstModuleId);
+    
+    if (firstModule && firstModule.lessons && firstModule.lessons.length > 0) {
+      const firstLessonId = firstModule.lessons[0];
+      const firstLesson = lessons.find(l => l.id === firstLessonId);
+      
+      if (firstLesson) {
+        lessonAction = {
+          text: "Start Lessons",
+          subtext: `(${activeStream.title})`,
+          link: `/lessons/${firstLesson.id}`,
+          primary: true
+        };
+      }
     }
   }
   

@@ -2,7 +2,7 @@ import React, { useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ProgressContext } from '../../contexts/ProgressContext';
 import { useLessons } from '../../contexts/LessonContext';
-import { useStreams } from '../../contexts/StreamContext';
+import { useModules } from '../../contexts/ModuleContext';
 import './EndOfLessonModal.css';
 
 const EndOfLessonModal = ({ 
@@ -15,37 +15,36 @@ const EndOfLessonModal = ({
   const navigate = useNavigate();
   const { progress } = useContext(ProgressContext);
   const { lessons, findNextLesson } = useLessons();
-  const { findStreamByLessonId } = useStreams();
+  const { findModuleByLessonId } = useModules();
   
-  // Get the current stream (for wrap-up navigation)
-  const currentStream = findStreamByLessonId(lesson.id);
+  // Get the current module (for wrap-up navigation)
+  const currentModule = findModuleByLessonId(lesson.id);
   
-  // Stream-aware navigation - find next lesson in the same stream
-  let nextLessonInStream = null;
-  if (currentStream && currentStream.lessons) {
-    const currentIndex = currentStream.lessons.indexOf(lesson.id);
-    if (currentIndex !== -1 && currentIndex < currentStream.lessons.length - 1) {
-      const nextId = currentStream.lessons[currentIndex + 1];
-      nextLessonInStream = lessons.find(l => l.id === nextId);
+  // Module-aware navigation - find next lesson in the same module
+  let nextLessonInModule = null;
+  if (currentModule && currentModule.lessons) {
+    const currentIndex = currentModule.lessons.indexOf(lesson.id);
+    if (currentIndex !== -1 && currentIndex < currentModule.lessons.length - 1) {
+      const nextId = currentModule.lessons[currentIndex + 1];
+      nextLessonInModule = lessons.find(l => l.id === nextId);
     }
   }
   
-  // Check if this is the last lesson in its stream - only valid if it's in a stream
-  const isLastInStream = currentStream && currentStream.lessons
-    ? currentStream.lessons[currentStream.lessons.length - 1] === lesson.id
+  // Check if this is the last lesson in its module
+  const isLastInModule = currentModule && currentModule.lessons
+    ? currentModule.lessons[currentModule.lessons.length - 1] === lesson.id
     : false;
   
-  // Check if all lessons in the stream are completed after this lesson
-  const isStreamNowCompleted = currentStream && currentStream.lessons
-    ? currentStream.lessons.every(id => 
+  // Check if all lessons in the module are completed after this lesson
+  const isModuleNowCompleted = currentModule && currentModule.lessons
+    ? currentModule.lessons.every(id => 
         id === lesson.id || progress.completedLessons.includes(id)
       ) 
     : false;
   
-  console.log('Lesson:', lesson.id, 'Stream:', currentStream?.id, 'IsLastInStream:', isLastInStream, 'IsStreamNowCompleted:', isStreamNowCompleted);
+  console.log('Lesson:', lesson.id, 'Module:', currentModule?.id, 'IsLastInModule:', isLastInModule, 'IsModuleNowCompleted:', isModuleNowCompleted);
   
-  // For backward compatibility
-  const nextLesson = nextLessonInStream || findNextLesson(lesson.id);
+  const nextLesson = nextLessonInModule || findNextLesson(lesson.id);
   
   // Find related lessons logic
   const findRelated = (currentId, limit = 3) => {
@@ -67,19 +66,16 @@ const EndOfLessonModal = ({
   
   const relatedLessons = findRelated(lesson.id, 3);
   
-  // Note: We no longer need handleContinueToExercise as the modal 
-  // is only shown when the exercise is already completed
-  
-  // Handle continue to next lesson within the stream
+  // Handle continue to next lesson within the module
   const handleContinueToNextLesson = () => {
     onClose();
     navigate(`/lessons/${nextLesson.id}`);
   };
   
-  // Handle continue to stream wrap-up (for last lesson in a stream)
-  const handleContinueToStreamWrapUp = () => {
+  // Handle continue to module wrap-up (for last lesson in a module)
+  const handleContinueToModuleWrapUp = () => {
     onClose();
-    navigate(`/streams/${currentStream.id}/wrap-up`);
+    navigate(`/modules/${currentModule.id}/wrap-up`);
   };
   
   // Handle related lesson selection
@@ -107,7 +103,6 @@ const EndOfLessonModal = ({
             You've completed <strong>{lesson.title}</strong>!
           </p>
           
-          {/* Show exercise completion summary */}
           {(exerciseScores && exerciseScores.length > 0) ? (
             <div className="exercise-summary">
               <h3>Practice Summary</h3>
@@ -119,13 +114,13 @@ const EndOfLessonModal = ({
           ) : null}
           
           <div className="navigation-options">
-            {/* Show stream wrap-up when all lessons in the stream are completed */}
-            {currentStream && isStreamNowCompleted ? (
+            {/* Show module wrap-up when all lessons in the module are completed */}
+            {currentModule && isModuleNowCompleted ? (
               <button 
                 className="continue-option primary-btn" 
-                onClick={handleContinueToStreamWrapUp}
+                onClick={handleContinueToModuleWrapUp}
               >
-                Continue to Stream Wrap-Up
+                Continue to Module Wrap-Up
               </button>
             ) : nextLesson && (
               <button 

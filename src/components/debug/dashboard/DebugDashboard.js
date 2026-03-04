@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useVocab } from '../../../contexts/VocabContext';
 import { useLessons } from '../../../contexts/LessonContext';
+import { useModules } from '../../../contexts/ModuleContext';
 import { useStreams } from '../../../contexts/StreamContext';
 import { useExercises } from '../../../contexts/ExerciseContext';
 import { useGrammarTerms } from '../../../contexts/GrammarTermsContext';
@@ -16,6 +17,7 @@ const DebugDashboard = () => {
   // Get reset functions from all contexts
   const { resetVocab, hasTemporaryChanges: hasVocabChanges } = useVocab();
   const { resetLessons, hasTemporaryChanges: hasLessonChanges } = useLessons();
+  const { resetModules, hasTemporaryChanges: hasModuleChanges } = useModules();
   const { resetStreams, hasTemporaryChanges: hasStreamChanges } = useStreams();
   const { resetExercises, hasTemporaryChanges: hasExerciseChanges } = useExercises();
   const { resetTerms, hasTemporaryChanges: hasTermChanges } = useGrammarTerms();
@@ -23,12 +25,13 @@ const DebugDashboard = () => {
   
   // Determine if any changes exist in any context
   const hasAnyTemporaryChanges = hasVocabChanges || hasLessonChanges || 
-    hasStreamChanges || hasExerciseChanges || hasTermChanges || hasResourceChanges;
+    hasModuleChanges || hasStreamChanges || hasExerciseChanges || hasTermChanges || hasResourceChanges;
     
   // Reset all data
   const handleResetAllData = () => {
     resetVocab();
     resetLessons();
+    resetModules();
     resetStreams();
     resetExercises();
     resetTerms();
@@ -109,14 +112,14 @@ const DebugDashboard = () => {
         
         <div 
           className="debug-tool-card" 
-          onClick={() => navigate('/debug/streams')}
+          onClick={() => navigate('/debug/modules')}
         >
-          <h3>Stream Editor</h3>
-          <p>Manage lesson streams and progression</p>
+          <h3>Module Editor</h3>
+          <p>Manage lesson modules and progression</p>
           <ul>
-            <li>Create and edit streams</li>
-            <li>Organize lessons into streams</li>
-            <li>Edit stream wrap-up content</li>
+            <li>Create and edit modules</li>
+            <li>Organize lessons into modules</li>
+            <li>Edit module wrap-up content</li>
             <li>Manage level progression</li>
           </ul>
         </div>

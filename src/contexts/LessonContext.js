@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import { fetchLessons, fetchLessonContent } from '../data/lessons';
 
 /**
@@ -130,12 +130,12 @@ export const LessonProvider = ({ children }) => {
   };
 
   // Helper function to find a lesson by ID
-  const findLessonById = (lessonId) => {
+  const findLessonById = useCallback((lessonId) => {
     return lessons.find(lesson => lesson.id === lessonId);
-  };
+  }, [lessons]);
 
   // Helper function to find next lesson in sequence
-  const findNextLesson = (currentId) => {
+  const findNextLesson = useCallback((currentId) => {
     // Handle null or undefined input
     if (!currentId) {
       console.log('findNextLesson called with null/undefined ID');
@@ -163,7 +163,7 @@ export const LessonProvider = ({ children }) => {
     }
 
     return nextLesson;
-  };
+  }, [lessons]);
 
   // Code generation utility
   const generateLessonCode = (lesson) => {
