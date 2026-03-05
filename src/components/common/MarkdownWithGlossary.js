@@ -158,23 +158,35 @@ const MarkdownWithGlossary = ({ text, showLinks = true }) => {
     );
   };
   
-  // Handle scroll to section based on query param
+  // Get the active section from the glossary context if we are inside a glossary view
+  const { activeSectionId } = useGlossary();
+  
+  // Handle scroll to section based on query param OR activeSectionId from glossary
   useEffect(() => {
+    // 1. Check for section in query param (traditional URL link)
     const searchParams = new URLSearchParams(location.search);
-    const sectionId = searchParams.get('section');
+    const querySectionId = searchParams.get('section');
     
-    if (sectionId) {
+    // 2. Map to the final target ID
+    // Priority: activeSectionId from context (for sidebar navigation) > querySectionId (for deep links)
+    const targetSectionId = activeSectionId || querySectionId;
+    
+    if (targetSectionId) {
       // Use a timeout to allow layout to settle
       const timer = setTimeout(() => {
-        const element = document.getElementById(sectionId);
+        const element = document.getElementById(targetSectionId);
         if (element) {
           element.scrollIntoView({ behavior: 'smooth' });
+          
+          // Add a temporary highlight if it's a target section
+          element.classList.add('section-highlight');
+          setTimeout(() => element.classList.remove('section-highlight'), 2000);
         }
       }, 300); // Slightly longer delay to ensure content loading
       
       return () => clearTimeout(timer);
     }
-  }, [processedText, location.search]);
+  }, [processedText, location.search, activeSectionId]);
 
   // If no text, return null
   if (!text || typeof text !== 'string') {
@@ -224,7 +236,10 @@ const MarkdownWithGlossary = ({ text, showLinks = true }) => {
    * Extracted as a separate component for better reusability and testability
    */
   const GlossaryTermButton = ({ id, children }) => {
-    const itemExists = findTermById(id) !== undefined;
+    // Handle IDs that might contain a section fragment (e.g. "a-o-categories#a-out")
+    const [termId, sectionId] = id.split('#');
+    
+    const itemExists = findTermById(termId) !== undefined;
     const className = itemExists ? 'glossary-term-button' : 'glossary-term-button disabled';
     
     const handleClick = (e) => {
@@ -232,11 +247,12 @@ const MarkdownWithGlossary = ({ text, showLinks = true }) => {
       e.stopPropagation();
       
       if (!itemExists) {
-        logger.referenceWarning('glossary term', id);
+        logger.referenceWarning('glossary term', termId);
         return;
       }
       
-      openGlossary(id);
+      // Pass both termId and the optional sectionId to openGlossary
+      openGlossary(termId, sectionId);
     };
     
     return (
@@ -244,9 +260,10 @@ const MarkdownWithGlossary = ({ text, showLinks = true }) => {
         type="button" 
         className={className} 
         onClick={handleClick}
-        data-item-id={id}
+        data-item-id={termId}
+        data-section-id={sectionId}
         data-link-type="ref"
-        aria-label={`View glossary term: ${children}`}
+        aria-label={`View glossary term: ${children}${sectionId ? ` (section: ${sectionId})` : ''}`}
       >
         {children}
         <span className="glossary-link-icon" aria-hidden="true">ⓘ</span>

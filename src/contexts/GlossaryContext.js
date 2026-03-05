@@ -41,6 +41,9 @@ export const GlossaryProvider = ({ children }) => {
   // The currently selected grammar term
   const [activeTerm, setActiveTerm] = useState(null);
 
+  // The currently targeted section within the active term
+  const [activeSectionId, setActiveSectionId] = useState(null);
+
   // Current view mode in the sidebar: 'detail', 'list', or 'search'
   const [sidebarView, setSidebarView] = useState('detail');
 
@@ -73,21 +76,23 @@ export const GlossaryProvider = ({ children }) => {
   }, [findContextTerm]);
 
   /**
-   * Opens the glossary sidebar and displays a specific term
+   * Opens the glossary sidebar and displays a specific term, optionally at a specific section
    * Used throughout the application when users click on glossary term links
    * 
    * @param {string} termId - The ID of the term to display
+   * @param {string} [sectionId] - Optional ID of a section to scroll to
    */
-  const openGlossary = useCallback((termId) => {
+  const openGlossary = useCallback((termId, sectionId = null) => {
     const term = findTermById(termId);
     if (term) {
-      // If the sidebar is already open and we're switching to a different term, save the current term to history
-      // This ensures we only build history when navigating *within* the glossary, not when opening it fresh
-      if (isOpen && activeTerm && activeTerm.id !== term.id) {
-        setHistory(prev => [...prev, activeTerm]);
+      // If the sidebar is already open and we're switching to a different term or section, 
+      // save the current state to history
+      if (isOpen && activeTerm && (activeTerm.id !== term.id || activeSectionId !== sectionId)) {
+        setHistory(prev => [...prev, { term: activeTerm, sectionId: activeSectionId }]);
       }
 
       setActiveTerm(term);
+      setActiveSectionId(sectionId);
       setSidebarView('detail'); // Always show detail view when opening a specific term
       setIsOpen(true); // Always open the sidebar, even if it's the same term
 
@@ -96,19 +101,20 @@ export const GlossaryProvider = ({ children }) => {
         setIsExpanded(true);
       }
     }
-  }, [findTermById, settings.autoExpandSidebar, activeTerm, isOpen]);
+  }, [findTermById, settings.autoExpandSidebar, activeTerm, isOpen, activeSectionId]);
 
   /**
-   * Navigate back to the previous term in history
+   * Navigate back to the previous term/section in history
    */
   const goBack = useCallback(() => {
     setHistory(prevHistory => {
       if (prevHistory.length === 0) return prevHistory;
       
       const newHistory = [...prevHistory];
-      const previousTerm = newHistory.pop();
+      const previousState = newHistory.pop();
       
-      setActiveTerm(previousTerm);
+      setActiveTerm(previousState.term);
+      setActiveSectionId(previousState.sectionId);
       // Ensure we are in detail view
       setSidebarView('detail');
       return newHistory;
@@ -123,6 +129,7 @@ export const GlossaryProvider = ({ children }) => {
     setIsOpen(false);
     setIsExpanded(false); // Reset expanded state when closing
     setHistory([]); // Clear history when closing
+    setActiveSectionId(null); // Clear active section
     // Don't clear activeTerm - keep it so the same term can be reopened
   }, []);
 
@@ -151,6 +158,7 @@ export const GlossaryProvider = ({ children }) => {
       isOpen,
       isExpanded,
       activeTerm,
+      activeSectionId, // Expose active section ID
       glossaryData: terms, // Use terms from the context
       termsHierarchy: hierarchy, // Use hierarchy from context
       isLoading, // Expose loading state
@@ -160,6 +168,7 @@ export const GlossaryProvider = ({ children }) => {
       closeGlossary,
       toggleExpanded,
       setActiveTerm,
+      setActiveSectionId, // Expose setter for active section ID
       findTermById,
       searchTerms,
       hasTemporaryChanges, // Add the temporary changes flag
