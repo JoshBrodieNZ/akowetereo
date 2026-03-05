@@ -20,6 +20,9 @@ export const StreamProvider = ({ children }) => {
   const { progress, selectStream } = useContext(ProgressContext);
   const [streams, setStreams] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  
+  // Track if temporary changes have been made (for debug tools)
+  const [hasTemporaryChanges, setHasTemporaryChanges] = useState(false);
 
   // Load streams on mount
   useEffect(() => {
@@ -42,19 +45,41 @@ export const StreamProvider = ({ children }) => {
     return () => { mounted = false; };
   }, []);
 
+  // Handle stream selection
   const activeStreamId = progress.activeStreamId;
   const activeStream = useMemo(() => 
     streams.find(s => s.id === activeStreamId),
     [streams, activeStreamId]
   );
 
+  // Debug operations for streams
+  const updateStream = (updatedStream) => {
+    setStreams(prev => 
+      prev.map(stream => stream.id === updatedStream.id ? updatedStream : stream)
+    );
+    setHasTemporaryChanges(true);
+  };
+
+  const resetStreams = async () => {
+    try {
+      const data = await fetchStreams(true);
+      setStreams(data);
+      setHasTemporaryChanges(false);
+    } catch (error) {
+      console.error("Error resetting streams:", error);
+    }
+  };
+
   const contextValue = useMemo(() => ({
     streams,
     activeStream,
     activeStreamId,
     selectStream,
-    isLoading
-  }), [streams, activeStream, activeStreamId, selectStream, isLoading]);
+    isLoading,
+    hasTemporaryChanges,
+    updateStream,
+    resetStreams
+  }), [streams, activeStream, activeStreamId, selectStream, isLoading, hasTemporaryChanges]);
 
   return (
     <StreamContext.Provider value={contextValue}>
