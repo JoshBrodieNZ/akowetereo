@@ -30,7 +30,7 @@ const AIPolicy = () => {
                 <strong>Colonisation of Language:</strong> AI models often force te reo Māori into Western grammatical frameworks or sentence structures, stripping away the unique worldview and logic of the language.
               </li>
               <li>
-                <strong>Insufficient Cultural Context:</strong> Language and tikanga are an inseparable, linked system. Large Language Modelss lack the perspective, wairua, and cultural accountability required to teach te reo Māori authentically.
+                <strong>Insufficient Cultural Context:</strong> Language and tikanga are an inseparable, linked system. Large Language Models lack the perspective, wairua, and cultural accountability required to teach te reo Māori authentically.
               </li>
               <li>
                 <strong>Amplification of Error:</strong> AI often repeats errors or common mistakes found in its training data. Learners treating these as authoritative risks creating a feedback loop that can degrade the integrity of the language over time.
