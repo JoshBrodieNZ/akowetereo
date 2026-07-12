@@ -1,0 +1,373 @@
+{
+  "id": "level1-introductions",
+  "title": "Introductions and Pronouns",
+  "description": "A quick overview of some simple greetings and introductions while we're getting familiar with the features of the platform.",
+  "exercise": null,
+  "tags": [
+    "beginner",
+    "pronunciation"
+  ],
+  "level": 1,
+  "validated": true,
+  "content": [
+    {
+      "title": "Greetings - Kia Ora!",
+      "elements": [
+        {
+          "type": "text",
+          "content": "We'll start one of the best known Māori greetings, commonly heard in Aotearoa. Don't worry too much at this stage about what each individual word means, just take the opportunity to get familiar with reading te reo Māori and saying it aloud to yourself."
+        },
+        {
+          "type": "example",
+          "sentence": "Kia ora!",
+          "translation": "Hello! Cheers!",
+          "note": "Listen to the [recording](https://maoridictionary.co.nz/word/2608) on Te Aka and note how the two vowels in {{ki**a o**ra}} blend into one another!"
+        },
+        {
+          "type": "example",
+          "sentence": "Kia ora e hoa mā.",
+          "translation": "Hello, friends.",
+          "note": "This can be said to a group of people. If you're only talking to one friend, you drop {{mā}} and say {{kia ora, e hoa!}}"
+        },
+        {
+          "type": "example",
+          "sentence": "Kia ora koutou.",
+          "translation": "Hello to you all.",
+          "breakdown": {
+            "phrase": []
+          },
+          "note": ""
+        },
+        {
+          "type": "note",
+          "content": "While {{kia ora}} is used to say hello, its literal translation is closer to `be well`.\n\nIt's commonly considered an informal way to say hello."
+        }
+      ]
+    },
+    {
+      "title": "Greetings and Farewells - Informal",
+      "elements": [
+        {
+          "type": "text",
+          "content": "These are some examples of other informal greetings and farewells:"
+        },
+        {
+          "type": "example",
+          "sentence": "Mōrena",
+          "translation": "Good morning"
+        },
+        {
+          "type": "example",
+          "sentence": "Ka kite anō",
+          "translation": "I'll see you again"
+        },
+        {
+          "type": "example",
+          "sentence": "Hei konā mai",
+          "translation": "Goodbye for now"
+        },
+        {
+          "type": "example",
+          "sentence": "Mā te wā",
+          "translation": "See you later"
+        }
+      ]
+    },
+    {
+      "title": "Tēnā Koe/Kōrua/Koutou and Pronouns",
+      "elements": [
+        {
+          "type": "text",
+          "content": "A common and more formal way to greet (or thank) someone is to use {{tēnā koe}} which roughly translates to \"there you are\".\n\nHowever, this is only the correct form of this greeting if you are speaking to one person. If you are speaking to more than one person, you use a different word instead of {{koe}}. This is because of the way that pronouns work in te reo Māori.\n\nIn English we use the word \"you\" as our second person pronoun. Unlike the first person pronoun where we change the word depending on whether we're talking about one person or multiple people (\"I\" or \"we\"), we use the word \"you\" for singular and plural cases (unless you use y'all). The second person pronoun in te reo Māori is more precise and a different form of the word is used depending on whether you're referring to one person, two people, or three or more people.\n\nSo we have [[word|koe|w-koe]] for one person, [[word|kōrua|w-koorua]] for two people, and [[word|koutou|w-koutou]] for three or more people. \n\nDepending on how many people you are speaking to you might use one of the following phrases (the highlighted word can be scrolled up or down to change the sentence):"
+        },
+        {
+          "type": "interactive-sentence",
+          "parts": [
+            {
+              "type": "text",
+              "content": "Tēnā "
+            },
+            {
+              "type": "slot",
+              "id": "slot-2",
+              "options": [
+                "koe",
+                "kōrua",
+                "koutou"
+              ]
+            }
+          ],
+          "translations": {
+            "Tēnā koe": "Hello/Thank you (to one person)",
+            "Tēnā kōrua": "Hello/Thank you (to two people)",
+            "Tēnā koutou": "Hello/Thank you (to three or more people)",
+            "default": "Translation..."
+          }
+        },
+        {
+          "type": "text",
+          "content": "There are a number of other differences between pronouns in English and te reo Māori, but let's keep it simple for now and focus on those ones!"
+        }
+      ]
+    },
+    {
+      "title": "Greetings and Farewells - Formal",
+      "elements": [
+        {
+          "type": "text",
+          "content": "These are some examples of more formal greetings and farewells:"
+        },
+        {
+          "type": "example",
+          "sentence": "E noho rā",
+          "translation": "Goodbye (to someone who is staying)"
+        },
+        {
+          "type": "example",
+          "sentence": "Haere rā",
+          "translation": "Goodbye (to someone who is leaving)"
+        },
+        {
+          "type": "example",
+          "sentence": "Ata mārie",
+          "translation": "Good morning"
+        },
+        {
+          "type": "example",
+          "sentence": "Ahiahi mārie",
+          "translation": "Good afternoon"
+        },
+        {
+          "type": "example",
+          "sentence": "Pō mārie",
+          "translation": "Goodnight"
+        }
+      ]
+    },
+    {
+      "title": "Introducing Yourself",
+      "elements": [
+        {
+          "type": "text",
+          "content": "The following sentences are ways to ask someone's name, as well as how to answer that question:"
+        },
+        {
+          "type": "example",
+          "sentence": "Ko wai tō ingoa?",
+          "translation": "What is your name?"
+        },
+        {
+          "type": "example",
+          "sentence": "Ko Mere tōku ingoa.",
+          "translation": "My name is Mere."
+        },
+        {
+          "type": "text",
+          "content": "This is a good opportunity to learn another pronoun you'll want to know how to use. [[word|Au|w-au]] or [[word|ahau|w-ahau]] is how you say \"I\" or \"me\" in te reo Māori. You can use either one interchangeably and can pick one based on what feels most natural in the flow of the sentence. Which word you choose can make some minor differences to the surrounding words that get paired with them, but that's something we can look at later. For now, they can be considered to be equivalent to one another.\n\nIn English, when someone asks \"who are you?\" you might say \"I am Mary\".\n\nTake a look at how a similar sentence looks in te reo Māori:"
+        },
+        {
+          "type": "example",
+          "sentence": "Ko wai koe?",
+          "translation": "Who are you?"
+        },
+        {
+          "type": "example",
+          "sentence": "Ko Mere ahau.",
+          "translation": "I am Mere."
+        },
+        {
+          "type": "note",
+          "content": "Observe that in both pairs of examples, the answer takes a similar format to the question. The sentence structure is very similar in both cases, with a different pronoun and the question word {{wai}} or \"who\" swapped out for the answer. This is a common question/answer format in te reo Māori and we'll investigate how it works as we progress through the lessons."
+        }
+      ]
+    },
+    {
+      "title": "Where are you from?",
+      "elements": [
+        {
+          "type": "text",
+          "content": "In {{te ao Māori}} (the Māori world), it's common for formal greetings to include details about where you come from to communicate to the listener who your ancestors are and who you might know. This gives them an opportunity to recognise and share connections that they may have with you as part of getting to know one another.\n\nThese are some of the ways that you might communicate where you come from:"
+        },
+        {
+          "type": "example",
+          "sentence": "Nō hea koe?",
+          "translation": "Where are you from?",
+          "note": "Note that {{nō}} is a possessive term, so the question is literally asking `to where do you belong?`\n\nBecause of this detail, it can be considered improper for non-Māori to use {{nō}} to claim a connection to somewhere in Aotearoa. Not every listener is going to be find this inappropriate, but it can be more respectful to use an alternative way of describing where you come from such as some of the  options on the next page."
+        },
+        {
+          "type": "text",
+          "content": "The final pronoun we'll introduce in this exercise is [[word|ia|w-ia]] which is the singular third-person pronoun used for he, she and singular they:"
+        },
+        {
+          "type": "example",
+          "sentence": "Nō hea ia?",
+          "translation": "Where is she from?",
+          "note": "The [[ref|tūkapi|tukapi]] (pronoun) {{ia}} refers to one person without reference to their gender, unlike he/she in English."
+        },
+        {
+          "type": "example",
+          "sentence": "Nō Ōtepoti au.",
+          "translation": "I am from Dunedin."
+        },
+        {
+          "type": "example",
+          "sentence": "Nō Ngāti Kahungunu au.",
+          "translation": "I am of Ngāti Kahungunu.",
+          "note": "You can use {{nō}} to describe a line of connection to a place or to an {{iwi}} (tribe)."
+        }
+      ]
+    },
+    {
+      "title": "Where are you from?",
+      "elements": [
+        {
+          "type": "text",
+          "content": "These are some other ways to describe where you live and where you come from:"
+        },
+        {
+          "type": "example",
+          "sentence": "I whānau mai koe ki hea?",
+          "translation": "Where were you born?"
+        },
+        {
+          "type": "example",
+          "sentence": "I whānau mai au ki Kirikiriroa.",
+          "translation": "I was born in Hamilton."
+        },
+        {
+          "type": "example",
+          "sentence": "I tipu ake au ki Heretaunga.",
+          "translation": "I lived in Hastings."
+        },
+        {
+          "type": "example",
+          "sentence": "Kei Māwhera e noho ana.",
+          "translation": "I currently live in Greymouth."
+        },
+        {
+          "type": "note",
+          "content": "These are just some examples of how to describe where you're from in normal conversation. A more detailed description of how to formally provide your background will be covered in a later lesson."
+        }
+      ]
+    },
+    {
+      "title": "How are you?",
+      "elements": [
+        {
+          "type": "text",
+          "content": "The following sentences can be used to ask someone how they are and answer that question:"
+        },
+        {
+          "type": "example",
+          "sentence": "Kei te pēhea koe?",
+          "translation": "How are you?"
+        },
+        {
+          "type": "text",
+          "content": "Try to answer the question using the following interactive sentence:"
+        },
+        {
+          "type": "interactive-sentence",
+          "parts": [
+            {
+              "type": "text",
+              "content": "Kei te "
+            },
+            {
+              "type": "slot",
+              "id": "slot-2",
+              "options": [
+                "harikoa",
+                "pai",
+                "pōuri",
+                "ora",
+                "māuiui",
+                "hiakai",
+                "pukuriri"
+              ]
+            },
+            {
+              "type": "text",
+              "content": " au"
+            }
+          ],
+          "translations": {
+            "Kei te harikoa au": "I am happy",
+            "Kei te pai au": "I am good",
+            "Kei te pōuri au": "I am sad",
+            "Kei te ora au": "I am well",
+            "Kei te māuiui au": "I am sick",
+            "Kei te hiakai au": "I am hungry",
+            "Kei te pukuriri au": "I am angry",
+            "default": "Translation..."
+          }
+        },
+        {
+          "type": "text",
+          "content": "Note that once again we have the repeated structure. The question word {{pēhea}} is replaced by a word describing a feeling such as [[word|harikoa|w-harikoa]] (happy) or [[word|pōuri|w-poouri]] (sad) and the word {{koe}} (you) in the sentence is replaced with {{au}} or {{ahau}} (me) for the answer."
+        },
+        {
+          "type": "note",
+          "content": "If you want to learn additional words to describe feelings and emotions, there's a [[vocab|feelings vocab list|feelings]] that you can use to practice. This class of word is described more in [[ref|tūmahi ahua|tuumahi-ahua]]\n"
+        }
+      ]
+    },
+    {
+      "title": "How are you?",
+      "elements": [
+        {
+          "type": "text",
+          "content": "Another way to ask \"how are you?\" is to say:"
+        },
+        {
+          "type": "example",
+          "sentence": "E pēhea ana koe?",
+          "translation": "How are you?",
+          "breakdown": {
+            "sentence": [],
+            "clause": [],
+            "phrase": [],
+            "word": []
+          }
+        },
+        {
+          "type": "text",
+          "content": "Which is answered using the format:"
+        },
+        {
+          "type": "example",
+          "sentence": "E harikoa ana au.",
+          "translation": "I am happy.",
+          "breakdown": {
+            "sentence": [],
+            "clause": [],
+            "phrase": [],
+            "word": []
+          }
+        }
+      ]
+    },
+    {
+      "title": "Exercise: Introductions and Pronouns",
+      "elements": [
+        {
+          "type": "exercise-ref",
+          "content": "## New Slide Content\n\nAdd your content here.",
+          "exerciseId": "exercise-introduction-pronouns",
+          "title": "Exercise: Introductions and Pronouns"
+        }
+      ]
+    },
+    {
+      "title": "Introducing Yourself - Wrap Up",
+      "elements": [
+        {
+          "type": "text",
+          "content": "This has provided a quick overview of how to introduce yourself in te reo Māori and introduced some of the features of the platform, including how to look at grammar references, navigate to vocabulary lists and use interactive sentences."
+        }
+      ]
+    }
+  ],
+  "courseId": "level-1-foundations",
+  "path": "/data/lessons/level-1-foundations/level1-introductions.json"
+}

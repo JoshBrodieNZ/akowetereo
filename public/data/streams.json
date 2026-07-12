@@ -1,0 +1,35 @@
+[
+  {
+    "id": "grammar-stream",
+    "title": "Grammar Focus",
+    "description": "The main path through the grammar lessons, following a structured level-based approach.",
+    "modules": [
+      "level-1-foundations",
+      "level-2-expanding",
+      "level-3",
+      "level-3-4-part2",
+      "level-5-6-part1",
+      "level-5-6-part2",
+      "level-7-8-part1",
+      "level-7-8-part2",
+      "specialized"
+    ]
+  },
+  {
+    "id": "beginner-stream",
+    "title": "Beginner Focus",
+    "description": "A streamlined path focusing on the essentials for early learners.",
+    "modules": [
+      "beginner-core-1",
+      "beginner-core-2"
+    ]
+  },
+  {
+    "id": "vocab-stream",
+    "title": "Vocabulary Focus",
+    "description": "A path that prioritizes building your vocabulary through practical modules.",
+    "modules": [
+      "vocab-essentials"
+    ]
+  }
+]
